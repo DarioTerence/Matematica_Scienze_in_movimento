@@ -832,8 +832,14 @@ function costruisciDistillazione(){var W=new THREE.Group(),L={},R=.62,X=-1.9,i;b
  /* testa di distillazione con tappo e termometro */
  var testa=cil(V(X,Y0+NECK-.05,0),V(X,Y0+TOP,0),.12,mVetro());testa.renderOrder=3;W.add(testa);
  var tp=new THREE.Mesh(new THREE.CylinderGeometry(.14,.12,.16,20),mSolido('#2a2f37',.6));tp.position.set(X,Y0+TOP+.06,0);W.add(tp);
- var term=cil(V(X,Y0+TOP+.55,0),V(X,Y0+SA-.08,0),.025,mVetro());term.renderOrder=3;W.add(term);
- W.add(palla('#e2504a',.045,V(X,Y0+SA-.1,0)));L.colT=cil(V(X,Y0+SA-.1,0),V(X,Y0+SA+.1,0),.012,mSolido('#e2504a',.4));W.add(L.colT);
+ /* termometro: bulbo all'altezza del braccio laterale, colonna rossa che sale dal bulbo dentro il tubo di vetro */
+ var TB=Y0+SA-.12,TT=Y0+TOP+.62;
+ var term=cil(V(X,TB+.05,0),V(X,TT,0),.032,mVetro());term.renderOrder=3;W.add(term);
+ var tcap=new THREE.Mesh(new THREE.SphereGeometry(.032,12,8),mVetro());tcap.position.set(X,TT,0);tcap.renderOrder=3;W.add(tcap);
+ var bulbo=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),mVetro());bulbo.position.set(X,TB,0);bulbo.renderOrder=3;W.add(bulbo);
+ W.add(palla('#e2504a',.042,V(X,TB,0)));
+ var gc=new THREE.CylinderGeometry(.013,.013,1,10);gc.translate(0,.5,0);L.colT=new THREE.Mesh(gc,mSolido('#e2504a',.4));L.colT.position.set(X,TB,0);W.add(L.colT);
+ L.colMax=TT-TB-.06;
  /* braccio laterale e refrigerante */
  var A=V(X+.1,Y0+SA,0),B=V(1.15,BANCO_Y+1.38,0),dir=B.clone().sub(A).normalize(),nor=V(-dir.y,dir.x,0);
  var c1=A.clone().lerp(B,.16),c2=A.clone().lerp(B,.88);
@@ -860,7 +866,7 @@ function costruisciDistillazione(){var W=new THREE.Group(),L={},R=.62,X=-1.9,i;b
  L.gocce=gocceIM(W,4);L.gocce.count0=4;
  return {W:W,render:function(t){var cal=liscio(t/2.5),ev=clamp((t-3)/13,0,1),liv=.03+.9*(1-ev);pz.calore(cal);
   L.acqua.livelli(.03,liv);
-  var temp=liscio(t/3);L.colT.scale.y=.6+temp*1.4;
+  var temp=liscio(t/3);L.colT.scale.y=L.colMax*(.2+.6*temp);   /* sale fino a circa 100 °C, sempre dentro il vetro */
   var k=0;cd.forEach(function(c){var u=clamp((ev-.6-c.o*.35)/.08,0,1);if(u<=0)return;d.position.copy(c.p);d.scale.setScalar(c.s*u);d.updateMatrix();cr.setMatrixAt(k++,d.matrix);});cr.count=k;cr.instanceMatrix.needsUpdate=true;
   /* vapore: dal liquido sale nel collo e nella testa, entra nel braccio laterale e scende nel refrigerante, dove torna liquido */
   k=0;if(ev>0&&ev<1){for(var i=0;i<28;i++){var f=(t*.32+i/28)%1,p;
