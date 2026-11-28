@@ -301,7 +301,7 @@ function saccarosio(){
 var R_EL={C:.3,H:.2,O:.29,N:.29};
 function daMol(m,s){var g=new THREE.Group(),mb=new THREE.MeshStandardMaterial({color:0xa9b2bd,roughness:.5});
  m.at.forEach(function(a){g.add(palla(COLA[a.el],R_EL[a.el]*s*.85,a.p.clone().multiplyScalar(s)));});
- m.bo.forEach(function(b){g.add(cil(m.at[b.a].p.clone().multiplyScalar(s),m.at[b.b].p.clone().multiplyScalar(s),.07*s,mb));});
+ m.bo.forEach(function(b){g.add(cil(m.at[b.a].p.clone().multiplyScalar(s),m.at[b.b].p.clone().multiplyScalar(s),.035*s,mb));});
  var oh=[];m.at.forEach(function(a,i){if(a.el!=='H')return;var o=m.at[a.leg[0]];if(o.el==='O')oh.push({h:a.p.clone().multiplyScalar(s),dir:a.p.clone().sub(o.p).normalize()});});
  g.userData.oh=oh;return g;}
 
