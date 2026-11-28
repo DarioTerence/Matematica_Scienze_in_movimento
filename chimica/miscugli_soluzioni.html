@@ -139,7 +139,7 @@ button{font-family:inherit}
 #b3d.intero[data-s="2"][data-v="1"]{--h:196px}
 #b3d.intero[data-s="3"][data-v="c"]{--h:262px}
 @media(orientation:portrait){#b3d.intero[data-s="3"][data-v="c"] #leva2{bottom:calc(var(--h) - 44px + var(--sb))}#b3d.intero[data-s="3"][data-v="c"] .info{bottom:calc(92px + var(--sb))}}
-@media(orientation:landscape){#b3d.intero[data-s="3"][data-v="c"] .info{max-height:calc(100% - 170px - var(--st))}}
+@media(orientation:landscape){#b3d.intero[data-s="3"][data-v="c"] #leva2{left:auto;right:calc(24px + var(--sr));width:116px;top:calc(172px + var(--st));bottom:auto;flex-direction:column}}
 #b3d.intero[data-s="3"] #az3{left:auto;right:calc(12px + var(--sr));top:calc(196px + var(--st));bottom:auto;height:auto}
 #b3d.intero #selVoce{position:static}
 #b3d.intero .stage{bottom:calc(var(--h) + 24px + var(--sb))}
@@ -822,34 +822,53 @@ function dentroEvaporazione(){var W=new THREE.Group(),N=80,A=Particelle({forme:[
   A.agg(dt);}};}
 
 /* =================== 4, distillazione =================== */
-function costruisciDistillazione(){var W=new THREE.Group(),L={},R=.7,X=-1.7;banco(W);W.rotation.x=.18;
- var pz=piastra(W,X,0),Y0=BANCO_Y+.36,i;
- var PROF=[];for(i=0;i<=14;i++){var a=-Math.PI/2+i/14*(Math.PI*.83);PROF.push([Math.max(.02,R*Math.cos(a)),R+R*Math.sin(a)]);}PROF.push([.15,2*R+.05]);PROF.push([.15,2*R+.75]);
+/* pallone sulla piastra, testa con termometro e braccio laterale, refrigerante con acqua che entra in basso ed esce in alto, allunga nel becher */
+function tubo3(pts,r,m){return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,r,10,false),m);}
+function costruisciDistillazione(){var W=new THREE.Group(),L={},R=.62,X=-1.9,i;banco(W);W.rotation.x=.18;
+ var pz=piastra(W,X,0),Y0=BANCO_Y+.36,NECK=2*R+.45,SA=2*R+.85,TOP=2*R+1.1;
+ var PROF=[];for(i=0;i<=16;i++){var a=-Math.PI/2+i/16*(Math.PI*.86);PROF.push([Math.max(.02,R*Math.cos(a)),R+R*Math.sin(a)]);}PROF.push([.13,2*R+.03]);PROF.push([.13,NECK]);
  var fl=tornito(PROF);fl.position.set(X,Y0,0);W.add(fl);
- var tap=new THREE.Mesh(new THREE.CylinderGeometry(.16,.13,.18,20),mSolido('#2a2f37',.6));tap.position.set(X,Y0+2*R+.82,0);W.add(tap);
  L.acqua=liqProfilo(PROF,'#9fd8f5',.6);L.acqua.position.set(X,Y0,0);W.add(L.acqua);
- sostegno(W,X-.05,-.75,4.1);W.add(cil(V(X-.05,Y0+2*R+.45,-.75),V(X,Y0+2*R+.45,-.1),.035,mMet()));
- /* refrigerante: tubo interno e camicia con acqua fredda */
- var a=V(X+.12,Y0+2*R+.55,0),b=V(1.35,BANCO_Y+1.55,0),c1=a.clone().lerp(b,.18),c2=a.clone().lerp(b,.92);
- var tubo=cil(a,b,.06,mVetro());tubo.renderOrder=3;W.add(tubo);
- var cam=cil(c1,c2,.2,mLiq('#7fc4ff',.22));cam.renderOrder=2;cam.material.depthWrite=false;W.add(cam);
- [c1,c2].forEach(function(p){var an=new THREE.Mesh(new THREE.TorusGeometry(.2,.02,8,28),mBordo());an.position.copy(p);an.lookAt(b);W.add(an);});
- var bb=becher(.6,1.2);bb.position.set(1.45,BANCO_Y,0);W.add(bb);L.giu=liquido(.6,'#9fd8f5',.45);L.giu.position.x=1.45;W.add(L.giu);
- var cr=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mSolido('#ffffff',.35),80),d=new THREE.Object3D(),cd=[];
- for(i=0;i<80;i++){var an2=Math.random()*6.28,r=Math.sqrt(Math.random())*.38;cd.push({p:V(X+Math.cos(an2)*r,Y0+.04+r*r*.25,Math.sin(an2)*r),s:.03+Math.random()*.03,o:Math.random()});}W.add(cr);
- L.vap=new THREE.InstancedMesh(sfera(),new THREE.MeshBasicMaterial({color:0xe8eef5,transparent:true,opacity:.55}),26);W.add(L.vap);
+ /* testa di distillazione con tappo e termometro */
+ var testa=cil(V(X,Y0+NECK-.05,0),V(X,Y0+TOP,0),.12,mVetro());testa.renderOrder=3;W.add(testa);
+ var tp=new THREE.Mesh(new THREE.CylinderGeometry(.14,.12,.16,20),mSolido('#2a2f37',.6));tp.position.set(X,Y0+TOP+.06,0);W.add(tp);
+ var term=cil(V(X,Y0+TOP+.55,0),V(X,Y0+SA-.08,0),.025,mVetro());term.renderOrder=3;W.add(term);
+ W.add(palla('#e2504a',.045,V(X,Y0+SA-.1,0)));L.colT=cil(V(X,Y0+SA-.1,0),V(X,Y0+SA+.1,0),.012,mSolido('#e2504a',.4));W.add(L.colT);
+ /* braccio laterale e refrigerante */
+ var A=V(X+.1,Y0+SA,0),B=V(1.15,BANCO_Y+1.38,0),dir=B.clone().sub(A).normalize(),nor=V(-dir.y,dir.x,0);
+ var c1=A.clone().lerp(B,.16),c2=A.clone().lerp(B,.88);
+ var tb=cil(V(X+.08,Y0+SA,0),B,.05,mVetro());tb.renderOrder=3;W.add(tb);
+ var cam=cil(c1,c2,.17,mLiq('#7fc4ff',.25));cam.renderOrder=2;cam.material.depthWrite=false;W.add(cam);
+ var vc=cil(c1,c2,.175,mVetro());vc.renderOrder=3;W.add(vc);
+ [c1,c2].forEach(function(p){var an=new THREE.Mesh(new THREE.TorusGeometry(.17,.03,8,28),mBordo());an.position.copy(p);an.lookAt(p.clone().add(dir));W.add(an);});
+ /* attacchi dell'acqua fredda: entra vicino al fondo (in basso), esce vicino all'inizio (in alto) */
+ var pin=A.clone().lerp(B,.8),pout=A.clone().lerp(B,.24),mG=mSolido('#3b6fe0',.5);
+ W.add(cil(pin,pin.clone().add(nor.clone().multiplyScalar(-.3)),.045,mVetro()));W.add(cil(pout,pout.clone().add(nor.clone().multiplyScalar(.3)),.045,mVetro()));
+ var a1=pin.clone().add(nor.clone().multiplyScalar(-.3)),a2=pout.clone().add(nor.clone().multiplyScalar(.3));
+ W.add(tubo3([a1,a1.clone().add(V(.15,-.35,.15)),V(a1.x+.5,BANCO_Y+.05,.9),V(a1.x+1.4,BANCO_Y+.05,1.6)],.05,mG));
+ W.add(tubo3([a2,a2.clone().add(V(0,.35,-.1)),V(a2.x-.3,a2.y+.3,-.7),V(a2.x-.4,BANCO_Y+.05,-1.4),V(a2.x-1.2,BANCO_Y+.05,-1.8)],.05,mG));
+ /* allunga piegata che scende nel becher */
+ var D=V(1.48,BANCO_Y+.95,0),al=tubo3([B,B.clone().add(dir.clone().multiplyScalar(.2)),V(1.46,B.y-.25,0),D],.05,mVetro());al.renderOrder=3;W.add(al);
+ var bb=becher(.55,1.2);bb.position.set(1.48,BANCO_Y,0);W.add(bb);L.giu=liquido(.55,'#9fd8f5',.45);L.giu.position.x=1.48;W.add(L.giu);
+ /* sostegni con pinze: uno al collo del pallone, uno al refrigerante */
+ sostegno(W,X-.15,-.85,3.4);W.add(cil(V(X-.15,Y0+2*R+.25,-.85),V(X,Y0+2*R+.25,-.14),.035,mMet()));
+ var M=A.clone().lerp(B,.52);sostegno(W,M.x,-.85,2.7);W.add(cil(V(M.x,M.y,-.85),V(M.x,M.y,-.18),.035,mMet()));
+ /* sale che resta: crosticina sul fondo, sempre dentro il vetro */
+ var cr=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mSolido('#ffffff',.35),90),d=new THREE.Object3D(),cd=[];
+ for(i=0;i<90;i++){var y=.03+Math.random()*.16,rmax=Math.sqrt(R*R-(R-y)*(R-y))*.82,an2=Math.random()*6.28,r=Math.sqrt(Math.random())*rmax;cd.push({p:V(X+Math.cos(an2)*r,Y0+y,Math.sin(an2)*r),s:.028+Math.random()*.025,o:Math.random()});}W.add(cr);
+ L.vap=new THREE.InstancedMesh(sfera(),new THREE.MeshBasicMaterial({color:0xe8eef5,transparent:true,opacity:.55}),28);W.add(L.vap);
  L.gocce=gocceIM(W,4);L.gocce.count0=4;
- return {W:W,render:function(t){var cal=liscio(t/2.5),ev=clamp((t-3)/13,0,1);pz.calore(cal);
-  L.acqua.livelli(.03,.03+.85*(1-ev));
+ return {W:W,render:function(t){var cal=liscio(t/2.5),ev=clamp((t-3)/13,0,1),liv=.03+.9*(1-ev);pz.calore(cal);
+  L.acqua.livelli(.03,liv);
+  var temp=liscio(t/3);L.colT.scale.y=.6+temp*1.4;
   var k=0;cd.forEach(function(c){var u=clamp((ev-.6-c.o*.35)/.08,0,1);if(u<=0)return;d.position.copy(c.p);d.scale.setScalar(c.s*u);d.updateMatrix();cr.setMatrixAt(k++,d.matrix);});cr.count=k;cr.instanceMatrix.needsUpdate=true;
-  /* vapore: sale dal liquido, passa nel collo e scende nel refrigerante, dove diventa gocce */
-  k=0;if(ev>0&&ev<1){for(var i=0;i<26;i++){var f=(t*.35+i/26)%1,p;
-    if(f<.35){var u=f/.35;p=V(X+Math.sin(i*2.1)*.25*(1-u),Y0+.1+.85*(1-ev)+u*(2*R+.55-.1-.85*(1-ev)),Math.cos(i*1.3)*.2*(1-u));}
-    else{p=a.clone().lerp(b,(f-.35)/.65);}
-    d.position.copy(p);d.scale.setScalar(f<.6?.05:.05*(1-(f-.6)/.4)+.02);d.updateMatrix();L.vap.setMatrixAt(k++,d.matrix);}}
+  /* vapore: dal liquido sale nel collo e nella testa, entra nel braccio laterale e scende nel refrigerante, dove torna liquido */
+  k=0;if(ev>0&&ev<1){for(var i=0;i<28;i++){var f=(t*.32+i/28)%1,p;
+    if(f<.4){var u=f/.4,r0=Math.sqrt(Math.max(0,R*R-(R-liv)*(R-liv)))*.7;p=V(X+Math.sin(i*2.1)*r0*(1-u),Y0+liv+.05+u*(SA-liv-.05),Math.cos(i*1.3)*r0*(1-u)*.8);}
+    else p=A.clone().lerp(B,(f-.4)/.6);
+    d.position.copy(p);d.scale.setScalar(f<.6?.045:.045*(1-(f-.6)/.4)+.015);d.updateMatrix();L.vap.setMatrixAt(k++,d.matrix);}}
   L.vap.count=k;L.vap.instanceMatrix.needsUpdate=true;
-  L.vap.material.color.set('#f2f6fa');
-  cadono(L.gocce,t,b.clone().add(V(0,-.06,0)),BANCO_Y+ev*.75,ev>.02&&ev<1);L.giu.livello(BANCO_Y,ev*.75);},
+  cadono(L.gocce,t,D.clone().add(V(0,-.05,0)),BANCO_Y+ev*.7,ev>.02&&ev<1);L.giu.livello(BANCO_Y,ev*.7);},
   fase:function(t){return t<3?'si scalda':(t<16?'distilla':'fine');}};}
 function dentroDistillazione(){var W=new THREE.Group(),N=46,P=Particelle({forme:[{n:N,parti:F_ACQUA}],box:[2.6,.6,.6],moto:'liquido'}),t=0;W.add(P.g);
  var cam=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,6,32,1,true),mLiq('#7fc4ff',.12));cam.rotation.z=Math.PI/2;cam.material.side=THREE.DoubleSide;cam.material.depthWrite=false;W.add(cam);
@@ -862,11 +881,11 @@ function dentroDistillazione(){var W=new THREE.Group(),N=46,P=Particelle({forme:
 /* =================== 5, cromatografia =================== */
 /* due esperimenti: inchiostro nero in acqua, estratto di foglie verdi in alcol (distanze indicative) */
 var VAR3=[
- {n:'Inchiostro',solv:'#bfe3f7',pig:[{n:'giallo',c:'#f2c11c',rf:.86},{n:'rosso',c:'#e2405a',rf:.6},{n:'blu',c:'#3b6fe0',rf:.34}],
+ {n:'Inchiostro',solv:'#bfe3f7',punto:'#26282e',pig:[{n:'giallo',c:'#f2c11c',rf:.86},{n:'rosso',c:'#e2405a',rf:.6},{n:'blu',c:'#3b6fe0',rf:.34}],
   m:'Inchiostro',d:'Una macchia di inchiostro nero su una striscia di carta a punta, con la punta nell\'acqua. L\'acqua sale lungo la carta e trascina i colori dell\'inchiostro, ognuno fino a un punto diverso. L\'inchiostro nero è un miscuglio di più colori.',
   dt:'L\'acqua sale tra le fibre della carta e trascina con sé le molecole dei colori. Alcune restano più attaccate alla carta e avanzano meno, così i colori si separano.',
   via:'Un punto di pennarello nero sulla carta. Tocca ▶ e guarda che cosa succede.',fine:'Il nero era fatto di giallo, rosso e blu!'},
- {n:'Clorofilla',solv:'#e6eef3',pig:[{n:'caroteni',c:'#f08a1c',rf:.86},{n:'xantofille',c:'#f2d02c',rf:.52},{n:'clorofilla a',c:'#1f8f6a',rf:.36},{n:'clorofilla b',c:'#8ab83a',rf:.25}],
+ {n:'Clorofilla',solv:'#e6eef3',punto:'#4f7a2a',pig:[{n:'caroteni',c:'#f08a1c',rf:.86},{n:'xantofille',c:'#f2d02c',rf:.52},{n:'clorofilla a',c:'#1f8f6a',rf:.36},{n:'clorofilla b',c:'#8ab83a',rf:.25}],
   m:'Pigmenti delle foglie',d:'Una goccia di estratto di foglie di spinaci su una striscia di carta a punta, con la punta nell\'alcol. L\'alcol sale e separa i pigmenti. Il verde delle foglie è un miscuglio di caroteni, xantofille, clorofilla a e clorofilla b.',
   dt:'L\'alcol sale tra le fibre e trascina i pigmenti delle foglie. I caroteni arrivano più in alto, la clorofilla b resta più in basso.',
   via:'Una goccia di estratto di spinaci sulla carta. Tocca ▶.',fine:'Il verde delle foglie era fatto di quattro pigmenti!'}];
@@ -885,8 +904,16 @@ function costruisciCromatografia(){var W=new THREE.Group(),Vr=VAR3[S3.var||0];ba
   x.fillStyle='rgba(150,180,205,.35)';x.fillRect(0,Y(fr),128,512-Y(fr));x.fillStyle='rgba(120,150,180,.5)';x.fillRect(0,Y(fr)-2,128,3);
   x.strokeStyle='rgba(80,80,80,.6)';x.lineWidth=1.5;x.beginPath();x.moveTo(10,Y(P0));x.lineTo(118,Y(P0));x.stroke();
   x.globalCompositeOperation='multiply';
-  Vr.pig.forEach(function(p){var corsa=Math.max(0,fr-P0),f=P0+corsa*p.rf,ry=10+corsa*50*(1-p.rf*.4),rr=17+corsa*10,g=x.createRadialGradient(64,Y(f),2,64,Y(f),rr);
-   g.addColorStop(0,p.c);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.save();x.translate(64,Y(f));x.scale(1.4,ry/18);x.translate(-64,-Y(f));x.beginPath();x.arc(64,Y(f),rr+2,0,6.283);x.fill();x.restore();});
+  var corsa=Math.max(0,fr-P0),parte=clamp(corsa/.15,0,1);
+  /* ogni colore si allunga in una scia dalla partenza fino alla sua macchia, larga e sfumata */
+  Vr.pig.forEach(function(p){var f=P0+corsa*p.rf,y0=Y(P0),y1=Y(f);
+   if(corsa>.01){var gs=x.createLinearGradient(0,y0,0,y1);gs.addColorStop(0,'rgba(255,255,255,0)');gs.addColorStop(.6,p.c+'55');gs.addColorStop(1,p.c+'aa');
+    x.fillStyle=gs;x.beginPath();x.ellipse(64,(y0+y1)/2,16+corsa*14,Math.abs(y0-y1)/2+6,0,0,6.283);x.fill();}
+   var rr=14+corsa*16,ry=12+corsa*70*(1-p.rf*.35),g=x.createRadialGradient(64,y1,2,64,y1,rr);g.addColorStop(0,p.c);g.addColorStop(.55,p.c+'99');g.addColorStop(1,'rgba(255,255,255,0)');
+   x.fillStyle=g;x.save();x.translate(64,y1);x.scale(1.5,ry/rr);x.beginPath();x.arc(0,0,rr,0,6.283);x.fill();x.restore();});
+  /* la macchia di partenza: all'inizio del suo colore, poi ne resta un po' sulla linea */
+  x.globalCompositeOperation='source-over';var al=1-parte*.6,gp=x.createRadialGradient(64,Y(P0),1,64,Y(P0),15);
+  gp.addColorStop(0,Vr.punto);gp.addColorStop(.7,Vr.punto);gp.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=al;x.fillStyle=gp;x.beginPath();x.ellipse(64,Y(P0),17,12,0,0,6.283);x.fill();x.globalAlpha=1;
   tx.needsUpdate=true;}
  disegna(.05);
  return {W:W,render:function(t){var fr=.05+(.94-.05)*Math.sqrt(clamp((t-1)/12,0,1));if(Math.abs(fr-ult)>.002){ult=fr;disegna(fr);}},
