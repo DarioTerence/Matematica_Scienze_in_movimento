@@ -318,55 +318,100 @@ function grigliaPos(n,d,c){var o=[];for(var i=0;i<n;i++)for(var j=0;j<n;j++)for(
 
 /* =================== SCHEDA 01, sostanze pure e miscugli =================== */
 var CLASSI={pura:'Sostanza pura',omo:'Miscuglio omogeneo',ete:'Miscuglio eterogeneo'};
+var T4=function(a){return ['Un '+a,'Il microscopio','Nell\'oculare','Le particelle'];};
 var CAMPIONI=[
- {n:'Acqua distillata',c:'#9fd8f5',cl:'pura',t:['Un bicchiere di acqua distillata','Al microscopio','Le particelle'],
-  d:['Acqua limpida e senza sali, come quella del ferro da stiro. Tocca ▶ per guardarla da vicino.','Al microscopio l\'acqua è uguale in ogni punto, non si vede nient\'altro.','Ci sono solo molecole d\'acqua, tutte uguali. È una sostanza pura.']},
- {n:'Acqua e sale',c:'#c3e6f7',cl:'omo',t:['Un bicchiere di acqua e sale','Al microscopio','Le particelle'],
-  d:['A occhio sembra identica all\'acqua distillata. Il sale c\'è, ma non si vede.','Anche al microscopio è uguale in ogni punto. Il sale non si vede nemmeno così.','Tra le molecole d\'acqua ci sono gli ioni del sale, sodio e cloruro, sparsi in modo uniforme. È un miscuglio omogeneo, cioè una soluzione.']},
- {n:'Acqua e olio',c:'#e8c547',cl:'ete',t:['Un bicchiere di acqua e olio','Al microscopio','Le particelle'],
-  d:['L\'olio galleggia sull\'acqua e si vede il confine tra i due. Si distinguono già a occhio.','Al microscopio si vedono le gocce d\'olio, separate dall\'acqua.','Le molecole d\'olio stanno insieme e non si mescolano con quelle dell\'acqua. È un miscuglio eterogeneo.']},
- {n:'Latte',c:'#f4f1e8',cl:'ete',t:['Un bicchiere di latte','Al microscopio','Le particelle'],
-  d:['Il latte sembra bianco e uniforme, come una sostanza sola.','Al microscopio compaiono tantissime goccioline di grasso sparse nel liquido. Il latte non è uniforme.','Le molecole di grasso formano goccioline separate dall\'acqua. È un miscuglio eterogeneo, anche se a occhio non si vede.']},
- {n:'Sabbia e ghiaia',c:'#c9a66b',cl:'ete',t:['Sabbia e ghiaia','Al microscopio','Le particelle'],
-  d:['Granelli e sassolini di forme e colori diversi. Si distinguono subito.','Al microscopio un pizzico di sabbia mostra granelli di minerali diversi, chiari, rosati e scuri.','Ogni granello è un solido con le particelle in ordine, ma granelli diversi sono fatti di sostanze diverse, come quarzo e calcare. È un miscuglio eterogeneo.']},
- {n:'Aria',c:'#b9c6d8',cl:'omo',t:['Un barattolo d\'aria','Al microscopio','Le particelle'],
-  d:['Il barattolo chiuso sembra vuoto, ma è pieno d\'aria.','Al microscopio l\'aria non si vede, è trasparente e uguale dappertutto.','Molecole di azoto e di ossigeno, con un po\' di argon, che corrono mescolate in modo uniforme. È un miscuglio omogeneo di aeriformi.']}];
-var TAPPE1=['a occhio','al microscopio','le particelle'];
+ {n:'Acqua distillata',c:'#9fd8f5',cl:'pura',fondo:'#e6f2fa',t:T4('bicchiere di acqua distillata'),
+  d:['Acqua limpida e senza sali, come quella del ferro da stiro. Tocca ▶ per guardarla da vicino.','Una goccia d\'acqua sul vetrino, sotto il microscopio. La luce arriva dal basso e attraversa la goccia.','Nell\'oculare l\'acqua è uguale in ogni punto, non si vede nient\'altro.','Ci sono solo molecole d\'acqua, tutte uguali. È una sostanza pura.']},
+ {n:'Acqua e sale',c:'#c3e6f7',cl:'omo',fondo:'#e6f2fa',t:T4('bicchiere di acqua e sale'),
+  d:['A occhio sembra identica all\'acqua distillata. Il sale c\'è, ma non si vede.','Una goccia di acqua e sale sul vetrino, sotto il microscopio.','Anche nell\'oculare è uguale in ogni punto. Il sale non si vede nemmeno così.','Tra le molecole d\'acqua ci sono gli ioni del sale, sodio e cloruro, sparsi in modo uniforme. È un miscuglio omogeneo, cioè una soluzione.']},
+ {n:'Acqua e olio',c:'#e8c547',cl:'ete',fondo:'#e6f2fa',t:T4('bicchiere di acqua e olio'),
+  d:['L\'olio galleggia sull\'acqua e si vede il confine tra i due. Si distinguono già a occhio.','Una goccia di acqua e olio sul vetrino, sotto il microscopio.','Nell\'oculare si vedono le gocce d\'olio, separate dall\'acqua.','Le molecole d\'olio stanno insieme e non si mescolano con quelle dell\'acqua. È un miscuglio eterogeneo.']},
+ {n:'Latte',c:'#f4f1e8',cl:'ete',fondo:'#f2f0ea',t:T4('bicchiere di latte'),
+  d:['Il latte sembra bianco e uniforme, come una sostanza sola.','Una goccia di latte sul vetrino, sotto il microscopio.','Nell\'oculare compaiono tantissime goccioline di grasso, gialle, sparse nel liquido. Il latte non è uniforme.','Le molecole di grasso formano goccioline separate dall\'acqua. È un miscuglio eterogeneo, anche se a occhio non si vede.']},
+ {n:'Sabbia e ghiaia',c:'#c9a66b',cl:'ete',fondo:'#cdd2d8',t:['Sabbia e ghiaia','Il microscopio','Nell\'oculare','Le particelle'],
+  d:['Granelli di sabbia e sassolini di ghiaia, di forme e colori diversi. Si distinguono subito.','Un pizzico di sabbia sul vetrino, sotto il microscopio. Qui la luce la illumina dall\'alto.','Nell\'oculare i granelli sono di minerali diversi, quarzo trasparente, feldspato rosato, granelli scuri e pezzetti di conchiglia.','Ogni granello è un solido con le particelle in ordine, ma granelli diversi sono fatti di sostanze diverse, come quarzo e calcare. È un miscuglio eterogeneo.']},
+ {n:'Aria',c:'#b9c6d8',cl:'omo',fondo:'#eef3f8',t:['Un barattolo d\'aria','Il microscopio','Nell\'oculare','Le particelle'],
+  d:['Il barattolo chiuso sembra vuoto, ma è pieno d\'aria.','L\'aria non si può raccogliere in una goccia. Il vetrino sembra vuoto, ma intorno c\'è aria.','Nell\'oculare l\'aria non si vede, è trasparente e uguale dappertutto.','Molecole di azoto e di ossigeno, con un po\' di argon, che corrono mescolate in modo uniforme. È un miscuglio omogeneo di aeriformi.']}];
+var TAPPE1=['a occhio','il microscopio','nell\'oculare','le particelle'];
+var NT=TAPPE1.length-1;   /* ultima tappa */
 var S1={s:0,u:0,a:null,attesa:0,L:null,d:null,W:null,arrivato:false};
-
+/* ciottolo liscio e arrotondato (ghiaia, granelli visti al microscopio) */
+function ciottolo(r,c,m){var g=new THREE.SphereGeometry(1,22,16),p=g.attributes.position,a=Math.random()*6,b=Math.random()*6,sq=.6+Math.random()*.3;
+ for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.13*Math.sin(2.1*x+a)*Math.cos(1.7*z+b)+.07*Math.sin(2.9*y+a);p.setXYZ(i,x*k*(1+sq*.3),y*k*sq,z*k);}
+ g.computeVertexNormals();var me=new THREE.Mesh(g,m||mSolido(c,.5));me.scale.setScalar(r);me.rotation.set(Math.random()*.4,Math.random()*6,Math.random()*.4);return me;}
+/* tanti granellini di sabbia in un cilindro (raggio R, da y0 a y0+h) */
+function granelli(n,R,y0,h,cols,rmin,rmax){var im=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),mSolido('#ffffff',.85),n),d=new THREE.Object3D(),c=new THREE.Color();
+ for(var i=0;i<n;i++){var a=Math.random()*6.283,r=Math.sqrt(Math.random())*R;d.position.set(Math.cos(a)*r,y0+Math.random()*h,Math.sin(a)*r);
+  var s=rmin+Math.random()*(rmax-rmin);d.scale.set(s*1.2,s*.85,s);d.rotation.set(Math.random()*6,Math.random()*6,0);d.updateMatrix();im.setMatrixAt(i,d.matrix);
+  im.setColorAt(i,c.set(cols[i%cols.length]));}
+ im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;return im;}
+var SABBIA=['#d8c08a','#c9a66b','#e3d3a8','#b08d5b','#efe6cc','#8c7a66','#d4b483'];
+/* microscopio ottico; la goccia del campione sul vetrino */
+function microscopio(s){var g=new THREE.Group(),mB=mSolido('#dfe4ea',.4),mN=mSolido('#2a2f37',.45),mM=new THREE.MeshStandardMaterial({color:0x9aa6b8,roughness:.3,metalness:.7});
+ var base=new THREE.Mesh(new THREE.BoxGeometry(2,.28,1.6),mB);base.position.set(0,-2.4,-.1);g.add(base);
+ g.add(cil(V(0,-2.3,-.75),V(0,-.2,-.62),.2,mB));
+ g.add(cil(V(0,-.25,-.62),V(0,.55,-.35),.19,mB));
+ [-1,1].forEach(function(k){var m=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.12,24),mN);m.rotation.z=Math.PI/2;m.position.set(k*.27,-1.5,-.73);g.add(m);
+  var m2=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.1,20),mM);m2.rotation.z=Math.PI/2;m2.position.set(k*.38,-1.5,-.73);g.add(m2);});
+ var tav=new THREE.Mesh(new THREE.BoxGeometry(1.6,.1,1.2),mN);tav.position.set(0,-1.0,.15);g.add(tav);
+ g.add(cil(V(0,-1.0,-.45),V(0,-1.0,-.68),.12,mB));
+ var luce=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.08,24),new THREE.MeshStandardMaterial({color:0xfff6d8,emissive:0xfff0c0,emissiveIntensity:.9}));luce.position.set(0,-1.62,.15);g.add(luce);
+ g.add(cil(V(0,-2.27,.15),V(0,-1.66,.15),.14,mB));
+ [-.45,.45].forEach(function(x){var mo=new THREE.Mesh(new THREE.BoxGeometry(.06,.04,.5),mM);mo.position.set(x,-.93,.15);g.add(mo);});
+ var vt=new THREE.Mesh(new THREE.BoxGeometry(1.25,.03,.45),mVetro());vt.position.set(0,-.935,.15);vt.renderOrder=3;g.add(vt);
+ var c=CAMPIONI[s];
+ if(s===4){var gr=granelli(14,.12,-.91,.03,SABBIA,.025,.04);gr.position.set(0,0,.15);g.add(gr);}
+ else if(s!==5){var go=palla(c.c,.16,V(0,-.915,.15),mLiq(s===3?'#f4f1e8':(s===2?'#d9e8c8':'#bfe3f7'),.85));go.scale.set(.16*1.4,.04,.16);g.add(go);}
+ var rev=new THREE.Mesh(new THREE.CylinderGeometry(.36,.42,.2,24),mM);rev.position.set(0,.05,.1);rev.rotation.x=-.25;g.add(rev);
+ g.add(cil(V(0,-.05,.15),V(0,-.62,.15),.09,mN));
+ g.add(cil(V(.2,0,.05),V(.42,-.45,.02),.08,mN));g.add(cil(V(-.2,0,.05),V(-.42,-.45,.02),.08,mN));
+ g.add(cil(V(0,.12,.05),V(0,1.2,-.4),.17,mB));
+ g.add(cil(V(0,1.2,-.4),V(0,1.68,-.58),.12,mN));
+ var bo=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.06,24),mN);bo.position.set(0,1.7,-.59);bo.rotation.x=-.36;g.add(bo);
+ g.userData.oculare=V(0,1.7,-.59);return g;}
+/* campo visto nell'oculare: cerchio luminoso con il bordo nero */
+function campoOculare(s){var g=new THREE.Group(),R=2.1,c=CAMPIONI[s],i;
+ var f=new THREE.Mesh(new THREE.CircleGeometry(R,72),new THREE.MeshBasicMaterial({color:c.fondo,transparent:true}));g.add(f);
+ var cv=document.createElement('canvas');cv.width=cv.height=512;var x=cv.getContext('2d'),rp=256*R/3.6,gr=x.createRadialGradient(256,256,rp*.8,256,256,rp*1.02);
+ gr.addColorStop(0,'rgba(11,17,32,0)');gr.addColorStop(.75,'rgba(5,8,14,.85)');gr.addColorStop(1,'rgba(11,17,32,1)');x.fillStyle=gr;x.fillRect(0,0,512,512);
+ var tx=new THREE.CanvasTexture(cv),vig=new THREE.Mesh(new THREE.PlaneGeometry(7.2,7.2),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,depthTest:false}));vig.renderOrder=6;g.add(vig);
+ var dentro=function(rmax){var a=Math.random()*6.283,r=Math.sqrt(Math.random())*rmax;return V(Math.cos(a)*r,Math.sin(a)*r,.05);};
+ if(s===2){for(i=0;i<7;i++){var go=palla('#f2cf5b',.3+Math.random()*.5,dentro(R-.6),mLiq('#f2cf5b',.9));go.scale.z*=.3;g.add(go);}}
+ if(s===3){for(i=0;i<110;i++){g.add(palla('#f2cf5b',.04+Math.random()*.1,dentro(R-.1),mSolido('#f2cf5b',.35)));}}
+ if(s===4){var mq=new THREE.MeshStandardMaterial({color:0xe8eef2,roughness:.08,transparent:true,opacity:.7}),cg=[null,'#e0a998','#3f3a37','#efe6d6',null,'#c9a66b','#8c7a66'];
+  for(i=0;i<13;i++){var p=dentro(R-.45),ci=ciottolo(.28+Math.random()*.2,cg[i%7]||'#e8eef2',cg[i%7]?null:mq);ci.position.copy(p);ci.scale.z*=.5;g.add(ci);}}
+ /* rivolto verso chi guarda all'apertura, perché il cerchio sia rotondo */
+ g.quaternion.setFromUnitVectors(V(0,0,1),V(Math.sin(1.3)*Math.sin(.35),Math.cos(1.3),Math.sin(1.3)*Math.cos(.35)));
+ return g;}
 function costruisci1(){
- var W=new THREE.Group(),L=[strato(),strato(),strato()],d={P:[]},s=S1.s,i;
+ var W=new THREE.Group(),L=[strato(),strato(),strato(),strato()],d={P:[]},s=S1.s,i;
  L.forEach(function(l){W.add(l);});
  /* 0, a occhio */
  var b=becher(.95,2.2),y0=-1.25;b.position.y=y0;L[0].add(b);
  if(s===0||s===1){var w=liquido(.95,'#9fd8f5',.42);w.livello(y0,1.6);L[0].add(w);}
  else if(s===2){var w1=liquido(.95,'#9fd8f5',.42),o1=liquido(.95,'#e8c547',.78);w1.livello(y0,1.05);o1.livello(y0+1.05,.45);L[0].add(w1);L[0].add(o1);}
  else if(s===3){var la=liquido(.95,'#f4f1e8',.96);la.livello(y0,1.6);L[0].add(la);}
- else if(s===4){var sa=liquido(.95,'#d8c08a',1);sa.material=mSolido('#d8c08a',.95);sa.livello(y0,.55);L[0].add(sa);
-  var cs=['#8d8a85','#6f6a64','#a39a8c','#7d6a58','#b8ab95','#5e5a57'];
-  for(i=0;i<16;i++){var an=Math.random()*6.28,rr=Math.sqrt(Math.random())*.7,st=sasso(.12+Math.random()*.16,cs[i%cs.length]);st.position.set(Math.cos(an)*rr,y0+.5+Math.random()*.35,Math.sin(an)*rr);L[0].add(st);}}
+ else if(s===4){L[0].add(granelli(1100,.88,y0+.02,.55,SABBIA,.03,.055));
+  var cs=['#8d8a85','#6f6a64','#b5aa98','#7d6a58','#d9d2c4','#5e5a57','#a07d5a'];
+  for(i=0;i<15;i++){var an=Math.random()*6.28,rr=Math.sqrt(Math.random())*.66,st=ciottolo(.13+Math.random()*.11,cs[i%cs.length]);st.position.set(Math.cos(an)*rr,y0+.6+Math.random()*.2,Math.sin(an)*rr);L[0].add(st);}}
  else{var co=new THREE.Mesh(new THREE.CylinderGeometry(1.03,1.03,.16,48),mSolido('#56606f',.5));co.position.y=y0+2.28;L[0].add(co);}
- /* 1, al microscopio: un vetrino rotondo visto da vicino */
- var R=2.1,dis=new THREE.Mesh(new THREE.CylinderGeometry(R,R,.34,64),mLiq(s===3?'#eef1f4':(s===5?'#cfd8e6':'#a9dcf5'),s===5?.08:(s===3?.32:.3)));
- dis.rotation.x=Math.PI/2;dis.renderOrder=1;L[1].add(dis);
- var cerchio=new THREE.Mesh(new THREE.TorusGeometry(R+.06,.1,10,80),mSolido('#2b3446',.6));L[1].add(cerchio);
- if(s===2){for(i=0;i<9;i++){var go=palla('#e8c547',.25+Math.random()*.45,V((Math.random()-.5)*2.6,.35+Math.random()*1.2,0),mLiq('#e8c547',.85));go.scale.z*=.35;L[1].add(go);}}
- if(s===3){for(i=0;i<90;i++){var an2=Math.random()*6.28,r2=Math.sqrt(Math.random())*(R-.15);L[1].add(palla('#fff3d2',.04+Math.random()*.1,V(Math.cos(an2)*r2,Math.sin(an2)*r2,(Math.random()-.5)*.2),mSolido('#fff3d2',.3)));}}
- if(s===4){var cg=['#e8e2d0','#d9a38f','#4a4440','#c9a66b','#efe9dd','#8c7a66'];
-  for(i=0;i<14;i++){var an3=Math.random()*6.28,r3=Math.sqrt(Math.random())*(R-.5),gr=sasso(.32+Math.random()*.22,cg[i%cg.length]);gr.position.set(Math.cos(an3)*r3,Math.sin(an3)*r3,0);gr.scale.z*=.6;L[1].add(gr);}}
- /* 2, le particelle */
- var acqua=function(n,box,y){var P=Particelle({forme:[{n:n,parti:F_ACQUA}],box:box,moto:'liquido'});P.g.position.y=y||0;L[2].add(P.g);d.P.push(P);};
+ /* 1, il microscopio */
+ var mi=microscopio(s);mi.scale.setScalar(.92);mi.position.y=.45;L[1].add(mi);d.Pe=mi.userData.oculare.clone().multiplyScalar(.92).add(V(0,.45,0));
+ /* 2, nell'oculare */
+ L[2].add(campoOculare(s));
+ /* 3, le particelle */
+ var acqua=function(n,box,y){var P=Particelle({forme:[{n:n,parti:F_ACQUA}],box:box,moto:'liquido'});P.g.position.y=y||0;L[3].add(P.g);d.P.push(P);};
  if(s===0)acqua(90,[1.7,1.7,1.7]);
- else if(s===1){var Ps=Particelle({forme:[{n:78,parti:F_ACQUA},{n:6,parti:F_NA},{n:6,parti:F_CL}],box:[1.7,1.7,1.7],moto:'liquido'});L[2].add(Ps.g);d.P.push(Ps);}
- else if(s===2){acqua(52,[1.7,.75,1.4],-.9);var Po=Particelle({forme:[{n:16,parti:F_OLIO}],box:[1.5,.55,1.3],moto:'liquido',vel:.3});Po.g.position.y=1;L[2].add(Po.g);d.P.push(Po);}
- else if(s===3){var Pa=Particelle({forme:[{n:60,parti:F_ACQUA}],box:[1.1,1.7,1.6],moto:'liquido'});Pa.g.position.x=-.6;L[2].add(Pa.g);d.P.push(Pa);
-  var Pg=Particelle({forme:[{n:14,parti:F_OLIO}],box:[.5,.7,.6],moto:'liquido',vel:.2});Pg.g.position.x=1.35;L[2].add(Pg.g);d.P.push(Pg);
-  var gocc=new THREE.Mesh(new THREE.SphereGeometry(1.05,32,24),mLiq('#fff3d2',.14));gocc.position.x=1.35;gocc.renderOrder=2;L[2].add(gocc);}
- else if(s===4){var q=grigliaPos(3,.42,V(-1,0,0)),qf=q.map(function(p,k){return k%2?'O':'Si';});
-  var Pq=Particelle({forme:[{n:14,parti:[[C_SI,.17,0,0,0]]},{n:13,parti:[[COLA.O,.14,0,0,0]]}],moto:'solido',pos:q.filter(function(p,k){return k%2===0;}).concat(q.filter(function(p,k){return k%2;}))});L[2].add(Pq.g);d.P.push(Pq);
+ else if(s===1){var Ps=Particelle({forme:[{n:78,parti:F_ACQUA},{n:6,parti:F_NA},{n:6,parti:F_CL}],box:[1.7,1.7,1.7],moto:'liquido'});L[3].add(Ps.g);d.P.push(Ps);}
+ else if(s===2){acqua(52,[1.7,.75,1.4],-.9);var Po=Particelle({forme:[{n:16,parti:F_OLIO}],box:[1.5,.55,1.3],moto:'liquido',vel:.3});Po.g.position.y=1;L[3].add(Po.g);d.P.push(Po);}
+ else if(s===3){var Pa=Particelle({forme:[{n:60,parti:F_ACQUA}],box:[1.1,1.7,1.6],moto:'liquido'});Pa.g.position.x=-.6;L[3].add(Pa.g);d.P.push(Pa);
+  var Pg=Particelle({forme:[{n:14,parti:F_OLIO}],box:[.5,.7,.6],moto:'liquido',vel:.2});Pg.g.position.x=1.35;L[3].add(Pg.g);d.P.push(Pg);
+  var gocc=new THREE.Mesh(new THREE.SphereGeometry(1.05,32,24),mLiq('#f2cf5b',.16));gocc.position.x=1.35;gocc.renderOrder=2;L[3].add(gocc);}
+ else if(s===4){var q=grigliaPos(3,.42,V(-1,0,0));
+  var Pq=Particelle({forme:[{n:14,parti:[[C_SI,.17,0,0,0]]},{n:13,parti:[[COLA.O,.14,0,0,0]]}],moto:'solido',pos:q.filter(function(p,k){return k%2===0;}).concat(q.filter(function(p,k){return k%2;}))});L[3].add(Pq.g);d.P.push(Pq);
   var c=grigliaPos(3,.42,V(1.05,-.15,.2)),Pc=Particelle({forme:[{n:9,parti:[[C_CA,.18,0,0,0]]},{n:9,parti:[[COLA.C,.12,0,0,0]]},{n:9,parti:[[COLA.O,.13,0,0,0]]}],moto:'solido',pos:c});
-  Pc.g.rotation.y=.5;L[2].add(Pc.g);d.P.push(Pc);}
- else{var Pr=Particelle({forme:[{n:26,parti:F_N2},{n:7,parti:F_O2},{n:1,parti:F_AR}],box:[1.7,1.7,1.7],moto:'aeriforme'});L[2].add(Pr.g);d.P.push(Pr);}
+  Pc.g.rotation.y=.5;L[3].add(Pc.g);d.P.push(Pc);}
+ else{var Pr=Particelle({forme:[{n:26,parti:F_N2},{n:7,parti:F_O2},{n:1,parti:F_AR}],box:[1.7,1.7,1.7],moto:'aeriforme'});L[3].add(Pr.g);d.P.push(Pr);}
  L.forEach(regMat);
  S1.L=L;S1.d=d;S1.W=W;return W;}
 
@@ -374,17 +419,19 @@ function agg1(dt){
  if(S1.a!==null){
   if(S1.attesa>0)S1.attesa-=dt;
   else{var nx=Math.floor(S1.u+1e-6)+1;S1.u=Math.min(nx,S1.u+dt/T_TAPPA);
-   if(S1.u>=nx-1e-6){S1.u=nx;if(nx>=2){S1.a=null;fermo();}else S1.attesa=T_SOSTA;}}
-  $('tempo').value=Math.round(S1.u*500);mostraTappa();}
+   if(S1.u>=nx-1e-6){S1.u=nx;if(nx>=NT){S1.a=null;fermo();}else S1.attesa=T_SOSTA;}}
+  $('tempo').value=Math.round(S1.u/NT*1000);mostraTappa();}
  tappe(S1.L,S1.u);
- if(S1.L[2].visible)S1.d.P.forEach(function(P){P.agg(dt);});}
+ /* entrando nell'oculare lo zoom va verso l'oculare, che arriva al centro della scena */
+ var d1=S1.u-1,L1=S1.L[1];if(L1.visible){if(d1>0){var sc=Math.pow(7,d1),f=liscio(d1/.6);L1.position.copy(S1.d.Pe).multiplyScalar(1-f-sc);}else L1.position.set(0,0,0);}
+ if(S1.L[3].visible)S1.d.P.forEach(function(P){P.agg(dt);});}
 var ultimaT=-1;
 function mostraTappa(){var k=Math.round(S1.u),c=CAMPIONI[S1.s];$('tappa').textContent=TAPPE1[k];
- if(S1.u>=1.999&&!S1.arrivato){S1.arrivato=true;ultimaT=-1;}
+ if(S1.u>=NT-.001&&!S1.arrivato){S1.arrivato=true;ultimaT=-1;}
  if(k===ultimaT)return;ultimaT=k;
  $('infoT').textContent=c.t[k];$('infoD').textContent=c.d[k];$('selNome').textContent=c.n;
  var cl=$('classe');cl.className='classe '+c.cl+(S1.arrivato&&scheda===1?'':' hide');cl.textContent=CLASSI[c.cl];
- if(k===2&&scheda===1&&S1.arrivato)dici(c.cl==='pura'?'Un solo tipo di particella, è una sostanza pura.':(c.cl==='omo'?'Particelle diverse, mescolate in modo uniforme. È un miscuglio omogeneo.':'Le parti restano separate. È un miscuglio eterogeneo.'),'ok');}
+ if(k===NT&&scheda===1&&S1.arrivato)dici(c.cl==='pura'?'Un solo tipo di particella, è una sostanza pura.':(c.cl==='omo'?'Particelle diverse, mescolate in modo uniforme. È un miscuglio omogeneo.':'Le parti restano separate. È un miscuglio eterogeneo.'),'ok');}
 function campione(i){S1.s=i;S1.u=0;S1.a=null;S1.arrivato=false;$('tempo').value=0;fermo();chips();if(scena)scena.usa(costruisci1(),7.4,agg1);ultimaT=-1;mostraTappa();
  dici(i===1?'Sembra acqua distillata, vero? Tocca ▶ e guarda se è davvero così.':(i===3?'Il latte sembra tutto uguale. Scendiamo con il microscopio fino alle particelle.':'Tocca ▶ e guarda il campione sempre più da vicino.'),'hi');}
 
@@ -402,6 +449,8 @@ var SOLUTI=[
   b:'L\'olio non si scioglie in acqua. È più leggero e resta a galla, anche se scaldi o raffreddi.',
   p:'Le molecole d\'acqua si attirano tra loro e lasciano fuori quelle dell\'olio. Anche se le mescoli, tornano a separarsi.'}];
 var S2={sol:0,vista:0,temp:1,g:0,cad:[],W:null,P:null};
+/* grammi per tocco: lo zucchero si scioglie molto di più, quindi 50 g alla volta */
+function PASSO(){return S2.sol===1?50:10;}
 
 /* ---- vista Bicchiere ---- */
 var B2=null;
@@ -428,7 +477,7 @@ function aggB2(dt){var d=B2.d,n=0,sol=SOLUTI[S2.sol],olio=S2.sol===2;
    var sp=clamp((c.t-T_CADE)/T_SCIOGLIE,0,1),s=c.resta||olio?(1-clamp((c.t-T_CADE-.3)/.5,0,1)):(1-sp);
    if(u<=0||s<=0||n>=400)return;d.position.set(q.x,olio&&u>=1?.32:y,q.z);d.rotation.set(q.rx+c.t,q.ry,0);d.scale.setScalar((olio?.09:.06)*s);d.updateMatrix();B2.granelli.setMatrixAt(n++,d.matrix);});});
  B2.granelli.count=n;B2.granelli.instanceMatrix.needsUpdate=true;}
-function aggiungi(){if(S2.vista!==0)return;var sol=SOLUTI[S2.sol],prima=S2.g;S2.g=Math.min(S2.sol===1?400:(S2.sol===2?100:80),S2.g+10);
+function aggiungi(){if(S2.vista!==0)return;var sol=SOLUTI[S2.sol],prima=S2.g;S2.g=Math.min(S2.sol===1?450:(S2.sol===2?100:80),S2.g+PASSO());
  if(S2.g===prima){dici('Basta così, il bicchiere è pieno! Tocca ↻ per ricominciare.','idle');return;}
  var resta=S2.sol!==2&&S2.g>sol.lim[S2.temp],gr=[];
  for(var i=0;i<22;i++){var a=Math.random()*6.28,r=Math.random()*.25;gr.push({x:Math.cos(a)*r+(Math.random()-.5)*.1,z:Math.sin(a)*r,ritardo:Math.random()*.35,rx:Math.random()*6,ry:Math.random()*6,yf:Math.random()*.6});}
@@ -436,7 +485,7 @@ function aggiungi(){if(S2.vista!==0)return;var sol=SOLUTI[S2.sol],prima=S2.g;S2.
  setTimeout(function(){aspettoB2();info2();},T_CADE*1000);info2(true);
  if(S2.sol===2)dici('L\'olio resta a galla. Non si scioglie, anche se aspetti.','ko');
  else if(resta)dici('Ora l\'acqua non ne scioglie più. La soluzione è satura e il resto si deposita sul fondo. Prova a scaldare!','ko');
- else if(prima===0)dici('Guarda bene, il '+sol.n.toLowerCase()+' sparisce, ma è ancora lì! Tocca ancora +10 g.','cucchiaino');}
+ else if(prima===0)dici('Guarda bene, '+(S2.sol?'lo zucchero':'il sale')+' sparisce, ma è ancora lì! Tocca ancora +'+PASSO()+' g.','cucchiaino');}
 function temperatura(k){S2.temp=k;tempChips();aspettoB2();info2();
  var sol=SOLUTI[S2.sol];
  if(S2.sol===2)dici('Per l\'olio la temperatura non cambia niente, resta a galla.','idle');
@@ -446,22 +495,19 @@ function temperatura(k){S2.temp=k;tempChips();aspettoB2();info2();
 
 /* ---- vista Particelle ---- */
 var P2=null;
-var F_SAC=(function(){var a=[],h=[],k;/* saccarosio stilizzato: anello a sei (glucosio) e a cinque (fruttosio) uniti da un ossigeno, con i gruppi OH */
- for(k=0;k<6;k++){var an=k/6*6.283,p=V(-.78+Math.cos(an)*.36,(k%2?.07:-.07),Math.sin(an)*.36);a.push([k===2?COLA.O:COLA.C,k===2?.12:.12,p.x,p.y,p.z]);if(k!==2&&k!==0)h.push(p.clone().add(V(Math.cos(an),k%2?.4:-.4,Math.sin(an)).normalize().multiplyScalar(.3)).toArray().concat([Math.cos(an),k%2?.3:-.3,Math.sin(an)]));}
- for(k=0;k<5;k++){var b2=Math.PI+k/5*6.283,q=V(.74+Math.cos(b2)*.32,(k%2?-.07:.07),Math.sin(b2)*.32);a.push([k===2?COLA.O:COLA.C,.12,q.x,q.y,q.z]);if(k===1||k===3||k===4)h.push(q.clone().add(V(Math.cos(b2),k%2?-.4:.4,Math.sin(b2)).normalize().multiplyScalar(.3)).toArray().concat([Math.cos(b2),k%2?-.3:.3,Math.sin(b2)]));}
- a.push([COLA.O,.12,-.02,.04,0]);
- var oh=[];h.forEach(function(v){a.push([COLA.O,.12,v[0],v[1],v[2]]);var dir=V(v[3],v[4],v[5]).normalize();var hp=V(v[0],v[1],v[2]).add(dir.multiplyScalar(.17));a.push([COLA.H,.08,hp.x,hp.y,hp.z]);oh.push(hp);});
- a.oh=oh;return a;})();
+/* saccarosio come in Le biomolecole, più piccolo perché stia nel bicchiere; acqua un po' più piccola in questa vista */
+var SAC_S=.36;
+function molSac(){return M3.daMol(M3.saccarosio(),SAC_S);}
+var F_ACQUA_P=F_ACQUA.map(function(q){return [q[0],q[1]*.72,q[2]*.72,q[3]*.72,q[4]*.72];});
 
 function costruisciP2(){
- var W=new THREE.Group(),sol=S2.sol,box=[2.3,1.5,1.4],cri=[],i;
- var acquaP=Particelle({forme:[{n:sol===2?70:(sol===1?80:100),parti:F_ACQUA}],box:sol===2?[2.3,.8,1.4]:box,moto:'liquido'});if(sol===2)acquaP.g.position.y=-.7;W.add(acquaP.g);
+ var W=new THREE.Group(),sol=S2.sol,box=sol===1?[2.6,1.7,1.5]:[2.3,1.5,1.4],cri=[],i;
+ var acquaP=Particelle({forme:[{n:sol===2?70:(sol===1?85:100),parti:sol===1?F_ACQUA_P:F_ACQUA}],box:sol===2?[2.3,.8,1.4]:box,moto:'liquido'});if(sol===2)acquaP.g.position.y=-.7;W.add(acquaP.g);
  var vetro=new THREE.Mesh(new THREE.BoxGeometry(box[0]*2+.5,box[1]*2+.5,box[2]*2+.5),mLiq('#9fd8f5',.05));vetro.renderOrder=0;vetro.material.side=THREE.BackSide;W.add(vetro);
  P2={W:W,acqua:acquaP,cri:cri,box:box,t:0,timer:.6,play:true,gusci:[],lab:[],guarda:0,R:7.5,Rt:7.5,off:V(0,0,0),olio:null,mescola:0,vis:1};
  if(sol===0){grigliaPos(3,.62,V(0,-.75,0)).forEach(function(p,k){var na=k%2===0,m=palla(na?COLA.Na:COLA.Cl,na?.2:.3,p);W.add(m);
    var l=testo(na?'+':'−','#fff',.24);l.position.copy(p);l.visible=false;W.add(l);cri.push({el:na?'Na':'Cl',m:m,lab:l,p0:p.clone(),p:p.clone(),st:0,t:0});});}
- else if(sol===1){grigliaPos(2,1.15,V(0,-.6,0)).forEach(function(p){var g=new THREE.Group();F_SAC.forEach(function(s){g.add(palla(s[0],s[1],V(s[2],s[3],s[4])));});g.position.copy(p);g.scale.setScalar(.85);W.add(g);
-   cri.push({el:'Sac',m:g,p0:p.clone(),p:p.clone(),st:0,t:0,punti:[]});});}
+ else if(sol===1){[V(-1.2,-1.0,0),V(1.2,-1.0,0),V(-1.2,.5,0),V(1.2,.5,0)].forEach(function(p){var g=molSac();g.position.copy(p);W.add(g);cri.push({el:'Sac',m:g,p0:p.clone(),p:p.clone(),st:0,t:0});});}
  else{var olioP=Particelle({forme:[{n:18,parti:F_OLIO}],box:[2.1,.55,1.3],moto:'liquido',vel:.3});olioP.g.position.y=.95;W.add(olioP.g);P2.olio=olioP;}
  cri.forEach(function(c){c.s0=c.m.scale.x;c.ord=c.p0.y*3+Math.abs(c.p0.x)+Math.abs(c.p0.z)+Math.random()*.2;});
  cri.sort(function(a,b){return b.ord-a.ord;});
@@ -472,9 +518,8 @@ function acquaVicine(p,n){var A=P2.acqua.part,lib=[];A.forEach(function(m,j){if(
 function staccaProssimo(){var c=P2.cri.filter(function(x){return x.st===0;})[0];if(!c)return false;
  var sh=[],rot=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,.35,0));
  if(c.el==='Sac'){/* ponti a idrogeno sui gruppi OH */
-  var ohs=F_SAC.oh.slice(0,5);acquaVicine(c.p,ohs.length).forEach(function(j,k){var m=P2.acqua.part[j];m.libera=false;m.presa=true;
-   var loc=ohs[k].clone().multiplyScalar(.85),dir=loc.clone().normalize();
-   sh.push({j:j,loc:loc.clone().add(dir.clone().multiplyScalar(.3)),dir:dir,da:m.p.clone(),qa:m.q.clone(),qt:new THREE.Quaternion().setFromUnitVectors(VY,dir.clone().negate()),oh:loc});});
+  var ohs=c.m.userData.oh.slice(0,6);acquaVicine(c.p,ohs.length).forEach(function(j,k){var m=P2.acqua.part[j],o=ohs[k];m.libera=false;m.presa=true;
+   sh.push({j:j,loc:o.h.clone().add(o.dir.clone().multiplyScalar(.26)),dir:o.dir.clone(),da:m.p.clone(),qa:m.q.clone(),qt:new THREE.Quaternion().setFromUnitVectors(VY,o.dir.clone().negate()),oh:o.h.clone()});});
   c.ponti=sh.map(function(){var g=new THREE.Group();for(var t=0;t<3;t++)g.add(palla('#7fd0ff',.025,V(0,0,0),mSolido('#7fd0ff',.3)));P2.W.add(g);return g;});}
  else{var na=c.el==='Na',dd=na?.42:.55;
   acquaVicine(c.p,6).forEach(function(j,k){var m=P2.acqua.part[j];m.libera=false;m.presa=true;var dir=DIRS6[k].clone().applyQuaternion(rot);
@@ -540,7 +585,7 @@ function staccaQuesto(c){var i=P2.cri.indexOf(c);P2.cri.splice(i,1);P2.cri.unshi
 
 /* ---- scheda 02, comandi ---- */
 function aggPulsanti(){var b=$('bAggiungi');
- if(S2.vista===0){b.textContent='+10 g';b.setAttribute('aria-label','Aggiungi 10 grammi');}
+ if(S2.vista===0){b.textContent='+'+PASSO()+' g';b.setAttribute('aria-label','Aggiungi '+PASSO()+' grammi');}
  else if(S2.sol===2){b.textContent='Mescola';b.setAttribute('aria-label','Mescola');}
  else{b.innerHTML=P2&&P2.play?PAUSA:PLAY;b.setAttribute('aria-label',P2&&P2.play?'Ferma':'Avvia');}
  b.style.padding=S2.vista===1&&S2.sol===2?'0 6px':'0';b.style.fontSize=S2.vista===1&&S2.sol===2?'14px':'';
@@ -555,7 +600,7 @@ function info2(cade){var sol=SOLUTI[S2.sol];$('selNome').textContent=sol.n;$('in
 function tempChips(){$('temp').innerHTML=TEMP.map(function(t,k){return '<button class="chip'+(k===S2.temp?' attivo':'')+'" data-k="'+k+'" style="--chip:'+t.c+'">'+t.n+' '+t.sub+'</button>';}).join('');
  $('leva2').innerHTML=TEMP.map(function(t,k){return '<button data-k="'+k+'" class="'+(k===S2.temp?'attivo':'')+'">'+t.n+'<br>'+t.sub+'</button>';}).join('');}
 function soluto(i){S2.sol=i;S2.g=0;S2.cad=[];chips();vista2(S2.vista,true);
- dici(i===2?'L\'olio si scioglie in acqua? Tocca +10 g e guarda.':(S2.vista?'Guarda le molecole d\'acqua che staccano le particelle dal cristallo.':'Tocca +10 g per mettere un cucchiaino di '+SOLUTI[i].n.toLowerCase()+' nell\'acqua.'),'cucchiaino');}
+ dici(i===2?'L\'olio si scioglie in acqua? Tocca +10 g e guarda.':(S2.vista?'Guarda le molecole d\'acqua che staccano le particelle dal cristallo.':(i===1?'Lo zucchero si scioglie moltissimo, per questo ne aggiungiamo 50 g alla volta. Tocca +50 g.':'Tocca +10 g per mettere un cucchiaino di sale nell\'acqua.')),'cucchiaino');}
 function vista2(v,nuovo){S2.vista=v;$('b3d').dataset.v=v;Array.prototype.forEach.call($('modi2').children,function(x){x.setAttribute('aria-pressed',+x.dataset.m===v);});
  $('oCar').classList.toggle('hide',!(v===1&&S2.sol!==2));
  if(scena){if(v===0){if(nuovo||!B2)costruisciB2();scena.usa(B2.W,7.2,function(dt){aggB2(dt);});aspettoB2();}
@@ -580,7 +625,7 @@ $('oCar').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';t
 /* =================== SCHEDA 03, separare i miscugli =================== */
 var TECNICHE=[
  {n:'Filtrazione',m:'Acqua e sabbia',d:'Il miscuglio passa attraverso un filtro di carta. L\'acqua attraversa i pori e scende nel becher, la sabbia resta sul filtro.',
-  dentro:'I granelli di sabbia sono più grandi dei pori della carta e restano sopra. Le molecole d\'acqua sono piccolissime e passano.'},
+  dentro:'La carta da filtro è un intreccio di fibre con piccoli spazi tra loro, i pori. I granelli di sabbia sono più grandi dei pori e restano sopra, l\'acqua passa tra le fibre e scende.'},
  {n:'Decantazione',m:'Acqua e olio',d:'In costruzione.'},{n:'Evaporazione',m:'Acqua e sale',d:'In costruzione.'},
  {n:'Distillazione',m:'Acqua di mare',d:'In costruzione.'},{n:'Cromatografia',m:'Inchiostro',d:'In costruzione.'},{n:'Calamita',m:'Ferro e sabbia',d:'In costruzione.'}];
 var S3={k:0,t:0,play:false,dentro:false,lab:null,micro:null};
@@ -593,65 +638,83 @@ function imbuto(){var g=new THREE.Group(),pts=[[.06,0],[.07,.75],[.78,1.6],[.82,
 /* cono rovesciato con la punta in basso, per liquido, filtro e sabbia nell'imbuto */
 function cono(r,h,m){var ge=new THREE.ConeGeometry(r,h,48,1,true);ge.rotateX(Math.PI);ge.translate(0,h/2,0);var me=new THREE.Mesh(ge,m);return me;}
 function costruisciFiltrazione(){
- var W=new THREE.Group(),L={};banco(W);
+ var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.2;
  /* sostegno con anello */
  var mMet=new THREE.MeshStandardMaterial({color:0x9aa6b8,roughness:.35,metalness:.7});
  var base=new THREE.Mesh(new THREE.BoxGeometry(1.5,.1,1.1),mMet);base.position.set(1.2,BANCO_Y+.05,-.2);W.add(base);
- var asta=cil(V(1.6,BANCO_Y,-.45),V(1.6,BANCO_Y+4.1,-.45),.05,mMet);W.add(asta);
- var Y_IMB=-.95;W.rotation.x=.2;
- var braccio=cil(V(1.6,Y_IMB+1.5,-.45),V(.8,Y_IMB+1.5,-.15),.035,mMet);W.add(braccio);
- var an=new THREE.Mesh(new THREE.TorusGeometry(.84,.04,8,48),mMet);an.rotation.x=Math.PI/2;an.position.set(0,Y_IMB+1.5,0);W.add(an);
- /* imbuto, filtro, liquido torbido e sabbia */
- var im=imbuto();im.position.y=Y_IMB;W.add(im);L.im=im;
- var filtro=cono(.74,1.02,new THREE.MeshStandardMaterial({color:0xf3efe6,roughness:.9,transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide}));filtro.position.y=Y_IMB+.72;filtro.renderOrder=2;W.add(filtro);
- var torbido=cono(.7,.96,mLiq('#b39467',.9));torbido.material.side=THREE.DoubleSide;torbido.position.y=Y_IMB+.76;torbido.renderOrder=1;W.add(torbido);L.torbido=torbido;
- var sabbia=cono(.7,.96,mSolido('#c9a66b',.95));sabbia.material.side=THREE.DoubleSide;sabbia.position.y=Y_IMB+.78;W.add(sabbia);L.sabbia=sabbia;
- var top=new THREE.Mesh(new THREE.CircleGeometry(1,40),mLiq('#b39467',.9));top.rotation.x=-Math.PI/2;top.renderOrder=1;W.add(top);L.top=top;
+ W.add(cil(V(1.6,BANCO_Y,-.45),V(1.6,BANCO_Y+4.1,-.45),.05,mMet));
+ var Y=-.95;
+ W.add(cil(V(1.6,Y+1.5,-.45),V(.8,Y+1.5,-.15),.035,mMet));
+ var an=new THREE.Mesh(new THREE.TorusGeometry(.84,.04,8,48),mMet);an.rotation.x=Math.PI/2;an.position.set(0,Y+1.5,0);W.add(an);
+ /* imbuto, filtro di carta, liquido torbido */
+ var im=imbuto();im.position.y=Y;W.add(im);
+ var filtro=cono(.74,1.02,new THREE.MeshStandardMaterial({color:0xf3efe6,roughness:.9,transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false}));filtro.position.y=Y+.72;filtro.renderOrder=2;W.add(filtro);
+ var torbido=cono(.7,.96,mLiq('#b39467',.62));torbido.material.side=THREE.DoubleSide;torbido.position.y=Y+.76;torbido.renderOrder=1;W.add(torbido);L.torbido=torbido;
+ var top=new THREE.Mesh(new THREE.CircleGeometry(1,40),mLiq('#b39467',.62));top.rotation.x=-Math.PI/2;top.renderOrder=1;W.add(top);L.top=top;
+ /* granelli di sabbia che si fermano sul filtro: posti sulla parete del cono, dal fondo in su */
+ var NF=240,gf=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),mSolido('#ffffff',.85),NF),dd=new THREE.Object3D(),col=new THREE.Color();
+ for(i=0;i<NF;i++){var h=.05+Math.pow(i/NF,.6)*.34,rs=(.74*h/1.02-.05)*Math.sqrt(Math.random()),a=Math.random()*6.283,sz=.045+Math.random()*.03;
+  dd.position.set(Math.cos(a)*rs,Y+.72+h,Math.sin(a)*rs);dd.scale.set(sz*1.2,sz*.85,sz);dd.rotation.set(a,i,0);dd.updateMatrix();gf.setMatrixAt(i,dd.matrix);gf.setColorAt(i,col.set(SABBIA[i%SABBIA.length]));}
+ gf.count=0;W.add(gf);L.gf=gf;L.NF=NF;
  /* becher che raccoglie l'acqua */
  var bb=becher(.72,1.55);bb.position.y=BANCO_Y;W.add(bb);
  var limpida=liquido(.72,'#9fd8f5',.45);W.add(limpida);L.limpida=limpida;
- /* becher con il miscuglio da versare */
+ /* becher con acqua e sabbia da versare: la sabbia è in parte sul fondo, in parte sospesa */
  var bv=new THREE.Group(),bvb=becher(.5,1.25);bvb.position.y=-.62;bv.add(bvb);
- var mis=liquido(.5,'#b39467',.92);bv.add(mis);L.mis=mis;W.add(bv);L.bv=bv;
- var getto=cil(V(0,0,0),V(0,1,0),.045,mLiq('#b39467',.9));W.add(getto);L.getto=getto;
- /* gocce */
- L.gocce=new THREE.InstancedMesh(sfera(),mLiq('#bfe6fa',.85),12);W.add(L.gocce);
- L.Y_IMB=Y_IMB;L.d=new THREE.Object3D();
+ var mis=liquido(.5,'#b39467',.6);bv.add(mis);L.mis=mis;
+ var NB=110,gb=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),mSolido('#ffffff',.85),NB);
+ for(i=0;i<NB;i++){var a2=Math.random()*6.283,r2=Math.sqrt(Math.random())*.43,y2=i<70?-.6+Math.random()*.16:-.45+Math.random()*.75,s2=.028+Math.random()*.02;
+  dd.position.set(Math.cos(a2)*r2,y2,Math.sin(a2)*r2);dd.scale.set(s2*1.2,s2*.85,s2);dd.rotation.set(a2,i,0);dd.updateMatrix();gb.setMatrixAt(i,dd.matrix);gb.setColorAt(i,col.set(SABBIA[i%SABBIA.length]));}
+ bv.add(gb);L.gb=gb;L.NB=NB;W.add(bv);L.bv=bv;
+ var getto=cil(V(0,0,0),V(0,1,0),.045,mLiq('#b39467',.8));W.add(getto);L.getto=getto;
+ L.gg=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),mSolido('#c9a66b',.85),14);W.add(L.gg);
+ L.gocce=new THREE.InstancedMesh(sfera(),mLiq('#bfe6fa',.85),6);W.add(L.gocce);
+ L.Y=Y;L.d=dd;
  S3.lab={W:W,L:L};renderFiltrazione(S3.t);return W;}
 /* tutta la filtrazione dipende solo dal tempo t: la barra può andare avanti e indietro */
-function renderFiltrazione(t){var L=S3.lab.L,Y=L.Y_IMB,u;
- /* il becher del miscuglio va sopra l'imbuto, versa e torna al suo posto */
- var andata=liscio(t/1.5),ritorno=liscio((t-6.2)/1.5),mv=andata-ritorno,inclina=liscio((t-1.3)/.7)-liscio((t-5.6)/.6);
- var riposo=V(-2.3,BANCO_Y+.62,.6),sopra=V(-.62,Y+2.4,0);
- L.bv.position.lerpVectors(riposo,sopra,mv);L.bv.rotation.z=-inclina*1.75;
- var versato=clamp((t-1.8)/4,0,1);L.mis.livello(-.62,.95*(1-versato));
- var labbro=V(.5,.63,0).applyAxisAngle(V(0,0,1),L.bv.rotation.z).add(L.bv.position);
- L.getto.visible=t>1.8&&t<5.8;if(L.getto.visible)posCil(L.getto,labbro,V(0,Y+.9,0),.045);
- /* livello del torbido nell'imbuto: sale mentre si versa, poi scende mentre filtra */
- var entra=versato,esce=clamp((t-2.4)/13.5,0,1),liv=clamp(entra-esce*.98,0,1),k=Math.cbrt(liv)*.98;
- L.torbido.visible=liv>.01;L.torbido.scale.set(Math.max(.01,k),Math.max(.01,k),Math.max(.01,k));
+function renderFiltrazione(t){var L=S3.lab.L,Y=L.Y,d=L.d,i,n;
+ /* il becher sale, si sposta sopra l'imbuto, si inclina e versa; poi torna indietro nello stesso modo */
+ var riposo=V(-2.3,BANCO_Y+.62,.6),alto=V(-2.3,Y+2.45,.3),sopra=V(-.62,Y+2.45,0);
+ var su=liscio(t/.7)-liscio((t-7.1)/.7),via=liscio((t-.7)/.8)-liscio((t-6.3)/.8),inclina=liscio((t-1.5)/.6)-liscio((t-5.6)/.6);
+ var p=riposo.clone().lerp(alto,su);p.lerp(sopra.clone().setY(p.y),via);L.bv.position.copy(p);L.bv.rotation.z=-inclina*1.75;
+ var versato=clamp((t-2)/3.8,0,1);L.mis.livello(-.62,.95*(1-versato));
+ L.gb.count=Math.round(L.NB*(1-liscio(versato*1.15)));
+ var labbro=V(.5,.63,0).applyAxisAngle(V(0,0,1),L.bv.rotation.z).add(L.bv.position),arrivo=V(0,Y+.95,0);
+ L.getto.visible=t>2&&t<5.8;if(L.getto.visible)posCil(L.getto,labbro,arrivo,.045);
+ /* granelli che scendono con il getto */
+ n=0;if(L.getto.visible){for(i=0;i<14;i++){var f=(t*1.6+i/14)%1;d.position.lerpVectors(labbro,arrivo,f);d.position.y-=Math.sin(f*Math.PI)*.08;d.scale.setScalar(.05);d.updateMatrix();L.gg.setMatrixAt(n++,d.matrix);}}
+ L.gg.count=n;L.gg.instanceMatrix.needsUpdate=true;
+ /* nell'imbuto il torbido sale mentre si versa e scende mentre filtra; la sabbia si ferma sul filtro */
+ var esce=clamp((t-2.6)/13.4,0,1),liv=clamp(versato-esce*.98,0,1),k=Math.cbrt(liv)*.98;
+ L.torbido.visible=liv>.01;L.torbido.scale.setScalar(Math.max(.01,k));
  L.top.visible=L.torbido.visible;L.top.scale.setScalar(.7*k);L.top.position.y=Y+.76+.96*k;
- var sab=liscio((t-2.4)/14)*.42;L.sabbia.visible=sab>.01;L.sabbia.scale.setScalar(Math.max(.01,sab));
+ var chiaro=liscio((t-6)/8);L.torbido.material.color.set('#b39467').lerp(new THREE.Color('#bcd9e6'),chiaro);L.top.material.color.copy(L.torbido.material.color);
+ L.gf.count=Math.round(L.NF*liscio((t-2.2)/4.5));
  L.limpida.livello(BANCO_Y,esce*.95);
- /* gocce che cadono dalla punta dell'imbuto */
- var n=0,d=L.d;if(t>2.6&&t<16.4){for(var i=0;i<12;i++){var f=((t*2.2+i/12*1)%1),y=Y-.02-f*f*(Y-(BANCO_Y+esce*.95));
-   if(i>3)continue;d.position.set(0,y,0);d.scale.setScalar(.045);d.updateMatrix();L.gocce.setMatrixAt(n++,d.matrix);}}
+ /* gocce d'acqua limpida dalla punta dell'imbuto */
+ n=0;if(t>2.8&&t<16.2){for(i=0;i<4;i++){var g=(t*2.2+i/4)%1,y=Y-.02-g*g*(Y-(BANCO_Y+esce*.95));d.position.set(0,y,0);d.scale.setScalar(.045);d.updateMatrix();L.gocce.setMatrixAt(n++,d.matrix);}}
  L.gocce.count=n;L.gocce.instanceMatrix.needsUpdate=true;}
-/* dentro il filtro: fibre di carta, granelli di sabbia fermi sopra, molecole d'acqua che passano */
-function costruisciDentro(){var W=new THREE.Group(),i,mF=mSolido('#efe8d8',.9);
- for(i=0;i<34;i++){var a=Math.random()*3.14,c=V((Math.random()-.5)*4,(Math.random()-.5)*.5,(Math.random()-.5)*3),dir=V(Math.cos(a),0,Math.sin(a)).multiplyScalar(2.6);
-  W.add(cil(c.clone().sub(dir),c.clone().add(dir),.04+Math.random()*.04,mF));}
- var gr=[];for(i=0;i<5;i++){var s=sasso(.55+Math.random()*.2,['#c9a66b','#d8c08a','#a98a5c'][i%3]);s.position.set(-1.8+i*.95,.95,(Math.random()-.5)*1.4);W.add(s);gr.push(s);}
- var P=Particelle({forme:[{n:60,parti:F_ACQUA}],box:[2,1.8,1.4],moto:'liquido'});P.part.forEach(function(m){m.libera=false;m.vy=.5+Math.random()*.4;});W.add(P.g);
- S3.micro={W:W,P:P,gr:gr};return W;}
-function aggDentro(dt){var M=S3.micro;M.P.part.forEach(function(m){m.p.y-=m.vy*dt;m.p.x+=Math.sin(M.P.t*2+m.fase)*dt*.3;if(m.p.y<-1.9){m.p.y=1.9;m.p.x=(Math.random()*2-1)*2;}
-  QX.setFromAxisAngle(m.w,dt*1.2);m.q.premultiply(QX);});M.P.agg(dt);
- M.gr.forEach(function(s,i){s.position.y=.95+Math.sin(M.P.t*1.5+i)*.03;});}
+/* dentro la carta da filtro: fibre di cellulosa intrecciate, granelli fermi sopra, goccioline d'acqua che passano tra le fibre */
+function costruisciDentro(){var W=new THREE.Group(),i,mF=mSolido('#efe7d4',.9);
+ for(var st=0;st<4;st++)for(i=0;i<9;i++){var a=(i/9)*3.14+st*.7+Math.random()*.3,dir=V(Math.cos(a),0,Math.sin(a)),pe=V(-dir.z,0,dir.x),off=(Math.random()-.5)*3.6,pts=[];
+  for(var k=0;k<=12;k++){var tt=(k/12-.5)*6.4;pts.push(dir.clone().multiplyScalar(tt).add(pe.clone().multiplyScalar(off+Math.sin(tt*1.3+i)*.25)).add(V(0,-.9+st*.38+Math.sin(tt*2+i*1.7)*.09,0)));}
+  var tu=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,.075,8,false),mF);tu.scale.set(1,.7,1);W.add(tu);}
+ var mq=new THREE.MeshStandardMaterial({color:0xe8eef2,roughness:.08,transparent:true,opacity:.75}),gr=[];
+ [[-1.6,'#c9a66b',null],[0,null,mq],[1.6,'#d8c08a',null]].forEach(function(q,k){var c=ciottolo(.85,q[1]||'#e8eef2',q[2]);c.position.set(q[0],.95+.15*k%2,(k-1)*.4);W.add(c);gr.push(c);});
+ var N=90,im=new THREE.InstancedMesh(sfera(),mLiq('#5bc8f0',.8),N),gc=[];
+ for(i=0;i<N;i++)gc.push({x:(Math.random()*2-1)*2.6,z:(Math.random()*2-1)*1.6,y:Math.random()*4.4-2.2,v:.55+Math.random()*.35,r:.05+Math.random()*.05,f:Math.random()*6});
+ W.add(im);S3.micro={W:W,gr:gr,im:im,gc:gc,t:0,d:new THREE.Object3D()};return W;}
+function aggDentro(dt){var M=S3.micro,d=M.d;M.t+=dt;
+ M.gc.forEach(function(g,i){g.y-=g.v*dt;if(g.y<-2.4){g.y=2.4;g.x=(Math.random()*2-1)*2.6;}
+  d.position.set(g.x+Math.sin(M.t*1.7+g.f)*.08,g.y,g.z);var dentro=M.gr.some(function(s){return s.position.distanceTo(d.position)<.95;});
+  d.scale.set(dentro?.0001:g.r,dentro?.0001:g.r*1.3,dentro?.0001:g.r);d.updateMatrix();M.im.setMatrixAt(i,d.matrix);});
+ M.im.instanceMatrix.needsUpdate=true;
+ M.gr.forEach(function(s,i){s.position.y=.95+Math.sin(M.t*1.2+i)*.025;});}
 function agg3(dt){if(S3.k!==0)return;
  if(S3.play){S3.t=Math.min(T_FILTRO,S3.t+dt);$('tempo').value=Math.round(S3.t/T_FILTRO*1000);if(S3.t>=T_FILTRO){S3.play=false;fermo();dici('Fatto! Acqua limpida nel becher e sabbia sul filtro. Tocca la lente per guardare dentro la carta.','imbuto');}}
  renderFiltrazione(S3.t);tappa3();}
-function tappa3(){$('tappa').textContent=S3.t<1.8?'il miscuglio':(S3.t<6?'si versa':(S3.t<T_FILTRO-.05?'filtra':'fine'));}
-function tecnica(k){S3.k=k;S3.t=0;S3.play=false;S3.dentro=false;chips();fermo();var T=TECNICHE[k];
+function tappa3(){$('tappa').textContent=S3.t<2?'il miscuglio':(S3.t<6?'si versa':(S3.t<T_FILTRO-.05?'filtra':'fine'));}
+function tecnica(k){S3.k=k;S3.t=0;S3.play=false;S3.dentro=false;$('cap').textContent='Banco di laboratorio, non in scala';chips();fermo();var T=TECNICHE[k];
  $('selNome').textContent=T.n;$('infoT').textContent=T.n+', '+T.m.toLowerCase();$('infoD').textContent=T.d;$('tempo').value=0;
  $('labVuoto').classList.toggle('hide',k===0);$('labVuoto').textContent=T.n+', in costruzione';
  $('barra').classList.toggle('hide',k!==0);$('az3').classList.toggle('hide',k!==0);
@@ -659,16 +722,16 @@ function tecnica(k){S3.k=k;S3.t=0;S3.play=false;S3.dentro=false;chips();fermo();
  if(k===0)tappa3();
  dici(k===0?'Versiamo acqua e sabbia nel filtro. Tocca ▶.':'Questa tecnica arriva presto.','imbuto');}
 $('bLente').onclick=function(){if(S3.k!==0||!scena)return;S3.dentro=!S3.dentro;
- if(S3.dentro){scena.usa(costruisciDentro(),8.5,aggDentro);$('infoD').textContent=TECNICHE[0].dentro;$('barra').classList.add('hide');dici('Siamo dentro la carta da filtro! Tocca di nuovo la lente per tornare al banco.','ok');}
- else{scena.usa(S3.lab?S3.lab.W:costruisciFiltrazione(),9.5,agg3);$('infoD').textContent=TECNICHE[0].d;$('barra').classList.remove('hide');dici('Di nuovo al banco di laboratorio.','idle');}};
+ if(S3.dentro){scena.usa(costruisciDentro(),8.5,aggDentro);$('cap').textContent='Non in scala, le molecole d\'acqua sono milioni di volte più piccole dei pori';$('infoD').textContent=TECNICHE[0].dentro;$('barra').classList.add('hide');dici('Siamo dentro la carta da filtro! Tocca di nuovo la lente per tornare al banco.','ok');}
+ else{$('cap').textContent='Banco di laboratorio, non in scala';scena.usa(S3.lab?S3.lab.W:costruisciFiltrazione(),9.5,agg3);$('infoD').textContent=TECNICHE[0].d;$('barra').classList.remove('hide');dici('Di nuovo al banco di laboratorio.','idle');}};
 
 /* =================== barra, schede, selettori =================== */
-function fermo(){var fine=scheda===1?S1.u>=2:S3.t>=T_FILTRO,va=scheda===1?S1.a!==null:S3.play;
+function fermo(){var fine=scheda===1?S1.u>=NT:S3.t>=T_FILTRO,va=scheda===1?S1.a!==null:S3.play;
  $('play').innerHTML=va?PAUSA:(fine?RIVEDI:PLAY);$('play').setAttribute('aria-label',va?'Ferma':(fine?'Rivedi':'Avvia'));}
 $('play').onclick=function(){
- if(scheda===1){if(S1.a!==null){S1.a=null;fermo();return;}if(S1.u>=2){S1.u=0;ultimaT=-1;mostraTappa();}S1.a=2;S1.attesa=0;fermo();}
+ if(scheda===1){if(S1.a!==null){S1.a=null;fermo();return;}if(S1.u>=NT){S1.u=0;ultimaT=-1;mostraTappa();}S1.a=NT;S1.attesa=0;fermo();}
  else if(scheda===3){if(S3.play){S3.play=false;fermo();return;}if(S3.t>=T_FILTRO)S3.t=0;S3.play=true;fermo();}};
-$('tempo').oninput=function(){if(scheda===1){S1.a=null;S1.u=this.value/500;fermo();mostraTappa();}else{S3.play=false;S3.t=this.value/1000*T_FILTRO;fermo();}};
+$('tempo').oninput=function(){if(scheda===1){S1.a=null;S1.u=this.value/1000*NT;fermo();mostraTappa();}else{S3.play=false;S3.t=this.value/1000*T_FILTRO;fermo();}};
 function chips(){var h='';
  if(scheda===1)h=CAMPIONI.map(function(o,i){return '<button class="chip'+(i===S1.s?' attivo':'')+'" data-k="'+i+'" style="--chip:'+o.c+'">'+o.n+'</button>';}).join('');
  else if(scheda===2)h=SOLUTI.map(function(o,i){return '<button class="chip'+(i===S2.sol?' attivo':'')+'" data-k="'+i+'" style="--chip:'+o.c+'">'+o.n+'</button>';}).join('');

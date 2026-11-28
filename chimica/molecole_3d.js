@@ -7,7 +7,8 @@
    I tempi restano scritti in cima a ogni pagina e arrivano qui come parametri,
    così azioni uguali hanno la stessa durata in tutta la pagina.
    La pagina prende i nomi che usa:  var Scena = M3.Scena, Molecola = M3.Molecola, ...
-   Ogni modifica a questo file va provata in tutte le pagine di Chimica. */
+   Ogni modifica a questo file va provata in tutte le pagine di Chimica.
+   Il costruttore Mol e saccarosio() vengono da biologia/biomolecole.html: se si cambia lì, valutare se allineare qui. */
 (function(){
 'use strict';
 function Molecole3D(THREE, T){
@@ -203,10 +204,111 @@ function Particelle(opz){
  P.agg(0);
  return P;}
 
+
+/* ---- costruttore di molecole con la geometria dei legami (lo stesso di biologia/biomolecole.html) ----
+   Mol: atomi (elemento, posizione) e legami; idrogeni() aggiunge gli idrogeni mancanti con la geometria tetraedrica.
+   saccarosio(): glucosio e fruttosio uniti da un ossigeno, come in Le biomolecole. */
+var LUNG={CC:1,CH:.72,OH:.66,CO:.95,CN:.95,NH:.68,PO:1.05};
+function lung(a,b){return LUNG[a+b]||LUNG[b+a]||1;}
+function Mol(){this.at=[];this.bo=[];this.extra=[];this.acqua=[];this.etich=[];this.aloni=[];}
+Mol.prototype.atomo=function(el,p,parte){this.at.push({el:el,p:p.clone(),parte:parte||0,leg:[]});return this.at.length-1;};
+Mol.prototype.lega=function(a,b,o){this.bo.push({a:a,b:b,o:o||1});this.at[a].leg.push(b);this.at[b].leg.push(a);};
+Mol.prototype.attacca=function(a,el,dir,parte){var A=this.at[a];var i=this.atomo(el,A.p.clone().add(dir.clone().normalize().multiplyScalar(lung(A.el,el))),parte==null?A.parte:parte);this.lega(a,i,1);return i;};
+Mol.prototype.dirs=function(a){var A=this.at[a],me=this;return A.leg.map(function(k){return me.at[k].p.clone().sub(A.p).normalize();});};
+function perp(v){var t=Math.abs(v.x)<.9?V(1,0,0):V(0,1,0);return t.cross(v).normalize();}
+/* direzioni libere: tot legami in tutto, geometria 'tet' o 'trig'; rif orienta la scelta quando c'è un solo legame */
+Mol.prototype.libere=function(a,tot,geo,rif){
+ var b=this.dirs(a),k=b.length,out=[];
+ if(geo==='trig'){
+  if(k===2){out.push(b[0].clone().add(b[1]).negate().normalize());}
+  else if(k===1){var u=rif?rif.clone().sub(b[0].clone().multiplyScalar(rif.dot(b[0]))).normalize():perp(b[0]);
+   [1,-1].forEach(function(s){out.push(b[0].clone().multiplyScalar(-.5).add(u.clone().multiplyScalar(s*.866)));});}
+  return out;}
+ if(k===3){out.push(b[0].clone().add(b[1]).add(b[2]).negate().normalize());}
+ else if(k===2){var m=b[0].clone().add(b[1]).negate().normalize(),n=b[0].clone().cross(b[1]).normalize(),a2=.955;
+  out.push(m.clone().multiplyScalar(Math.cos(a2)).add(n.clone().multiplyScalar(Math.sin(a2))));
+  out.push(m.clone().multiplyScalar(Math.cos(a2)).add(n.clone().multiplyScalar(-Math.sin(a2))));}
+ else if(k===1){var u2=rif?rif.clone().sub(b[0].clone().multiplyScalar(rif.dot(b[0]))).normalize():perp(b[0]),v2=b[0].clone().cross(u2).normalize();
+  for(var j=0;j<3;j++){var f=j*2.0944;out.push(b[0].clone().multiplyScalar(-1/3).add(u2.clone().multiplyScalar(.9428*Math.cos(f))).add(v2.clone().multiplyScalar(.9428*Math.sin(f))));}}
+ else if(k===0){[V(1,1,1),V(1,-1,-1),V(-1,1,-1),V(-1,-1,1)].forEach(function(d){out.push(d.normalize());});}
+ return out.slice(0,Math.max(0,tot-k));};
+/* riempie con idrogeni tutti gli atomi che hanno legami liberi */
+Mol.prototype.idrogeni=function(){
+ var VAL={C:4,N:3,O:2},me=this,n=this.at.length;
+ for(var i=0;i<n;i++){var A=this.at[i];if(!VAL[A.el]||A.noH)continue;
+  var ord=0;this.bo.forEach(function(b){if(b.a===i||b.b===i)ord+=b.o;});
+  var manca=VAL[A.el]-ord;if(manca<=0)continue;
+  var doppio=this.bo.some(function(b){return (b.a===i||b.b===i)&&b.o===2;});
+  var geo=doppio&&A.el==='C'?'trig':'tet',tot=geo==='trig'?3:(A.el==='O'?2:(A.el==='N'?3:4));
+  if(A.el==='O'){/* ossigeno con un legame: l'idrogeno a 105 gradi circa */
+   var b0=this.dirs(i)[0],u=perp(b0);this.attacca(i,'H',b0.clone().multiplyScalar(-.26).add(u.multiplyScalar(.97)));continue;}
+  if(A.el==='N'&&A.leg.length===1){var bN=this.dirs(i)[0],uN=perp(bN),vN=bN.clone().cross(uN);
+   for(var j=0;j<2;j++){var f=j*2.0944+.5;this.attacca(i,'H',bN.clone().multiplyScalar(-1/3).add(uN.clone().multiplyScalar(.9428*Math.cos(f))).add(vN.clone().multiplyScalar(.9428*Math.sin(f))));}continue;}
+  var d=this.libere(i,tot,geo,A.rif);
+  d.slice(0,manca).forEach(function(v){me.attacca(i,'H',v);});}
+ return this;};
+/* catena a zig zag di n carboni da p0 lungo dir, nel piano con la normale nor */
+Mol.prototype.catena=function(n,p0,dir,nor,parte,doppi,piega){
+ var idx=[],d=dir.clone().normalize(),s=nor.clone().cross(d).normalize(),p=p0.clone(),lato=1;
+ for(var i=0;i<n;i++){
+  if(i>0){if(piega&&piega[i]){d.applyAxisAngle(nor,piega[i]);s=nor.clone().cross(d).normalize();}
+   p=p.clone().add(d.clone().multiplyScalar(.82)).add(s.clone().multiplyScalar(.57*lato));lato=-lato;}
+  idx.push(this.atomo('C',p,parte));
+  if(i>0)this.lega(idx[i-1],idx[i],doppi&&doppi[i]?2:1);}
+ return idx;};
+Mol.prototype.orizzontale=function(ang){var q=new THREE.Quaternion().setFromAxisAngle(V(1,0,0),ang==null?-Math.PI/2*.8:ang);
+ this.at.forEach(function(a){a.p.applyQuaternion(q);});this.acqua.forEach(function(w){w.p.applyQuaternion(q);w.d.applyQuaternion(q);});
+ if(this.parti)this.parti.forEach(function(v){v.applyQuaternion(q);});return this;};
+Mol.prototype.centra=function(){var c=V(0,0,0),n=0;this.at.forEach(function(a){c.add(a.p);n++;});this.extra.forEach(function(e){c.add(e.p);n++;});
+ if(n)c.multiplyScalar(1/n);this.at.forEach(function(a){a.p.sub(c);});this.extra.forEach(function(e){e.p.sub(c);});this.acqua.forEach(function(w){w.p.sub(c);});
+ this.etich.forEach(function(e){e.p.sub(c);});this.aloni.forEach(function(e){e.p.sub(c);});return this;};
+/* --- carboidrati (anelli semplificati, ossidrili sopra o sotto il piano come negli schemi) --- */
+/* anello di n atomi nel piano xy; el[i] elemento; sost[i] per ogni carbonio dice cosa va 'su' e 'giu' */
+function anello(m,n,R,c0,el,sost,parte){
+ var idx=[];for(var i=0;i<n;i++){var f=Math.PI/2+i*2*Math.PI/n;idx.push(m.atomo(el[i],c0.clone().add(V(R*Math.cos(f),R*Math.sin(f),n===6?(i%2?.2:-.2):0)),parte));}
+ for(i=0;i<n;i++)m.lega(idx[i],idx[(i+1)%n]);
+ idx.forEach(function(a,i){if(!sost[i])return;var d=m.libere(a,4,'tet');if(d.length<2)return;
+  var su=d[0].z>d[1].z?d[0]:d[1],giu=su===d[0]?d[1]:d[0];
+  [['su',su],['giu',giu]].forEach(function(q){var cosa=sost[i][q[0]];if(!cosa)return;
+   if(cosa==='OH'){m.attacca(a,'O',q[1]);}
+   else if(cosa==='CH2OH'){var c=m.attacca(a,'C',q[1]);var dd=m.libere(c,4,'tet',V(0,0,q[0]==='su'?1:-1));m.attacca(c,'O',dd[0]);}
+   else if(cosa==='LINK'){m.link={a:a,d:q[1].clone()};}});});
+ return idx;}
+/* alfa-glucosio: anello O, C1..C5 */
+var SOST_GLU=[null,{giu:'OH'},{giu:'OH'},{su:'OH'},{giu:'OH'},{su:'CH2OH'}];
+function glucosio(){var m=new Mol();anello(m,6,1,V(0,0,0),['O','C','C','C','C','C'],SOST_GLU);return m.idrogeni().orizzontale();}
+/* beta-fruttosio: anello O, C2, C3, C4, C5 */
+var SOST_FRU=[null,{su:'OH',giu:'CH2OH'},{su:'OH'},{giu:'OH'},{su:'CH2OH'}];
+function fruttosio(){var m=new Mol();anello(m,5,.85,V(0,0,0),['O','C','C','C','C'],SOST_FRU);return m.idrogeni().orizzontale();}
+/* saccarosio: glucosio (C1, sotto) e fruttosio (C2) uniti da un ossigeno; esce una molecola d'acqua */
+function saccarosio(){
+ var g=new Mol();var sg=SOST_GLU.slice();sg[1]={giu:'LINK'};anello(g,6,1,V(0,0,0),['O','C','C','C','C','C'],sg,0);
+ var Lg=g.link,Ob=g.attacca(Lg.a,'O',Lg.d,0);
+ var f=new Mol();var sf=SOST_FRU.slice();sf[1]={giu:'CH2OH',su:'LINK'};anello(f,5,.85,V(0,0,0),['O','C','C','C','C'],sf,1);
+ /* ruota il fruttosio perché si allontani dal glucosio, con il suo carbonio legato vicino all'ossigeno del ponte */
+ var Lf=f.link,cf=V(0,0,0),cg=V(0,0,0);f.at.forEach(function(a){cf.add(a.p);});cf.multiplyScalar(1/f.at.length);
+ g.at.forEach(function(a){cg.add(a.p);});cg.multiplyScalar(1/g.at.length);
+ var u=g.at[Ob].p.clone().sub(cg).normalize();
+ var q=new THREE.Quaternion().setFromUnitVectors(cf.clone().sub(f.at[Lf.a].p).normalize(),u);
+ f.at.forEach(function(a){a.p.applyQuaternion(q);});
+ var spost=g.at[Ob].p.clone().add(u.clone().multiplyScalar(lung('O','C'))).sub(f.at[Lf.a].p);
+ var base=g.at.length;f.at.forEach(function(a){g.atomo(a.el,a.p.clone().add(spost),1);});
+ f.bo.forEach(function(b){g.lega(b.a+base,b.b+base,b.o);});
+ g.lega(Ob,Lf.a+base);g.idrogeni();
+ g.acqua.push({p:g.at[Ob].p.clone(),d:g.at[Ob].p.clone().normalize().add(V(0,-.6,.6)).normalize()});
+ g.parti=[V(-3.2,1.6,0),V(3.2,-1.6,0)];g.orizzontale();g.acqua[0].d=V(0,1,.8).normalize();return g.centra();}
+/* molecola costruita con Mol come gruppo 3D a sfere e bastoncini; scala s; restituisce anche gli idrogeni degli OH */
+var R_EL={C:.3,H:.2,O:.29,N:.29};
+function daMol(m,s){var g=new THREE.Group(),mb=new THREE.MeshStandardMaterial({color:0xa9b2bd,roughness:.5});
+ m.at.forEach(function(a){g.add(palla(COLA[a.el],R_EL[a.el]*s*.85,a.p.clone().multiplyScalar(s)));});
+ m.bo.forEach(function(b){g.add(cil(m.at[b.a].p.clone().multiplyScalar(s),m.at[b.b].p.clone().multiplyScalar(s),.07*s,mb));});
+ var oh=[];m.at.forEach(function(a,i){if(a.el!=='H')return;var o=m.at[a.leg[0]];if(o.el==='O')oh.push({h:a.p.clone().multiplyScalar(s),dir:a.p.clone().sub(o.p).normalize()});});
+ g.userData.oh=oh;return g;}
+
 return {V:V,clamp:clamp,COLA:COLA,RA:RA,C_P:C_P,C_N:C_N,C_E:C_E,NOME_EL:NOME_EL,NEUTRONI:NEUTRONI,MOL:MOL,
  Scena:Scena,mat:mat,geo:geo,sfera:sfera,palla:palla,cil:cil,posCil:posCil,testo:testo,fibo:fibo,
  gusci:gusci,posNucleo:posNucleo,tipiNucleo:tipiNucleo,RG:RG,Atomo:Atomo,reticolo:reticolo,contaAtomi:contaAtomi,Molecola:Molecola,
- strato:strato,regMat:regMat,tappe:tappe,Particelle:Particelle};
+ strato:strato,regMat:regMat,tappe:tappe,Particelle:Particelle,Mol:Mol,saccarosio:saccarosio,daMol:daMol};
 }
 window.Molecole3D=Molecole3D;
 })();
