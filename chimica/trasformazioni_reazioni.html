@@ -95,6 +95,12 @@ a{color:#9cc5ff}
 .verd.fisica{background:rgba(159,216,245,.16);color:#9fd8f5}
 .verd.chimica{background:rgba(255,180,84,.18);color:#ffd08a}
 
+.eq{margin:2px 0 8px;font-size:15px;line-height:1.4}.eq .w{display:block}.eq .f{display:block;color:#ffd08a;font-size:17px;margin-top:2px}
+.ct{border-collapse:collapse;font-size:15px;margin:2px 0 8px}.ct td,.ct th{padding:2px 12px 2px 0;text-align:left;border-bottom:1px solid var(--line)}.ct th{color:var(--mut);font-weight:400}.ct td+td,.ct th+th{text-align:center;padding:2px 10px}
+.ct i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid #556}
+.massa{display:flex;flex-wrap:wrap;gap:4px 16px;margin:2px 0 8px;font-size:15px;color:var(--mut)}.massa b{color:var(--txt);font-size:17px}.massa .z{color:#8ee0a6;font-weight:700}.massa .nz{color:#ffd08a;font-weight:700}
+.modalita{margin-bottom:12px}
+
 /* ===== modalità console ===== */
 .cpan{display:none}
 .intero{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);display:block!important;gap:0}
@@ -131,6 +137,14 @@ a{color:#9cc5ff}
 #b3d.intero .opzioni[open]{width:auto;right:calc(64px + var(--sr))}
 #b3d.intero{--h:196px}
 #b3d.intero[data-s="1"]{--h:262px}
+#b3d.intero[data-s="2"]{--h:272px}
+#b3d.intero[data-s="3"]{--h:218px}
+#b3d.intero #modi3{top:calc(62px + var(--st));left:calc(152px + var(--sl));right:calc(64px + var(--sr))}
+#b3d.intero #az3{left:auto;right:calc(12px + var(--sr));top:calc(196px + var(--st));bottom:auto;height:auto}
+.intero .eq{font-size:13px;margin:4px 0 0}.intero .eq .f{font-size:15px}
+.intero .ct{font-size:13px;margin:2px 0 0}.intero .ct td,.intero .ct th{padding:0 10px 0 0}
+.intero .massa{font-size:13px;margin:4px 0 0}.intero .massa b{font-size:15px}
+@media(orientation:portrait){#b3d.intero[data-s="2"] .info p{-webkit-line-clamp:1}}
 @media(orientation:portrait){#b3d.intero[data-s="1"] .info p{-webkit-line-clamp:1}}
 #b3d.intero #selVoce{position:static}
 #b3d.intero .stage{bottom:calc(var(--h) + 24px + var(--sb))}
@@ -154,6 +168,9 @@ a{color:#9cc5ff}
  #b3d.intero .azioni-scena{left:auto;right:calc(12px + var(--sr));width:140px;top:calc(112px + var(--st));bottom:auto;height:auto;flex-wrap:wrap;gap:10px 12px}
  #b3d.intero #barra{left:calc(264px + var(--sl));right:calc(164px + var(--sr));bottom:calc(12px + var(--sb));height:72px;background:#232b3b;border:1px solid #2a3850;border-radius:16px;padding:0 14px}
  #b3d.intero .opzioni{top:auto;bottom:calc(24px + var(--sb));left:auto;right:calc(24px + var(--sr));width:116px}
+ #b3d.intero #modi3{left:calc(24px + var(--sl));right:auto;width:216px;top:auto;bottom:calc(24px + var(--sb))}
+ #b3d.intero[data-s="3"] .info{max-height:calc(100% - 160px - var(--st))}
+ #b3d.intero #az3{right:calc(12px + var(--sr));top:calc(112px + var(--st));width:140px}
  #b3d.intero .opzioni[open]{width:220px}
  .intero .csel>.freccia{width:40px!important;height:40px!important}
  .intero .csel>span{flex:1!important;min-height:40px!important;border:0!important;border-top:1px solid #34476b!important;border-bottom:1px solid #34476b!important;align-content:center}
@@ -197,17 +214,28 @@ a{color:#9cc5ff}
   <details class="opzioni">
    <summary><b>Opzioni</b></summary>
    <button class="levetta" role="switch" id="oRot" aria-checked="false">Rotazione automatica</button>
+   <button class="levetta hide" role="switch" id="oFor" aria-checked="false">Formule</button>
   </details>
  </div>
  <aside>
   <div class="csel solo-intero" id="selScheda"><button class="freccia" data-d="-1" aria-label="Scheda precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span></span><button class="freccia" data-d="1" aria-label="Scheda successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="modalita hide" id="modi3" role="group" aria-label="Recipiente">
+   <button data-c="0" aria-pressed="false">Aperto</button>
+   <button data-c="1" aria-pressed="true">Chiuso</button>
+  </div>
   <div class="card info" aria-live="polite">
    <div class="chips solo-pagina" id="chips" style="margin:0 0 10px"></div>
    <div class="csel solo-intero" id="selVoce"><button class="freccia" data-d="-1" aria-label="Precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="selNome"></span><button class="freccia" data-d="1" aria-label="Successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
    <h2 class="solo-pagina" id="infoT" style="margin-top:4px"></h2>
    <ul class="oss hide" id="oss"></ul>
    <div class="verd hide" id="verd"></div>
+   <div class="eq hide" id="eq"></div>
+   <div class="conta hide" id="conta"></div>
+   <div class="massa hide" id="massa"></div>
    <p id="infoD"></p>
+  </div>
+  <div class="azioni-scena hide" id="az3">
+   <div><button class="tondo" id="bLente" aria-label="Guarda dentro" title="Guarda dentro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button><div class="et">guarda dentro</div></div>
   </div>
   <div class="prof solo-pagina"><img id="img3d" alt="Prof. T con il camice da chimico" src="../immagini/prof_t/prof_t_chimica_saluto.webp"><div class="bubble" id="bub3d" aria-live="polite"></div></div>
   <div class="anchor solo-pagina" id="anc3d"></div>
@@ -465,7 +493,7 @@ function anelloUovo(R,k0,k1,y){var pos=[],ind=[],i;
  for(i=0;i<NA;i++){var q=i*2;ind.push(q,q+2,q+1,q+1,q+2,q+3);}
  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(ind);g.computeVertexNormals();return g;}
 /* temperatura dell'uovo nel tempo (valori indicativi) */
-var T_UOVO=[[0,20],[2,40],[5,60],[8,66],[11,71],[12,72]];
+var T_UOVO=[[0,20],[2,42],[5,60],[9.5,65],[12,70],[13,72]];   /* lento tra 60 e 65 °C, quando l'albume diventa bianco */
 function tempUovo(t){for(var i=1;i<T_UOVO.length;i++)if(t<=T_UOVO[i][0]){var a=T_UOVO[i-1],b=T_UOVO[i];return a[1]+(b[1]-a[1])*clamp((t-a[0])/(b[0]-a[0]),0,1);}return T_UOVO[T_UOVO.length-1][1];}
 function labUovo(){var W=new THREE.Group(),L={};banco(W);W.rotation.x=.3;
  var pi=piastra(W,0,0);L.pi=pi;var y0=pi.alto;
@@ -481,8 +509,8 @@ function labUovo(){var W=new THREE.Group(),L={};banco(W);W.rotation.x=.3;
  L.term=null;L.tUlt=-1;L.ult=-1;
  var CR=new THREE.Color('#f29a12'),CC=new THREE.Color('#f5d56f');
  return {W:W,render:function(t){pi.calore(liscio(t/T_ACCENDE/2));
-  var T=tempUovo(t),fa=liscio((T-60)/5),fy=liscio((T-65)/5);
-  var k0=Math.round((1-fa)*40)/40;   /* l'albume rapprende dal bordo verso il centro */
+  var T=tempUovo(t),fa=clamp((T-60)/5,0,1),fy=liscio((T-65)/5);
+  var k0=Math.round(Math.sqrt(1-fa)*60)/60;   /* l'albume rapprende dal bordo verso il centro; la parte bianca cresce in modo regolare */
   if(k0!==L.ult){L.ult=k0;L.cotto.geometry.dispose();L.cotto.geometry=anelloUovo(L.R,k0,1,L.Y+.004);L.cotto.visible=k0<.99;}
   L.tuM.color.copy(CR).lerp(CC,fy);L.tuM.roughness=.12+.75*fy;
   var tr=.035*(1-fy)*Math.sin(t*7);L.tu.scale.set(.33*(1+tr),.17*(1-fy*.18)*(1-tr),.33*(1+tr*.6));L.tu.position.y=L.Y+.1-fy*.015;
@@ -499,7 +527,7 @@ var CASI=[
   via:'Ghiaccio a temperatura ambiente. Tocca ▶ e guarda.',esito:'È sempre acqua! Cambia solo lo stato.'},
  {n:'Acqua che bolle',tipo:'fisica',T:12,R:6,dy:.2,lab:labBolle,oss:[[3.2,'aeriforme','Salgono bolle'],[4.6,'aeriforme','Esce vapore']],
   d:'L\'acqua si scalda sulla piastra.',
-  fine:'Bolle e vapore sono acqua diventata aeriforme. Raffreddandosi torna liquida. Un indizio da solo non basta per dire che c\'è una reazione.',
+  fine:'Bolle e vapore sono acqua diventata aeriforme. Raffreddandosi torna liquida, quindi non è nata nessuna sostanza nuova.',
   via:'Attenzione, questo è un tranello. Tocca ▶.',esito:'Bolle e vapore, ma è sempre acqua. Trasformazione fisica.'},
  {n:'Carta strappata',tipo:'fisica',T:5,R:5.2,dy:.6,lab:labStrappo,oss:[[2.5,'forma','Cambia solo la forma']],
   d:'Un foglio di carta viene strappato in due.',
@@ -517,7 +545,7 @@ var CASI=[
   d:'Un chiodo di ferro lasciato all\'aria umida.',
   fine:'La ruggine è un solido nuovo, diverso dal ferro. Il ferro si è combinato con l\'ossigeno dell\'aria, con l\'aiuto dell\'acqua.',
   via:'Un chiodo nuovo all\'aria umida. Tocca ▶, il tempo va veloce.',esito:'La ruggine non è ferro, è una sostanza nuova. Trasformazione chimica.'},
- {n:'Uovo che cuoce',tipo:'chimica',T:12,R:4.8,dy:.4,lab:labUovo,cap:'Temperature indicative',oss:[[5.2,'colore','L\'albume diventa bianco e solido'],[8.3,'colore','Il tuorlo diventa chiaro e solido']],
+ {n:'Uovo che cuoce',tipo:'chimica',T:13,R:4.8,dy:.4,lab:labUovo,cap:'Temperature indicative',oss:[[5.6,'colore','L\'albume diventa bianco e solido'],[10,'colore','Il tuorlo diventa chiaro e solido']],
   d:'Un uovo nella padella sulla piastra.',
   fine:'L\'albume rapprende tra 60 e 65 °C, il tuorlo tra 62 e 70 °C, perché sono fatti di sostanze diverse. Raffreddati non tornano liquidi, le loro proteine si sono trasformate.',
   via:'Un uovo nella padella. Tocca ▶ per accendere la piastra.',esito:'L\'uovo cotto non torna crudo. Trasformazione chimica.'}];
@@ -543,31 +571,355 @@ function caso(k){S1.k=k;S1.t=0;S1.play=false;S1.fine=null;ultimeOss='';var C=CAS
  if(scena){S1.lab=C.lab();S1.lab.W.position.y=C.dy||0;scena.usa(S1.lab.W,C.R,agg1);S1.lab.render(0);}
  osserva(0);$('tappa').textContent=S1.lab?S1.lab.fase(0):'';dici(C.via,'idle');}
 
-/* =================== SCHEDE 02 e 03 (in costruzione) =================== */
-function vuota(p){var W=new THREE.Group();if(scena)scena.usa(W,6,null);
- $('selNome').textContent='In costruzione';$('infoT').textContent='In costruzione';$('infoD').textContent='Questa scheda è in costruzione.';}
+/* =================== SCHEDA 02, dentro la reazione =================== */
+var T_TAPPA=3.6;     /* s, viaggio da una tappa alla successiva */
+var T_SOSTA=1.6;     /* s, sosta su ogni tappa */
+/* forme delle molecole: atomi [elemento, x, y, z] e legami [i, j, ordine] */
+var FORME={
+ CH4:{f:'CH₄',at:[['C',0,0,0],['H',.63,.63,.63],['H',.63,-.63,-.63],['H',-.63,.63,-.63],['H',-.63,-.63,.63]],lg:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+ O2:{f:'O₂',at:[['O',-.6,0,0],['O',.6,0,0]],lg:[[0,1,2]]},
+ H2:{f:'H₂',at:[['H',-.37,0,0],['H',.37,0,0]],lg:[[0,1,1]]},
+ C:{f:'C',at:[['C',0,0,0]],lg:[]},
+ CO2:{f:'CO₂',at:[['O',-1.16,0,0],['C',0,0,0],['O',1.16,0,0]],lg:[[0,1,2],[1,2,2]]},
+ H2O:{f:'H₂O',at:[['O',0,.12,0],['H',-.76,-.47,0],['H',.76,-.47,0]],lg:[[0,1,1],[0,2,1]]}};
+var XR=-2.5,XP=2.5;   /* colonna dei reagenti e colonna dei prodotti */
+var REAZIONI=[
+ {n:'Metano che brucia',parole:'metano + ossigeno → anidride carbonica + acqua',f:'CH₄ + 2 O₂ → CO₂ + 2 H₂O',
+  reag:[['CH4',1.5],['O2',0],['O2',-1.3]],prod:[['CO2',1.4],['H2O',0],['H2O',-1.4]],
+  d:'Il metano è il gas dei fornelli. Bruciando reagisce con l\'ossigeno dell\'aria.',
+  fine:'Una molecola di metano e due di ossigeno sono diventate una di anidride carbonica e due d\'acqua. Gli atomi sono gli stessi, legati in un altro modo. Intanto si liberano calore e luce.'},
+ {n:'Idrogeno e ossigeno',parole:'idrogeno + ossigeno → acqua',f:'2 H₂ + O₂ → 2 H₂O',
+  reag:[['H2',1.3],['H2',.1],['O2',-1.2]],prod:[['H2O',.8],['H2O',-.8]],
+  d:'Idrogeno e ossigeno sono due sostanze semplici. Insieme, con una scintilla, reagiscono.',
+  fine:'Da due sostanze semplici è nata una sostanza composta, l\'acqua. Gli atomi di idrogeno e di ossigeno sono gli stessi di prima. La reazione libera molto calore.'},
+ {n:'Carbone che brucia',parole:'carbonio + ossigeno → anidride carbonica',f:'C + O₂ → CO₂',
+  reag:[['C',.8],['O2',-.7]],prod:[['CO2',0]],
+  d:'Il carbone è fatto quasi solo di atomi di carbonio. Qui ne guardiamo uno, insieme a una molecola di ossigeno.',
+  fine:'Il carbonio si è legato ai due atomi di ossigeno. È nata l\'anidride carbonica, che va nell\'aria. Si liberano calore e luce.'}];
+var T2=T_SOSTA*3+T_TAPPA*2,F2={smonta:T_SOSTA,liberi:T_SOSTA+T_TAPPA,ricomp:2*T_SOSTA+T_TAPPA,prodotti:2*T_SOSTA+2*T_TAPPA};
+var S2={k:0,t:0,play:false,lab:null,formule:false};
+function casuale(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}   /* numero tra 0 e 1, sempre lo stesso per lo stesso i */
+function atomiDi(elenco,x){var o=[];elenco.forEach(function(m,j){var F=FORME[m[0]],c=V(x,m[1],0);F.at.forEach(function(a,i){o.push({el:a[0],p:V(a[1],a[2],a[3]).add(c),m:j,i:i});});});return o;}
+/* sfumatura radiale per il lampo di energia */
+var TEX_LAMPO=null;function texLampo(){if(TEX_LAMPO)return TEX_LAMPO;var cv=document.createElement('canvas');cv.width=cv.height=128;var x=cv.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+ g.addColorStop(0,'rgba(255,230,160,1)');g.addColorStop(.4,'rgba(255,160,60,.5)');g.addColorStop(1,'rgba(255,120,30,0)');x.fillStyle=g;x.fillRect(0,0,128,128);TEX_LAMPO=new THREE.CanvasTexture(cv);return TEX_LAMPO;}
+function labReazione(R){var W=new THREE.Group(),L={},i;W.rotation.y=.35;   /* di fronte alla camera, reagenti a sinistra e prodotti a destra */
+ var A=atomiDi(R.reag,XR),B=atomiDi(R.prod,XP);
+ /* ogni atomo dei reagenti va all'atomo dello stesso elemento dei prodotti, nell'ordine */
+ var usati={};A.forEach(function(a){var k=usati[a.el]||0,lista=B.filter(function(b){return b.el===a.el;});a.dest=lista[k];usati[a.el]=k+1;});
+ var mB=new THREE.MeshStandardMaterial({color:0xa9b2bd,roughness:.5});
+ L.at=A.map(function(a,i){var r=M3.RA[a.el]*.95,me=palla(COLA[a.el],r,a.p);W.add(me);
+  var mid=a.p.clone().lerp(a.dest.p,.5).add(V((casuale(i)-.5)*2.2,(casuale(i+50)-.5)*2.4,(casuale(i+99)-.5)*1.4));mid.x*=.35;
+  return {me:me,A:a.p,M:mid,B:a.dest.p,el:a.el,dest:a.dest};});
+ /* legami: quelli dei reagenti si rompono, quelli dei prodotti si formano */
+ function legami(elenco,lista,fonte){var o=[];elenco.forEach(function(m,j){FORME[m[0]].lg.forEach(function(l){
+   var ia=lista.findIndex(function(q){return fonte(q).m===j&&fonte(q).i===l[0];}),ib=lista.findIndex(function(q){return fonte(q).m===j&&fonte(q).i===l[1];});
+   for(var q=0;q<l[2];q++){var me=cil(V(0,0,0),V(0,1,0),.07,mB);W.add(me);o.push({me:me,a:ia,b:ib,off:(q-(l[2]-1)/2)*.13,r:l[2]>1?.05:.07});}});});return o;}
+ L.lgA=legami(R.reag,L.at,function(q){return {m:A[L.at.indexOf(q)].m,i:A[L.at.indexOf(q)].i};});
+ L.lgB=legami(R.prod,L.at,function(q){return {m:q.dest.m,i:q.dest.i};});
+ /* scritte */
+ L.eR=M3.testo('reagenti','#8fa0b8',.34);L.eR.position.set(XR,-2.5,0);W.add(L.eR);
+ L.eP=M3.testo('prodotti','#8fa0b8',.34);L.eP.position.set(XP,-2.5,0);W.add(L.eP);
+ L.fR=R.reag.map(function(m){var s=M3.testo(FORME[m[0]].f,'#ffd08a',.34);s.position.set(XR-1.55,m[1],0);W.add(s);return s;});
+ L.fP=R.prod.map(function(m){var s=M3.testo(FORME[m[0]].f,'#ffd08a',.34);s.position.set(XP+1.75,m[1],0);W.add(s);return s;});
+ L.lampo=new THREE.Sprite(new THREE.SpriteMaterial({map:texLampo(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));L.lampo.scale.set(5,5,1);L.lampo.renderOrder=8;W.add(L.lampo);
+ L.luce=new THREE.PointLight(0xffa040,0,9);W.add(L.luce);
+ var pa=V(0,0,0),pb=V(0,0,0),dir=V(0,0,0),perp=V(0,0,0);
+ function posLeg(l,s){var a=L.at[l.a].me.position,b=L.at[l.b].me.position;dir.copy(b).sub(a).normalize();perp.set(-dir.y,dir.x,0);if(perp.lengthSq()<.01)perp.set(0,0,1);perp.normalize().multiplyScalar(l.off);
+  l.me.visible=s>.02;if(l.me.visible)posCil(l.me,pa.copy(a).add(perp),pb.copy(b).add(perp),l.r*s);}
+ return {W:W,render:function(t){var u1=liscio((t-F2.smonta)/T_TAPPA),u2=liscio((t-F2.ricomp)/T_TAPPA);
+  L.at.forEach(function(a,i){var p=a.me.position;if(t<F2.ricomp)p.copy(a.A).lerp(a.M,u1);else p.copy(a.M).lerp(a.B,u2);
+   if(t>F2.smonta&&t<F2.prodotti){var tr=Math.sin(t*5+i)*.04*Math.sin(Math.PI*clamp((t-F2.smonta)/(F2.prodotti-F2.smonta),0,1));p.y+=tr;}});
+  L.lgA.forEach(function(l){posLeg(l,1-liscio((t-F2.smonta)/(T_TAPPA*.35)));});
+  L.lgB.forEach(function(l){posLeg(l,liscio((t-F2.ricomp-T_TAPPA*.65)/(T_TAPPA*.35)));});
+  var on=S2.formule;L.fR.forEach(function(s){s.visible=on&&t<F2.smonta+.3;});L.fP.forEach(function(s){s.visible=on&&t>=F2.prodotti-.3;});
+  L.eP.material.opacity=.35+.65*liscio((t-F2.prodotti+.4)/.6);
+  /* energia: lampo quando si formano i nuovi legami */
+  var e=Math.sin(Math.PI*clamp((t-F2.ricomp-T_TAPPA*.55)/(T_TAPPA*.8),0,1));L.lampo.material.opacity=.75*e;L.luce.intensity=2.2*e;L.lampo.position.set(XP*.55,0,0);},
+  fase:function(t){return t<F2.smonta?'reagenti':(t<F2.liberi?'i legami si rompono':(t<F2.ricomp?'atomi liberi':(t<F2.prodotti?'nuovi legami':'prodotti')));}};}
+function conta(lista){var c={};lista.forEach(function(m){FORME[m[0]].at.forEach(function(a){c[a[0]]=(c[a[0]]||0)+1;});});return c;}
+var NOME_AT={C:'carbonio',H:'idrogeno',O:'ossigeno'};
+function info2(t){var R=REAZIONI[S2.k],cr=conta(R.reag),cp=conta(R.prod),fine=t>=F2.prodotti-.05;
+ $('eq').innerHTML='<span class="w">'+R.parole+'</span>'+(S2.formule?'<span class="f">'+R.f+'</span>':'');
+ $('conta').innerHTML='<table class="ct"><tr><th></th><th>prima</th><th>dopo</th></tr>'+['C','H','O'].filter(function(e){return cr[e];}).map(function(e){
+  return '<tr><td><i style="background:'+COLA[e]+'"></i>'+NOME_AT[e]+'</td><td>'+cr[e]+'</td><td>'+(fine?cp[e]:'?')+'</td></tr>';}).join('')+'</table>';
+ if(fine!==S2.fine){S2.fine=fine;$('infoD').textContent=fine?R.fine:R.d;}}
+var ult2='';
+function agg2(dt){if(S2.play){S2.t=Math.min(T2,S2.t+dt);$('tempo').value=Math.round(S2.t/T2*1000);if(S2.t>=T2){S2.play=false;fermo();dici('Conta gli atomi. Prima e dopo sono gli stessi!','fine');}}
+ if(S2.lab){S2.lab.render(S2.t);$('tappa').textContent=S2.lab.fase(S2.t);}
+ var k=(S2.t>=F2.prodotti-.05)+'';if(k!==ult2){ult2=k;info2(S2.t);}}
+function reazione(k){S2.k=k;S2.t=0;S2.play=false;S2.fine=null;ult2='';var R=REAZIONI[k];chips();fermo();
+ $('selNome').textContent=R.n;$('infoT').textContent=R.n;$('tempo').value=0;$('cap').textContent='Modello, atomi molto ingranditi';
+ if(scena){S2.lab=labReazione(R);scena.usa(S2.lab.W,10.5,agg2);S2.lab.render(0);}
+ info2(0);$('tappa').textContent='reagenti';dici('Tocca ▶ e guarda gli atomi. Si perde qualcosa per strada?','atomo');}
 
-/* =================== SCHEDA 04, Allenati (in costruzione) =================== */
-function avviaQuiz(){$('quiz').innerHTML='<p class="qq">Scheda in costruzione.</p>';}
+/* =================== SCHEDA 03, la massa si conserva =================== */
+/* bilancia elettronica: il display mostra la massa con un decimale */
+function bilancia(W){var g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(2.8,.42,2.2),mSolido('#e2e6ec',.45));b.position.y=.21;g.add(b);
+ var f=new THREE.Mesh(new THREE.BoxGeometry(2.8,.08,.5),mSolido('#c9ced6',.5));f.position.set(0,.1,1.0);g.add(f);
+ var pi=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,.06,56),mMet());pi.position.y=.47;g.add(pi);
+ var cv=document.createElement('canvas');cv.width=256;cv.height=80;var x=cv.getContext('2d'),tx=new THREE.CanvasTexture(cv),ult='';
+ var dsp=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.36),new THREE.MeshBasicMaterial({map:tx}));dsp.position.set(.55,.21,1.103);g.add(dsp);
+ [-.7,-1.05].forEach(function(xx,i){var t=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.04,20),mSolido(i?'#e0393e':'#6a7586',.5));t.rotation.x=Math.PI/2;t.position.set(xx,.21,1.11);g.add(t);});
+ g.position.y=BANCO_Y;W.add(g);g.piatto=BANCO_Y+.5;
+ g.mostra=function(m){var s=m.toFixed(1).replace('.',',')+' g';if(s===ult)return;ult=s;x.fillStyle='#0d1a12';x.fillRect(0,0,256,80);x.fillStyle='#6fd08c';x.font='700 46px Consolas, "Courier New", monospace';x.textAlign='right';x.textBaseline='middle';x.fillText(s,240,42);tx.needsUpdate=true;};
+ return g;}
+/* campana di vetro su una lastra, che chiude il recipiente */
+function campana(W,y0,r,h){var g=new THREE.Group(),prof=[[r,0],[r,h*.72],[r*.9,h*.88],[r*.6,h*.98],[0,h]].map(function(p){return new THREE.Vector2(p[0],p[1]);});
+ var me=new THREE.Mesh(new THREE.LatheGeometry(prof,56),mVetro());me.renderOrder=3;g.add(me);g.add(anello(r,.01));
+ var po=palla('#d6ebff',.1,V(0,h+.06,0),mBordo());g.add(po);
+ var la=new THREE.Mesh(new THREE.CylinderGeometry(r+.12,r+.12,.04,56),mVetro());la.position.y=-.02;la.renderOrder=3;g.add(la);
+ g.position.y=y0;W.add(g);return g;}
+/* beuta: profilo tornito, con il collo in alto */
+var PROF_BEUTA=[[0,0],[.66,0],[.7,.05],[.66,.18],[.24,1.15],[.24,1.55],[.27,1.58]];
+function rBeuta(y){for(var i=1;i<PROF_BEUTA.length;i++)if(y<=PROF_BEUTA[i][1]){var a=PROF_BEUTA[i-1],b=PROF_BEUTA[i],u=(y-a[1])/Math.max(1e-6,b[1]-a[1]);return (a[0]+(b[0]-a[0])*u)*.94;}return .24;}
+function liqBeuta(h,c,op){var pts=[new THREE.Vector2(0,.01)];for(var i=0;i<=12;i++){var y=.01+(h-.01)*i/12;pts.push(new THREE.Vector2(rBeuta(y),y));}pts.push(new THREE.Vector2(0,h));
+ var me=new THREE.Mesh(new THREE.LatheGeometry(pts,40),mLiq(c,op));me.renderOrder=1;return me;}
+function labBicarbonato(chiuso){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.18;var B=bilancia(W),y0=B.piatto;L.B=B;
+ var g=new THREE.Group();g.position.y=y0;W.add(g);
+ var be=new THREE.Mesh(new THREE.LatheGeometry(PROF_BEUTA.map(function(p){return new THREE.Vector2(p[0],p[1]);}),48),mVetro());be.renderOrder=3;g.add(be);g.add(anello(.27,1.58));
+ g.add(liqBeuta(.38,'#e8dcb8',.5));   /* aceto */
+ if(chiuso){var ta=new THREE.Mesh(new THREE.CylinderGeometry(.28,.22,.3,32),mSolido('#6b4a35',.8));ta.position.y=1.65;g.add(ta);}
+ /* provetta con il bicarbonato, appoggiata dentro la beuta: si rovescia e il bicarbonato cade nell'aceto */
+ L.pv=new THREE.Group();var tubo=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.8,24,1,true),mVetro());tubo.position.y=.4;tubo.renderOrder=3;L.pv.add(tubo);
+ var fondo=palla('#d6ebff',.1,V(0,0,0),mVetro());fondo.scale.y=.6;L.pv.add(fondo);
+ L.pol=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.3,20),mSolido('#f4f4f0',.9));L.pol.position.y=.17;L.pv.add(L.pol);
+ L.pv.position.set(.08,.4,.05);g.add(L.pv);
+ /* polvere che cade, bolle nel liquido, schiuma */
+ L.pa=pezzi(g,40,sfera(),mSolido('#f4f4f0',.9));L.bo=pezzi(g,60,sfera(),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.1,transparent:true,opacity:.6,depthWrite:false}));
+ L.sc=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,40),mSolido('#f6f1e2',.9));g.add(L.sc);
+ L.ga=sbuffi(W,12,0xcfd8e6,.16);   /* anidride carbonica che esce dalla beuta aperta (in realtà invisibile) */
+ L.seme=[];for(i=0;i<60;i++)L.seme.push({a:casuale(i)*6.283,r:Math.sqrt(casuale(i+7))*.5,f:casuale(i+3),s:.025+casuale(i+11)*.03});
+ L.d=new THREE.Object3D();L.g=g;
+ var M0=chiuso?218.6:212.4,DM=chiuso?0:-2.4;L.M0=M0;L.M1=M0+DM;
+ return {W:W,L:L,render:function(t){var d=L.d,k=0,i;
+  var cade=liscio((t-1)/1.2);L.pv.rotation.z=-cade*1.75;L.pv.position.set(.08+cade*.12,.4-cade*.12,.05);L.pol.visible=t<2.6;L.pol.scale.y=Math.max(.01,1-liscio((t-1.6)/1));
+  if(t>1.6&&t<3){for(i=0;i<40;i++){var u=((t-1.6)*1.6+i/40)%1;d.position.set(.32+Math.sin(i)*.05,.55-u*.2,.05+Math.cos(i*2)*.05);d.scale.setScalar(.02);d.updateMatrix();L.pa.setMatrixAt(k++,d.matrix);}}
+  L.pa.count=k;L.pa.instanceMatrix.needsUpdate=true;
+  var re=liscio((t-2.2)/1)*(1-liscio((t-7)/4));   /* intensità della reazione */
+  k=0;var n=Math.round(60*re);for(i=0;i<n;i++){var q=L.seme[i],u2=(t*(.7+q.s*8)+q.f)%1,y=.03+u2*.33,rr=Math.min(q.r,rBeuta(y)-.05);d.position.set(Math.cos(q.a)*rr,y,Math.sin(q.a)*rr);d.scale.setScalar(q.s);d.updateMatrix();L.bo.setMatrixAt(k++,d.matrix);}
+  L.bo.count=k;L.bo.instanceMatrix.needsUpdate=true;
+  var hs=.02+.38*re;L.sc.visible=re>.03;var ys=.38+hs/2;L.sc.position.y=ys;L.sc.scale.set(rBeuta(ys)*.98,hs,rBeuta(ys)*.98);
+  L.ga.mostra(t,V(0,B.piatto+1.6,0),1.8,chiuso?0:re,.25,.5);
+  B.mostra(L.M0+(L.M1-L.M0)*liscio((t-2.4)/7.5));},
+  massa:function(t){return L.M0+(L.M1-L.M0)*liscio((t-2.4)/7.5);},
+  fase:function(t){return t<1?'prima':(t<2.4?'il bicarbonato cade':(t<10?'si forma anidride carbonica':'dopo'));}};}
+function labCandela(chiuso){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.18;var B=bilancia(W),y0=B.piatto;L.B=B;
+ var piat=new THREE.Mesh(new THREE.CylinderGeometry(.55,.5,.06,40),mMet());piat.position.y=y0+.03;W.add(piat);
+ L.cera=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,1,40),mSolido('#f1e6cc',.6));W.add(L.cera);
+ L.sto=cil(V(0,0,0),V(0,1,0),.018,mSolido('#2a2622',.8));W.add(L.sto);
+ L.fi=fiamma(1,.02);W.add(L.fi);L.y0=y0+.06;
+ L.fumo=sbuffi(W,10,0xb9bec8,.25);
+ if(chiuso)campana(W,y0+.02,.95,2.4);
+ var M0=chiuso?431.7:156.8,DM=chiuso?0:-1.2;L.M0=M0;L.M1=M0+DM;
+ return {W:W,L:L,render:function(t){var h=1.15-.12*liscio((t-1)/10)*(chiuso?.12:1);
+  L.cera.scale.y=h;L.cera.position.y=L.y0+h/2;posCil(L.sto,V(0,L.y0+h-.02,0),V(0,L.y0+h+.12,0),.018);
+  var acc=liscio((t-.5)/.6),spe=chiuso?1-liscio((t-5)/2.2):1-liscio((t-11.2)/.6);   /* nella campana l'ossigeno finisce e la fiamma si spegne */
+  L.fi.position.set(0,L.y0+h+.1,0);L.fi.scale.setScalar(.9*(chiuso?.6+.4*spe:1));L.fi.mostra(t,acc*spe);
+  var fumo=chiuso?Math.sin(Math.PI*clamp((t-6.5)/3,0,1)):Math.sin(Math.PI*clamp((t-11.5)/1.5,0,1));
+  L.fumo.mostra(t,V(0,L.y0+h+.15,0),chiuso?1:1.6,fumo,.12,.35);
+  B.mostra(L.M0+(L.M1-L.M0)*liscio((t-1)/10));},
+  massa:function(t){return L.M0+(L.M1-L.M0)*liscio((t-1)/10);},
+  fase:function(t){return t<.5?'prima':(chiuso?(t<6?'la candela brucia':(t<12?'si è spenta':'dopo')):(t<11.5?'la candela brucia':'dopo'));}};}
+/* lana d'acciaio: tanti fili sottili arricciati in un batuffolo */
+function batuffolo(n){var g=new THREE.Group(),fili=[];
+ for(var i=0;i<n;i++){var pts=[],c=V((casuale(i)-.5)*.5,(casuale(i+1)-.5)*.2,(casuale(i+2)-.5)*.5);
+  for(var k=0;k<7;k++){var a=k*.9+i,p=V(Math.cos(a)*.3,Math.sin(a*1.3)*.13,Math.sin(a)*.3).add(c);p.x=clamp(p.x,-.55,.55);p.z=clamp(p.z,-.45,.45);p.y=clamp(p.y,-.16,.2);pts.push(p);}
+  var m=new THREE.MeshStandardMaterial({color:0xa7afba,roughness:.45,metalness:.75,emissive:0x000000});
+  var me=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,.012,5,false),m);g.add(me);
+  var cen=V(0,0,0);pts.forEach(function(p){cen.add(p);});fili.push({me:me,m:m,c:cen.multiplyScalar(1/pts.length)});}
+ g.userData.fili=fili;return g;}
+function labLana(chiuso){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.2;var B=bilancia(W),y0=B.piatto;L.B=B;
+ var cap=new THREE.Mesh(new THREE.CylinderGeometry(.85,.6,.16,40),mSolido('#4a5468',.6));cap.position.y=y0+.08;W.add(cap);
+ var ba=batuffolo(46);ba.position.set(-.1,y0+.36,0);W.add(ba);L.fili=ba.userData.fili;
+ /* pila da 9 V: si avvicina, tocca la lana e si allontana */
+ L.pila=new THREE.Group();var pc=new THREE.Mesh(new THREE.BoxGeometry(.3,.5,.18),mSolido('#2f3b8a',.5));pc.position.y=.25;L.pila.add(pc);
+ [-.06,.07].forEach(function(x){var m=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.06,16),mMet());m.position.set(x,.53,0);L.pila.add(m);});
+ W.add(L.pila);L.y0=y0;
+ /* scintille */
+ L.sci=pezzi(W,40,sfera(),new THREE.MeshBasicMaterial({color:0xffc060}));
+ /* ordine in cui si accendono i fili: dal punto toccato dalla pila */
+ var P0=V(.45,0,.1);L.fili.forEach(function(f){f.d=f.c.distanceTo(P0);});var dm=Math.max.apply(null,L.fili.map(function(f){return f.d;}));L.fili.forEach(function(f){f.d/=dm;});
+ L.max=chiuso?.45:1;   /* nella campana l'ossigeno finisce prima che bruci tutta */
+ if(chiuso)campana(W,y0+.02,1.05,1.9);
+ L.d=new THREE.Object3D();
+ var M0=chiuso?236.0:54.0,DM=chiuso?0:.4;L.M0=M0;L.M1=M0+DM;
+ var GR=new THREE.Color('#a7afba'),SC=new THREE.Color('#2b2f38');
+ return {W:W,L:L,render:function(t){var d=L.d,i,k=0;
+  var tocca=liscio((t-.6)/.8)-liscio((t-2.2)/.8);L.pila.position.set(1.15-tocca*.42,L.y0+.0,.2);L.pila.rotation.z=tocca*.5;
+  var fr=clamp((t-1.4)/7,0,1)*1.15;   /* fronte che avanza tra i fili */
+  L.fili.forEach(function(f){var lim=Math.min(fr,L.max),u=clamp((lim-f.d)/.15,0,1),acceso=f.d<lim&&f.d>lim-.18&&fr<L.max+.2&&t<9.5;
+   f.m.color.copy(GR).lerp(SC,u*(f.d<L.max?1:0));f.m.metalness=.75-.55*u;var gl=acceso?(.7+.3*Math.sin(t*20+f.d*30)):0;f.m.emissive.setRGB(gl,gl*.42,gl*.08);});
+  var scint=t>1.4&&fr<Math.min(1.1,L.max+.1)&&t<9.5;
+  if(scint)for(i=0;i<40;i++){var u2=(t*1.8+i/40)%1,a=i*2.4,r=u2*.55;d.position.set(-.1+Math.cos(a)*r,L.y0+.4+u2*.5-u2*u2*.9,Math.sin(a)*r*.8);d.scale.setScalar(.018*(1-u2));d.updateMatrix();L.sci.setMatrixAt(k++,d.matrix);}
+  L.sci.count=k;L.sci.instanceMatrix.needsUpdate=true;
+  B.mostra(L.M0+(L.M1-L.M0)*liscio((t-1.5)/7));},
+  massa:function(t){return L.M0+(L.M1-L.M0)*liscio((t-1.5)/7);},
+  fase:function(t){return t<.6?'prima':(t<1.4?'la pila tocca la lana':(t<(chiuso?5.5:9.5)?'brucia':'dopo'));}};}
+var ESPERIMENTI=[
+ {n:'Bicarbonato e aceto',T:12,lab:labBicarbonato,
+  d:['Aceto nella beuta e bicarbonato nella provetta. La beuta è aperta.','Aceto nella beuta e bicarbonato nella provetta. La beuta è chiusa con il tappo.'],
+  fine:['La massa è calata di 2,4 g. L\'anidride carbonica che si è formata è uscita dalla beuta.','La massa non è cambiata. L\'anidride carbonica è rimasta chiusa nella beuta.'],
+  dentro:['L\'anidride carbonica nasce nel liquido, sale e se ne va dalla beuta aperta.','L\'anidride carbonica nasce nel liquido e resta chiusa nella beuta.']},
+ {n:'Candela',T:13,lab:labCandela,
+  d:['Una candela accesa sulla bilancia.','Una candela accesa sotto una campana di vetro, tutto sulla bilancia.'],
+  fine:['La massa è calata. La cera bruciando è diventata anidride carbonica e vapore d\'acqua, che sono andati nell\'aria.','La massa non è cambiata. Anidride carbonica e vapore d\'acqua sono rimasti nella campana. Quando l\'ossigeno è finito, la fiamma si è spenta.'],
+  dentro:['La fiamma prende ossigeno dall\'aria. Anidride carbonica e vapore d\'acqua salgono e se ne vanno.','La fiamma usa l\'ossigeno della campana. Anidride carbonica e vapore d\'acqua restano dentro.']},
+ {n:'Lana d\'acciaio',T:12,lab:labLana,
+  d:['Lana d\'acciaio, cioè fili sottilissimi di ferro, in una capsula. Una pila la fa bruciare.','Lana d\'acciaio sotto una campana di vetro. Una pila la fa bruciare.'],
+  fine:['La massa è aumentata di 0,4 g! Il ferro si è legato all\'ossigeno dell\'aria e quegli atomi di ossigeno ora sono sulla bilancia.','La massa non è cambiata. Il ferro ha preso l\'ossigeno della campana, che era già sulla bilancia.'],
+  dentro:['Le molecole di ossigeno dell\'aria arrivano sul ferro e si legano. Ne arrivano sempre di nuove.','Il ferro prende l\'ossigeno della campana. Quando finisce, la lana smette di bruciare.']}];
+var S3={k:0,t:0,play:false,lab:null,chiuso:true,dentro:false,D:null};
+function info3(t){var E=ESPERIMENTI[S3.k],c=S3.chiuso?1:0,fine=t>=E.T-.05,m0=S3.lab?S3.lab.massa(0):0,m1=S3.lab?S3.lab.massa(E.T):0,df=Math.round((m1-m0)*10)/10;
+ var f=function(m){return m.toFixed(1).replace('.',',')+' g';};
+ $('massa').innerHTML='<span>prima <b>'+f(m0)+'</b></span><span>dopo <b>'+(fine?f(m1):'…')+'</b></span>'+(fine?'<span class="dif '+(df===0?'z':'nz')+'">'+(df===0?'nessuna differenza':(df>0?'+':'−')+Math.abs(df).toFixed(1).replace('.',',')+' g')+'</span>':'');
+ if(!S3.dentro)$('infoD').textContent=fine?E.fine[c]:E.d[c];}
+var ult3='';
+function agg3(dt){var E=ESPERIMENTI[S3.k];
+ if(S3.play){S3.t=Math.min(E.T,S3.t+dt);$('tempo').value=Math.round(S3.t/E.T*1000);
+  if(S3.t>=E.T){S3.play=false;fermo();var sale=!S3.chiuso&&S3.k===2;dici(S3.chiuso?'Recipiente chiuso, massa uguale. Lavoisier lo misurò così.':(sale?'È aumentata! L\'ossigeno dell\'aria è entrato nella lana.':'È calata, ma nulla è sparito. Una parte è uscita nell\'aria.'),sale?'stupito':'bilancia');}}
+ if(S3.lab){S3.lab.render(S3.t);$('tappa').textContent=S3.lab.fase(S3.t);}
+ var k=(S3.t>=E.T-.05)+'';if(k!==ult3){ult3=k;info3(S3.t);}}
+function esperimento(k){S3.k=k;S3.t=0;S3.play=false;S3.dentro=false;ult3='';var E=ESPERIMENTI[k];chips();fermo();
+ Array.prototype.forEach.call($('modi3').children,function(x){x.setAttribute('aria-pressed',(+x.dataset.c===1)===S3.chiuso);});
+ $('selNome').textContent=E.n;$('infoT').textContent=E.n+(S3.chiuso?', chiuso':', aperto');$('tempo').value=0;$('cap').textContent='Masse indicative';$('barra').classList.remove('hide');
+ if(scena){S3.lab=E.lab(S3.chiuso);scena.usa(S3.lab.W,7.2,agg3);S3.lab.render(0);}
+ info3(0);$('tappa').textContent=S3.lab?S3.lab.fase(0):'';dici(S3.chiuso?'Il recipiente è chiuso. Secondo te la massa cambierà? Tocca ▶.':'Il recipiente è aperto. Secondo te la massa cambierà? Tocca ▶.','bilancia');}
+$('modi3').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;S3.chiuso=b.dataset.c==='1';esperimento(S3.k);});
+
+/* ---- dentro il recipiente: modello con le molecole ---- */
+var FM={CO2:[['C',0,0,0],['O',-.27,0,0],['O',.27,0,0]],H2O:[['O',0,.03,0],['H',-.17,-.11,0],['H',.17,-.11,0]],O2:[['O',-.14,0,0],['O',.14,0,0]]};
+var RD={C:.15,O:.14,H:.09,Fe:.17};
+function dentro3(){var E=S3.k,ch=S3.chiuso,W=new THREE.Group(),D={t:0,mol:[],E:E,ch:ch},i;
+ var BX=1.7,BY=1.3,BZ=1.1;D.B=[BX,BY,BZ];
+ /* recipiente disegnato con i bordi; aperto senza coperchio */
+ var pts=[],v=function(x,y,z){pts.push(x,y,z);};
+ [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(a,j,A){var b=A[(j+1)%4];v(a[0]*BX,-BY,a[1]*BZ);v(b[0]*BX,-BY,b[1]*BZ);v(a[0]*BX,-BY,a[1]*BZ);v(a[0]*BX,BY,a[1]*BZ);if(ch){v(a[0]*BX,BY,a[1]*BZ);v(b[0]*BX,BY,b[1]*BZ);}});
+ var gl=new THREE.BufferGeometry();gl.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));W.add(new THREE.LineSegments(gl,new THREE.LineBasicMaterial({color:0x9fb4d0})));
+ if(ch){var co=new THREE.Mesh(new THREE.PlaneGeometry(BX*2,BZ*2),new THREE.MeshBasicMaterial({color:0x9fb4d0,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false}));co.rotation.x=-Math.PI/2;co.position.y=BY;W.add(co);}
+ var e=M3.testo(ch?'chiuso':'aperto','#8fa0b8',.3);e.position.set(0,BY+.5,0);W.add(e);
+ /* fondo: aceto, candela o ferro */
+ if(E===0){var aq=new THREE.Mesh(new THREE.BoxGeometry(BX*2-.04,.6,BZ*2-.04),mLiq('#d8c99a',.28));aq.position.y=-BY+.3;W.add(aq);D.sorg=function(){return V((Math.random()-.5)*BX*1.6,-BY+.6,(Math.random()-.5)*BZ*1.6);};}
+ else if(E===1){var cd=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.7,24),mSolido('#f1e6cc',.6));cd.position.y=-BY+.35;W.add(cd);D.fi=fiamma(1,.02);D.fi.position.y=-BY+.75;D.fi.scale.setScalar(1.3);W.add(D.fi);D.sorg=function(){return V((Math.random()-.5)*.2,-BY+1,(Math.random()-.5)*.2);};}
+ else{D.fe=[];var nFe=0;for(i=-2;i<=2;i++)for(var k=-1;k<=1;k++){var p=V(i*.36,-BY+.2+(Math.abs(i+k)%2)*.05,k*.36);D.fe.push(p);}
+  D.feM=new THREE.InstancedMesh(sfera(),new THREE.MeshStandardMaterial({color:COLA.Fe,roughness:.4}),D.fe.length);var dd=new THREE.Object3D();D.fe.forEach(function(p,j){dd.position.copy(p);dd.scale.setScalar(RD.Fe);dd.updateMatrix();D.feM.setMatrixAt(j,dd.matrix);});W.add(D.feM);
+  D.posti=[];D.fe.forEach(function(p){D.posti.push(p.clone().add(V(0,.25,0)));});D.presi=0;}
+ /* atomi disegnati con InstancedMesh, uno per elemento */
+ D.im={};['C','O','H'].forEach(function(el){D.im[el]=new THREE.InstancedMesh(sfera(),new THREE.MeshStandardMaterial({color:COLA[el],roughness:.4}),160);D.im[el].count=0;W.add(D.im[el]);});
+ function nuova(tipo,p,v,st){D.mol.push({tipo:tipo,p:p,v:v||V((Math.random()-.5),(Math.random()-.5),(Math.random()-.5)).normalize().multiplyScalar(.7),q:new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6,Math.random()*6,0)),w:V(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize(),st:st||'libera',s:1});}
+ D.nuova=nuova;
+ if(E===1||E===2){for(i=0;i<(ch?8:6);i++)nuova('O2',V((Math.random()-.5)*BX*1.6,(Math.random()-.2)*BY*1.4,(Math.random()-.5)*BZ*1.6));}
+ D.prox=0;D.prodotte=0;
+ var dm=new THREE.Object3D(),qq=new THREE.Quaternion();
+ D.agg=function(dt){D.t+=dt;var t=D.t;
+  /* nuove molecole */
+  if(E===0){if(t>D.prox&&D.prodotte<18){nuova('CO2',D.sorg(),V((Math.random()-.5)*.3,.6,(Math.random()-.5)*.3));D.prodotte++;D.prox=t+.55;}}
+  if(E===1){var o2=D.mol.filter(function(m){return m.tipo==='O2'&&m.st==='libera';});
+   if(t>D.prox&&o2.length){var m=o2[0];m.st='fiamma';D.prox=t+.9;}
+   D.fi.mostra(t,o2.length||D.mol.some(function(m){return m.st==='fiamma';})?1:Math.max(0,1-(t-D.spenta||0)));
+   if(!o2.length&&!D.spenta&&!D.mol.some(function(m){return m.st==='fiamma';}))D.spenta=t;}
+  if(E===2){if(t>D.prox){var lib=D.mol.filter(function(m){return m.tipo==='O2'&&m.st==='libera';});if(lib.length&&D.presi<D.posti.length-1){lib[0].st='ferro';lib[0].dest=D.posti[D.presi].clone();lib[0].dest2=D.posti[D.presi+1].clone();D.presi+=2;}D.prox=t+1.1;}}
+  /* nel recipiente aperto arriva aria nuova dall'alto */
+  if(!ch&&(E===1||E===2)){var lib2=D.mol.filter(function(m){return m.tipo==='O2'&&m.st==='libera';}).length;if(lib2<4&&(!D.entra||t>D.entra)){nuova('O2',V((Math.random()-.5)*BX,BY+1.2,(Math.random()-.5)*BZ),V(0,-.7,0),'entra');D.entra=t+.8;}}
+  var cnt={C:0,O:0,H:0};
+  D.mol=D.mol.filter(function(m){var lim=[BX-.2,BY-.2,BZ-.2];
+   if(m.st==='libera'||m.st==='esce'){m.p.addScaledVector(m.v,dt);m.v.add(V(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(dt*1.5)).clampLength(.3,.8);
+    if(m.tipo!=='O2'&&!ch&&m.p.y>BY-.25&&Math.abs(m.p.x)<BX&&Math.abs(m.p.z)<BZ){m.st='esce';m.v.set(m.v.x*.3,.7,m.v.z*.3);}
+    if(m.st==='esce'){if(m.p.y>BY+1.8)return false;}
+    else ['x','y','z'].forEach(function(a,ia){var lo=ia===1?-BY+(E===0?.75:.2):-lim[ia];if(m.p[a]>lim[ia]){m.p[a]=lim[ia];m.v[a]=-Math.abs(m.v[a]);}if(m.p[a]<lo){m.p[a]=lo;m.v[a]=Math.abs(m.v[a]);}});}
+   else if(m.st==='entra'){m.p.addScaledVector(m.v,dt);if(m.p.y<BY-.3)m.st='libera';}
+   else if(m.st==='fiamma'){var dst=V(0,-BY+.8,0);m.p.lerp(dst,Math.min(1,dt*2.2));if(m.p.distanceTo(dst)<.08){/* ossigeno consumato: nascono anidride carbonica e acqua */
+     nuova('CO2',D.sorg(),V((Math.random()-.5)*.3,.7,(Math.random()-.5)*.3));nuova('H2O',D.sorg(),V((Math.random()-.5)*.3,.7,(Math.random()-.5)*.3));return false;}}
+   else if(m.st==='ferro'){m.p.lerp(m.dest.clone().lerp(m.dest2,.5),Math.min(1,dt*1.6));if(m.p.distanceTo(m.dest.clone().lerp(m.dest2,.5))<.05){m.st='legato';}}
+   if(!reduce&&m.st!=='legato'){qq.setFromAxisAngle(m.w,dt*1.5);m.q.premultiply(qq);}
+   /* disegno: la molecola legata al ferro si divide nei due atomi di ossigeno */
+   var forma=FM[m.tipo];
+   if(m.st==='legato'){[m.dest,m.dest2].forEach(function(p){dm.position.copy(p);dm.quaternion.identity();dm.scale.setScalar(RD.O);dm.updateMatrix();D.im.O.setMatrixAt(cnt.O++,dm.matrix);});return true;}
+   var fade=m.st==='esce'?clamp((BY+1.8-m.p.y)/.8,0,1):1;
+   forma.forEach(function(a){var im=D.im[a[0]];if(cnt[a[0]]>=160)return;dm.position.set(a[1],a[2],a[3]).applyQuaternion(m.q).add(m.p);dm.quaternion.copy(m.q);dm.scale.setScalar(RD[a[0]]*fade);dm.updateMatrix();im.setMatrixAt(cnt[a[0]]++,dm.matrix);});
+   return true;});
+  ['C','O','H'].forEach(function(el){D.im[el].count=cnt[el];D.im[el].instanceMatrix.needsUpdate=true;});};
+ W.rotation.x=.12;D.W=W;return D;}
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('bLente').onclick=function(){if(!scena)return;S3.dentro=!S3.dentro;var E=ESPERIMENTI[S3.k],c=S3.chiuso?1:0;
+ if(S3.dentro){S3.play=false;fermo();S3.D=dentro3();scena.usa(S3.D.W,7.4,S3.D.agg);$('cap').textContent='Modello, molecole molto ingrandite';$('infoD').textContent=E.dentro[c];$('barra').classList.add('hide');dici('Siamo dentro il recipiente! Tocca di nuovo la lente per tornare alla bilancia.','atomo');}
+ else{$('cap').textContent='Masse indicative';scena.usa(S3.lab.W,7.2,agg3);ult3='';$('barra').classList.remove('hide');info3(S3.t);dici('Di nuovo sulla bilancia.','bilancia');}};
+
+/* =================== SCHEDA 04, Allenati =================== */
+/* q domanda, o risposte (la prima è giusta), d diagnosi per ogni risposta sbagliata, l livello */
+var DOMANDE=[
+ {l:1,q:'Il ghiaccio che fonde è una trasformazione',o:['fisica','chimica','nucleare','biologica'],d:['','Dopo la fusione c\'è ancora acqua, nessuna sostanza nuova.','Gli atomi non cambiano, cambia solo lo stato.','Non c\'entrano gli esseri viventi.']},
+ {l:1,q:'Quale di queste è una trasformazione chimica?',o:['La legna che brucia','La carta strappata','Il ghiaccio che fonde','L\'acqua che bolle'],d:['','Strappata resta carta, cambia solo la forma.','Fondendo il ghiaccio resta acqua.','Il vapore è ancora acqua.']},
+ {l:1,q:'In una trasformazione chimica',o:['si formano sostanze nuove','cambia solo la forma','cambia solo lo stato','non succede niente agli atomi'],d:['','Se cambia solo la forma la trasformazione è fisica.','Un cambio di stato è una trasformazione fisica.','Gli atomi restano, ma si legano in modo diverso.']},
+ {l:1,q:'La ruggine sul chiodo è',o:['una sostanza nuova, diversa dal ferro','ferro sporco','vernice','ferro fuso'],d:['','La ruggine non è ferro, è ferro legato all\'ossigeno.','Nessuno l\'ha dipinta, si è formata da sola.','Il ferro fonde oltre 1500 °C.']},
+ {l:1,q:'Quale indizio fa pensare a una reazione?',o:['Si forma un solido nuovo, come la cenere','Il foglio diventa più piccolo','L\'acqua diventa ghiaccio','Lo zucchero si scioglie'],d:['','Un pezzo più piccolo è sempre la stessa sostanza.','Diventare ghiaccio è un passaggio di stato.','Sciogliersi non produce sostanze nuove.']},
+ {l:1,q:'Un uovo cotto, raffreddandosi,',o:['non torna crudo','torna crudo','diventa liquido','torna trasparente'],d:['','Le proteine trasformate non tornano come prima.','Albume e tuorlo restano solidi.','L\'albume resta bianco.']},
+ {l:1,q:'Che cosa sono i reagenti?',o:['Le sostanze che ci sono prima della reazione','Le sostanze che si formano','Gli strumenti del laboratorio','Le persone che fanno l\'esperimento'],d:['','Le sostanze che si formano sono i prodotti.','Reagenti sono sostanze, non strumenti.','Reagenti sono sostanze.']},
+ {l:1,q:'In un recipiente chiuso, dopo una reazione, la massa',o:['resta la stessa','aumenta sempre','diminuisce sempre','diventa zero'],d:['','Nel recipiente chiuso non entra e non esce niente.','Nessuno aggiunge sostanze dall\'esterno.','La materia non sparisce.']},
+ {l:2,q:'Quando l\'acqua bolle si vedono bolle. È una reazione?',o:['No, le bolle sono vapore d\'acqua','Sì, si forma un aeriforme nuovo','Sì, perché l\'acqua si scalda','No, perché non c\'è fuoco'],d:['','Il vapore è acqua, non una sostanza nuova.','Scaldarsi non basta a fare una reazione.','Anche senza fuoco possono esserci reazioni, come la ruggine.']},
+ {l:2,q:'Quando il metano brucia, che cosa succede agli atomi?',o:['Si staccano e si legano in modo diverso','Spariscono nel fuoco','Diventano altri elementi','Si moltiplicano'],d:['','Gli atomi non spariscono, si ritrovano nei prodotti.','Il carbonio resta carbonio, l\'idrogeno resta idrogeno.','Il numero di atomi prima e dopo è uguale.']},
+ {l:2,q:'Nella combustione del metano, gli atomi di idrogeno finiscono',o:['nell\'acqua','nell\'anidride carbonica','nella cenere','nel nulla'],d:['','L\'anidride carbonica ha solo carbonio e ossigeno.','Il metano bruciando non lascia cenere.','Gli atomi non spariscono.']},
+ {l:2,q:'Idrogeno e ossigeno reagiscono e formano',o:['acqua','anidride carbonica','metano','sale'],d:['','Per l\'anidride carbonica serve il carbonio.','Il metano contiene carbonio.','Il sale contiene sodio e cloro.']},
+ {l:2,q:'Il carbonio che brucia con l\'ossigeno forma',o:['anidride carbonica','acqua','ruggine','idrogeno'],d:['','Per l\'acqua serve l\'idrogeno.','La ruggine contiene ferro.','L\'idrogeno non c\'era tra i reagenti.']},
+ {l:2,q:'In 2 H₂ + O₂ → 2 H₂O, quanti atomi di idrogeno ci sono prima e dopo?',o:['4 prima e 4 dopo','2 prima e 2 dopo','4 prima e 2 dopo','2 prima e 4 dopo'],d:['','Il 2 davanti a H₂ vuol dire due molecole, cioè 4 atomi.','Gli atomi non possono sparire.','Gli atomi non possono comparire dal nulla.']},
+ {l:2,q:'Bicarbonato e aceto nella beuta aperta. La bilancia segna',o:['meno di prima','più di prima','lo stesso valore','zero'],d:['','L\'anidride carbonica esce dalla beuta e la sua massa non viene più pesata.','Dall\'esterno non entra niente.','Nella beuta aperta una parte se ne va.']},
+ {l:2,q:'Bicarbonato e aceto nella beuta chiusa con il tappo. La bilancia segna',o:['lo stesso valore di prima','meno di prima','più di prima','zero'],d:['','L\'anidride carbonica resta nella beuta, quindi è ancora pesata.','Il tappo non lascia uscire niente.','Nella beuta chiusa non entra niente.']},
+ {l:2,q:'Chi misurò con cura le masse prima e dopo le reazioni in recipienti chiusi?',o:['Lavoisier','Mendeleev','Galileo','Pitagora'],d:['','Mendeleev ordinò gli elementi nella tavola.','Galileo studiò il moto e il cielo.','Pitagora era un matematico greco.']},
+ {l:3,q:'La lana d\'acciaio brucia all\'aria aperta. La massa',o:['aumenta','diminuisce','resta uguale','diventa zero'],d:['','Il ferro si lega all\'ossigeno dell\'aria, che prima non era sulla bilancia.','Il ferro non produce fumi che se ne vanno.','L\'ossigeno entra dall\'aria e si aggiunge.']},
+ {l:3,q:'Perché la candela aperta pesa sempre meno?',o:['I prodotti sono aeriformi e vanno nell\'aria','La cera sparisce nel nulla','La fiamma non pesa','La candela si scioglie'],d:['','Niente sparisce, la cera diventa anidride carbonica e vapore d\'acqua.','La massa che manca è nei prodotti che se ne vanno.','La cera che cola resta sul piattino e viene pesata.']},
+ {l:3,q:'Sotto la campana di vetro la candela si spegne perché',o:['finisce l\'ossigeno','finisce la cera','la campana è fredda','manca la luce'],d:['','La cera c\'è ancora, manca l\'ossigeno.','La temperatura della campana non spegne la fiamma.','La luce non serve alla fiamma.']},
+ {l:3,q:'La legge di conservazione della massa dice che in una reazione',o:['la massa dei reagenti è uguale a quella dei prodotti','la massa aumenta sempre','la massa diminuisce sempre','la massa dipende dal recipiente'],d:['','Se sembra aumentare, qualcosa è entrato dall\'esterno.','Se sembra diminuire, qualcosa è uscito.','Il recipiente aperto cambia quello che pesi, non la legge.']},
+ {l:3,q:'Il ghiaccio fonde e diventa acqua. La massa',o:['resta uguale','diminuisce','aumenta','dipende dal colore'],d:['','Cambia lo stato, ma le molecole sono le stesse.','Nessuna molecola se ne va.','Nessuna molecola arriva.']},
+ {l:3,q:'Nella reazione C + O₂ → CO₂, quanti atomi di ossigeno ci sono dopo?',o:['2','1','3','0'],d:['','In CO₂ ci sono due ossigeni, gli stessi della molecola O₂.','Serve contare entrambi gli ossigeni di CO₂.','Il carbonio non porta ossigeno.']},
+ {l:3,q:'Albume e tuorlo rapprendono a temperature diverse perché',o:['sono fatti di sostanze diverse','sono di colori diversi','il tuorlo è più grande','l\'albume è più vicino alla padella'],d:['','Il colore non decide a che temperatura rapprendono.','La grandezza non cambia la temperatura a cui rapprende.','Anche alla stessa temperatura il tuorlo resta liquido più a lungo.']},
+ {l:3,q:'Quale osservazione da sola NON basta per dire che c\'è una reazione?',o:['Si formano bolle','Resta la cenere','Il ferro diventa rossiccio','L\'albume diventa bianco e solido'],d:['','La cenere è una sostanza nuova.','La ruggine è una sostanza nuova.','L\'albume cotto non torna crudo, è cambiato.']}];
+var PER_LIV=[3,3,2],Q={round:null,i:0,punti:0};
+function mescola(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function avviaQuiz(){Q.round=[];[1,2,3].forEach(function(l,k){Q.round=Q.round.concat(mescola(DOMANDE.filter(function(d){return d.l===l;})).slice(0,PER_LIV[k]));});Q.i=0;Q.punti=0;domanda(true);}
+function domanda(prima){
+ var D=Q.round[Q.i],ord=mescola(D.o.map(function(t,k){return k;}));
+ $('quiz').innerHTML='<div class="qhead"><span>Domanda '+(Q.i+1)+' di '+Q.round.length+'</span><span>Punti '+Q.punti+'</span></div>'
+  +'<div class="qwrap"><div><p class="qq">'+D.q+'</p><div class="opts">'
+  +ord.map(function(k){return '<button class="opt" data-k="'+k+'">'+D.o[k]+'</button>';}).join('')
+  +'</div><div class="fb" id="qfb" aria-live="polite">'+(prima?'Gli esercizi diventano più difficili man mano che li risolvi.':'')+'</div><div class="azioni" id="qaz"></div></div><img id="qimg" src="'+(prima?IMG.hi:IMG.idle)+'" alt="Prof. T"></div>';
+ $('quiz').querySelector('.opts').onclick=function(e){
+  var b=e.target.closest('.opt');if(!b)return;var k=+b.dataset.k,giusta=k===0;
+  this.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(+x.dataset.k===0)x.classList.add('ok');});
+  if(giusta){Q.punti++;$('qfb').innerHTML='<b>Esatto.</b>';$('qimg').src=IMG.ok;}
+  else{b.classList.add('ko');$('qfb').innerHTML='<b>Non proprio.</b> '+D.d[k];$('qimg').src=IMG.ko;}
+  var ultima=Q.i+1>=Q.round.length;
+  $('qaz').innerHTML='<button class="azione primaria" id="qNext" style="flex:none;padding:10px 30px">'+(ultima?'Vedi il risultato':'Avanti')+'</button>';
+  $('qNext').onclick=function(){if(ultima)fine();else{Q.i++;domanda(false);}};};}
+function fine(){
+ $('quiz').innerHTML='<div class="qwrap"><div><p class="qq">Hai fatto '+Q.punti+' su '+Q.round.length+'.</p><p>'+(Q.punti===Q.round.length?'Perfetto, sei un vero chimico!':(Q.punti>=5?'Bene! Riprova per fare tutto giusto.':'Ripassa le schede e riprova.'))+'</p>'
+  +'<div class="azioni"><button class="azione primaria" id="qAgain" style="flex:none;padding:10px 30px">↻ Ricomincia</button></div></div><img src="'+(Q.punti>=5?IMG.fine:IMG.idle)+'" alt="Prof. T"></div>';
+ $('qAgain').onclick=avviaQuiz;}
 
 /* =================== barra, schede, selettori =================== */
-function fermo(){var fine=S1.t>=CASI[S1.k].T,va=S1.play;
+function stato(){return scheda===1?S1:(scheda===2?S2:S3);}
+function durata(){return scheda===1?CASI[S1.k].T:(scheda===2?T2:ESPERIMENTI[S3.k].T);}
+function fermo(){var S=stato(),fine=S.t>=durata(),va=S.play;
  $('play').innerHTML=va?PAUSA:(fine?RIVEDI:PLAY);$('play').setAttribute('aria-label',va?'Ferma':(fine?'Rivedi':'Avvia'));}
-$('play').onclick=function(){
- if(scheda===1){if(S1.play){S1.play=false;fermo();return;}if(S1.t>=CASI[S1.k].T){S1.t=0;}S1.play=true;fermo();dici('Fisica o chimica? Guarda bene che cosa succede.','ko');}};
-$('tempo').oninput=function(){if(scheda===1){S1.play=false;S1.t=this.value/1000*CASI[S1.k].T;fermo();}};
-function chips(){var h='';
- if(scheda===1)h=CASI.map(function(o,i){return '<button class="chip'+(i===S1.k?' attivo':'')+'" data-k="'+i+'" style="--chip:#e0902a">'+o.n+'</button>';}).join('');
+$('play').onclick=function(){var S=stato();if(scheda===3&&S3.dentro)return;
+ if(S.play){S.play=false;fermo();return;}if(S.t>=durata())S.t=0;S.play=true;fermo();
+ if(scheda===1)dici('Fisica o chimica? Guarda bene che cosa succede.','ko');
+ else if(scheda===2)dici('Guarda gli atomi. Dove va ognuno?','atomo');
+ else dici('Guarda il display della bilancia.','bilancia');};
+$('tempo').oninput=function(){var S=stato();S.play=false;S.t=this.value/1000*durata();fermo();};
+function chips(){var h='',L=scheda===1?CASI:(scheda===2?REAZIONI:ESPERIMENTI),k=stato().k;
+ h=L.map(function(o,i){return '<button class="chip'+(i===k?' attivo':'')+'" data-k="'+i+'" style="--chip:#e0902a">'+o.n+'</button>';}).join('');
  $('chips').innerHTML=h;}
-$('chips').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=+b.dataset.k;if(scheda===1)caso(k);});
-$('selVoce').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(!b)return;var d=+b.dataset.d;
- if(scheda===1)caso((S1.k+d+CASI.length)%CASI.length);});
+function voce(k){if(scheda===1)caso(k);else if(scheda===2)reazione(k);else esperimento(k);}
+$('chips').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;voce(+b.dataset.k);});
+$('selVoce').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(!b)return;var n=scheda===1?CASI.length:(scheda===2?REAZIONI.length:ESPERIMENTI.length);voce((stato().k+ +b.dataset.d+n)%n);});
+$('oFor').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);S2.formule=on;info2(S2.t);};
 
 var SUB={1:'Scegli un caso e guardalo succedere. Quali segnali compaiono?',2:'Gli atomi si staccano e si legano in modo diverso.',
  3:'Sulla bilancia, prima e dopo la reazione.',4:'Domande su trasformazioni e reazioni. Diventano più difficili man mano che rispondi.'};
-var ANC={1:'In una trasformazione fisica la sostanza resta la stessa, cambiano solo forma o stato. In una trasformazione chimica, o reazione, nascono sostanze nuove. Indizi di una reazione sono fumi o bollicine, un colore nuovo, calore o luce, un solido nuovo, ma un indizio da solo non basta. Anche sciogliere il sale non è una reazione, vedi <a href="miscugli_soluzioni.html">Miscugli e soluzioni</a>.',
- 2:'In una reazione gli atomi non si creano e non si distruggono, cambiano solo i legami.',3:'In un recipiente chiuso la massa prima e dopo la reazione è la stessa.'};
-var BUB={1:'Scegli un caso e tocca ▶. Che cosa osservi?',2:'Questa scheda è in costruzione.',3:'Questa scheda è in costruzione.'};
+var ANC={1:'In una trasformazione fisica la sostanza resta la stessa, cambiano solo forma o stato. In una trasformazione chimica, o reazione, nascono sostanze nuove. Indizi di una reazione sono fumi o bollicine, un colore nuovo, calore o luce, un solido nuovo. Attenzione, alcuni compaiono anche nelle trasformazioni fisiche, come le bolle dell\'acqua che bolle. Anche sciogliere il sale non è una reazione, vedi <a href="miscugli_soluzioni.html">Miscugli e soluzioni</a>.',
+ 2:'In una reazione gli atomi non si creano e non si distruggono. Si rompono dei legami e se ne formano di nuovi, così nascono sostanze nuove con gli stessi atomi.',
+ 3:'Nel Settecento Lavoisier pesò le sostanze prima e dopo le reazioni, in recipienti chiusi, e trovò sempre la stessa massa. Scrisse che in ogni operazione c\'è la stessa quantità di materia prima e dopo (traduzione dal Trattato elementare di chimica, 1789).'};
+var BUB={1:'Scegli un caso e tocca ▶. Che cosa osservi?',2:'Scegli una reazione e tocca ▶. Conta gli atomi prima e dopo.',3:'Scegli un esperimento, aperto o chiuso, e tocca ▶. Che cosa segna la bilancia?'};
 var NOMI_S={1:'01 Fisica o chimica?',2:'02 Dentro la reazione',3:'03 La massa si conserva'};
 var scheda=1,visto={};
 function apri(p){scheda=p;
@@ -575,12 +927,15 @@ function apri(p){scheda=p;
  centraScheda(document.querySelector('.schede'));$('sub').textContent=SUB[p];
  $('p-3d').classList.toggle('hide',p>3);$('p-quiz').classList.toggle('hide',p!==4);
  if(p<=3)mostra3d(p);
- if(p===4)avviaQuiz();}
+ if(p===4&&!Q.round)avviaQuiz();}
 function mostra3d(p){$('b3d').dataset.s=p;chips();
- $('barra').classList.toggle('hide',p!==1);$('oss').classList.toggle('hide',p!==1);$('verd').classList.toggle('hide',p!==1);
+ $('barra').classList.remove('hide');$('oss').classList.toggle('hide',p!==1);$('verd').classList.toggle('hide',p!==1);
+ $('eq').classList.toggle('hide',p!==2);$('conta').classList.toggle('hide',p!==2);$('oFor').classList.toggle('hide',p!==2);
+ $('massa').classList.toggle('hide',p!==3);$('modi3').classList.toggle('hide',p!==3);$('az3').classList.toggle('hide',p!==3);
+ $('hint3d').textContent=p===3?'Trascina per ruotare. Con la barra vai avanti e indietro nel tempo, con la lente guardi dentro.':'Trascina per ruotare. Con la barra vai avanti e indietro nel tempo.';
  $('selScheda').querySelector('span').textContent=NOMI_S[p];$('anc3d').innerHTML=ANC[p];
- if(p===1)caso(S1.k);else vuota(p);
- dici(visto[p]?BUB[p]:BUB[p]+CONSOLE,p===1?'hi':'idle');visto[p]=1;
+ if(p===1)caso(S1.k);else if(p===2)reazione(S2.k);else esperimento(S3.k);
+ dici(visto[p]?BUB[p]:BUB[p]+CONSOLE,p===1?'hi':(p===2?'atomo':'bilancia'));visto[p]=1;
  setTimeout(function(){if(scena)scena.resize();},30);}
 document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){apri(+t.dataset.p);});});
 $('selScheda').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(!b)return;apri(((scheda-1+ +b.dataset.d)+3)%3+1);});
@@ -595,7 +950,7 @@ apri(1);
 </script>
 
 <p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Trasformazioni fisiche e chimiche di tutti i giorni e i loro segnali; reazioni chimiche con le molecole che si smontano e gli atomi che si ricompongono, contati prima e dopo; la conservazione della massa sulla bilancia, con recipienti aperti e chiusi.</p>
-<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Albume che rapprende tra 60 e 65 °C, tuorlo tra 62 e 70 °C; nell'animazione temperature indicative. <a href="https://opentextbc.ca/modernpastryandplateddesserts/chapter/coagulation/" target="_blank" rel="noopener">Scientific Principles and Techniques Used in Modern Pastry, Coagulation</a></li><li>Lavoisier, Trattato elementare di chimica (1789), in ogni operazione la stessa quantità di materia prima e dopo (traduzione); esperimenti con lo stagno in un vaso chiuso (1774). <a href="https://www.herodote.net/Chimiste_et_homme_de_coeur-synthese-534.php" target="_blank" rel="noopener">Hérodote, Lavoisier</a></li><li>Bicarbonato e aceto, da 5 g di bicarbonato al massimo circa 2,6 g di anidride carbonica (masse molari 84,0 e 44,0 g/mol); masse sulla bilancia indicative. <a href="https://en.wikipedia.org/wiki/Sodium_bicarbonate" target="_blank" rel="noopener">Wikipedia, Sodium bicarbonate</a></li><li>Lana d'acciaio che brucia, la massa aumenta in recipiente aperto e resta uguale in recipiente chiuso (dati di esempio, 51,88 g diventano 51,99 g aperto, 43,48 g diventano 43,49 g chiuso); nell'animazione +0,4 g su circa 4 g di lana, valore indicativo. <a href="https://adamequipment.com/education/Documents/education-experiment-burning.pdf" target="_blank" rel="noopener">Adam Equipment, The Burning Question</a>; <a href="https://edu.rsc.org/experiments/the-combustion-of-iron-wool/717.article" target="_blank" rel="noopener">RSC, The combustion of iron wool</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#ffb454!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(255,180,84,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Chimica</a>
 <script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
