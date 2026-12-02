@@ -84,9 +84,13 @@ a{color:#9cc5ff}
 .fb{margin-top:12px;line-height:1.45}
 
 /* pagina */
-.spie{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
-.spie span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid #34476b;color:#6f819c;transition:color .4s,border-color .4s,box-shadow .4s,background .4s}
-.spie span.on{border-color:#ffb454;color:#ffd08a;background:rgba(255,180,84,.1);box-shadow:0 0 9px rgba(255,180,84,.45)}
+.oss{list-style:none;margin:4px 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.oss li{display:flex;align-items:center;gap:8px;font-size:15px;animation:oss-entra .5s ease-out}
+.oss li svg{width:20px;height:20px;flex:none;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.oss li.r svg{stroke:#ffb454}.oss li.n svg{stroke:#9fd8f5}
+.oss li.vuoto{color:var(--mut);font-size:14px;animation:none}
+@keyframes oss-entra{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.oss li{animation:none}}
 .verd{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:8px;font-weight:700;font-size:15px;background:rgba(143,160,184,.12);color:#8fa0b8;transition:background .4s,color .4s}
 .verd.fisica{background:rgba(159,216,245,.16);color:#9fd8f5}
 .verd.chimica{background:rgba(255,180,84,.18);color:#ffd08a}
@@ -112,8 +116,8 @@ a{color:#9cc5ff}
 .intero .info,.intero .azioni-scena,.intero .barra,.intero .modalita{position:absolute;z-index:4;margin:0}
 .intero .barra input[type=range]{height:30px}
 .intero .play{width:58px;height:58px}
-.intero .spie{margin:6px 0 4px;gap:5px}
-.intero .spie span{font-size:12px;padding:2px 8px}
+.intero .oss{margin:6px 0 4px;gap:2px}
+.intero .oss li{font-size:13px;gap:6px}.intero .oss li svg{width:16px;height:16px}
 .intero .verd{margin:2px 0 0;font-size:14px;padding:3px 10px}
 .intero .azioni-scena .et{display:none}
 /* verticale: pannello in basso */
@@ -126,7 +130,8 @@ a{color:#9cc5ff}
 #b3d.intero .opzioni{top:calc(62px + var(--st));left:calc(12px + var(--sl));width:130px}
 #b3d.intero .opzioni[open]{width:auto;right:calc(64px + var(--sr))}
 #b3d.intero{--h:196px}
-#b3d.intero[data-s="1"]{--h:252px}
+#b3d.intero[data-s="1"]{--h:262px}
+@media(orientation:portrait){#b3d.intero[data-s="1"] .info p{-webkit-line-clamp:1}}
 #b3d.intero #selVoce{position:static}
 #b3d.intero .stage{bottom:calc(var(--h) + 24px + var(--sb))}
 #b3d.intero .cpan.basso{left:calc(12px + var(--sl));right:calc(12px + var(--sr));bottom:calc(12px + var(--sb));height:var(--h)}
@@ -200,7 +205,7 @@ a{color:#9cc5ff}
    <div class="chips solo-pagina" id="chips" style="margin:0 0 10px"></div>
    <div class="csel solo-intero" id="selVoce"><button class="freccia" data-d="-1" aria-label="Precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="selNome"></span><button class="freccia" data-d="1" aria-label="Successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
    <h2 class="solo-pagina" id="infoT" style="margin-top:4px"></h2>
-   <div class="spie hide" id="spie"></div>
+   <ul class="oss hide" id="oss"></ul>
    <div class="verd hide" id="verd"></div>
    <p id="infoD"></p>
   </div>
@@ -278,17 +283,14 @@ var G_LINGUA=null;
 function fiamma(n,larg){if(!G_LINGUA)G_LINGUA=lingua();var g=new THREE.Group(),L=[],M=matFuoco();
  for(var i=0;i<n;i++){for(var s=0;s<3;s++){var me=new THREE.Mesh(G_LINGUA,M[s]);me.renderOrder=6;g.add(me);
    L.push({m:me,s:s,x:(Math.random()-.5)*larg,z:(Math.random()-.5)*larg*.6,f:Math.random()*6,k:.7+Math.random()*.5});}}
- var luce=new THREE.PointLight(0xff9a3c,0,6);luce.position.y=.4;g.add(luce);
+ var luce=new THREE.PointLight(0xff9a3c,0,4.5,1.6);luce.position.y=.4;g.add(luce);
  g.mostra=function(t,int){L.forEach(function(q){var a=int*(1-q.s*.28)*q.k,fl=1+.18*Math.sin(t*11+q.f)+.1*Math.sin(t*17.3+q.f*2);
    q.m.visible=a>.02;q.m.position.set(q.x*(1-q.s*.3),.02,q.z*(1-q.s*.3));q.m.scale.set(.16*a,.22*a*fl,.16*a);});
-  luce.intensity=1.6*int*(1+.12*Math.sin(t*13));};return g;}
+  luce.intensity=1.2*int*(1+.12*Math.sin(t*13));};return g;}
 /* tanti pezzetti uguali (cenere, ruggine, bolle) con una forma comune */
 function pezzi(W,n,geo,m){var im=new THREE.InstancedMesh(geo,m,n);im.count=0;W.add(im);return im;}
 
 /* =================== SCHEDA 01, fisica o chimica? =================== */
-var SEGNALI=[['aeriforme','si forma un aeriforme'],['colore','cambia il colore'],['luce','si libera calore o luce'],['solido','si forma un solido']];
-var NOMI_SEG={aeriforme:'aeriforme',colore:'colore',luce:'calore o luce',solido:'solido nuovo'};
-
 /* --- ghiaccio che fonde --- */
 function labGhiaccio(){var W=new THREE.Group(),L={};banco(W);W.rotation.x=.25;
  var piatto=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.25,.12,56),mSolido('#33405a',.3));   /* piatto scuro, niente ghiaccio bianco su fondo bianco */piatto.position.y=BANCO_Y+.06;W.add(piatto);
@@ -369,60 +371,90 @@ function labCartaBrucia(){var W=new THREE.Group(),L={},tx=texCarta();banco(W);W.
   fase:function(t){return t<1?'un foglio':(t<10.4?'brucia':'cenere');}};}
 
 /* --- legna che brucia --- */
-function sasso(r,c){var g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position;
- for(var i=0;i<p.count;i++){var k=.8+Math.random()*.35;p.setXYZ(i,p.getX(i)*k,p.getY(i)*k*.7,p.getZ(i)*k);}g.computeVertexNormals();
- var me=new THREE.Mesh(g,mSolido(c,.9));me.scale.setScalar(r);me.rotation.y=Math.random()*6;return me;}
+/* sasso di fiume: liscio, arrotondato e un po' schiacciato */
+function sasso(r,c){var g=new THREE.SphereGeometry(1,24,16),p=g.attributes.position,a=Math.random()*6,b=Math.random()*6;
+ for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.08*Math.sin(1.7*x+a)*Math.cos(1.9*z+b)+.05*Math.sin(2.3*y+a);p.setXYZ(i,x*k*1.25,y*k*.62,z*k);}
+ g.computeVertexNormals();var me=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.82,metalness:0}));me.scale.setScalar(r);me.rotation.set((Math.random()-.5)*.25,Math.random()*6,(Math.random()-.5)*.2);return me;}
+/* cumulo di cenere: mezza sfera bitorzoluta, schiacciata */
+function cumulo(){var g=new THREE.SphereGeometry(1,48,16,0,6.2832,0,Math.PI/2),p=g.attributes.position,col=new Float32Array(p.count*3),c=new THREE.Color();
+ for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.14*Math.sin(5*x+1)*Math.cos(4*z)+.08*Math.sin(11*x+7*z)+.05*Math.sin(23*z+3*x);p.setXYZ(i,x*k,y*k,z*k);
+  var v=.5+.5*Math.sin(17*x+5)*Math.sin(13*z+2)*Math.sin(9*y+19*x);c.set('#45413d').lerp(new THREE.Color('#948e85'),v);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}   /* cenere chiara e scura, con pezzetti di carbone */
+ g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();return new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}));}
 function labLegna(){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.22;
- var grigi=['#6f7178','#8a8c92','#5d5f66','#7b7d84'];
- for(i=0;i<12;i++){var a=i/12*6.283,s=sasso(.22+Math.random()*.06,grigi[i%4]);s.position.set(Math.cos(a)*1.25,BANCO_Y+.12,Math.sin(a)*1.0);W.add(s);}
+ var sassi=['#4f4b46','#5e574f','#43403c','#686158','#574d44','#4a4744'];
+ for(i=0;i<14;i++){var a=i/14*6.283+(Math.random()-.5)*.12,s=sasso(.2+Math.random()*.07,sassi[i%6]);s.position.set(Math.cos(a)*1.3,BANCO_Y+.1,Math.sin(a)*1.05);W.add(s);}
+ L.cum=cumulo();L.cum.position.y=BANCO_Y;W.add(L.cum);
  L.mL=new THREE.MeshStandardMaterial({color:0x7a4f2c,roughness:.95,emissive:0x000000});
  L.ceppi=[[-.7,.5,.65],[.7,.45,-.65],[-.6,-.55,-.5],[.65,-.5,.55]].map(function(q){var me=cil(V(q[0],BANCO_Y+.2,q[1]),V(-q[0]*.15,BANCO_Y+.55,-q[1]*.15),.13,L.mL);W.add(me);return {m:me,a:V(q[0],BANCO_Y+.2,q[1]),b:V(-q[0]*.15,BANCO_Y+.55,-q[1]*.15)};});
  L.fi=[fiamma(4,.55),fiamma(3,.4)];L.fi[0].position.set(0,BANCO_Y+.4,0);L.fi[1].position.set(.15,BANCO_Y+.35,.2);L.fi.forEach(function(f){W.add(f);});
  L.fumo=sbuffi(W,18,0x5f636c,.42);
- L.cen=pezzi(W,120,new THREE.IcosahedronGeometry(1,0),mSolido('#c9c6bf',.95));L.cs=[];for(i=0;i<120;i++){var an=Math.random()*6.283,rr=Math.sqrt(Math.random())*.85;L.cs.push({x:Math.cos(an)*rr,z:Math.sin(an)*rr*.8,s:.02+Math.random()*.03,r:Math.random()*6});}
+ /* fiocchi di cenere che si staccano dai ciocchi e cadono ondeggiando */
+ L.fio=pezzi(W,40,new THREE.BoxGeometry(1,.12,.75),mSolido('#d6d1c8',.95));L.fs=[];
+ for(i=0;i<40;i++){var c=L.ceppi[i%4],u=.15+Math.random()*.7;L.fs.push({p:c.a.clone().lerp(c.b,u),f:Math.random(),s:.025+Math.random()*.025,r:Math.random()*6});}
+ /* braci nella cenere */
+ L.bra=pezzi(W,26,sfera(),new THREE.MeshStandardMaterial({color:0x3a1a0a,emissive:0xff5a10,emissiveIntensity:1,roughness:.9}));L.bs=[];
+ for(i=0;i<26;i++){var an=Math.random()*6.283,rr=Math.sqrt(Math.random())*.7;L.bs.push({x:Math.cos(an)*rr,z:Math.sin(an)*rr*.8,s:.025+Math.random()*.03,f:Math.random()*6});}
  L.d=new THREE.Object3D();
- var C0=new THREE.Color('#7a4f2c'),C1=new THREE.Color('#1c1916');
- return {W:W,render:function(t){var acc=liscio((t-.6)/T_ACCENDE),spe=1-liscio((t-11)/2.4),int=acc*spe,brucia=liscio((t-1)/11);
+ var C0=new THREE.Color('#7a4f2c'),C1=new THREE.Color('#1c1916'),C2=new THREE.Color('#57534e');
+ return {W:W,render:function(t){var acc=liscio((t-.6)/T_ACCENDE),spe=1-liscio((t-11)/2.4),int=acc*spe,brucia=liscio((t-1)/11),i,k=0,d=L.d;
   L.fi.forEach(function(f){f.mostra(t,int*(1-brucia*.35)*1.3);});
-  L.mL.color.copy(C0).lerp(C1,liscio((t-1.5)/6));
+  L.mL.color.copy(C0).lerp(C1,liscio((t-1.5)/6)).lerp(C2,liscio((t-10.5)/3)*.7);   /* il legno annerisce, poi si copre di cenere */
   var br=liscio((t-3)/3)*(.2+.8*spe)*(.6+.4*Math.sin(t*4.1));L.mL.emissive.setRGB(.5*br,.12*br,0);   /* braci che si spengono */
   L.ceppi.forEach(function(c){posCil(c.m,c.a,c.b,.13*(1-brucia*.55));});
   L.fumo.mostra(t,V(0,BANCO_Y+1.1,0),2.8,liscio((t-1.6)/1.2)*Math.max(.25,spe),.6,.38);
-  var nc=Math.round(120*liscio((t-4)/9));for(var i=0;i<nc;i++){var q=L.cs[i];L.d.position.set(q.x,BANCO_Y+.04,q.z);L.d.rotation.set(q.r,q.r*2,0);L.d.scale.set(q.s,q.s*.5,q.s);L.d.updateMatrix();L.cen.setMatrixAt(i,L.d.matrix);}
-  L.cen.count=nc;L.cen.instanceMatrix.needsUpdate=true;},
+  /* il cumulo di cenere cresce sotto i ciocchi */
+  var cr=liscio((t-3.5)/9.5);L.cum.visible=cr>.01;L.cum.scale.set(.25+.55*cr,.03+.24*cr,(.25+.55*cr)*.8);
+  /* fiocchi che cadono, solo mentre la legna brucia */
+  var nf=Math.round(40*liscio((t-3.5)/2)*(1-liscio((t-12.5)/1.2)));
+  for(i=0;i<nf;i++){var q=L.fs[i],u=(t*.55+q.f)%1,yb=BANCO_Y+.04+.22*cr;d.position.set(q.p.x+Math.sin(t*3+q.r)*.06*u,q.p.y+(yb-q.p.y)*u,q.p.z+Math.cos(t*2.5+q.r)*.05*u);
+   d.rotation.set(q.r+t*2,q.r,t*1.5+q.r);d.scale.setScalar(q.s);d.updateMatrix();L.fio.setMatrixAt(k++,d.matrix);}
+  L.fio.count=k;L.fio.instanceMatrix.needsUpdate=true;
+  /* braci accese nella cenere: brillano e poi si spengono */
+  var nb=Math.round(26*cr*(.3+.7*spe));k=0;for(i=0;i<nb;i++){var b=L.bs[i],rc=(.25+.55*cr)/.8;d.position.set(b.x*rc,BANCO_Y+.02+(.03+.24*cr)*Math.sqrt(Math.max(0,1-Math.hypot(b.x,b.z/.8)/.8)),b.z*rc);d.rotation.set(0,0,0);d.scale.setScalar(b.s);d.updateMatrix();L.bra.setMatrixAt(k++,d.matrix);}
+  L.bra.count=k;L.bra.instanceMatrix.needsUpdate=true;L.bra.material.emissiveIntensity=(.08+.92*spe)*(.75+.25*Math.sin(t*5));},
   fase:function(t){return t<.6?'la legna':(t<11?'brucia':(t<13.4?'si spegne':'cenere'));}};}
 
 /* --- ferro che arrugginisce (tempo accelerato) --- */
 function rumore(x,y,z){return .5+.25*Math.sin(x*7.1+y*3.3)*Math.cos(z*6.7-y*2.1)+.15*Math.sin(x*17+z*13+y*5)+.1*Math.sin(y*29+x*3);}
+function rumore2(x,y,z){return .5+.45*Math.sin(x*13+y*5.3)*Math.sin(y*7.9-z*11)*Math.sin(z*9.1+x*6.7+y*3.1)+.12*Math.sin(x*31+y*17+z*23);}   /* chiazze, non strisce */
+/* toni della ruggine, dal bruno scuro all'arancio */
+var RUGGINE=['#3e1a0d','#5e2512','#7d2f14','#963916','#ad4a1b','#b8622c'].map(function(c){return new THREE.Color(c);});
+function tonoRuggine(r2,eta,out){var k=clamp(r2,0,.999)*(RUGGINE.length-1),i=Math.floor(k);out.copy(RUGGINE[i]).lerp(RUGGINE[Math.min(i+1,RUGGINE.length-1)],k-i);
+ return out.lerp(RUGGINE[0],eta*.35);}   /* la ruggine vecchia scurisce */
 function chiodo(){var g=new THREE.Group(),parti=[];
- var gs=new THREE.CylinderGeometry(.09,.09,2.6,28,52);gs.translate(0,0,0);parti.push(gs);
- var gp=new THREE.ConeGeometry(.09,.32,28,8);gp.rotateX(Math.PI);gp.translate(0,-1.46,0);parti.push(gp);
+ var gs=new THREE.CylinderGeometry(.09,.09,2.6,32,64);parti.push(gs);
+ var gp=new THREE.ConeGeometry(.09,.32,32,8);gp.rotateX(Math.PI);gp.translate(0,-1.46,0);parti.push(gp);
  var gt=new THREE.CylinderGeometry(.24,.24,.07,40,2);gt.translate(0,1.33,0);parti.push(gt);
- var M=[];parti.forEach(function(ge){var p=ge.attributes.position,n=p.count,col=new Float32Array(n*3),R=new Float32Array(n);
-  for(var i=0;i<n;i++)R[i]=rumore(p.getX(i),p.getY(i),p.getZ(i));ge.setAttribute('color',new THREE.BufferAttribute(col,3));ge.userData.R=R;
+ var M=[];parti.forEach(function(ge){var p=ge.attributes.position,n=p.count,col=new Float32Array(n*3),R=new Float32Array(n),R2=new Float32Array(n);
+  for(var i=0;i<n;i++){R[i]=rumore(p.getX(i),p.getY(i),p.getZ(i));R2[i]=rumore2(p.getX(i),p.getY(i),p.getZ(i));}
+  ge.setAttribute('color',new THREE.BufferAttribute(col,3));ge.userData.R=R;ge.userData.R2=R2;ge.userData.P0=p.array.slice();ge.userData.N0=ge.attributes.normal.array.slice();
   var me=new THREE.Mesh(ge,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.35,metalness:.65}));g.add(me);M.push(me);});
  g.userData.M=M;return g;}
 function labRuggine(){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.3;
  var c=chiodo();c.rotation.set(0,.5,Math.PI/2-.08);c.position.y=BANCO_Y+.26;W.add(c);L.c=c;
  /* goccioline di umidità sul chiodo e sul banco */
  L.gocce=pezzi(W,18,sfera(),mLiq('#bfe6fa',.6));var d=new THREE.Object3D();
- for(i=0;i<18;i++){var u=Math.random()*2.4-1.2,an=Math.random()*Math.PI;d.position.set(u,0,0);var pp=V(0,u,0).add(V(Math.cos(an)*.1,0,Math.sin(an)*.1));
+ for(i=0;i<18;i++){var u=Math.random()*2.4-1.2,an=Math.random()*Math.PI;var pp=V(0,u,0).add(V(Math.cos(an)*.1,0,Math.sin(an)*.1));
   pp.applyEuler(c.rotation).add(c.position);if(i>12)pp.set(Math.random()*2-1,BANCO_Y+.02,Math.random()*1.2-.2);d.position.copy(pp);d.scale.set(.035,.025,.035);d.updateMatrix();L.gocce.setMatrixAt(i,d.matrix);}
  L.gocce.count=18;
- /* scagliette di ruggine che si staccano e cadono sul banco */
- L.sc=pezzi(W,50,new THREE.IcosahedronGeometry(1,0),mSolido('#8b3a14',.95));L.ss=[];for(i=0;i<50;i++)L.ss.push({x:Math.random()*2.4-1.2,z:.12+Math.random()*.4,s:.025+Math.random()*.035,r:Math.random()*6});
+ /* scagliette di ruggine di vari toni che si staccano e cadono sul banco */
+ L.sc=pezzi(W,60,new THREE.IcosahedronGeometry(1,0),mSolido('#ffffff',.95));L.sc.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(60*3),3);L.ss=[];var cc=new THREE.Color();
+ for(i=0;i<60;i++){L.ss.push({x:Math.random()*2.4-1.2,z:.12+Math.random()*.45,s:.02+Math.random()*.035,r:Math.random()*6});L.sc.setColorAt(i,tonoRuggine(Math.random(),Math.random()*.6,cc));}
+ if(L.sc.instanceColor)L.sc.instanceColor.needsUpdate=true;
  L.d=d;
- var GR=new THREE.Color('#8e98a6'),RU=new THREE.Color('#8b3a14'),RU2=new THREE.Color('#b5561d');
+ var GR=new THREE.Color('#8e98a6');
  return {W:W,render:function(t){var f=liscio((t-1)/11),cc=new THREE.Color();
-  c.userData.M.forEach(function(me){var ge=me.geometry,R=ge.userData.R,col=ge.attributes.color;
-   for(var i=0;i<R.length;i++){var r=clamp((f*1.25-(1-R[i]))*4,0,1);cc.copy(GR).lerp(R[i]>.62?RU2:RU,r);col.setXYZ(i,cc.r,cc.g,cc.b);}col.needsUpdate=true;
-   me.material.metalness=.65*(1-f*.8);me.material.roughness=.35+.55*f;});
+  c.userData.M.forEach(function(me){var ge=me.geometry,R=ge.userData.R,R2=ge.userData.R2,P0=ge.userData.P0,N0=ge.userData.N0,col=ge.attributes.color,pos=ge.attributes.position;
+   for(var i=0;i<R.length;i++){var r=clamp((f*1.3-(1-R[i]))*3.5,0,1),eta=clamp((f*1.3-(1-R[i]))*1.5,0,1);
+    tonoRuggine(R2[i],eta,cc);cc.lerp(GR,1-r);col.setXYZ(i,cc.r,cc.g,cc.b);
+    var h=.011*r*clamp(R2[i]*1.4-.2,0,1);pos.setXYZ(i,P0[i*3]+N0[i*3]*h,P0[i*3+1]+N0[i*3+1]*h,P0[i*3+2]+N0[i*3+2]*h);}   /* crosta in rilievo */
+   col.needsUpdate=true;pos.needsUpdate=true;me.material.metalness=.65*(1-f*.85);me.material.roughness=.35+.6*f;});
   L.gocce.material.opacity=.6*(1-liscio((t-9)/3));
-  var n=Math.round(50*liscio((t-6)/6));for(var i=0;i<n;i++){var q=L.ss[i],v=V(q.x,0,0).applyEuler(c.rotation).add(c.position);L.d.position.set(v.x+.05,BANCO_Y+.02,v.z+q.z);L.d.rotation.set(q.r,q.r,0);L.d.scale.set(q.s,q.s*.4,q.s);L.d.updateMatrix();L.sc.setMatrixAt(i,L.d.matrix);}
+  var n=Math.round(60*liscio((t-6)/6));for(var i=0;i<n;i++){var q=L.ss[i],v=V(q.x,0,0).applyEuler(c.rotation).add(c.position);L.d.position.set(v.x+.05,BANCO_Y+.02,v.z+q.z);L.d.rotation.set(q.r,q.r,0);L.d.scale.set(q.s,q.s*.4,q.s);L.d.updateMatrix();L.sc.setMatrixAt(i,L.d.matrix);}
   L.sc.count=n;L.sc.instanceMatrix.needsUpdate=true;},
   fase:function(t){return t<1?'un chiodo nuovo':(t<5?'dopo qualche giorno':(t<9?'dopo qualche settimana':'dopo qualche mese'));}};}
 
-/* --- uovo che cuoce --- */
+/* --- uovo che cuoce: l'albume rapprende prima (60-65 °C), il tuorlo dopo (62-70 °C) --- */
 var NA=72;
 function bordoUovo(a){return 1+.1*Math.sin(3*a+.4)+.06*Math.sin(5*a+1.3)+.04*Math.sin(8*a);}
 /* anello piatto dell'albume tra la frazione k0 e k1 del raggio (k0 = 0 è il disco intero) */
@@ -432,6 +464,9 @@ function anelloUovo(R,k0,k1,y){var pos=[],ind=[],i;
   pos.push(c*b*k0,hi(k0),s*b*k0,c*b*k1,hi(k1),s*b*k1);}
  for(i=0;i<NA;i++){var q=i*2;ind.push(q,q+2,q+1,q+1,q+2,q+3);}
  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(ind);g.computeVertexNormals();return g;}
+/* temperatura dell'uovo nel tempo (valori indicativi) */
+var T_UOVO=[[0,20],[2,40],[5,60],[8,66],[11,71],[12,72]];
+function tempUovo(t){for(var i=1;i<T_UOVO.length;i++)if(t<=T_UOVO[i][0]){var a=T_UOVO[i-1],b=T_UOVO[i];return a[1]+(b[1]-a[1])*clamp((t-a[0])/(b[0]-a[0]),0,1);}return T_UOVO[T_UOVO.length-1][1];}
 function labUovo(){var W=new THREE.Group(),L={};banco(W);W.rotation.x=.3;
  var pi=piastra(W,0,0);L.pi=pi;var y0=pi.alto;
  var prof=[[0,0],[1.15,0],[1.22,.04],[1.3,.2],[1.33,.24]].map(function(p){return new THREE.Vector2(p[0],p[1]);});
@@ -440,59 +475,73 @@ function labUovo(){var W=new THREE.Group(),L={};banco(W);W.rotation.x=.3;
  var Y=y0+.045,R=.82;L.Y=Y;L.R=R;
  L.crudo=new THREE.Mesh(anelloUovo(R,0,1,Y),new THREE.MeshStandardMaterial({color:0xf2f4e8,roughness:.1,transparent:true,opacity:.28,depthWrite:false,side:THREE.DoubleSide}));L.crudo.renderOrder=1;W.add(L.crudo);
  L.cotto=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({color:0xfbfaf4,roughness:.7,side:THREE.DoubleSide}));W.add(L.cotto);
- var tu=palla('#f2b632',.33,V(.08,Y+.1,-.05),new THREE.MeshStandardMaterial({color:0xf2b632,roughness:.25}));tu.scale.set(.33,.17,.33);W.add(tu);L.tu=tu;
- L.ult=-1;
+ /* tuorlo: crudo lucido e arancio, tremola; cotto giallo chiaro e opaco, più basso */
+ L.tuM=new THREE.MeshStandardMaterial({color:0xf29a12,roughness:.12});
+ var tu=palla('#f29a12',.33,V(.08,Y+.1,-.05),L.tuM);W.add(tu);L.tu=tu;
+ L.term=null;L.tUlt=-1;L.ult=-1;
+ var CR=new THREE.Color('#f29a12'),CC=new THREE.Color('#f5d56f');
  return {W:W,render:function(t){pi.calore(liscio(t/T_ACCENDE/2));
-  var f=liscio((t-2)/8);   /* l'albume cuoce dal bordo verso il centro */
-  var k0=Math.round((1-f)*40)/40;
+  var T=tempUovo(t),fa=liscio((T-60)/5),fy=liscio((T-65)/5);
+  var k0=Math.round((1-fa)*40)/40;   /* l'albume rapprende dal bordo verso il centro */
   if(k0!==L.ult){L.ult=k0;L.cotto.geometry.dispose();L.cotto.geometry=anelloUovo(L.R,k0,1,L.Y+.004);L.cotto.visible=k0<.99;}
-  L.tu.material.roughness=.25+.35*f;},
-  fase:function(t){return t<2?'uovo crudo':(t<10?'cuoce':'cotto');}};}
+  L.tuM.color.copy(CR).lerp(CC,fy);L.tuM.roughness=.12+.75*fy;
+  var tr=.035*(1-fy)*Math.sin(t*7);L.tu.scale.set(.33*(1+tr),.17*(1-fy*.18)*(1-tr),.33*(1+tr*.6));L.tu.position.y=L.Y+.1-fy*.015;
+  /* termometro: la temperatura dell'uovo sopra la padella */
+  var Ti=Math.round(T);if(Ti!==L.tUlt){L.tUlt=Ti;if(L.term){W.remove(L.term);L.term.material.map.dispose();L.term.material.dispose();}
+   L.term=M3.testo(Ti+' °C','#ffd08a',.36);L.term.position.set(-.95,Y+.75,-.35);W.add(L.term);}},
+  fase:function(t){var T=tempUovo(t);return T<60?'si scalda':(T<65?'l\'albume rapprende':(T<70?'il tuorlo rapprende':'cotto'));}};}
 
-/* --- elenco dei casi: tipo, durata T, distanza della camera R, segnali con l'istante in cui compaiono --- */
+/* --- elenco dei casi: tipo, durata T, distanza della camera R, osservazioni [istante, tipo, frase] --- */
 var CASI=[
- {n:'Ghiaccio che fonde',tipo:'fisica',T:10,R:5.6,dy:.6,lab:labGhiaccio,sg:{},
-  d:'I cubetti di ghiaccio si sciolgono nel piattino e diventano acqua liquida.',
-  fine:'Nessun segnale. Prima c\'era acqua solida, ora c\'è acqua liquida. È un passaggio di stato, la sostanza resta la stessa. Vedi anche <a href="../fisica/stati_materia.html">Gli stati della materia</a>.',
+ {n:'Ghiaccio che fonde',tipo:'fisica',T:10,R:5.6,dy:.6,lab:labGhiaccio,oss:[[3,'stato','Il ghiaccio diventa acqua liquida']],
+  d:'I cubetti di ghiaccio si sciolgono nel piattino.',
+  fine:'Prima acqua solida, ora acqua liquida. È un passaggio di stato, la sostanza resta la stessa. Vedi anche <a href="../fisica/stati_materia.html">Gli stati della materia</a>.',
   via:'Ghiaccio a temperatura ambiente. Tocca ▶ e guarda.',esito:'È sempre acqua! Cambia solo lo stato.'},
- {n:'Acqua che bolle',tipo:'fisica',T:12,R:6,dy:.2,lab:labBolle,sg:{aeriforme:4.5},
-  d:'L\'acqua si scalda sulla piastra. Al fondo nascono bolle che salgono, sopra esce vapore.',
-  fine:'Si forma un aeriforme, ma è vapore d\'acqua. Raffreddandosi torna acqua liquida. Un segnale da solo non basta per dire che c\'è una reazione chimica.',
-  via:'Attenzione, questo è un tranello. Tocca ▶.',esito:'Un aeriforme c\'è, ma è sempre acqua. Trasformazione fisica.'},
- {n:'Carta strappata',tipo:'fisica',T:5,R:5.2,dy:.6,lab:labStrappo,sg:{},
-  d:'Un foglio di carta viene strappato in due pezzi.',
-  fine:'Nessun segnale. I due pezzi sono più piccoli, ma sono sempre carta. Cambia solo la forma.',
+ {n:'Acqua che bolle',tipo:'fisica',T:12,R:6,dy:.2,lab:labBolle,oss:[[3.2,'aeriforme','Salgono bolle'],[4.6,'aeriforme','Esce vapore']],
+  d:'L\'acqua si scalda sulla piastra.',
+  fine:'Bolle e vapore sono acqua diventata aeriforme. Raffreddandosi torna liquida. Un indizio da solo non basta per dire che c\'è una reazione.',
+  via:'Attenzione, questo è un tranello. Tocca ▶.',esito:'Bolle e vapore, ma è sempre acqua. Trasformazione fisica.'},
+ {n:'Carta strappata',tipo:'fisica',T:5,R:5.2,dy:.6,lab:labStrappo,oss:[[2.5,'forma','Cambia solo la forma']],
+  d:'Un foglio di carta viene strappato in due.',
+  fine:'I due pezzi sono più piccoli, ma sono sempre carta.',
   via:'Un foglio a righe. Tocca ▶ per strapparlo.',esito:'Due pezzi di carta, ma sempre carta.'},
- {n:'Carta bruciata',tipo:'chimica',T:12,R:5.4,dy:.6,lab:labCartaBrucia,sg:{luce:1.2,aeriforme:2.2,colore:3.4,solido:6},
-  d:'Il fuoco avanza sul foglio. Si liberano calore e luce, sale il fumo e la carta diventa nera.',
-  fine:'Tutti e quattro i segnali. Della carta restano cenere e carbone, nell\'aria sono andati anidride carbonica e vapore d\'acqua. Sono sostanze nuove.',
+ {n:'Carta bruciata',tipo:'chimica',T:12,R:5.4,dy:.6,lab:labCartaBrucia,oss:[[1.2,'luce','Fa luce e scalda'],[2.2,'aeriforme','Esce fumo'],[3.4,'colore','La carta diventa nera'],[6,'solido','Resta la cenere']],
+  d:'Il fuoco avanza sul foglio.',
+  fine:'Della carta restano cenere e carbone, nell\'aria sono andati anidride carbonica e vapore d\'acqua. Sono sostanze nuove.',
   via:'Lo stesso foglio, questa volta sul fuoco. Tocca ▶.',esito:'Dalla carta sono nate sostanze nuove. Trasformazione chimica.'},
- {n:'Legna che brucia',tipo:'chimica',T:14,R:5.8,dy:.4,lab:labLegna,sg:{luce:.8,aeriforme:2,colore:4,solido:6},
-  d:'La legna brucia. Si liberano calore e luce, sale il fumo, i ciocchi diventano neri e resta la cenere.',
-  fine:'Tutti e quattro i segnali. La legna si è combinata con l\'ossigeno dell\'aria e sono nate anidride carbonica, vapore d\'acqua e cenere. Non si torna indietro.',
+ {n:'Legna che brucia',tipo:'chimica',T:14,R:5.8,dy:.4,lab:labLegna,oss:[[.8,'luce','Fa luce e scalda'],[2,'aeriforme','Esce fumo'],[4,'colore','Il legno diventa nero'],[6.5,'solido','Resta la cenere']],
+  d:'Un piccolo fuoco di legna in un cerchio di sassi.',
+  fine:'La legna si è combinata con l\'ossigeno dell\'aria. Sono nate anidride carbonica, vapore d\'acqua e cenere, e non si torna indietro.',
   via:'Un piccolo fuoco di legna. Tocca ▶.',esito:'La legna non c\'è più, ci sono sostanze nuove. Trasformazione chimica.'},
- {n:'Ferro che arrugginisce',tipo:'chimica',T:13,R:4.6,dy:.8,lab:labRuggine,cap:'Tempo accelerato, mesi in pochi secondi',sg:{colore:3,solido:7},
-  d:'Un chiodo di ferro lasciato all\'aria umida. Con il passare dei giorni compaiono macchie rossicce.',
-  fine:'Cambia il colore e si forma un solido nuovo, la ruggine, che si sfalda. Il ferro si è combinato con l\'ossigeno dell\'aria, con l\'aiuto dell\'acqua.',
+ {n:'Ferro che arrugginisce',tipo:'chimica',T:13,R:4.6,dy:.8,lab:labRuggine,cap:'Tempo accelerato, mesi in pochi secondi',oss:[[3,'colore','Compaiono macchie rossicce'],[7,'solido','La ruggine si sfalda']],
+  d:'Un chiodo di ferro lasciato all\'aria umida.',
+  fine:'La ruggine è un solido nuovo, diverso dal ferro. Il ferro si è combinato con l\'ossigeno dell\'aria, con l\'aiuto dell\'acqua.',
   via:'Un chiodo nuovo all\'aria umida. Tocca ▶, il tempo va veloce.',esito:'La ruggine non è ferro, è una sostanza nuova. Trasformazione chimica.'},
- {n:'Uovo che cuoce',tipo:'chimica',T:12,R:4.8,dy:.4,lab:labUovo,sg:{colore:4},
-  d:'Nella padella calda l\'albume, trasparente e liquido, diventa bianco e solido, partendo dal bordo.',
-  fine:'Cambia il colore. Raffreddandosi l\'albume non torna trasparente né liquido, le sue proteine si sono trasformate per sempre.',
-  via:'Un uovo nella padella. Tocca ▶ per accendere la piastra.',esito:'L\'albume cotto non torna crudo. Trasformazione chimica.'}];
+ {n:'Uovo che cuoce',tipo:'chimica',T:12,R:4.8,dy:.4,lab:labUovo,cap:'Temperature indicative',oss:[[5.2,'colore','L\'albume diventa bianco e solido'],[8.3,'colore','Il tuorlo diventa chiaro e solido']],
+  d:'Un uovo nella padella sulla piastra.',
+  fine:'L\'albume rapprende tra 60 e 65 °C, il tuorlo tra 62 e 70 °C, perché sono fatti di sostanze diverse. Raffreddati non tornano liquidi, le loro proteine si sono trasformate.',
+  via:'Un uovo nella padella. Tocca ▶ per accendere la piastra.',esito:'L\'uovo cotto non torna crudo. Trasformazione chimica.'}];
 var S1={k:0,t:0,play:false,lab:null};
-function spie(t){var C=CASI[S1.k],fine=t>=C.T-.05;
- $('spie').innerHTML=SEGNALI.map(function(s){var on=C.sg[s[0]]!==undefined&&t>=C.sg[s[0]];return '<span class="'+(on?'on':'')+'" title="'+s[1]+'">'+NOMI_SEG[s[0]]+'</span>';}).join('');
+/* icone delle osservazioni: in ambra gli indizi di una reazione, in azzurro i cambiamenti di forma o di stato */
+var ICONE={aeriforme:'<circle cx="8" cy="15" r="3"/><circle cx="15" cy="10" r="2.4"/><circle cx="11" cy="5" r="1.8"/>',
+ colore:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',
+ luce:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.3-3.8 2.3-5 .3 1.6 1 2.4 1.9 2.6C11 8 11 5.5 12 3z"/>',
+ solido:'<path d="M12 4l7 4v8l-7 4-7-4V8z"/><path d="M5 8l7 4 7-4M12 12v8"/>',
+ stato:'<path d="M5 9h11l-3-3M19 15H8l3 3"/>',forma:'<path d="M5 9h11l-3-3M19 15H8l3 3"/>'};
+var REAZ={aeriforme:1,colore:1,luce:1,solido:1};
+function osserva(t){var C=CASI[S1.k],fine=t>=C.T-.05,vis=C.oss.filter(function(o){return t>=o[0];});
+ $('oss').innerHTML=vis.length?vis.map(function(o){return '<li class="'+(REAZ[o[1]]?'r':'n')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONE[o[1]]+'</svg>'+o[2]+'</li>';}).join(''):'<li class="vuoto">Che cosa osservi? Tocca ▶ e guarda.</li>';
  var v=$('verd');v.className='verd'+(fine?' '+C.tipo:'');v.textContent=fine?(C.tipo==='fisica'?'Trasformazione fisica':'Trasformazione chimica'):'Fisica o chimica?';
  if(fine!==S1.fine){S1.fine=fine;$('infoD').innerHTML=fine?C.fine:C.d;}}
-var ultimeSpie='';
+var ultimeOss='';
 function agg1(dt){var C=CASI[S1.k];
  if(S1.play){S1.t=Math.min(C.T,S1.t+dt);$('tempo').value=Math.round(S1.t/C.T*1000);if(S1.t>=C.T){S1.play=false;fermo();dici(C.esito,'ok');}}
  if(S1.lab){S1.lab.render(S1.t);$('tappa').textContent=S1.lab.fase(S1.t);}
- var k=Object.keys(C.sg).filter(function(s){return S1.t>=C.sg[s];}).join()+(S1.t>=C.T-.05);if(k!==ultimeSpie){ultimeSpie=k;spie(S1.t);}}
-function caso(k){S1.k=k;S1.t=0;S1.play=false;S1.fine=null;ultimeSpie='';var C=CASI[k];chips();fermo();
+ var k=C.oss.filter(function(o){return S1.t>=o[0];}).length+'|'+(S1.t>=C.T-.05);if(k!==ultimeOss){ultimeOss=k;osserva(S1.t);}}
+function caso(k){S1.k=k;S1.t=0;S1.play=false;S1.fine=null;ultimeOss='';var C=CASI[k];chips();fermo();
  $('selNome').textContent=C.n;$('infoT').textContent=C.n;$('tempo').value=0;$('cap').textContent=C.cap||'Modello stilizzato, non in scala';
  if(scena){S1.lab=C.lab();S1.lab.W.position.y=C.dy||0;scena.usa(S1.lab.W,C.R,agg1);S1.lab.render(0);}
- spie(0);$('tappa').textContent=S1.lab?S1.lab.fase(0):'';dici(C.via,'idle');}
+ osserva(0);$('tappa').textContent=S1.lab?S1.lab.fase(0):'';dici(C.via,'idle');}
 
 /* =================== SCHEDE 02 e 03 (in costruzione) =================== */
 function vuota(p){var W=new THREE.Group();if(scena)scena.usa(W,6,null);
@@ -505,7 +554,7 @@ function avviaQuiz(){$('quiz').innerHTML='<p class="qq">Scheda in costruzione.</
 function fermo(){var fine=S1.t>=CASI[S1.k].T,va=S1.play;
  $('play').innerHTML=va?PAUSA:(fine?RIVEDI:PLAY);$('play').setAttribute('aria-label',va?'Ferma':(fine?'Rivedi':'Avvia'));}
 $('play').onclick=function(){
- if(scheda===1){if(S1.play){S1.play=false;fermo();return;}if(S1.t>=CASI[S1.k].T){S1.t=0;}S1.play=true;fermo();dici('Fisica o chimica? Guarda quali segnali si accendono.','ko');}};
+ if(scheda===1){if(S1.play){S1.play=false;fermo();return;}if(S1.t>=CASI[S1.k].T){S1.t=0;}S1.play=true;fermo();dici('Fisica o chimica? Guarda bene che cosa succede.','ko');}};
 $('tempo').oninput=function(){if(scheda===1){S1.play=false;S1.t=this.value/1000*CASI[S1.k].T;fermo();}};
 function chips(){var h='';
  if(scheda===1)h=CASI.map(function(o,i){return '<button class="chip'+(i===S1.k?' attivo':'')+'" data-k="'+i+'" style="--chip:#e0902a">'+o.n+'</button>';}).join('');
@@ -516,9 +565,9 @@ $('selVoce').addEventListener('click',function(e){var b=e.target.closest('.frecc
 
 var SUB={1:'Scegli un caso e guardalo succedere. Quali segnali compaiono?',2:'Gli atomi si staccano e si legano in modo diverso.',
  3:'Sulla bilancia, prima e dopo la reazione.',4:'Domande su trasformazioni e reazioni. Diventano più difficili man mano che rispondi.'};
-var ANC={1:'In una trasformazione fisica la sostanza resta la stessa, cambiano solo forma o stato. In una trasformazione chimica, o reazione, si formano sostanze nuove. Anche sciogliere il sale non è una reazione, vedi <a href="miscugli_soluzioni.html">Miscugli e soluzioni</a>.',
+var ANC={1:'In una trasformazione fisica la sostanza resta la stessa, cambiano solo forma o stato. In una trasformazione chimica, o reazione, nascono sostanze nuove. Indizi di una reazione sono fumi o bollicine, un colore nuovo, calore o luce, un solido nuovo, ma un indizio da solo non basta. Anche sciogliere il sale non è una reazione, vedi <a href="miscugli_soluzioni.html">Miscugli e soluzioni</a>.',
  2:'In una reazione gli atomi non si creano e non si distruggono, cambiano solo i legami.',3:'In un recipiente chiuso la massa prima e dopo la reazione è la stessa.'};
-var BUB={1:'Scegli un caso e tocca ▶. Guarda quali segnali si accendono.',2:'Questa scheda è in costruzione.',3:'Questa scheda è in costruzione.'};
+var BUB={1:'Scegli un caso e tocca ▶. Che cosa osservi?',2:'Questa scheda è in costruzione.',3:'Questa scheda è in costruzione.'};
 var NOMI_S={1:'01 Fisica o chimica?',2:'02 Dentro la reazione',3:'03 La massa si conserva'};
 var scheda=1,visto={};
 function apri(p){scheda=p;
@@ -528,7 +577,7 @@ function apri(p){scheda=p;
  if(p<=3)mostra3d(p);
  if(p===4)avviaQuiz();}
 function mostra3d(p){$('b3d').dataset.s=p;chips();
- $('barra').classList.toggle('hide',p!==1);$('spie').classList.toggle('hide',p!==1);$('verd').classList.toggle('hide',p!==1);
+ $('barra').classList.toggle('hide',p!==1);$('oss').classList.toggle('hide',p!==1);$('verd').classList.toggle('hide',p!==1);
  $('selScheda').querySelector('span').textContent=NOMI_S[p];$('anc3d').innerHTML=ANC[p];
  if(p===1)caso(S1.k);else vuota(p);
  dici(visto[p]?BUB[p]:BUB[p]+CONSOLE,p===1?'hi':'idle');visto[p]=1;
