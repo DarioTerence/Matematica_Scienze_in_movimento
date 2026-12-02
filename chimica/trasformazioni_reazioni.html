@@ -61,7 +61,7 @@ a{color:#9cc5ff}
 .barra input[type=range]{flex:1;min-width:0;accent-color:var(--disciplina)}
 .play{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--disciplina);color:#0a0f1a;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
 .play svg{width:20px;height:20px;fill:currentColor}
-.tappa{font-size:14px;color:var(--mut);min-width:84px;text-align:right}
+.tappa{font-size:14px;color:var(--mut);flex:none;width:9.8em;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* larghezza fissa: la barra non cambia lunghezza quando cambia la scritta */
 .tondo{width:56px;height:56px;border-radius:50%;border:1px solid #34476b;background:#16233a;color:#e6ecf5;font:700 18px Calibri,Carlito,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .tondo.pieno{background:var(--disciplina);border-color:var(--disciplina);color:#0a0f1a}
 .tondo:active{transform:translateY(1px)}
@@ -214,7 +214,7 @@ a{color:#9cc5ff}
   <details class="opzioni">
    <summary><b>Opzioni</b></summary>
    <button class="levetta" role="switch" id="oRot" aria-checked="false">Rotazione automatica</button>
-   <button class="levetta hide" role="switch" id="oFor" aria-checked="false">Formule</button>
+   <button class="levetta hide" role="switch" id="oFor" aria-checked="true">Formule</button>
   </details>
  </div>
  <aside>
@@ -492,9 +492,28 @@ function anelloUovo(R,k0,k1,y){var pos=[],ind=[],i;
   pos.push(c*b*k0,hi(k0),s*b*k0,c*b*k1,hi(k1),s*b*k1);}
  for(i=0;i<NA;i++){var q=i*2;ind.push(q,q+2,q+1,q+1,q+2,q+3);}
  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(ind);g.computeVertexNormals();return g;}
-/* temperatura dell'uovo nel tempo (valori indicativi) */
-var T_UOVO=[[0,20],[2,42],[5,60],[9.5,65],[12,70],[13,72]];   /* lento tra 60 e 65 °C, quando l'albume diventa bianco */
-function tempUovo(t){for(var i=1;i<T_UOVO.length;i++)if(t<=T_UOVO[i][0]){var a=T_UOVO[i-1],b=T_UOVO[i];return a[1]+(b[1]-a[1])*clamp((t-a[0])/(b[0]-a[0]),0,1);}return T_UOVO[T_UOVO.length-1][1];}
+/* anello piatto dell'albume tra le frazioni k0 e k1 del raggio; i vertici si spostano senza ricostruire la forma */
+function anelloDin(R,y){var pos=new Float32Array((NA+1)*6),ind=[],i,g=new THREE.BufferGeometry();
+ for(i=0;i<NA;i++){var q=i*2;ind.push(q,q+2,q+1,q+1,q+2,q+3);}
+ g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(ind);
+ var hi=function(k){return y+.07*Math.pow(Math.max(0,1-k),.5);};
+ g.metti=function(k0,k1){for(var i=0;i<=NA;i++){var a=i/NA*6.2832,b=bordoUovo(a)*R,c=Math.cos(a),s=Math.sin(a),j=i*6;
+   pos[j]=c*b*k0;pos[j+1]=hi(k0)+.003;pos[j+2]=s*b*k0;pos[j+3]=c*b*k1;pos[j+4]=hi(k1)+.003;pos[j+5]=s*b*k1;}
+  g.attributes.position.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();};
+ return g;}
+/* temperatura dell'uovo nel tempo (valori indicativi), curva morbida senza scatti di velocità */
+var T_UOVO=[[0,20],[2,42],[5,60],[9.5,65],[12,70],[13,72]];   /* lenta tra 60 e 65 °C, quando l'albume diventa bianco */
+var TG_UOVO=(function(){var P=T_UOVO,n=P.length,d=[],m=[],i;for(i=0;i<n-1;i++)d.push((P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]));
+ m[0]=d[0];m[n-1]=d[n-2];for(i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2/(1/d[i-1]+1/d[i]);return m;})();   /* pendenze per una curva che sale sempre */
+function tempUovo(t){var P=T_UOVO,i;t=clamp(t,0,P[P.length-1][0]);for(i=1;i<P.length;i++)if(t<=P[i][0])break;i=Math.min(i,P.length-1);
+ var a=P[i-1],b=P[i],h=b[0]-a[0],u=(t-a[0])/h,u2=u*u,u3=u2*u;
+ return (2*u3-3*u2+1)*a[1]+(u3-2*u2+u)*h*TG_UOVO[i-1]+(-2*u3+3*u2)*b[1]+(u3-u2)*h*TG_UOVO[i];}
+/* cartello con un testo che cambia (temperatura), sempre la stessa immagine aggiornata */
+function cartello(h){var LW=512,cv=document.createElement('canvas');cv.width=LW;cv.height=96;var x=cv.getContext('2d'),tx=new THREE.CanvasTexture(cv);tx.minFilter=THREE.LinearFilter;
+ var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false}));sp.renderOrder=10;sp.scale.set(h*LW/96,h,1);var ult='';
+ sp.scrivi=function(s){if(s===ult)return;ult=s;x.clearRect(0,0,LW,96);x.font='700 54px Calibri, Carlito, sans-serif';var w=Math.min(LW-8,x.measureText(s).width+44),a=(LW-w)/2,b=a+w;
+  x.fillStyle='rgba(10,15,26,.72)';x.beginPath();x.moveTo(a+22,6);x.arcTo(b,6,b,90,22);x.arcTo(b,90,a,90,22);x.arcTo(a,90,a,6,22);x.arcTo(a,6,b,6,22);x.fill();
+  x.fillStyle='#ffd08a';x.textAlign='center';x.textBaseline='middle';x.fillText(s,LW/2,52);tx.needsUpdate=true;};return sp;}
 function labUovo(){var W=new THREE.Group(),L={};banco(W);W.rotation.x=.3;
  var pi=piastra(W,0,0);L.pi=pi;var y0=pi.alto;
  var prof=[[0,0],[1.15,0],[1.22,.04],[1.3,.2],[1.33,.24]].map(function(p){return new THREE.Vector2(p[0],p[1]);});
@@ -502,21 +521,23 @@ function labUovo(){var W=new THREE.Group(),L={};banco(W);W.rotation.x=.3;
  W.add(cil(V(1.3,y0+.2,0),V(2.6,y0+.36,0),.07,mSolido('#1a1c20',.6)));
  var Y=y0+.045,R=.82;L.Y=Y;L.R=R;
  L.crudo=new THREE.Mesh(anelloUovo(R,0,1,Y),new THREE.MeshStandardMaterial({color:0xf2f4e8,roughness:.1,transparent:true,opacity:.28,depthWrite:false,side:THREE.DoubleSide}));L.crudo.renderOrder=1;W.add(L.crudo);
- L.cotto=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({color:0xfbfaf4,roughness:.7,side:THREE.DoubleSide}));W.add(L.cotto);
+ /* albume cotto (bianco pieno) e una fascia di passaggio semitrasparente verso il centro */
+ L.gc=anelloDin(R,Y+.002);L.cotto=new THREE.Mesh(L.gc,new THREE.MeshStandardMaterial({color:0xfbfaf4,roughness:.7,side:THREE.DoubleSide}));L.cotto.renderOrder=2;W.add(L.cotto);
+ L.gp=anelloDin(R,Y+.001);L.passa=new THREE.Mesh(L.gp,new THREE.MeshStandardMaterial({color:0xf6f5ee,roughness:.5,transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide}));L.passa.renderOrder=2;W.add(L.passa);
  /* tuorlo: crudo lucido e arancio, tremola; cotto giallo chiaro e opaco, più basso */
  L.tuM=new THREE.MeshStandardMaterial({color:0xf29a12,roughness:.12});
  var tu=palla('#f29a12',.33,V(.08,Y+.1,-.05),L.tuM);W.add(tu);L.tu=tu;
- L.term=null;L.tUlt=-1;L.ult=-1;
+ L.term=cartello(.36);L.term.position.set(-.95,Y+.75,-.35);W.add(L.term);
  var CR=new THREE.Color('#f29a12'),CC=new THREE.Color('#f5d56f');
  return {W:W,render:function(t){pi.calore(liscio(t/T_ACCENDE/2));
   var T=tempUovo(t),fa=clamp((T-60)/5,0,1),fy=liscio((T-65)/5);
-  var k0=Math.round(Math.sqrt(1-fa)*60)/60;   /* l'albume rapprende dal bordo verso il centro; la parte bianca cresce in modo regolare */
-  if(k0!==L.ult){L.ult=k0;L.cotto.geometry.dispose();L.cotto.geometry=anelloUovo(L.R,k0,1,L.Y+.004);L.cotto.visible=k0<.99;}
+  /* il bianco avanza dal bordo verso il centro con l'area che cresce in modo regolare; davanti al bianco una fascia sfumata */
+  var k0=Math.sqrt(1-fa),kp=Math.sqrt(clamp(1-(fa+.18),0,1));
+  L.cotto.visible=fa>.002;if(L.cotto.visible)L.gc.metti(k0,1);
+  L.passa.visible=fa>.002&&k0>.01;if(L.passa.visible)L.gp.metti(kp,k0);L.passa.material.opacity=.5*liscio(fa/.15);
   L.tuM.color.copy(CR).lerp(CC,fy);L.tuM.roughness=.12+.75*fy;
   var tr=.035*(1-fy)*Math.sin(t*7);L.tu.scale.set(.33*(1+tr),.17*(1-fy*.18)*(1-tr),.33*(1+tr*.6));L.tu.position.y=L.Y+.1-fy*.015;
-  /* termometro: la temperatura dell'uovo sopra la padella */
-  var Ti=Math.round(T);if(Ti!==L.tUlt){L.tUlt=Ti;if(L.term){W.remove(L.term);L.term.material.map.dispose();L.term.material.dispose();}
-   L.term=M3.testo(Ti+' °C','#ffd08a',.36);L.term.position.set(-.95,Y+.75,-.35);W.add(L.term);}},
+  L.term.scrivi(Math.round(T)+' °C');},
   fase:function(t){var T=tempUovo(t);return T<60?'si scalda':(T<65?'l\'albume rapprende':(T<70?'il tuorlo rapprende':'cotto'));}};}
 
 /* --- elenco dei casi: tipo, durata T, distanza della camera R, osservazioni [istante, tipo, frase] --- */
@@ -597,7 +618,7 @@ var REAZIONI=[
   d:'Il carbone è fatto quasi solo di atomi di carbonio. Qui ne guardiamo uno, insieme a una molecola di ossigeno.',
   fine:'Il carbonio si è legato ai due atomi di ossigeno. È nata l\'anidride carbonica, che va nell\'aria. Si liberano calore e luce.'}];
 var T2=T_SOSTA*3+T_TAPPA*2,F2={smonta:T_SOSTA,liberi:T_SOSTA+T_TAPPA,ricomp:2*T_SOSTA+T_TAPPA,prodotti:2*T_SOSTA+2*T_TAPPA};
-var S2={k:0,t:0,play:false,lab:null,formule:false};
+var S2={k:0,t:0,play:false,lab:null,formule:true};
 function casuale(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}   /* numero tra 0 e 1, sempre lo stesso per lo stesso i */
 function atomiDi(elenco,x){var o=[];elenco.forEach(function(m,j){var F=FORME[m[0]],c=V(x,m[1],0);F.at.forEach(function(a,i){o.push({el:a[0],p:V(a[1],a[2],a[3]).add(c),m:j,i:i});});});return o;}
 /* sfumatura radiale per il lampo di energia */
@@ -660,9 +681,9 @@ function bilancia(W){var g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeome
  var pi=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,.06,56),mMet());pi.position.y=.47;g.add(pi);
  var cv=document.createElement('canvas');cv.width=256;cv.height=80;var x=cv.getContext('2d'),tx=new THREE.CanvasTexture(cv),ult='';
  var dsp=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.36),new THREE.MeshBasicMaterial({map:tx}));dsp.position.set(.55,.21,1.103);g.add(dsp);
- [-.7,-1.05].forEach(function(xx,i){var t=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.04,20),mSolido(i?'#e0393e':'#6a7586',.5));t.rotation.x=Math.PI/2;t.position.set(xx,.21,1.11);g.add(t);});
+ [-.7,-1.05].forEach(function(xx,i){var t=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.04,20),mSolido(i?'#e0393e':'#6a7586',.5));t.rotation.x=Math.PI/2;t.position.set(xx,.27,1.11);g.add(t);});
  g.position.y=BANCO_Y;W.add(g);g.piatto=BANCO_Y+.5;
- g.mostra=function(m){var s=m.toFixed(1).replace('.',',')+' g';if(s===ult)return;ult=s;x.fillStyle='#0d1a12';x.fillRect(0,0,256,80);x.fillStyle='#6fd08c';x.font='700 46px Consolas, "Courier New", monospace';x.textAlign='right';x.textBaseline='middle';x.fillText(s,240,42);tx.needsUpdate=true;};
+ g.mostra=function(m){var s=m===null?'- - - -':m.toFixed(1).replace('.',',')+' g';if(s===ult)return;ult=s;x.fillStyle='#0d1a12';x.fillRect(0,0,256,80);x.fillStyle='#6fd08c';x.font='700 46px Consolas, "Courier New", monospace';x.textAlign='right';x.textBaseline='middle';x.fillText(s,240,38);tx.needsUpdate=true;};
  return g;}
 /* campana di vetro su una lastra, che chiude il recipiente */
 function campana(W,y0,r,h){var g=new THREE.Group(),prof=[[r,0],[r,h*.72],[r*.9,h*.88],[r*.6,h*.98],[0,h]].map(function(p){return new THREE.Vector2(p[0],p[1]);});
@@ -676,34 +697,55 @@ function rBeuta(y){for(var i=1;i<PROF_BEUTA.length;i++)if(y<=PROF_BEUTA[i][1]){v
 function liqBeuta(h,c,op){var pts=[new THREE.Vector2(0,.01)];for(var i=0;i<=12;i++){var y=.01+(h-.01)*i/12;pts.push(new THREE.Vector2(rBeuta(y),y));}pts.push(new THREE.Vector2(0,h));
  var me=new THREE.Mesh(new THREE.LatheGeometry(pts,40),mLiq(c,op));me.renderOrder=1;return me;}
 function labBicarbonato(chiuso){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.18;var B=bilancia(W),y0=B.piatto;L.B=B;
- var g=new THREE.Group();g.position.y=y0;W.add(g);
- var be=new THREE.Mesh(new THREE.LatheGeometry(PROF_BEUTA.map(function(p){return new THREE.Vector2(p[0],p[1]);}),48),mVetro());be.renderOrder=3;g.add(be);g.add(anello(.27,1.58));
- g.add(liqBeuta(.38,'#e8dcb8',.5));   /* aceto */
- if(chiuso){var ta=new THREE.Mesh(new THREE.CylinderGeometry(.28,.22,.3,32),mSolido('#6b4a35',.8));ta.position.y=1.65;g.add(ta);}
- /* provetta con il bicarbonato, appoggiata dentro la beuta: si rovescia e il bicarbonato cade nell'aceto */
- L.pv=new THREE.Group();var tubo=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.8,24,1,true),mVetro());tubo.position.y=.4;tubo.renderOrder=3;L.pv.add(tubo);
- var fondo=palla('#d6ebff',.1,V(0,0,0),mVetro());fondo.scale.y=.6;L.pv.add(fondo);
- L.pol=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.3,20),mSolido('#f4f4f0',.9));L.pol.position.y=.17;L.pv.add(L.pol);
- L.pv.position.set(.08,.4,.05);g.add(L.pv);
- /* polvere che cade, bolle nel liquido, schiuma */
- L.pa=pezzi(g,40,sfera(),mSolido('#f4f4f0',.9));L.bo=pezzi(g,60,sfera(),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.1,transparent:true,opacity:.6,depthWrite:false}));
- L.sc=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,40),mSolido('#f6f1e2',.9));g.add(L.sc);
- L.ga=sbuffi(W,12,0xcfd8e6,.16);   /* anidride carbonica che esce dalla beuta aperta (in realtà invisibile) */
- L.seme=[];for(i=0;i<60;i++)L.seme.push({a:casuale(i)*6.283,r:Math.sqrt(casuale(i+7))*.5,f:casuale(i+3),s:.025+casuale(i+11)*.03});
- L.d=new THREE.Object3D();L.g=g;
+ var g=new THREE.Group();g.position.y=y0;W.add(g);L.g=g;
+ var XB=-.32;   /* posizione della beuta sul piatto */
+ var gb=new THREE.Group();gb.position.x=XB;g.add(gb);
+ var be=new THREE.Mesh(new THREE.LatheGeometry(PROF_BEUTA.map(function(p){return new THREE.Vector2(p[0],p[1]);}),48),mVetro());be.renderOrder=3;gb.add(be);gb.add(anello(.27,1.58));
+ gb.add(liqBeuta(.38,'#f1e3b3',.45));   /* aceto */
+ var et=M3.testo('aceto','#c9d3e3',.2);et.position.set(0,.2,.75);gb.add(et);
+ /* portaprovette con la provetta del bicarbonato, anche lui sul piatto */
+ var XP=.62;var porta=new THREE.Mesh(new THREE.BoxGeometry(.34,.22,.34),mSolido('#3d6fb0',.6));porta.position.set(XP,.11,.15);g.add(porta);
+ L.pv=new THREE.Group();g.add(L.pv);   /* origine sulla bocca della provetta; il fondo è 0,9 più in basso */
+ var tubo=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.86,24,1,true),mVetro());tubo.position.y=-.43;tubo.renderOrder=3;L.pv.add(tubo);
+ var fo=palla('#d6ebff',.1,V(0,-.86,0),mVetro());fo.scale.y=.6;L.pv.add(fo);L.pv.add(anello(.1,0));
+ L.pol=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,1,20),mSolido('#f7f7f2',.9));L.pv.add(L.pol);
+ var eb=M3.testo('bicarbonato','#c9d3e3',.2);eb.position.set(XP,.42,.55);g.add(eb);L.eb=eb;
+ L.A=V(XP,1.0,.15);L.SU=V(XP,2.25,.15);L.SOPRA=V(XB+.22,2.0,0);L.VERSA=V(XB+.05,1.74,0);
+ if(chiuso){L.ta=new THREE.Mesh(new THREE.CylinderGeometry(.28,.22,.3,32),mSolido('#6b4a35',.8));g.add(L.ta);L.TA0=V(.5,.15,-.55);L.TA1=V(XB,1.66,0);}
+ /* polvere che cade, mucchietto sul fondo, bolle nel liquido e schiuma, tutte dentro la forma della beuta */
+ L.pa=pezzi(gb,30,sfera(),mSolido('#f7f7f2',.9));
+ L.mu=palla('#f7f7f2',.2,V(.05,.04,0),mSolido('#f7f7f2',.9));L.mu.scale.set(.2,.06,.2);gb.add(L.mu);
+ L.bo=pezzi(gb,70,sfera(),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.1,transparent:true,opacity:.55,depthWrite:false}));L.bo.renderOrder=2;
+ L.sc=pezzi(gb,160,sfera(),new THREE.MeshStandardMaterial({color:0xf8f4e8,roughness:.6,transparent:true,opacity:.85}));L.sc.renderOrder=2;
+ L.ss=[];for(i=0;i<160;i++)L.ss.push({a:casuale(i+200)*6.283,r:Math.sqrt(casuale(i+300)),h:casuale(i+400),s:.035+casuale(i+500)*.03});
+ L.seme=[];for(i=0;i<70;i++)L.seme.push({a:casuale(i)*6.283,r:Math.sqrt(casuale(i+7)),f:casuale(i+3),s:.02+casuale(i+11)*.025});
+ L.ga=sbuffi(W,8,0xcfe0f2,.06);   /* anidride carbonica che esce dalla beuta aperta (in realtà è invisibile) */
+ L.d=new THREE.Object3D();
  var M0=chiuso?218.6:212.4,DM=chiuso?0:-2.4;L.M0=M0;L.M1=M0+DM;
- return {W:W,L:L,render:function(t){var d=L.d,k=0,i;
-  var cade=liscio((t-1)/1.2);L.pv.rotation.z=-cade*1.75;L.pv.position.set(.08+cade*.12,.4-cade*.12,.05);L.pol.visible=t<2.6;L.pol.scale.y=Math.max(.01,1-liscio((t-1.6)/1));
-  if(t>1.6&&t<3){for(i=0;i<40;i++){var u=((t-1.6)*1.6+i/40)%1;d.position.set(.32+Math.sin(i)*.05,.55-u*.2,.05+Math.cos(i*2)*.05);d.scale.setScalar(.02);d.updateMatrix();L.pa.setMatrixAt(k++,d.matrix);}}
+ var TM1=chiuso?4.6:4;   /* fine dei movimenti: da qui la bilancia torna a leggere */
+ function massa(t){return L.M0+(L.M1-L.M0)*liscio((t-3)/8);}
+ return {W:W,L:L,render:function(t){var d=L.d,k=0,i,p=V(0,0,0);
+  /* la provetta si alza, va sopra la beuta, si inclina e versa, poi torna nel portaprovette */
+  var su=liscio((t-.8)/.5)-liscio((t-3.5)/.5),via=liscio((t-1.2)/.6)-liscio((t-3)/.6),incl=liscio((t-1.8)/.4)-liscio((t-2.8)/.4);
+  p.copy(L.A).lerp(L.SU,su);p.lerp(L.SOPRA.clone().setY(p.y),via);p.lerp(L.VERSA,incl);L.pv.position.copy(p);L.pv.rotation.z=incl*2.3;
+  var versato=clamp((t-2)/.7,0,1);var hp=.32*(1-versato);L.pol.visible=hp>.01;L.pol.scale.y=Math.max(.01,hp);L.pol.position.y=-.84+hp/2;
+  if(t>2&&t<2.8){for(i=0;i<30;i++){var u=((t-2)*2.4+i/30)%1;d.position.set(.05+Math.sin(i*1.7)*.04,1.72-u*1.3,Math.cos(i*2.3)*.04);d.scale.setScalar(.02);d.updateMatrix();L.pa.setMatrixAt(k++,d.matrix);}}
   L.pa.count=k;L.pa.instanceMatrix.needsUpdate=true;
-  var re=liscio((t-2.2)/1)*(1-liscio((t-7)/4));   /* intensità della reazione */
-  k=0;var n=Math.round(60*re);for(i=0;i<n;i++){var q=L.seme[i],u2=(t*(.7+q.s*8)+q.f)%1,y=.03+u2*.33,rr=Math.min(q.r,rBeuta(y)-.05);d.position.set(Math.cos(q.a)*rr,y,Math.sin(q.a)*rr);d.scale.setScalar(q.s);d.updateMatrix();L.bo.setMatrixAt(k++,d.matrix);}
+  var re=liscio((t-2.4)/.8)*(1-liscio((t-7)/4));   /* quanto è vivace la reazione */
+  var mu=clamp(versato-liscio((t-2.6)/6),0,1);L.mu.visible=mu>.02;L.mu.scale.set(.2*Math.sqrt(mu),.06*mu,.2*Math.sqrt(mu));
+  /* bolle che salgono nel liquido */
+  k=0;var n=Math.round(70*re);for(i=0;i<n;i++){var q=L.seme[i],u2=(t*(.7+q.s*10)+q.f)%1,y=.04+u2*.32;var rr=q.r*(rBeuta(y)-.06);d.position.set(Math.cos(q.a)*rr,y,Math.sin(q.a)*rr);d.scale.setScalar(q.s);d.updateMatrix();L.bo.setMatrixAt(k++,d.matrix);}
   L.bo.count=k;L.bo.instanceMatrix.needsUpdate=true;
-  var hs=.02+.38*re;L.sc.visible=re>.03;var ys=.38+hs/2;L.sc.position.y=ys;L.sc.scale.set(rBeuta(ys)*.98,hs,rBeuta(ys)*.98);
-  L.ga.mostra(t,V(0,B.piatto+1.6,0),1.8,chiuso?0:re,.25,.5);
-  B.mostra(L.M0+(L.M1-L.M0)*liscio((t-2.4)/7.5));},
-  massa:function(t){return L.M0+(L.M1-L.M0)*liscio((t-2.4)/7.5);},
-  fase:function(t){return t<1?'prima':(t<2.4?'il bicarbonato cade':(t<10?'si forma anidride carbonica':'dopo'));}};}
+  /* schiuma: bollicine ammassate sopra il liquido, sempre dentro il vetro */
+  var hs=.55*re;k=0;n=Math.round(160*clamp(re*1.3,0,1));for(i=0;i<n;i++){var q2=L.ss[i],y2=.38+q2.h*hs,r2=Math.max(0,rBeuta(y2)-q2.s-.02)*q2.r;
+   d.position.set(Math.cos(q2.a)*r2,y2+Math.sin(t*3+i)*.005,Math.sin(q2.a)*r2);d.scale.setScalar(q2.s*(.8+.2*Math.sin(t*4+i)));d.updateMatrix();L.sc.setMatrixAt(k++,d.matrix);}
+  L.sc.count=k;L.sc.instanceMatrix.needsUpdate=true;
+  if(L.ta){var u3=liscio((t-3.9)/.6);var pt=L.TA0.clone().lerp(L.TA1,u3);pt.y+=Math.sin(u3*Math.PI)*.8;L.ta.position.copy(pt);}
+  L.ga.mostra(t,V(XB,B.piatto+1.62,0),1.6,chiuso?0:re,.2,.5);
+  /* mentre si sposta la provetta la bilancia non legge un valore fermo */
+  B.mostra(t>.8&&t<TM1?null:massa(t));},
+  massa:function(t){return massa(t);},
+  fase:function(t){return t<.8?'prima':(t<TM1?'si versa':(t<10?'fa la schiuma':'dopo'));}};}
 function labCandela(chiuso){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.18;var B=bilancia(W),y0=B.piatto;L.B=B;
  var piat=new THREE.Mesh(new THREE.CylinderGeometry(.55,.5,.06,40),mMet());piat.position.y=y0+.03;W.add(piat);
  L.cera=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,1,40),mSolido('#f1e6cc',.6));W.add(L.cera);
@@ -732,21 +774,21 @@ function batuffolo(n){var g=new THREE.Group(),fili=[];
 function labLana(chiuso){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.2;var B=bilancia(W),y0=B.piatto;L.B=B;
  var cap=new THREE.Mesh(new THREE.CylinderGeometry(.85,.6,.16,40),mSolido('#4a5468',.6));cap.position.y=y0+.08;W.add(cap);
  var ba=batuffolo(46);ba.position.set(-.1,y0+.36,0);W.add(ba);L.fili=ba.userData.fili;
- /* pila da 9 V: si avvicina, tocca la lana e si allontana */
- L.pila=new THREE.Group();var pc=new THREE.Mesh(new THREE.BoxGeometry(.3,.5,.18),mSolido('#2f3b8a',.5));pc.position.y=.25;L.pila.add(pc);
- [-.06,.07].forEach(function(x){var m=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.06,16),mMet());m.position.set(x,.53,0);L.pila.add(m);});
- W.add(L.pila);L.y0=y0;
+ /* pila da 9 V in piedi nella capsula: si inclina, tocca la lana con i contatti e si rialza */
+ L.pila=new THREE.Group();var pc=new THREE.Mesh(new THREE.BoxGeometry(.18,.5,.3),mSolido('#2f3b8a',.5));pc.position.set(.09,.25,0);L.pila.add(pc);
+ [-.07,.07].forEach(function(z){var m=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.06,16),mMet());m.position.set(.09,.53,z);L.pila.add(m);});
+ L.pila.position.set(.5,y0+.16,.05);W.add(L.pila);L.y0=y0;
  /* scintille */
  L.sci=pezzi(W,40,sfera(),new THREE.MeshBasicMaterial({color:0xffc060}));
  /* ordine in cui si accendono i fili: dal punto toccato dalla pila */
- var P0=V(.45,0,.1);L.fili.forEach(function(f){f.d=f.c.distanceTo(P0);});var dm=Math.max.apply(null,L.fili.map(function(f){return f.d;}));L.fili.forEach(function(f){f.d/=dm;});
+ var P0=V(.5,.15,.05);L.fili.forEach(function(f){f.d=f.c.distanceTo(P0);});var dm=Math.max.apply(null,L.fili.map(function(f){return f.d;}));L.fili.forEach(function(f){f.d/=dm;});
  L.max=chiuso?.45:1;   /* nella campana l'ossigeno finisce prima che bruci tutta */
  if(chiuso)campana(W,y0+.02,1.05,1.9);
  L.d=new THREE.Object3D();
  var M0=chiuso?236.0:54.0,DM=chiuso?0:.4;L.M0=M0;L.M1=M0+DM;
  var GR=new THREE.Color('#a7afba'),SC=new THREE.Color('#2b2f38');
  return {W:W,L:L,render:function(t){var d=L.d,i,k=0;
-  var tocca=liscio((t-.6)/.8)-liscio((t-2.2)/.8);L.pila.position.set(1.15-tocca*.42,L.y0+.0,.2);L.pila.rotation.z=tocca*.5;
+  var tocca=liscio((t-.6)/.8)-liscio((t-2.2)/.8);L.pila.rotation.z=tocca*.42;   /* ruota sullo spigolo di sinistra, resta nella capsula */
   var fr=clamp((t-1.4)/7,0,1)*1.15;   /* fronte che avanza tra i fili */
   L.fili.forEach(function(f){var lim=Math.min(fr,L.max),u=clamp((lim-f.d)/.15,0,1),acceso=f.d<lim&&f.d>lim-.18&&fr<L.max+.2&&t<9.5;
    f.m.color.copy(GR).lerp(SC,u*(f.d<L.max?1:0));f.m.metalness=.75-.55*u;var gl=acceso?(.7+.3*Math.sin(t*20+f.d*30)):0;f.m.emissive.setRGB(gl,gl*.42,gl*.08);});
@@ -755,20 +797,20 @@ function labLana(chiuso){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.2
   L.sci.count=k;L.sci.instanceMatrix.needsUpdate=true;
   B.mostra(L.M0+(L.M1-L.M0)*liscio((t-1.5)/7));},
   massa:function(t){return L.M0+(L.M1-L.M0)*liscio((t-1.5)/7);},
-  fase:function(t){return t<.6?'prima':(t<1.4?'la pila tocca la lana':(t<(chiuso?5.5:9.5)?'brucia':'dopo'));}};}
+  fase:function(t){return t<.6?'prima':(t<1.4?'la pila la accende':(t<(chiuso?5.5:9.5)?'brucia':'dopo'));}};}
 var ESPERIMENTI=[
- {n:'Bicarbonato e aceto',T:12,lab:labBicarbonato,
-  d:['Aceto nella beuta e bicarbonato nella provetta. La beuta è aperta.','Aceto nella beuta e bicarbonato nella provetta. La beuta è chiusa con il tappo.'],
+ {n:'Bicarbonato e aceto',T:13,lab:labBicarbonato,
+  d:['Sulla bilancia una beuta con l\'aceto e una provetta con il bicarbonato. Lo versiamo nell\'aceto e lasciamo la beuta aperta.','Sulla bilancia una beuta con l\'aceto, una provetta con il bicarbonato e il tappo. Versiamo il bicarbonato e chiudiamo la beuta.'],
   fine:['La massa è calata di 2,4 g. L\'anidride carbonica che si è formata è uscita dalla beuta.','La massa non è cambiata. L\'anidride carbonica è rimasta chiusa nella beuta.'],
-  dentro:['L\'anidride carbonica nasce nel liquido, sale e se ne va dalla beuta aperta.','L\'anidride carbonica nasce nel liquido e resta chiusa nella beuta.']},
+  dentro:['I granelli bianchi di bicarbonato reagiscono con l\'aceto e liberano anidride carbonica, che sale ed esce dalla beuta aperta.','I granelli bianchi di bicarbonato reagiscono con l\'aceto e liberano anidride carbonica, che resta chiusa nella beuta.']},
  {n:'Candela',T:13,lab:labCandela,
   d:['Una candela accesa sulla bilancia.','Una candela accesa sotto una campana di vetro, tutto sulla bilancia.'],
   fine:['La massa è calata. La cera bruciando è diventata anidride carbonica e vapore d\'acqua, che sono andati nell\'aria.','La massa non è cambiata. Anidride carbonica e vapore d\'acqua sono rimasti nella campana. Quando l\'ossigeno è finito, la fiamma si è spenta.'],
-  dentro:['La fiamma prende ossigeno dall\'aria. Anidride carbonica e vapore d\'acqua salgono e se ne vanno.','La fiamma usa l\'ossigeno della campana. Anidride carbonica e vapore d\'acqua restano dentro.']},
+  dentro:['Nella fiamma la cera che sale dallo stoppino reagisce con l\'ossigeno dell\'aria. Nascono anidride carbonica e acqua, che salgono e se ne vanno.','Nella fiamma la cera reagisce con l\'ossigeno della campana e nascono anidride carbonica e acqua, che restano dentro. Finito l\'ossigeno, la fiamma si spegne.']},
  {n:'Lana d\'acciaio',T:12,lab:labLana,
   d:['Lana d\'acciaio, cioè fili sottilissimi di ferro, in una capsula. Una pila la fa bruciare.','Lana d\'acciaio sotto una campana di vetro. Una pila la fa bruciare.'],
   fine:['La massa è aumentata di 0,4 g! Il ferro si è legato all\'ossigeno dell\'aria e quegli atomi di ossigeno ora sono sulla bilancia.','La massa non è cambiata. Il ferro ha preso l\'ossigeno della campana, che era già sulla bilancia.'],
-  dentro:['Le molecole di ossigeno dell\'aria arrivano sul ferro e si legano. Ne arrivano sempre di nuove.','Il ferro prende l\'ossigeno della campana. Quando finisce, la lana smette di bruciare.']}];
+  dentro:['L\'ossigeno dell\'aria arriva sul ferro e si lega, il ferro diventa ossido di ferro. Dall\'alto ne arriva sempre di nuovo, per questo la massa aumenta.','Il ferro prende l\'ossigeno della campana e diventa ossido di ferro. Quell\'ossigeno era già sulla bilancia. Quando finisce, la lana smette di bruciare.']}];
 var S3={k:0,t:0,play:false,lab:null,chiuso:true,dentro:false,D:null};
 function info3(t){var E=ESPERIMENTI[S3.k],c=S3.chiuso?1:0,fine=t>=E.T-.05,m0=S3.lab?S3.lab.massa(0):0,m1=S3.lab?S3.lab.massa(E.T):0,df=Math.round((m1-m0)*10)/10;
  var f=function(m){return m.toFixed(1).replace('.',',')+' g';};
@@ -788,61 +830,88 @@ function esperimento(k){S3.k=k;S3.t=0;S3.play=false;S3.dentro=false;ult3='';var 
 $('modi3').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;S3.chiuso=b.dataset.c==='1';esperimento(S3.k);});
 
 /* ---- dentro il recipiente: modello con le molecole ---- */
-var FM={CO2:[['C',0,0,0],['O',-.27,0,0],['O',.27,0,0]],H2O:[['O',0,.03,0],['H',-.17,-.11,0],['H',.17,-.11,0]],O2:[['O',-.14,0,0],['O',.14,0,0]]};
-var RD={C:.15,O:.14,H:.09,Fe:.17};
+var FM={CO2:[['C',0,0,0],['O',-.27,0,0],['O',.27,0,0]],H2O:[['O',0,.03,0],['H',-.17,-.11,0],['H',.17,-.11,0]],O2:[['O',-.14,0,0],['O',.14,0,0]],
+ CERA:[['C',-.2,0,0],['C',0,.08,0],['C',.2,0,0],['H',-.27,.15,0],['H',-.3,-.1,0],['H',0,.25,.05],['H',0,.1,-.18],['H',.27,.15,0],['H',.3,-.1,0]]};
+var RD={C:.13,O:.12,H:.075,Fe:.17};
 function dentro3(){var E=S3.k,ch=S3.chiuso,W=new THREE.Group(),D={t:0,mol:[],E:E,ch:ch},i;
- var BX=1.7,BY=1.3,BZ=1.1;D.B=[BX,BY,BZ];
+ var BX=1.7,BY=1.3,BZ=1.0,V_MOL=.45;D.B=[BX,BY,BZ];
  /* recipiente disegnato con i bordi; aperto senza coperchio */
  var pts=[],v=function(x,y,z){pts.push(x,y,z);};
  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(a,j,A){var b=A[(j+1)%4];v(a[0]*BX,-BY,a[1]*BZ);v(b[0]*BX,-BY,b[1]*BZ);v(a[0]*BX,-BY,a[1]*BZ);v(a[0]*BX,BY,a[1]*BZ);if(ch){v(a[0]*BX,BY,a[1]*BZ);v(b[0]*BX,BY,b[1]*BZ);}});
  var gl=new THREE.BufferGeometry();gl.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));W.add(new THREE.LineSegments(gl,new THREE.LineBasicMaterial({color:0x9fb4d0})));
- if(ch){var co=new THREE.Mesh(new THREE.PlaneGeometry(BX*2,BZ*2),new THREE.MeshBasicMaterial({color:0x9fb4d0,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false}));co.rotation.x=-Math.PI/2;co.position.y=BY;W.add(co);}
- var e=M3.testo(ch?'chiuso':'aperto','#8fa0b8',.3);e.position.set(0,BY+.5,0);W.add(e);
- /* fondo: aceto, candela o ferro */
- if(E===0){var aq=new THREE.Mesh(new THREE.BoxGeometry(BX*2-.04,.6,BZ*2-.04),mLiq('#d8c99a',.28));aq.position.y=-BY+.3;W.add(aq);D.sorg=function(){return V((Math.random()-.5)*BX*1.6,-BY+.6,(Math.random()-.5)*BZ*1.6);};}
- else if(E===1){var cd=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.7,24),mSolido('#f1e6cc',.6));cd.position.y=-BY+.35;W.add(cd);D.fi=fiamma(1,.02);D.fi.position.y=-BY+.75;D.fi.scale.setScalar(1.3);W.add(D.fi);D.sorg=function(){return V((Math.random()-.5)*.2,-BY+1,(Math.random()-.5)*.2);};}
- else{D.fe=[];var nFe=0;for(i=-2;i<=2;i++)for(var k=-1;k<=1;k++){var p=V(i*.36,-BY+.2+(Math.abs(i+k)%2)*.05,k*.36);D.fe.push(p);}
-  D.feM=new THREE.InstancedMesh(sfera(),new THREE.MeshStandardMaterial({color:COLA.Fe,roughness:.4}),D.fe.length);var dd=new THREE.Object3D();D.fe.forEach(function(p,j){dd.position.copy(p);dd.scale.setScalar(RD.Fe);dd.updateMatrix();D.feM.setMatrixAt(j,dd.matrix);});W.add(D.feM);
-  D.posti=[];D.fe.forEach(function(p){D.posti.push(p.clone().add(V(0,.25,0)));});D.presi=0;}
+ if(ch){var co=new THREE.Mesh(new THREE.PlaneGeometry(BX*2,BZ*2),new THREE.MeshBasicMaterial({color:0x9fb4d0,transparent:true,opacity:.14,side:THREE.DoubleSide,depthWrite:false}));co.rotation.x=-Math.PI/2;co.position.y=BY;W.add(co);}
+ var tit=M3.testo(ch?'recipiente chiuso':'recipiente aperto','#8fa0b8',.26);tit.position.set(0,BY+.35,0);W.add(tit);
+ D.cont=cartello(.32);D.cont.position.set(0,BY+.85,0);W.add(D.cont);
+ var et=function(s,p){var e=M3.testo(s,'#c9d3e3',.22);e.position.copy(p);W.add(e);return e;};
  /* atomi disegnati con InstancedMesh, uno per elemento */
- D.im={};['C','O','H'].forEach(function(el){D.im[el]=new THREE.InstancedMesh(sfera(),new THREE.MeshStandardMaterial({color:COLA[el],roughness:.4}),160);D.im[el].count=0;W.add(D.im[el]);});
- function nuova(tipo,p,v,st){D.mol.push({tipo:tipo,p:p,v:v||V((Math.random()-.5),(Math.random()-.5),(Math.random()-.5)).normalize().multiplyScalar(.7),q:new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6,Math.random()*6,0)),w:V(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize(),st:st||'libera',s:1});}
- D.nuova=nuova;
- if(E===1||E===2){for(i=0;i<(ch?8:6);i++)nuova('O2',V((Math.random()-.5)*BX*1.6,(Math.random()-.2)*BY*1.4,(Math.random()-.5)*BZ*1.6));}
- D.prox=0;D.prodotte=0;
- var dm=new THREE.Object3D(),qq=new THREE.Quaternion();
- D.agg=function(dt){D.t+=dt;var t=D.t;
-  /* nuove molecole */
-  if(E===0){if(t>D.prox&&D.prodotte<18){nuova('CO2',D.sorg(),V((Math.random()-.5)*.3,.6,(Math.random()-.5)*.3));D.prodotte++;D.prox=t+.55;}}
-  if(E===1){var o2=D.mol.filter(function(m){return m.tipo==='O2'&&m.st==='libera';});
-   if(t>D.prox&&o2.length){var m=o2[0];m.st='fiamma';D.prox=t+.9;}
-   D.fi.mostra(t,o2.length||D.mol.some(function(m){return m.st==='fiamma';})?1:Math.max(0,1-(t-D.spenta||0)));
-   if(!o2.length&&!D.spenta&&!D.mol.some(function(m){return m.st==='fiamma';}))D.spenta=t;}
-  if(E===2){if(t>D.prox){var lib=D.mol.filter(function(m){return m.tipo==='O2'&&m.st==='libera';});if(lib.length&&D.presi<D.posti.length-1){lib[0].st='ferro';lib[0].dest=D.posti[D.presi].clone();lib[0].dest2=D.posti[D.presi+1].clone();D.presi+=2;}D.prox=t+1.1;}}
-  /* nel recipiente aperto arriva aria nuova dall'alto */
-  if(!ch&&(E===1||E===2)){var lib2=D.mol.filter(function(m){return m.tipo==='O2'&&m.st==='libera';}).length;if(lib2<4&&(!D.entra||t>D.entra)){nuova('O2',V((Math.random()-.5)*BX,BY+1.2,(Math.random()-.5)*BZ),V(0,-.7,0),'entra');D.entra=t+.8;}}
-  var cnt={C:0,O:0,H:0};
+ D.im={};['C','O','H','Fe'].forEach(function(el){D.im[el]=new THREE.InstancedMesh(sfera(),new THREE.MeshStandardMaterial({color:el==='Fe'?'#ffffff':COLA[el],roughness:.4}),200);D.im[el].count=0;W.add(D.im[el]);});
+ D.im.Fe.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(200*3),3);   /* il colore di ogni atomo di ferro cambia quando si lega all'ossigeno */
+ D.nuove=[];   /* molecole nate durante il giro di aggiornamento: si aggiungono alla fine */
+ function nuova(tipo,p,v,st){var m={tipo:tipo,p:p,v:v||V(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(V_MOL),q:new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6,Math.random()*6,0)),w:V(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize(),st:st||'libera',s:1};D.nuove.push(m);return m;}
+ var rnd=function(){return V((Math.random()-.5)*BX*1.6,(Math.random()-.3)*BY*1.3,(Math.random()-.5)*BZ*1.6);};
+ /* bicarbonato e aceto: granelli di bicarbonato nel liquido; ognuno, reagendo, libera anidride carbonica che sale */
+ if(E===0){D.fondo=-BY+.7;var aq=new THREE.Mesh(new THREE.BoxGeometry(BX*2-.04,.7,BZ*2-.04),mLiq('#f1e3b3',.25));aq.position.y=-BY+.35;W.add(aq);
+  et('aceto con il bicarbonato',V(0,-BY+.35,BZ+.05));
+  D.gr=[];var mg=new THREE.MeshStandardMaterial({color:0xf7f7f2,roughness:.8});for(i=0;i<9;i++){var c=new THREE.Mesh(new THREE.BoxGeometry(.18,.18,.18),mg);c.position.set(-1.2+i*.3,-BY+.15+(i%3)*.12,(i%2?.35:-.35));c.rotation.set(i,i*2,0);W.add(c);D.gr.push({m:c,n:2});}
+  D.prox=.6;}
+ /* candela: cera che sale dallo stoppino, ossigeno che arriva; nella fiamma diventano anidride carbonica e acqua */
+ if(E===1){D.fondo=-BY+.1;var cd=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.8,24),mSolido('#f1e6cc',.6));cd.position.y=-BY+.4;W.add(cd);D.cd=cd;
+  D.fi=fiamma(1,.02);D.fi.position.y=-BY+.88;D.fi.scale.setScalar(1.5);W.add(D.fi);D.F=V(0,-BY+1.05,0);
+  et('candela',V(.55,-BY+.4,0));
+  for(i=0;i<(ch?6:5);i++)nuova('O2',rnd());D.prox=.8;}
+ /* lana d'acciaio: atomi di ferro; l'ossigeno vi arriva e si lega, il ferro diventa ossido di ferro */
+ if(E===2){D.fondo=-BY+.5;D.fe=[];for(var a=-3;a<=3;a++)for(var b=-1;b<=1;b++)for(var c2=0;c2<2;c2++)D.fe.push({p:V(a*.36,-BY+.2+c2*.34,b*.36),ox:0});
+  et('ferro',V(1.5,-BY+.3,BZ*.6));D.posti=[];D.fe.forEach(function(f,j){if(f.p.y>-BY+.4)D.posti.push({p:f.p.clone().add(V(0,.24,0)),f:f});});
+  D.presi=0;for(i=0;i<(ch?5:4);i++)nuova('O2',rnd().setY(.3+Math.random()*.6));D.prox=.6;}
+ D.uscite=0;D.nate=0;
+ var dm=new THREE.Object3D(),qq=new THREE.Quaternion(),CFE=new THREE.Color(COLA.Fe),COX=new THREE.Color('#7a2e14'),cc=new THREE.Color();
+ function unisci(){if(D.nuove.length){D.mol=D.mol.concat(D.nuove);D.nuove=[];}}
+ D.agg=function(dt){D.t+=dt;unisci();var t=D.t,lib=D.mol.filter(function(m){return m.tipo==='O2'&&m.st==='libera';});
+  if(E===0&&t>D.prox){var g=D.gr.filter(function(x){return x.n>0;});if(g.length){var x=g[Math.floor(Math.random()*g.length)];x.n--;x.m.scale.setScalar(x.n?.65:.001);
+    nuova('CO2',x.m.position.clone().add(V(0,.15,0)),V((Math.random()-.5)*.2,V_MOL,(Math.random()-.5)*.2),'sale');D.nate++;}D.prox=t+.9;}
+  if(E===1){var vive=lib.length||D.mol.some(function(m){return m.st==='fiamma'||m.st==='cera';});
+   if(t>D.prox&&lib.length){lib[0].st='fiamma';nuova('CERA',V(0,-BY+.82,0),V(0,.25,0),'cera');D.prox=t+1.6;}
+   if(!vive&&!D.spenta)D.spenta=t;D.fi.mostra(t,D.spenta?Math.max(0,1-(t-D.spenta)/.8):1);}
+  if(E===2&&t>D.prox&&lib.length&&D.presi<D.posti.length-1){lib[0].st='ferro';lib[0].a=D.posti[D.presi];lib[0].b=D.posti[D.presi+1];D.presi+=2;D.prox=t+1.2;}
+  /* nel recipiente aperto arriva sempre aria nuova dall'alto */
+  if(!ch&&E>0&&lib.length<3&&(!D.entra||t>D.entra)){nuova('O2',V((Math.random()-.5)*BX,BY+1.3,(Math.random()-.5)*BZ),V(0,-V_MOL,0),'entra');D.entra=t+1;}
+  var cnt={C:0,O:0,H:0,Fe:0},dentro=0;
   D.mol=D.mol.filter(function(m){var lim=[BX-.2,BY-.2,BZ-.2];
-   if(m.st==='libera'||m.st==='esce'){m.p.addScaledVector(m.v,dt);m.v.add(V(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(dt*1.5)).clampLength(.3,.8);
-    if(m.tipo!=='O2'&&!ch&&m.p.y>BY-.25&&Math.abs(m.p.x)<BX&&Math.abs(m.p.z)<BZ){m.st='esce';m.v.set(m.v.x*.3,.7,m.v.z*.3);}
-    if(m.st==='esce'){if(m.p.y>BY+1.8)return false;}
-    else ['x','y','z'].forEach(function(a,ia){var lo=ia===1?-BY+(E===0?.75:.2):-lim[ia];if(m.p[a]>lim[ia]){m.p[a]=lim[ia];m.v[a]=-Math.abs(m.v[a]);}if(m.p[a]<lo){m.p[a]=lo;m.v[a]=Math.abs(m.v[a]);}});}
-   else if(m.st==='entra'){m.p.addScaledVector(m.v,dt);if(m.p.y<BY-.3)m.st='libera';}
-   else if(m.st==='fiamma'){var dst=V(0,-BY+.8,0);m.p.lerp(dst,Math.min(1,dt*2.2));if(m.p.distanceTo(dst)<.08){/* ossigeno consumato: nascono anidride carbonica e acqua */
-     nuova('CO2',D.sorg(),V((Math.random()-.5)*.3,.7,(Math.random()-.5)*.3));nuova('H2O',D.sorg(),V((Math.random()-.5)*.3,.7,(Math.random()-.5)*.3));return false;}}
-   else if(m.st==='ferro'){m.p.lerp(m.dest.clone().lerp(m.dest2,.5),Math.min(1,dt*1.6));if(m.p.distanceTo(m.dest.clone().lerp(m.dest2,.5))<.05){m.st='legato';}}
-   if(!reduce&&m.st!=='legato'){qq.setFromAxisAngle(m.w,dt*1.5);m.q.premultiply(qq);}
-   /* disegno: la molecola legata al ferro si divide nei due atomi di ossigeno */
-   var forma=FM[m.tipo];
-   if(m.st==='legato'){[m.dest,m.dest2].forEach(function(p){dm.position.copy(p);dm.quaternion.identity();dm.scale.setScalar(RD.O);dm.updateMatrix();D.im.O.setMatrixAt(cnt.O++,dm.matrix);});return true;}
-   var fade=m.st==='esce'?clamp((BY+1.8-m.p.y)/.8,0,1):1;
-   forma.forEach(function(a){var im=D.im[a[0]];if(cnt[a[0]]>=160)return;dm.position.set(a[1],a[2],a[3]).applyQuaternion(m.q).add(m.p);dm.quaternion.copy(m.q);dm.scale.setScalar(RD[a[0]]*fade);dm.updateMatrix();im.setMatrixAt(cnt[a[0]]++,dm.matrix);});
+   if(m.st==='sale'){m.p.addScaledVector(m.v,dt);if(m.p.y>D.fondo+.5)m.st='libera';}
+   else if(m.st==='libera'||m.st==='esce'){m.p.addScaledVector(m.v,dt);if(m.st==='libera'){m.v.add(V(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(dt*1.2)).setLength(V_MOL);}
+    if(m.tipo!=='O2'&&!ch&&m.st==='libera'&&m.p.y>BY-.3){m.st='esce';m.v.set(m.v.x*.2,V_MOL,m.v.z*.2);D.uscite++;}
+    if(m.st==='esce'){if(m.p.y>BY+1.9)return false;}
+    else ['x','y','z'].forEach(function(a,ia){var lo=ia===1?D.fondo+.2:-lim[ia];if(m.p[a]>lim[ia]){m.p[a]=lim[ia];m.v[a]=-Math.abs(m.v[a]);}if(m.p[a]<lo){m.p[a]=lo;m.v[a]=Math.abs(m.v[a]);}});}
+   else if(m.st==='entra'){m.p.addScaledVector(m.v,dt);if(m.p.y<BY-.4)m.st='libera';}
+   else if(m.st==='fiamma'){m.p.lerp(D.F,Math.min(1,dt*1.5));}
+   else if(m.st==='cera'){m.p.addScaledVector(m.v,dt);if(m.p.y>=D.F.y-.02){m.p.copy(D.F);
+     /* nella fiamma cera e ossigeno reagiscono: nascono anidride carbonica e acqua */
+     var o=D.mol.filter(function(x){return x.st==='fiamma';})[0];if(o)o.st='via';
+     nuova('CO2',D.F.clone().add(V(-.15,.1,0)),V(-.15,V_MOL,(Math.random()-.5)*.2));nuova('H2O',D.F.clone().add(V(.15,.1,0)),V(.15,V_MOL,(Math.random()-.5)*.2));D.nate++;
+     D.cd.scale.y=Math.max(.6,D.cd.scale.y-.02);D.cd.position.y=-BY+.4*D.cd.scale.y;return false;}}
+   else if(m.st==='ferro'){var mid=m.a.p.clone().lerp(m.b.p,.5);m.p.lerp(mid,Math.min(1,dt*1.4));if(m.p.distanceTo(mid)<.05){m.st='legato';m.a.f.ox=1;m.b.f.ox=1;}}
+   if(m.st==='via')return false;
+   if(!reduce&&m.st!=='legato'&&m.st!=='cera'){qq.setFromAxisAngle(m.w,dt*1.2);m.q.premultiply(qq);}
+   if(m.st==='legato'){[m.a.p,m.b.p].forEach(function(p){dm.position.copy(p);dm.quaternion.identity();dm.scale.setScalar(RD.O);dm.updateMatrix();D.im.O.setMatrixAt(cnt.O++,dm.matrix);});return true;}
+   if(m.tipo==='CO2'&&m.st!=='esce')dentro++;
+   var fade=m.st==='esce'?clamp((BY+1.9-m.p.y)/.8,0,1):1,q=m.st==='cera'?Q_ID:m.q;
+   FM[m.tipo].forEach(function(a){var im=D.im[a[0]];if(cnt[a[0]]>=200)return;dm.position.set(a[1],a[2],a[3]).applyQuaternion(q).add(m.p);dm.quaternion.copy(q);dm.scale.setScalar(RD[a[0]]*fade);dm.updateMatrix();im.setMatrixAt(cnt[a[0]]++,dm.matrix);});
    return true;});
-  ['C','O','H'].forEach(function(el){D.im[el].count=cnt[el];D.im[el].instanceMatrix.needsUpdate=true;});};
+  unisci();
+  if(E===2){D.fe.forEach(function(f,j){dm.position.copy(f.p);dm.quaternion.identity();dm.scale.setScalar(RD.Fe);dm.updateMatrix();D.im.Fe.setMatrixAt(j,dm.matrix);cc.copy(CFE).lerp(COX,f.ox);D.im.Fe.setColorAt(j,cc);});
+   cnt.Fe=D.fe.length;if(D.im.Fe.instanceColor)D.im.Fe.instanceColor.needsUpdate=true;}
+  ['C','O','H','Fe'].forEach(function(el){D.im[el].count=cnt[el];D.im[el].instanceMatrix.needsUpdate=true;});
+  /* cartello con il conteggio */
+  if(E===0)D.cont.scrivi(ch?'CO₂ dentro '+dentro:'CO₂ uscita '+D.uscite);
+  else if(E===1)D.cont.scrivi(ch?'O₂ rimasto '+D.mol.filter(function(m){return m.tipo==='O2'&&m.st!=='via';}).length:'molecole uscite '+D.uscite);
+  else D.cont.scrivi('O sul ferro '+D.presi);};
  W.rotation.x=.12;D.W=W;return D;}
+var Q_ID=new THREE.Quaternion();
+var PALLINO=function(c,n){return '<span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:'+c+'"></i>'+n+'</span>';};
+var LEGENDA=[PALLINO(COLA.C,'carbonio')+PALLINO(COLA.O,'ossigeno')+PALLINO('#f7f7f2','bicarbonato'),PALLINO(COLA.C,'carbonio')+PALLINO(COLA.O,'ossigeno')+PALLINO(COLA.H,'idrogeno'),PALLINO(COLA.Fe,'ferro')+PALLINO('#7a2e14','ossido di ferro')+PALLINO(COLA.O,'ossigeno')];
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('bLente').onclick=function(){if(!scena)return;S3.dentro=!S3.dentro;var E=ESPERIMENTI[S3.k],c=S3.chiuso?1:0;
- if(S3.dentro){S3.play=false;fermo();S3.D=dentro3();scena.usa(S3.D.W,7.4,S3.D.agg);$('cap').textContent='Modello, molecole molto ingrandite';$('infoD').textContent=E.dentro[c];$('barra').classList.add('hide');dici('Siamo dentro il recipiente! Tocca di nuovo la lente per tornare alla bilancia.','atomo');}
+ if(S3.dentro){S3.play=false;fermo();S3.D=dentro3();$('massa').innerHTML=LEGENDA[S3.k];scena.usa(S3.D.W,7.4,S3.D.agg);$('cap').textContent='Modello, molecole molto ingrandite';$('infoD').textContent=E.dentro[c];$('barra').classList.add('hide');dici('Siamo dentro il recipiente! Tocca di nuovo la lente per tornare alla bilancia.','atomo');}
  else{$('cap').textContent='Masse indicative';scena.usa(S3.lab.W,7.2,agg3);ult3='';$('barra').classList.remove('hide');info3(S3.t);dici('Di nuovo sulla bilancia.','bilancia');}};
 
 /* =================== SCHEDA 04, Allenati =================== */
