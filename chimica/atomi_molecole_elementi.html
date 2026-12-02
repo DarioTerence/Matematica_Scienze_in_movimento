@@ -91,6 +91,13 @@ button{font-family:inherit}
 #tav.mendel{--carta:#e9dbb2;background:radial-gradient(ellipse 22% 16% at 14% 22%,rgba(150,100,35,.13),transparent),radial-gradient(ellipse 16% 22% at 88% 78%,rgba(140,90,30,.15),transparent),radial-gradient(circle at 66% 30%,rgba(150,100,40,.09) 0 4%,rgba(150,100,40,.13) 4.6%,transparent 5.4%),radial-gradient(ellipse 12% 9% at 38% 84%,rgba(130,85,25,.11),transparent),radial-gradient(circle at 24% 62%,rgba(150,100,40,.07) 0 2.6%,rgba(150,100,40,.11) 3%,transparent 3.6%),radial-gradient(ellipse 10% 14% at 79% 12%,rgba(140,95,30,.1),transparent),radial-gradient(ellipse 18% 10% at 52% 55%,rgba(150,105,40,.06),transparent),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--carta);padding:calc(var(--cs)*.35);border-radius:4px;box-shadow:inset 0 0 calc(var(--cs)*1.6) rgba(110,70,20,.55),0 6px 18px rgba(0,0,0,.45);transform:rotate(-.4deg);clip-path:polygon(0 1%,4% 0,11% .8%,19% 0,27% .6%,36% 0,45% .9%,55% .2%,63% .8%,72% 0,81% .7%,90% 0,100% .9%,99.4% 9%,100% 18%,99.2% 28%,100% 39%,99.5% 50%,100% 61%,99.3% 72%,100% 83%,99.5% 92%,100% 99%,92% 100%,83% 99.2%,74% 100%,64% 99.4%,54% 100%,44% 99.1%,33% 100%,23% 99.3%,12% 100%,4% 99.2%,0 100%,.6% 90%,0 79%,.7% 68%,0 57%,.5% 46%,0 35%,.8% 24%,0 13%)}
 #tav.mendel .gr,#tav.mendel .seg,#tav.mendel .spz{display:none}
 #tav .legx{display:none}
+#tav .annoG{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;font-family:Calibri,Carlito,sans-serif}
+#tav.storia-on:not(.mendel) .annoG{display:flex}
+#tav .annoG b{font:700 calc(var(--cs)*2.1)/1 Cambria,Georgia,serif;color:#e8c15a;font-variant-numeric:tabular-nums;text-shadow:0 0 calc(var(--cs)*.5) rgba(232,193,90,.35)}
+#tav .annoG b.txt{font-size:calc(var(--cs)*1.4)}
+#tav .annoG span{font-size:max(11px,calc(var(--cs)*.38));line-height:1.2;color:#c3cdda;margin-top:calc(var(--cs)*.2);max-width:100%}
+@keyframes nuovo{0%{box-shadow:0 0 0 0 rgba(232,193,90,.95);transform:scale(1)}30%{transform:scale(1.22)}100%{box-shadow:0 0 0 calc(var(--cs)*.4) rgba(232,193,90,0);transform:scale(1)}}
+#tav .el.nuovo{animation:nuovo .9s ease-out;z-index:3}
 #btav.intero #tav:not(.mendel) .legx:not(:empty){display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:max(3px,calc(var(--cs)*.12)) max(9px,calc(var(--cs)*.4));padding:0 calc(var(--cs)*.2);font:max(10.5px,calc(var(--cs)*.34))/1.15 Calibri,Carlito,sans-serif;color:#c3cdda;pointer-events:none}
 #tav .legx span{white-space:nowrap}
 #tav .legx i{display:inline-block;width:max(10px,calc(var(--cs)*.34));height:max(10px,calc(var(--cs)*.34));border-radius:max(2px,calc(var(--cs)*.08));margin-right:max(4px,calc(var(--cs)*.12));vertical-align:-.1em}
@@ -401,7 +408,11 @@ var T_MENDEL=1.4;    /* s, la tavola si trasforma in quella di Mendeleev e ritor
 var T_VOLO=.9;       /* s, protone o neutrone che entra o esce dal nucleo */
 var T_ATOMO=.32;     /* s, comparsa di un atomo quando si costruisce una molecola */
 var T_SMONTA=1.1;    /* s, la molecola si smonta o si ricompone */
-var T_STORIA=30;     /* s, tutta la storia delle scoperte */
+var T_STORIA=40;     /* s, tutta la storia delle scoperte */
+var T_ANTICH=4;      /* s, pausa iniziale sull'antichità (i primi 11 elementi) */
+/* velocità variabile: ogni coppia è (secondo della storia, anno raggiunto). Più secondi dove le scoperte sono fitte
+   o dove c'è una tappa del testo da leggere, meno dove non succede niente. */
+var ANCORE=[[T_ANTICH,1650],[5.5,1735],[8,1766],[15,1807],[25.5,1869],[27,1875],[29.5,1894],[31,1898],[34,1940],[38.5,2010],[40,2026]];
 
 /* ---- Prof. T ---- */
 var IMG={hi:'../immagini/prof_t/prof_t_chimica_saluto.webp',atomo:'../immagini/prof_t/prof_t_chimica_atomo.webp',
@@ -705,6 +716,7 @@ function tavHTML(){var h='';mendel=false;
   h+='<button class="el n-'+e.c+' st-'+e.st+' f-'+fam(e)+'" data-z="'+e.z+'" style="grid-column:'+e.x+';grid-row:'+(e.y+1)+'" aria-label="'+e.n+'"><i>'+e.z+'</i><b>'+e.s+'</b><span class="cerchio"></span></button>';});
  h+='<div class="spz" style="grid-column:1/19;grid-row:9;height:calc(var(--cs)*.3)"></div>';
  h+='<div class="legx" id="legX" style="grid-column:3/13;grid-row:2/5"></div>';
+ h+='<div class="annoG" id="annoG" style="grid-column:3/13;grid-row:2/5"></div>';
  h+='<div class="mx mtit" style="grid-column:1/13;grid-row:1">Sistema naturale degli elementi di D. Mendeleev</div>';
  h+='<div class="mx mre" style="grid-column:1;grid-row:2">Serie</div>';
  ['I','II','III','IV','V','VI','VII'].forEach(function(r,i){h+='<div class="mx mgr" style="grid-column:'+(i+2)+';grid-row:2">Gruppo '+r+'</div>';});
@@ -738,7 +750,13 @@ function setMendel(on){
  t.offsetWidth;
  els.forEach(function(b){b.style.transition=reduce?'none':'transform '+T_MENDEL+'s ease-in-out, opacity .7s, background-color .5s, color .5s';b.style.transform='';b.style.opacity='';});
 }
-function annoDa(v){return v<=0?0:Math.round(1650+v/1000*(2026-1650));}
+function annoDa(v){var t=v/1000*T_STORIA;if(t<T_ANTICH)return 0;
+ for(var i=1;i<ANCORE.length;i++)if(t<=ANCORE[i][0]){var a=ANCORE[i-1],b=ANCORE[i];return Math.round(a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]));}
+ return 2026;}
+var ELSCOP=EL.filter(function(e){return e.a>0;}).sort(function(p,q){return p.a-q.a||p.z-q.z;});
+/* alone ambra sulle caselle appena scoperte (da = anno precedente, a = anno attuale) */
+function lampo(da,a){Array.prototype.forEach.call(document.querySelectorAll('#tav .el'),function(b){var e=EL[b.dataset.z-1];
+ if(e.a>da&&e.a<=a){b.classList.add('nuovo');setTimeout(function(){b.classList.remove('nuovo');},900);}});}
 function aggTav(){var t=$('tav');t.dataset.v=S4.v;var D=DOVE[S4.dove];if(S4.v===6&&S4.anno<2026){if(S4.play)fermaT();S4.anno=2026;$('anno').value=1000;}var anno=S4.anno;
  setMendel(S4.v===6);$('barraT').classList.toggle('hide',S4.v===6);$('storia').classList.toggle('hide',S4.v===6);
  Array.prototype.forEach.call(t.querySelectorAll('.el'),function(b){var e=EL[b.dataset.z-1];
@@ -756,6 +774,13 @@ function aggTav(){var t=$('tav');t.dataset.v=S4.v;var D=DOVE[S4.dove];if(S4.v===
  $('doveSel').innerHTML=DOVE.map(function(o,i){return '<button class="chip'+(i===S4.dove?' attivo':'')+'" data-k="'+i+'" style="--chip:#ffd08a">'+o.n+'</button>';}).join('');
  var st=null;STORIA.forEach(function(q){if(anno>=q[0])st=q;});$('storia').innerHTML=anno>=2026&&!S4.play&&!S4.mossa?'':(st?st[1]:'');
  $('annoT').textContent=anno>=2026?'oggi':(anno===0?'antichità':anno);
+ /* anno grande nel vuoto della tavola, solo durante la riproduzione (al posto della legenda) */
+ var gi=$('annoG'),lx=$('legX'),on=!!(S4.play&&anno<2026&&S4.v!==6);
+ t.classList.toggle('storia-on',on);if(lx)lx.style.display=on?'none':'';
+ if(gi&&on&&gi.dataset.k!==String(anno)){gi.dataset.k=anno;
+  if(anno===0)gi.innerHTML='<b class="txt">Antichità</b><span>elementi noti da sempre</span>';
+  else{var ult=ELSCOP.filter(function(e){return e.a<=anno;}).slice(-3).reverse().map(function(e){return e.n;});
+   gi.innerHTML='<b>'+anno+'</b><span>'+(ult.length?'ultimi scoperti: '+ult.join(', '):'&nbsp;')+'</span>';}}
  gruppi();}
 function carta(z){S4.sel=z;var e=EL[z-1],C=CARTE[e.s],f=fam(e),g=e.y<=7?e.x:null;
  var sco=e.a===0?'conosciuto fin dall\'antichità':'scoperto nel '+e.a+((e.z>92||[43,61,85].indexOf(e.z)>=0)&&e.z!==87?', ottenuto in laboratorio':'');
@@ -781,12 +806,16 @@ $('oRom').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';t
 function fermaT(){S4.play=false;$('playT').innerHTML=S4.anno>=2026?RIVEDI:PLAY;$('playT').setAttribute('aria-label',S4.anno>=2026?'Rivedi la storia delle scoperte':'Avvia la storia delle scoperte');}
 $('playT').onclick=function(){if(S4.play){fermaT();aggTav();return;}
  if(S4.anno>=2026){$('anno').value=0;S4.anno=0;}
+ if(S4.anno===0)setTimeout(function(){lampo(-1,0);},50);
+ S4.p=+$('anno').value;
  S4.play=true;$('playT').innerHTML=PAUSA;$('playT').setAttribute('aria-label','Ferma');
  if(!visto.t2){visto.t2=1;dici('imgTav','bubTav','Guarda come si riempie la tavola. Nel 1869 Mendeleev lascia tre caselle vuote con il punto di domanda.','atomo');}
  var last=performance.now();
  (function passo(now){if(!S4.play)return;var dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;
-  var v=Math.min(1000,+$('anno').value+dt*1000/T_STORIA);$('anno').value=v;S4.anno=annoDa(v);
+  /* il progresso resta in decimali in S4.p: l'input range ha passo 1 e arrotonderebbe ogni piccolo avanzamento, rendendo la durata dipendente dai fotogrammi al secondo */
+  var prima=S4.anno,v=S4.p=Math.min(1000,S4.p+dt*1000/T_STORIA);$('anno').value=v;S4.anno=annoDa(v);
   if(v>=1000){S4.anno=2026;fermaT();S4.mossa=true;}
+  lampo(prima,Math.min(S4.anno,2010));
   aggTav();if(S4.play)requestAnimationFrame(passo);})(last);};
 $('anno').oninput=function(){if(S4.play)fermaT();S4.mossa=true;S4.anno=+this.value>=1000?2026:annoDa(+this.value);aggTav();};
 function dimTav(){var t=$('tav'),box=$('tavBox');if(!box.offsetParent&&!box.closest('.intero'))return;
