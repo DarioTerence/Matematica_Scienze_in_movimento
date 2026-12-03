@@ -1,5 +1,5 @@
 /* molecole_3d.js - atomi e molecole in 3D condivisi dalle pagine di Chimica.
-   Usato da atomi_molecole_elementi.html, miscugli_soluzioni.html e trasformazioni_reazioni.html.
+   Usato da atomi_molecole_elementi.html, miscugli_soluzioni.html, trasformazioni_reazioni.html e acidi_basi.html.
    © 2026 Prof. T. Tutti i diritti riservati.
 
    Il vetro (materiali con userData.vetro) non scrive mai la profondità, così si vede ciò che c'è dentro.
