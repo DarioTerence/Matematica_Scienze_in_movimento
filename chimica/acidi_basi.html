@@ -94,6 +94,8 @@ a{color:#9cc5ff}
 .filo{position:absolute;height:1px;background:#34476b;transform-origin:0 0;pointer-events:none}
 .filo.attivo{background:#c8d3e3}
 
+.sotto{margin:-4px 0 8px;font-size:14px;color:var(--mut)}
+.intero .sotto{margin:4px 0 0;font-size:13px}
 .leg3{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 0 8px;font-size:14px;color:var(--mut)}
 .tondo:disabled{opacity:.4;cursor:default}
 /* quiz */
@@ -245,6 +247,7 @@ a{color:#9cc5ff}
    <div class="chips solo-pagina" id="chips" style="margin:0 0 10px"></div>
    <div class="csel solo-intero" id="selVoce"><button class="freccia" data-d="-1" aria-label="Precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="selNome"></span><button class="freccia" data-d="1" aria-label="Successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
    <h2 class="solo-pagina" id="infoT" style="margin-top:4px"></h2>
+   <div class="sotto hide" id="sottoT"></div>
    <div class="verd" id="verd"></div>
    <div class="phv hide" id="phv"><b id="phN">pH 2,9</b><span id="phS">acido</span></div>
    <div id="leg1"><div class="legcav" id="legcav"></div><div class="legcav-t"><span>acido</span><span>neutro</span><span>basico</span></div></div>
@@ -341,12 +344,12 @@ var SOST1=[
  {n:'Latte',ph:6.7,c:'#f4f1ea',op:.95,opaco:1,d:'Quasi neutro, appena acido.'},
  {n:'Acqua distillata',ph:7,c:'#d6ecff',op:.25,d:'Acqua pura, né acida né basica.'},
  {n:'Acqua e bicarbonato',ph:8.3,c:'#e8eef2',op:.35,d:'Il bicarbonato sciolto in acqua è una base debole.'},
- {n:'Acqua e saponetta',ph:9.5,c:'#e9e6f2',op:.6,opaco:1,d:'Il sapone in pezzi rende l\'acqua basica.'}];
+ {n:'Acqua e sapone',ph:9.5,c:'#e9e6f2',op:.6,opaco:1,d:'Il sapone in pezzi, come quello di Marsiglia, rende l\'acqua basica.'}];
 var S2=[
  {n:'Succo di limone',ph:2.2,g:0,d:'Acido citrico, acido ma si mangia.'},{n:'Aceto',ph:2.9,g:0,d:'Acido acetico sciolto in acqua.'},
  {n:'Acqua frizzante',ph:5.5,g:0,d:'Anidride carbonica sciolta, appena acida.'},{n:'Latte',ph:6.7,g:0,d:'Quasi neutro.'},
  {n:'Acqua distillata',ph:7,g:0,d:'Acqua pura, il punto neutro della scala.'},{n:'Acqua e bicarbonato',ph:8.3,g:0,d:'Una base debole.'},
- {n:'Acqua e saponetta',ph:9.5,g:0,d:'Il sapone in pezzi è basico.'},
+ {n:'Acqua e sapone',ph:9.5,g:0,d:'Sapone in pezzi, come quello di Marsiglia. Molti saponi liquidi per le mani sono invece appena acidi.'},
  {n:'Succo gastrico',ph:1.5,g:1,d:'Nello stomaco, tra 1 e 3. L\'acido aiuta a digerire.'},{n:'Pioggia',ph:5.6,g:1,d:'L\'anidride carbonica dell\'aria la rende appena acida.'},
  {n:'Saliva',ph:6.8,g:1,d:'Tra 6,2 e 7,4, quasi neutra.'},{n:'Sangue',ph:7.4,g:1,d:'Appena basico, sempre tra 7,34 e 7,45.'},
  {n:'Acqua di mare',ph:8.1,g:1,d:'Appena basica.'},{n:'Acqua di calce',ph:12.4,g:1,d:'Idrossido di calcio sciolto in acqua, una base forte del laboratorio.'}];
@@ -484,7 +487,8 @@ var VOCI3=[
   passi:['Bollicine! Il bicarbonato reagisce con l\'acido acetico. Il pH sale.','Altre bollicine, il pH sale ancora.','Il colore passa dal rosa al viola.','Siamo vicini al neutro.','Quasi tutto l\'acido è finito, le bollicine sono poche.','Niente più bollicine, l\'acido è finito. Ora c\'è bicarbonato in più e il liquido è basico.'],
   dentro:'Gli ioni H⁺ dell\'aceto incontrano il bicarbonato. Diventano acqua e anidride carbonica, che esce in bollicine.'},
  {n:'Acido dello stomaco',agg:'compressa',PH:[1.5,2.3,3.2,4],
-  d:'Un liquido acido come il succo gastrico, con qualche goccia di succo di cavolo rosso. Aggiungi una compressa contro l\'acidità.',
+  sotto:'acido cloridrico, HCl',
+  d:'Nel succo gastrico c\'è acido cloridrico. Qui è diluito, con qualche goccia di succo di cavolo rosso. Aggiungi una compressa contro l\'acidità.',
   passi:['La compressa si scioglie. L\'idrossido di magnesio libera ioni OH⁻ e il pH sale.','Seconda compressa, il colore si schiarisce.','Il pH è salito, ma il liquido resta acido. Nello stomaco l\'acido serve a digerire.'],
   dentro:'Gli ioni OH⁻ della compressa incontrano gli ioni H⁺ dell\'acido e diventano acqua.'}];
 var S3={k:0,passo:0,t:9,ph:2.9,lab:null,dentro:false,D:null};
@@ -500,7 +504,7 @@ function labNeutra(k){var W=new THREE.Group(),L={},i,v=VOCI3[k];banco(W);W.rotat
  var XB=-.2;var gb=new THREE.Group();gb.position.set(XB,BANCO_Y,0);W.add(gb);L.gb=gb;
  var be=new THREE.Mesh(new THREE.LatheGeometry(PROF_BEUTA.map(function(p){return new THREE.Vector2(p[0],p[1]);}),48),mVetro());be.renderOrder=3;gb.add(be);gb.add(anello(.27,1.58));
  L.LIV=.5;L.lq=liqBeuta(L.LIV,hexCav(v.PH[0]),.78);gb.add(L.lq);
- etichetta(W,k?'liquido acido e cavolo rosso':'aceto e cavolo rosso',V(XB,BANCO_Y+.22,.95),.18);
+ etichetta(W,k?'acido cloridrico e cavolo rosso':'aceto e cavolo rosso',V(XB,BANCO_Y+.22,.95),.18);
  /* pHmetro con la sonda nella beuta */
  L.pm=phmetro(W,1.75,-.1);etichetta(W,'pHmetro',V(1.75,BANCO_Y+1.5,.15),.18);
  var SA=V(XB+.08,BANCO_Y+2.05,0),SB=V(XB+.08,BANCO_Y+.12,0);var so=cil(SA,SB,.035,mSolido('#2a2f37',.5));W.add(so);
@@ -509,8 +513,10 @@ function labNeutra(k){var W=new THREE.Group(),L={},i,v=VOCI3[k];banco(W);W.rotat
  W.add(new THREE.Mesh(new THREE.TubeGeometry(curva,30,.025,8),mSolido('#2a2f37',.6)));
  /* barattolo da cui arriva il cucchiaino o la compressa */
  var XV=-2.1,ZV=.3;var va=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.6,32),mVetro());va.position.set(XV,BANCO_Y+.3,ZV);va.renderOrder=3;W.add(va);
- var co=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,k?.18:.36,32),mSolido(k?'#e8e4da':'#f7f7f2',.9));co.position.set(XV,BANCO_Y+(k?.09:.18),ZV);W.add(co);
- if(k)for(i=0;i<5;i++){var cp=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.05,20),mSolido('#f2f0ea',.6));cp.position.set(XV+(casuale(i)-.5)*.3,BANCO_Y+.21+i*.05,ZV+(casuale(i+9)-.5)*.3);cp.rotation.set(casuale(i+3),0,casuale(i+5));W.add(cp);}
+ if(!k){var co=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.36,32),mSolido('#f7f7f2',.9));co.position.set(XV,BANCO_Y+.18,ZV);W.add(co);}   /* bicarbonato in polvere */
+ /* compresse sparse sul fondo del bicchiere, alcune appoggiate sulle altre */
+ else{var POS=[[-.12,-.08,0],[.1,-.1,0],[.02,.12,0],[-.14,.1,0],[.15,.06,0],[-.02,-.01,1],[.08,.02,1],[-.07,.06,1]];
+  POS.forEach(function(q,j){var cp=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.05,20),mSolido('#f2f0ea',.6));cp.position.set(XV+q[0],BANCO_Y+.03+q[2]*.08,ZV+q[1]);cp.rotation.set((casuale(j+3)-.5)*(q[2]?.9:.25),casuale(j)*3,(casuale(j+5)-.5)*(q[2]?.9:.25));W.add(cp);});}
  etichetta(W,k?'compresse':'bicarbonato',V(XV,BANCO_Y+.95,ZV+.15),.18);
  L.V0=V(XV,BANCO_Y+.75,ZV);L.SOPRA=V(XB-.15,BANCO_Y+2.0,.05);L.VERSA=V(XB-.08,BANCO_Y+1.75,.05);
  /* cucchiaino (manico e coppetta) */
@@ -561,12 +567,12 @@ function info3(){var v=VOCI3[S3.k],ph=Math.round(S3.ph*10)/10,f=fascia(ph);
  var key=S3.passo+'|'+S3.dentro;if(key===ult3)return;ult3=key;
  if(S3.dentro)$('infoD').innerHTML=v.dentro;else $('infoD').textContent=S3.passo?v.passi[S3.passo-1]:v.d;}
 function voce3(k){S3.k=k;S3.passo=0;S3.t=9;S3.ph=VOCI3[k].PH[0];ult3='';chips();
- var v=VOCI3[k];$('infoT').textContent=v.n;$('selNome').textContent=v.n;$('etAgg').textContent=v.agg;
+ var v=VOCI3[k];$('infoT').textContent=v.n;$('selNome').textContent=v.n;$('etAgg').textContent=v.agg;$('sottoT').textContent=v.sotto||'';$('sottoT').classList.toggle('hide',!v.sotto);
  $('bAggiungi').setAttribute('aria-label',k?'Aggiungi una compressa':'Aggiungi un cucchiaino di bicarbonato');$('bAggiungi').title=k?'Aggiungi una compressa':'Aggiungi un cucchiaino';
  if(S3.dentro){S3.dentro=false;$('leg3').classList.add('hide');}
  if(scena){S3.lab=labNeutra(k);scena.usa(S3.lab.W,7,agg3);render3(0);}
  $('cap').textContent='Banco di laboratorio, pH e colori indicativi';info3();
- dici(k?'Un liquido acido come quello dello stomaco. Tocca + per aggiungere una compressa.':'Aceto e succo di cavolo rosso. Tocca + per aggiungere un cucchiaino di bicarbonato.','phmetro');}
+ dici(k?'L\'acido dello stomaco si chiama acido cloridrico. Tocca + per aggiungere una compressa.':'Aceto e succo di cavolo rosso. Tocca + per aggiungere un cucchiaino di bicarbonato.','phmetro');}
 $('bAggiungi').onclick=function(){var v=VOCI3[S3.k];if(S3.passo>=v.PH.length-1||(S3.t<T_AGG&&S3.passo>0))return;S3.passo++;S3.t=0;
  if(S3.D&&S3.dentro)S3.D.aggiungi();
  var fin=S3.passo>=v.PH.length-1;dici(fin?(S3.k?'Il liquido resta acido, ma meno di prima.':'Ora il liquido è basico. Il bicarbonato è in più.'):'Guarda il colore e il pHmetro.',fin?'ok':'phmetro');info3();};
@@ -585,7 +591,7 @@ function dentro3(){var k=S3.k,W=new THREE.Group(),D={t:0,mol:[]},i;
  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(a,j,A){var b=A[(j+1)%4];v(a[0]*BX,-BY,a[1]*BZ);v(b[0]*BX,-BY,b[1]*BZ);v(a[0]*BX,-BY,a[1]*BZ);v(a[0]*BX,BY,a[1]*BZ);});
  var gl=new THREE.BufferGeometry();gl.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));W.add(new THREE.LineSegments(gl,new THREE.LineBasicMaterial({color:0x9fb4d0})));
  D.liq=new THREE.Mesh(new THREE.BoxGeometry(BX*2-.04,BY*2-.3,BZ*2-.04),mLiq(hexCav(S3.ph),.12));D.liq.position.y=-.15;W.add(D.liq);
- var tit=M3.testo(k?'nel liquido acido':'nell\'aceto','#8fa0b8',.26);tit.position.set(0,BY+.35,0);W.add(tit);
+ var tit=M3.testo(k?'nell\'acido cloridrico':'nell\'aceto','#8fa0b8',.26);tit.position.set(0,BY+.35,0);W.add(tit);
  D.cont=cartello(.3);D.cont.position.set(0,BY+.8,0);W.add(D.cont);
  D.im={};['C','O','H'].forEach(function(el){D.im[el]=new THREE.InstancedMesh(sfera(),new THREE.MeshStandardMaterial({color:COLA[el],roughness:.4}),160);D.im[el].count=0;W.add(D.im[el]);});
  /* alone blu per gli ioni positivi, rosso per quelli negativi */
@@ -749,7 +755,7 @@ function apri(p){scheda=p;
  $('p-3d').classList.toggle('hide',p===2||p===4);$('p-ph').classList.toggle('hide',p!==2);$('p-quiz').classList.toggle('hide',p!==4);
  if(p===1||p===3){var b=$('b3d');b.dataset.s=p;$('selScheda').querySelector('span').textContent=NOMI_S[p];$('anc3d').innerHTML=ANC[p];
   ['barra','modi1','leva1','leg1','verd'].forEach(function(id){$(id).classList.toggle('hide',p!==1);});
-  ['az3','phv'].forEach(function(id){$(id).classList.toggle('hide',p!==3);});$('leg3').classList.add('hide');
+  ['az3','phv'].forEach(function(id){$(id).classList.toggle('hide',p!==3);});if(p!==3)$('sottoT').classList.add('hide');$('leg3').classList.add('hide');
   $('hint3d').textContent=p===1?'Trascina per ruotare. Con la barra vai avanti e indietro nel tempo.':'Trascina per ruotare. Tocca + per aggiungere la base, la lente per guardare dentro.';
   chips();
   if(p===1){if(scena)scena.usa(S1.L.W,5.6,agg1);sostanza(S1.k);}else voce3(S3.k);
@@ -776,7 +782,7 @@ apri(1);
 </script>
 
 <p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Acidi e basi riconosciuti con gli indicatori, il succo di cavolo rosso e la cartina tornasole; la scala del pH da 0 a 14 con sostanze di casa e liquidi del corpo; la neutralizzazione, con gli ioni H⁺ e OH⁻ che formano acqua.</p>
-<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Succo di limone pH 2,2 e aceto pH 2,9. <a href="https://chem.libretexts.org/Courses/Barstow_Community_College/Survey_of_Chemistry_and_Physics/02%3A_Structure_of_Matter/2.06%3A_Solutions/2.6.02%3A_Acids_and_Bases/2.6.2.01%3A_The_pH_Scale" target="_blank" rel="noopener">LibreTexts Chemistry, The pH Scale</a></li><li>Latte pH 6,7 (tra 6,5 e 6,8), acqua pura pH 7, sangue pH 7,4 (tra 7,34 e 7,45); ogni unità di pH vale dieci volte; il pH introdotto da Sørensen nel 1909. <a href="https://en.wikipedia.org/wiki/PH" target="_blank" rel="noopener">Wikipedia, pH</a></li><li>Acqua frizzante pH 5,5 (tra 5 e 6). <a href="https://en.wikipedia.org/wiki/Carbonated_water" target="_blank" rel="noopener">Wikipedia, Carbonated water</a></li><li>Acqua e bicarbonato pH 8,3 (soluzione 0,1 mol/L). <a href="https://www.sigmaaldrich.com/US/en/product/usp/1613655" target="_blank" rel="noopener">Sigma-Aldrich, Sodium bicarbonate USP</a></li><li>Acqua e saponetta pH 9,5 (la maggior parte dei saponi in pezzi tra 9 e 10). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4171909/" target="_blank" rel="noopener">Tarun e altri, Evaluation of pH of bathing soaps and shampoos, Indian Journal of Dermatology 2014</a></li><li>Succo gastrico pH 1,5 (tra 1 e 3); gli antiacidi neutralizzano l'acido dello stomaco. <a href="https://en.wikipedia.org/wiki/Gastric_acid" target="_blank" rel="noopener">Wikipedia, Gastric acid</a></li><li>Pioggia normale pH 5,6, per l'anidride carbonica sciolta. <a href="https://www.epa.gov/acid-rain/what-acid-rain" target="_blank" rel="noopener">EPA, What is acid rain?</a></li><li>Saliva pH 6,8 (tra 6,2 e 7,4). <a href="https://en.wikipedia.org/wiki/Saliva" target="_blank" rel="noopener">Wikipedia, Saliva</a></li><li>Acqua di mare pH 8,1. <a href="https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-acidity-ph-ocean" target="_blank" rel="noopener">NIST, How do you measure the acidity of the ocean?</a></li><li>Acqua di calce pH 12,4. <a href="https://en.wikipedia.org/wiki/Calcium_hydroxide" target="_blank" rel="noopener">Wikipedia, Calcium hydroxide</a></li><li>Colori del succo di cavolo rosso, dal rosso degli acidi al verde e al giallo delle basi (colori della pagina indicativi). <a href="https://www.rhs.org.uk/getmedia/386dd481-7d8c-43c0-b64e-ff66bf02dbe9/Res-L-Red-Cabbage-Indicator-Colour-Chart.pdf" target="_blank" rel="noopener">Royal Horticultural Society, Red cabbage indicator colour chart</a></li><li>Cartina tornasole rossa negli acidi, blu nelle basi, viola se neutra; cambia colore tra pH 4,5 e 8,3. <a href="https://en.wikipedia.org/wiki/Litmus" target="_blank" rel="noopener">Wikipedia, Litmus</a></li><li>Bicarbonato e aceto formano acetato di sodio, acqua e anidride carbonica; il bicarbonato in acqua è appena basico. <a href="https://en.wikipedia.org/wiki/Sodium_bicarbonate" target="_blank" rel="noopener">Wikipedia, Sodium bicarbonate</a></li><li>Compressa di idrossido di magnesio contro l'acidità, gli ioni OH⁻ si uniscono agli ioni H⁺ dell'acido dello stomaco e formano acqua. <a href="https://en.wikipedia.org/wiki/Magnesium_hydroxide" target="_blank" rel="noopener">Wikipedia, Magnesium hydroxide</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Succo di limone pH 2,2 e aceto pH 2,9. <a href="https://chem.libretexts.org/Courses/Barstow_Community_College/Survey_of_Chemistry_and_Physics/02%3A_Structure_of_Matter/2.06%3A_Solutions/2.6.02%3A_Acids_and_Bases/2.6.2.01%3A_The_pH_Scale" target="_blank" rel="noopener">LibreTexts Chemistry, The pH Scale</a></li><li>Latte pH 6,7 (tra 6,5 e 6,8), acqua pura pH 7, sangue pH 7,4 (tra 7,34 e 7,45); ogni unità di pH vale dieci volte; il pH introdotto da Sørensen nel 1909. <a href="https://en.wikipedia.org/wiki/PH" target="_blank" rel="noopener">Wikipedia, pH</a></li><li>Acqua frizzante pH 5,5 (tra 5 e 6). <a href="https://en.wikipedia.org/wiki/Carbonated_water" target="_blank" rel="noopener">Wikipedia, Carbonated water</a></li><li>Acqua e bicarbonato pH 8,3 (soluzione 0,1 mol/L). <a href="https://www.sigmaaldrich.com/US/en/product/usp/1613655" target="_blank" rel="noopener">Sigma-Aldrich, Sodium bicarbonate USP</a></li><li>Acqua e sapone pH 9,5 (la maggior parte dei saponi in pezzi tra 9 e 10; i saponi liquidi per le mani spesso appena acidi). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4171909/" target="_blank" rel="noopener">Tarun e altri, Evaluation of pH of bathing soaps and shampoos, Indian Journal of Dermatology 2014</a></li><li>Succo gastrico pH 1,5 (tra 1 e 3), con acido cloridrico; gli antiacidi neutralizzano l'acido dello stomaco. <a href="https://en.wikipedia.org/wiki/Gastric_acid" target="_blank" rel="noopener">Wikipedia, Gastric acid</a></li><li>Pioggia normale pH 5,6, per l'anidride carbonica sciolta. <a href="https://www.epa.gov/acid-rain/what-acid-rain" target="_blank" rel="noopener">EPA, What is acid rain?</a></li><li>Saliva pH 6,8 (tra 6,2 e 7,4). <a href="https://en.wikipedia.org/wiki/Saliva" target="_blank" rel="noopener">Wikipedia, Saliva</a></li><li>Acqua di mare pH 8,1. <a href="https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-acidity-ph-ocean" target="_blank" rel="noopener">NIST, How do you measure the acidity of the ocean?</a></li><li>Acqua di calce pH 12,4. <a href="https://en.wikipedia.org/wiki/Calcium_hydroxide" target="_blank" rel="noopener">Wikipedia, Calcium hydroxide</a></li><li>Colori del succo di cavolo rosso, dal rosso degli acidi al verde e al giallo delle basi (colori della pagina indicativi). <a href="https://www.rhs.org.uk/getmedia/386dd481-7d8c-43c0-b64e-ff66bf02dbe9/Res-L-Red-Cabbage-Indicator-Colour-Chart.pdf" target="_blank" rel="noopener">Royal Horticultural Society, Red cabbage indicator colour chart</a></li><li>Cartina tornasole rossa negli acidi, blu nelle basi, viola se neutra; cambia colore tra pH 4,5 e 8,3. <a href="https://en.wikipedia.org/wiki/Litmus" target="_blank" rel="noopener">Wikipedia, Litmus</a></li><li>Bicarbonato e aceto formano acetato di sodio, acqua e anidride carbonica; il bicarbonato in acqua è appena basico. <a href="https://en.wikipedia.org/wiki/Sodium_bicarbonate" target="_blank" rel="noopener">Wikipedia, Sodium bicarbonate</a></li><li>Compressa di idrossido di magnesio contro l'acidità, gli ioni OH⁻ si uniscono agli ioni H⁺ dell'acido dello stomaco e formano acqua. <a href="https://en.wikipedia.org/wiki/Magnesium_hydroxide" target="_blank" rel="noopener">Wikipedia, Magnesium hydroxide</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#ffb454!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(255,180,84,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Chimica</a>
 </body>
