@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Prof. T">
+<!-- © 2026 Prof. T. Tutti i diritti riservati. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acidi, basi e pH - Scienza in Movimento</title>
+<meta name="description" content="Acidi e basi con il succo di cavolo rosso e la cartina tornasole, la scala del pH con sostanze di casa e la neutralizzazione, con gli ioni H⁺ e OH⁻.">
+<link rel="canonical" href="https://scienzainmovimento.it/chimica/acidi_basi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scienza in Movimento">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Acidi, basi e pH - Scienza in Movimento">
+<meta property="og:description" content="Acidi e basi con il succo di cavolo rosso e la cartina tornasole, la scala del pH con sostanze di casa e la neutralizzazione, con gli ioni H⁺ e OH⁻.">
+<meta property="og:url" content="https://scienzainmovimento.it/chimica/acidi_basi.html">
+<meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prof. T - La Matematica e le Scienze in Movimento">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0a0f1a;--panel:#111a2b;--line:#22304a;--txt:#e6ecf5;--mut:#8fa0b8;--warn:#FF8A80;--hp:#4f86e8;--oh:#e2504a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(106,165,255,.14),transparent 60%),linear-gradient(rgba(143,160,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,160,184,.05) 1px,transparent 1px),#0a0f1a;background-size:auto,36px 36px,36px 36px;color:var(--txt);font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
+.eyebrow{color:var(--disciplina);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px;color:#fff}
+.sub{color:var(--mut);margin:0 0 4px}
+button{font-family:inherit}
+.hide{display:none!important}
+a{color:#9cc5ff}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+.layout>*{min-width:0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+@media(max-width:760px){.stage{height:46vh;min-height:300px}}
+.stage{position:relative;height:clamp(320px,60vh,560px);background:#0b1120;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
+.stage canvas,.stage .schizzo{display:block;width:100%;height:100%;touch-action:none}
+.cap{position:absolute;left:10px;bottom:8px;font-size:12px;color:#7d8ba3;pointer-events:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.card h2{font:700 20px/1.2 Cambria,Georgia,serif;margin:0 0 6px;color:var(--disciplina)}
+.card p{margin:0 0 8px;line-height:1.45}
+.hint{color:var(--mut);font-size:14px;margin:8px 2px 0}
+.anchor{background:rgba(255,180,84,.12);border-left:4px solid #ffb454;padding:10px 12px;border-radius:0 8px 8px 0;margin-bottom:12px;line-height:1.45}
+.prof{display:flex;gap:12px;align-items:flex-end;margin:4px 0 12px}
+.prof img{height:190px;width:auto;flex:none}
+@media(max-width:760px){.prof img{height:145px}}
+.bubble{position:relative;flex:1;min-width:0;background:#17233a;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:16px;line-height:1.4;min-height:56px;margin-bottom:22px}
+.bubble::before{content:"";position:absolute;left:-8px;bottom:22px;border:8px solid transparent;border-left:0;border-right-color:#17233a}
+.csel{display:flex;align-items:center;gap:6px}
+.csel>span{flex:1;min-width:0;text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.freccia{width:40px;height:40px;border:1px solid #34476b;border-radius:10px;background:#16233a;color:#e6ecf5;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;padding:0}
+.freccia svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.freccia:hover{border-color:var(--disciplina)}
+.barra{display:flex;align-items:center;gap:10px;margin-top:10px}
+.barra input[type=range]{flex:1;min-width:0;accent-color:var(--disciplina)}
+.play{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--disciplina);color:#0a0f1a;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.play svg{width:20px;height:20px;fill:currentColor}
+.tappa{font-size:14px;color:var(--mut);flex:none;width:9.8em;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* larghezza fissa: la barra non cambia lunghezza */
+.tondo{width:56px;height:56px;border-radius:50%;border:1px solid #34476b;background:#16233a;color:#e6ecf5;font:700 18px Calibri,Carlito,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tondo.pieno{background:var(--disciplina);border-color:var(--disciplina);color:#0a0f1a}
+.tondo:active{transform:translateY(1px)}
+.azioni-scena{display:flex;gap:14px;align-items:flex-start;justify-content:center;margin:12px 0}
+.azioni-scena .et{font-size:13px;color:var(--mut);text-align:center;margin-top:3px}
+.azioni-scena .tondo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.modalita{margin:10px 0 0}
+/* verdetto e valore del pH */
+.verd{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:8px;font-weight:700;font-size:15px;background:rgba(143,160,184,.12);color:#8fa0b8}
+.phv{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}.phv b{font:700 30px/1 Cambria,Georgia,serif}.phv span{color:var(--mut);font-size:14px}
+/* legenda dei colori del cavolo rosso */
+.legcav{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:4px 0 2px}.legcav i{flex:1}
+.legcav-t{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:8px}
+/* particelle nella scheda informativa (modello) */
+.dentro{display:flex;align-items:center;gap:10px;margin:2px 0 8px}
+.dentro svg{width:92px;height:62px;flex:none;background:#0b1120;border:1px solid var(--line);border-radius:8px}
+.dentro .leg{font-size:13px;color:var(--mut);line-height:1.5}.dentro .leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* ===== scheda 02, la scala del pH (HTML) ===== */
+.scalabox{position:relative;height:clamp(420px,64vh,600px);background:#0b1120;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#scala{position:absolute;inset:14px 10px 14px 10px}
+.sc-bar{position:absolute;width:34px;margin-left:-17px;border-radius:10px;overflow:hidden;display:flex;flex-direction:column-reverse}
+.sc-bar i{flex:1;border-top:1px solid rgba(10,15,26,.35)}
+.sc-num{position:absolute;width:34px;margin-left:-17px;font:700 12px Calibri,Carlito,sans-serif;color:#0a0f1a;text-align:center;transform:translateY(-50%);pointer-events:none}
+.sc-fascia{position:absolute;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);writing-mode:vertical-rl;transform:rotate(180deg) translateY(50%);left:calc(50% - 34px)}
+.sc-tit{position:absolute;top:0;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.pin{position:absolute;display:flex;align-items:center;gap:6px;transform:translateY(-50%);background:none;border:0;padding:2px 0;color:#c8d3e3;font:15px/1.1 Calibri,Carlito,sans-serif;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.pin .pt{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid #0b1120;box-shadow:0 0 0 1px #556}
+.pin.sx{flex-direction:row-reverse;text-align:right}
+.pin.attivo{color:#fff;font-weight:700}.pin.attivo .pt{box-shadow:0 0 0 2px #fff}
+.pin small{color:var(--mut);font-size:12px}
+.filo{position:absolute;height:1px;background:#34476b;transform-origin:0 0;pointer-events:none}
+.filo.attivo{background:#c8d3e3}
+
+/* quiz */
+.quiz{max-width:820px;margin:0 auto}
+
+/* ===== modalità console ===== */
+.cpan{display:none}
+.intero{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);display:block!important;gap:0}
+.intero .cpan{display:block;position:absolute;z-index:0;background:#232b3b;border:1px solid #2a3850;border-radius:16px}
+.intero .stage,.intero .scalabox{position:absolute!important;inset:0;height:auto!important;border:0;border-radius:0;overflow:visible;z-index:1}
+.intero .cap{display:none}
+.intero aside{display:contents}
+.intero .card{background:none;border:0;padding:0;margin:0}
+.intero .card p{font-size:14px;line-height:1.35}
+.intero .csel{position:absolute;z-index:4}
+.intero .csel>span{font-size:15px;color:#f3d47e;white-space:normal!important;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;-webkit-box-pack:center;align-content:center;line-height:1.15;padding:0 4px}
+.intero .opzioni{position:absolute;z-index:6;margin:0;background:#232b3b;border-color:#2a3850}
+.intero .opzioni summary{padding:10px 14px}
+.intero .opzioni[open] summary::after{content:"\2715"}
+.intero .hide{display:none!important}
+.intero .tondo{box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.intero .tondo:active{box-shadow:none}
+.intero .info,.intero .azioni-scena,.intero .barra,.intero .modalita{position:absolute;z-index:4;margin:0}
+.intero .barra input[type=range]{height:30px}
+.intero .play{width:58px;height:58px}
+.intero .azioni-scena .et{display:none}
+.intero .verd{margin:4px 0 0;font-size:14px;padding:3px 10px}
+.intero .phv{margin:4px 0 0}.intero .phv b{font-size:24px}
+.intero .legcav{margin-top:6px}.intero .legcav-t{margin-bottom:0}
+.intero .dentro{margin:6px 0 0}
+#b3d.intero #selScheda,#bph.intero #selScheda2{top:calc(12px + var(--st));left:calc(12px + var(--sl));right:calc(64px + var(--sr))}
+#b3d.intero .stage .comando-scena{right:calc(12px + var(--sr))!important}
+#b3d.intero #bIntero{top:calc(12px + var(--st))!important}
+#b3d.intero #bReset{top:calc(58px + var(--st))!important}
+#b3d.intero #bPiu{top:calc(104px + var(--st))!important}
+#b3d.intero #bMeno{top:calc(150px + var(--st))!important}
+#bph.intero #bIntero2{position:absolute;top:calc(12px + var(--st))!important;right:calc(12px + var(--sr))!important;z-index:5}
+#b3d.intero .opzioni{top:calc(62px + var(--st));left:calc(12px + var(--sl));width:130px}
+#b3d.intero .opzioni[open]{width:auto;right:calc(64px + var(--sr))}
+#b3d.intero #selVoce,#bph.intero #selVoce2{position:static}
+/* verticale: pannello in basso */
+#b3d.intero[data-s="1"]{--h:246px}
+#b3d.intero[data-s="3"]{--h:230px}
+#bph.intero{--h:214px}
+#b3d.intero .stage{bottom:calc(var(--h) + 24px + var(--sb))}
+#bph.intero .scalabox{top:calc(60px + var(--st));bottom:calc(var(--h) + 24px + var(--sb))}
+.intero .cpan.basso{left:calc(12px + var(--sl));right:calc(12px + var(--sr));bottom:calc(12px + var(--sb));height:var(--h)}
+#b3d.intero .info,#bph.intero .info{left:calc(24px + var(--sl));right:calc(24px + var(--sr));top:auto}
+#b3d.intero[data-s="1"] .info{bottom:calc(132px + var(--sb))}
+#b3d.intero[data-s="3"] .info{bottom:calc(92px + var(--sb))}
+#bph.intero .info{bottom:calc(24px + var(--sb))}
+#b3d.intero .info p,#bph.intero .info p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0 0}
+.intero #modi1{display:none!important}
+.intero .leva{position:absolute;z-index:4;margin:0}
+#b3d.intero #leva1{left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(92px + var(--sb))}
+.intero #bAggiungi{width:66px;height:66px;font-size:30px}
+#b3d.intero #barra{left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(20px + var(--sb));height:66px}
+#b3d.intero #az3{left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(20px + var(--sb));height:66px;align-items:center}
+@media(orientation:portrait){.intero .info .legcav-t,.intero .info .legcav{display:none}}
+/* orizzontale (telefono, computer, LIM): colonna sinistra cosa si guarda, colonna destra comandi */
+@media(orientation:landscape){
+ .intero .cpan.basso{display:none}
+ .intero .cpan.sx{left:calc(12px + var(--sl));top:calc(12px + env(safe-area-inset-top,0px));bottom:calc(12px + var(--sb));width:240px}
+ .intero .cpan.dx{right:calc(12px + var(--sr));top:calc(12px + env(safe-area-inset-top,0px));bottom:calc(12px + var(--sb));width:140px}
+ #b3d.intero .stage{left:calc(264px + var(--sl));right:calc(164px + var(--sr));bottom:calc(12px + var(--sb))}
+ #b3d.intero[data-s="1"] .stage{bottom:calc(96px + var(--sb))}
+ #bph.intero .scalabox{left:calc(264px + var(--sl));right:calc(164px + var(--sr));top:calc(12px + var(--st));bottom:calc(12px + var(--sb))}
+ #b3d.intero .stage .comando-scena{right:-70px!important}
+ #b3d.intero #bIntero,#b3d.intero #bMeno{right:-124px!important}
+ #b3d.intero #bIntero,#b3d.intero #bReset{top:calc(12px + var(--st))!important}
+ #b3d.intero #bPiu,#b3d.intero #bMeno{top:calc(58px + var(--st))!important}
+ #bph.intero #bIntero2{right:-71px!important}
+ #b3d.intero #selScheda,#bph.intero #selScheda2{left:calc(24px + var(--sl));right:auto;width:216px}
+ #b3d.intero .info,#bph.intero .info{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(68px + var(--st));bottom:auto;max-height:calc(100% - 100px - var(--st));overflow:auto}
+ #b3d.intero .info p,#bph.intero .info p{-webkit-line-clamp:6}
+ #b3d.intero #leva1{left:auto;right:calc(24px + var(--sr));width:116px;top:calc(112px + var(--st));bottom:auto;flex-direction:column}
+ #bph.intero .cpan.dx{width:70px}
+ #bph.intero .scalabox{right:calc(94px + var(--sr))}
+ #b3d.intero #az3{left:auto;right:calc(12px + var(--sr));width:140px;top:calc(112px + var(--st));bottom:auto;height:auto;flex-wrap:wrap;gap:10px 12px}
+ #b3d.intero #barra{left:calc(264px + var(--sl));right:calc(164px + var(--sr));bottom:calc(12px + var(--sb));height:72px;background:#232b3b;border:1px solid #2a3850;border-radius:16px;padding:0 14px}
+ #b3d.intero .opzioni{top:auto;bottom:calc(24px + var(--sb));left:auto;right:calc(24px + var(--sr));width:116px}
+ #b3d.intero .opzioni[open]{width:220px}
+ .intero .csel>.freccia{width:40px!important;height:40px!important}
+ .intero .csel>span{flex:1!important;min-height:40px!important;border:0!important;border-top:1px solid #34476b!important;border-bottom:1px solid #34476b!important;align-content:center}
+ .intero .csel>.freccia:first-child{border-radius:12px 4px 4px 12px!important}
+ .intero .csel>.freccia:last-child{border-radius:4px 12px 12px 4px!important}
+}
+</style>
+<link rel="stylesheet" href="../animazioni.css">
+</head>
+<body style="--area:#ffb454;--disciplina:#e0902a">
+<div class="wrap">
+<div class="eyebrow">Chimica</div>
+<h1>Acidi, basi e pH</h1>
+<p class="sub" id="sub"></p>
+
+<nav class="schede" role="tablist" aria-label="Schede">
+ <button class="scheda attiva" role="tab" aria-selected="true" data-p="1"><span class="num">01</span>Gli indicatori</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="2"><span class="num">02</span>La scala del pH</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="3"><span class="num">03</span>La neutralizzazione</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="4"><span class="num">04</span>Allenati</button>
+</nav>
+
+<!-- schede 01 e 03: una sola scena 3D -->
+<section id="p-3d">
+<div class="layout" id="b3d" data-intero data-s="1">
+ <div class="cpan sx"></div><div class="cpan dx"></div><div class="cpan basso"></div>
+ <div>
+  <div class="stage" id="stage">
+   <svg class="schizzo" id="schizzo" viewBox="0 0 640 420" aria-hidden="true"></svg>
+   <div class="cap" id="cap">Banco di laboratorio, non in scala</div>
+   <button class="comando-scena" id="bIntero" style="right:8px;top:8px;z-index:3"></button>
+   <button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+   <button class="comando-scena" id="bPiu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
+   <button class="comando-scena" id="bMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
+  </div>
+  <div class="barra" id="barra">
+   <button class="play" id="play" aria-label="Avvia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+   <input type="range" id="tempo" min="0" max="1000" value="0" aria-label="Avanzamento">
+   <span class="tappa" id="tappa">le gocce scendono</span>
+  </div>
+  <div class="azioni-scena hide" id="az3">
+   <div><button class="tondo pieno" id="bAggiungi" aria-label="Aggiungi un cucchiaino di bicarbonato" title="Aggiungi">+</button><div class="et" id="etAgg">cucchiaino</div></div>
+   <div><button class="tondo" id="bDaCapo" aria-label="Ricomincia" title="Ricomincia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z"/></svg></button><div class="et">ricomincia</div></div>
+   <div><button class="tondo" id="bLente" aria-label="Guarda dentro" title="Guarda dentro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button><div class="et">guarda dentro</div></div>
+  </div>
+  <p class="hint solo-pagina" id="hint3d">Trascina per ruotare. Con la barra vai avanti e indietro nel tempo.</p>
+  <details class="opzioni">
+   <summary><b>Opzioni</b></summary>
+   <button class="levetta" role="switch" id="oRot" aria-checked="false">Rotazione automatica</button>
+  </details>
+ </div>
+ <aside>
+  <div class="csel solo-intero" id="selScheda"><button class="freccia" data-d="-1" aria-label="Scheda precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span></span><button class="freccia" data-d="1" aria-label="Scheda successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="card info" aria-live="polite">
+   <div class="chips solo-pagina" id="chips" style="margin:0 0 10px"></div>
+   <div class="csel solo-intero" id="selVoce"><button class="freccia" data-d="-1" aria-label="Precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="selNome"></span><button class="freccia" data-d="1" aria-label="Successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   <h2 class="solo-pagina" id="infoT" style="margin-top:4px"></h2>
+   <div class="verd" id="verd"></div>
+   <div class="phv hide" id="phv"><b id="phN">pH 2,9</b><span id="phS">acido</span></div>
+   <div id="leg1"><div class="legcav" id="legcav"></div><div class="legcav-t"><span>acido</span><span>neutro</span><span>basico</span></div></div>
+   <p id="infoD"></p>
+  </div>
+  <div class="modalita" id="modi1" role="group" aria-label="Indicatore">
+   <button data-i="0" class="attiva" aria-pressed="true">Cavolo rosso</button>
+   <button data-i="1" aria-pressed="false">Tornasole</button>
+  </div>
+  <div class="leva solo-intero" id="leva1" style="--leva:#e0902a"><button data-i="0" class="attivo">Cavolo rosso</button><button data-i="1">Tornasole</button></div>
+  <div class="prof solo-pagina"><img id="img3d" alt="Prof. T con il camice da chimico" src="../immagini/prof_t/prof_t_chimica_saluto.webp"><div class="bubble" id="bub3d" aria-live="polite"></div></div>
+  <div class="anchor solo-pagina" id="anc3d"></div>
+ </aside>
+</div>
+</section>
+
+<!-- scheda 02: scala del pH in HTML -->
+<section id="p-ph" class="hide">
+<div class="layout" id="bph" data-intero>
+ <div class="cpan sx"></div><div class="cpan dx"></div><div class="cpan basso"></div>
+ <div>
+  <div class="scalabox" id="scalaBox">
+   <button class="comando-scena" id="bIntero2" style="right:8px;top:8px;z-index:3"></button>
+   <div id="scala"></div>
+  </div>
+  <p class="hint solo-pagina">Tocca una sostanza per vedere il suo pH. Valori tipici.</p>
+ </div>
+ <aside>
+  <div class="csel solo-intero" id="selScheda2"><button class="freccia" data-d="-1" aria-label="Scheda precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>02 La scala del pH</span><button class="freccia" data-d="1" aria-label="Scheda successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="card info" aria-live="polite">
+   <div class="csel solo-intero" id="selVoce2"><button class="freccia" data-d="-1" aria-label="Sostanza precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="selNome2"></span><button class="freccia" data-d="1" aria-label="Sostanza successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   <h2 class="solo-pagina" id="infoT2"></h2>
+   <div class="phv"><b id="phN2"></b><span id="phS2"></span></div>
+   <div class="dentro"><svg id="mini" viewBox="0 0 92 62" aria-hidden="true"></svg><div class="leg"><i style="background:var(--hp)"></i>H⁺<br><i style="background:var(--oh)"></i>OH⁻<br><span style="font-size:12px">modello</span></div></div>
+   <p id="infoD2"></p>
+  </div>
+  <div class="prof solo-pagina"><img id="img2" alt="Prof. T con il camice da chimico" src="../immagini/prof_t/prof_t_chimica_atomo.webp"><div class="bubble" id="bub2" aria-live="polite"></div></div>
+  <div class="anchor solo-pagina" id="anc2"></div>
+ </aside>
+</div>
+</section>
+
+<section id="p-quiz" class="hide">
+ <div class="card quiz" id="quiz"><p>Allenati, 25 domande su tre livelli, 8 per giro. (In costruzione.)</p></div>
+</section>
+</div>
+
+<script src="../animazioni.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+var virgola=function(x){return String(x).replace('.',',');};
+
+/* ---- Prof. T ---- */
+var P_IMG='../immagini/prof_t/prof_t_chimica_';
+var IMG={hi:P_IMG+'saluto.webp',ok:P_IMG+'occhiolino_indica.webp',ko:P_IMG+'provetta.webp',idle:P_IMG+'braccia_conserte.webp',fine:P_IMG+'co2.webp',atomo:P_IMG+'atomo.webp'};
+precarica(IMG);
+var CONSOLE=' Prova anche la modalità console, in alto a destra nella scena.';
+
+/* ---- colori del succo di cavolo rosso per pH (0..14), valori indicativi ---- */
+var CAVOLO=['#c81e3a','#d0243f','#d63048','#dc3f6c','#c4478f','#a64aa3','#8a4fae','#7451b3','#4f63c4','#3f7fc0','#2f95a6','#2fa37f','#43ad5a','#9fbf3a','#d9c43a'];
+function colCav(ph){var i=clamp(Math.round(ph),0,14);return CAVOLO[i];}
+function fascia(ph){return ph<6.5?'acido':(ph<=7.5?'neutro':'basico');}
+
+/* ---- sostanze (valori tipici, da verificare con le fonti) ---- */
+var SOST1=[
+ {n:'Succo di limone',ph:2.2,d:'Contiene acido citrico. Con il cavolo rosso diventa rosso acceso.'},
+ {n:'Aceto',ph:2.8,d:'Contiene acido acetico. Anche lui fa diventare rosso il succo di cavolo.'},
+ {n:'Acqua frizzante',ph:5,d:'L\'anidride carbonica sciolta la rende un poco acida. Il colore vira al rosa.'},
+ {n:'Latte',ph:6.7,d:'Quasi neutro, appena acido. Il succo resta viola.'},
+ {n:'Acqua distillata',ph:7,d:'Neutra, né acida né basica. Il succo resta viola.'},
+ {n:'Acqua e bicarbonato',ph:8.3,d:'Il bicarbonato sciolto in acqua è una base debole. Il succo diventa blu.'},
+ {n:'Acqua e sapone',ph:10,d:'Il sapone è basico. Il succo diventa verde-azzurro.'}];
+var S2=[
+ {n:'Succo di limone',ph:2.2,g:0},{n:'Aceto',ph:2.8,g:0},{n:'Acqua frizzante',ph:5,g:0},{n:'Latte',ph:6.7,g:0},{n:'Acqua distillata',ph:7,g:0},{n:'Acqua e bicarbonato',ph:8.3,g:0},{n:'Acqua e sapone',ph:10,g:0},
+ {n:'Succo gastrico',ph:1.5,g:1},{n:'Pioggia',ph:5.6,g:1},{n:'Saliva',ph:6.8,g:1},{n:'Sangue',ph:7.4,g:1},{n:'Acqua di mare',ph:8.1,g:1},{n:'Acqua di calce',ph:12.4,g:1}];
+S2.sort(function(a,b){return a.ph-b.ph;});
+var VOCI3=[{n:'Aceto e bicarbonato',agg:'cucchiaino',d:'Aggiungi il bicarbonato un cucchiaino alla volta. Bollicine, il colore cambia e il pH sale.'},
+ {n:'Nello stomaco',agg:'compressa',d:'Un liquido acido come quello dello stomaco e una compressa contro l\'acidità. Modello, non un esperimento da rifare.'}];
+
+/* ---- stato ---- */
+var scheda=1,k1=0,ind=0,k2=0,k3=0,visto={};
+var SUB={1:'Una goccia di indicatore e il colore dice se una sostanza è acida o basica.',2:'Da 0 a 14, ogni sostanza al suo posto.',3:'Un acido e una base insieme si annullano a vicenda.',4:'Mettiti alla prova.'};
+var ANC={1:'Un indicatore è una sostanza che cambia colore in un acido e in una base. Il succo di cavolo rosso ha molti colori, la cartina tornasole due.',
+ 2:'Il pH misura quanto è acida o basica una soluzione. Sotto 7 è acida, 7 è neutra, sopra 7 è basica.',
+ 3:'Gli ioni H⁺ dell\'acido e gli ioni OH⁻ della base si uniscono e formano acqua. Il pH si avvicina a 7.'};
+var NOMI_S={1:'01 Gli indicatori',2:'02 La scala del pH',3:'03 La neutralizzazione'};
+
+/* ---- schizzi al posto delle scene 3D (solo per l'anteprima) ---- */
+function schizzo1(){var s='<rect x="0" y="0" width="640" height="420" fill="#0b1120"/><rect x="40" y="330" width="560" height="22" rx="4" fill="#2c3446"/>'+
+  '<rect x="90" y="250" width="460" height="16" rx="3" fill="#3d4a60"/>';
+ SOST1.forEach(function(q,i){var x=118+i*62,c=ind?'#c9c2b0':colCav(q.ph);
+  s+='<rect x="'+(x-15)+'" y="150" width="30" height="180" rx="15" fill="none" stroke="#cfe3ff" stroke-opacity=".5" stroke-width="2"/>'+
+   '<rect x="'+(x-12)+'" y="'+(i===k1?200:230)+'" width="24" height="'+(i===k1?126:96)+'" rx="12" fill="'+(ind?'#d8dde6':colCav(q.ph))+'" fill-opacity=".85"/>';
+  if(ind)s+='<rect x="'+(x-5)+'" y="120" width="10" height="90" fill="'+(q.ph<6.5?'#d6334a':(q.ph>7.5?'#3a6fd8':'#9a7fb0'))+'"/>';
+  s+='<text x="'+x+'" y="378" fill="'+(i===k1?'#fff':'#8fa0b8')+'" font-size="12" text-anchor="middle" font-family="Calibri,sans-serif">'+(i+1)+'</text>';});
+ if(!ind){var x=118+k1*62;s+='<path d="M'+(x-10)+' 60h20l-4 40h-12z" fill="#7451b3" stroke="#cfe3ff" stroke-opacity=".6"/><circle cx="'+x+'" cy="126" r="5" fill="#7451b3"/><circle cx="'+x+'" cy="150" r="4" fill="#7451b3"/>';}
+ s+='<text x="320" y="40" fill="#e8c15a" font-size="15" text-anchor="middle" font-family="Calibri,sans-serif">schizzo, qui la scena 3D</text>';
+ $('schizzo').innerHTML=s;}
+function schizzo3(){var s='<rect x="0" y="0" width="640" height="420" fill="#0b1120"/><rect x="40" y="340" width="560" height="22" rx="4" fill="#2c3446"/>',v=VOCI3[k3];
+ s+='<path d="M250 340 L250 335 L290 210 L290 130 L350 130 L350 210 L390 335 L390 340Z" fill="none" stroke="#cfe3ff" stroke-opacity=".55" stroke-width="2.5"/>'+
+  '<path d="M256 336 L281 262 L359 262 L384 336Z" fill="#c4478f" fill-opacity=".85"/>';
+ for(var i=0;i<12;i++)s+='<circle cx="'+(280+((i*37)%80))+'" cy="'+(300-((i*53)%60))+'" r="'+(3+i%3)+'" fill="none" stroke="#fff" stroke-opacity=".6"/>';
+ s+='<rect x="430" y="210" width="110" height="130" rx="10" fill="#e2e6ec"/><rect x="444" y="226" width="82" height="40" rx="5" fill="#0c1a10"/><text x="485" y="255" fill="#7cf29a" font-size="22" text-anchor="middle" font-family="monospace">5,2</text><text x="485" y="300" fill="#2c3446" font-size="14" text-anchor="middle" font-family="Calibri,sans-serif">pHmetro</text>'+
+  '<path d="M470 210 C470 160 360 150 330 200 L330 300" fill="none" stroke="#8fa0b8" stroke-width="3"/>';
+ if(k3===0)s+='<path d="M120 150 h70 l12 -10" stroke="#cfd6e2" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="138" rx="16" ry="8" fill="#f4f4f4"/><text x="150" y="190" fill="#8fa0b8" font-size="13" text-anchor="middle" font-family="Calibri,sans-serif">bicarbonato</text>';
+ else s+='<circle cx="320" cy="90" r="18" fill="#f2f2ee"/><text x="320" y="62" fill="#8fa0b8" font-size="13" text-anchor="middle" font-family="Calibri,sans-serif">compressa</text>';
+ s+='<text x="320" y="40" fill="#e8c15a" font-size="15" text-anchor="middle" font-family="Calibri,sans-serif">schizzo, qui la scena 3D</text>';
+ $('schizzo').innerHTML=s;}
+
+/* ---- scheda 01 ---- */
+function info1(){var q=SOST1[k1],f=fascia(q.ph);
+ $('infoT').textContent=q.n;$('selNome').textContent=q.n;
+ $('verd').textContent=f==='acido'?'Acida':(f==='neutro'?'Neutra':'Basica');
+ $('verd').style.background=colCav(q.ph)+'33';$('verd').style.color='color-mix(in srgb,'+colCav(q.ph)+' 55%,#fff)';
+ $('infoD').textContent=ind?(f==='acido'?'La cartina diventa rossa.':(f==='basico'?'La cartina diventa blu.':'La cartina non cambia colore.')):q.d;
+ schizzo1();}
+/* ---- scheda 03 ---- */
+function info3(){var v=VOCI3[k3];$('infoT').textContent=v.n;$('selNome').textContent=v.n;$('infoD').textContent=v.d;
+ $('etAgg').textContent=v.agg;$('bAggiungi').setAttribute('aria-label',k3?'Aggiungi la compressa':'Aggiungi un cucchiaino di bicarbonato');
+ $('phN').textContent=k3?'pH 1,5':'pH 2,8';$('phS').textContent='acido';schizzo3();}
+
+function chips(){var L=scheda===1?SOST1:VOCI3,k=scheda===1?k1:k3;
+ $('chips').innerHTML=L.map(function(q,i){return '<button class="chip'+(i===k?' attivo':'')+'" data-k="'+i+'"'+(scheda===1?' style="--chip:'+colCav(q.ph)+'"':'')+'>'+q.n+'</button>';}).join('');}
+function voce(k){if(scheda===1){k1=k;info1();dici('Tocca ▶ e guarda le gocce cadere.');}else{k3=k;info3();}chips();}
+$('chips').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)voce(+b.dataset.k);});
+$('selVoce').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(!b)return;var n=scheda===1?SOST1.length:VOCI3.length,k=scheda===1?k1:k3;voce((k+ +b.dataset.d+n)%n);});
+function indicatore(i){ind=i;Array.prototype.forEach.call($('modi1').children,function(x){var on=+x.dataset.i===i;x.classList.toggle('attiva',on);x.setAttribute('aria-pressed',on);});
+ Array.prototype.forEach.call($('leva1').children,function(x){x.classList.toggle('attivo',+x.dataset.i===i);});info1();}
+['modi1','leva1'].forEach(function(id){$(id).addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)indicatore(+b.dataset.i);});});
+function dici(t,posa){$('bub3d').innerHTML=t;if(posa)$('img3d').src=IMG[posa];}
+
+/* ---- scheda 02, la scala ---- */
+function scala(){var box=$('scala'),W=box.clientWidth,H=box.clientHeight,h='',i,stretta=W<470,TOP=stretta?14:30,BOT=14,hh=H-TOP-BOT,XB=stretta?34:W/2;
+ var Y=function(ph){return TOP+hh*(1-ph/14);};
+ /* la barra sporge di 9 px oltre 0 e 14, così i numeri degli estremi restano dentro */
+ h+='<div class="sc-bar" style="left:'+XB+'px;top:'+(TOP-9)+'px;bottom:'+(BOT-9)+'px;border-top:9px solid '+CAVOLO[14]+';border-bottom:9px solid '+CAVOLO[0]+'">';for(i=0;i<14;i++)h+='<i style="background:linear-gradient('+CAVOLO[i+1]+','+CAVOLO[i]+')"></i>';h+='</div>';
+ for(i=0;i<=14;i++)if(i%2===0||hh>360)h+='<div class="sc-num" style="left:'+XB+'px;top:'+Y(i)+'px">'+i+'</div>';
+ if(!stretta)h+='<div class="sc-tit" style="right:calc(50% + 26px)">di casa</div><div class="sc-tit" style="left:calc(50% + 26px)">nel corpo e in natura</div>';
+ /* etichette spinte a distanza minima; due colonne, una sola se lo spazio è stretto */
+ (stretta?[2]:[0,1]).forEach(function(g){var L=S2.filter(function(q){return g===2||q.g===g;}).map(function(q){return {q:q,y:Y(q.ph)};}),MIN=stretta?Math.min(26,(hh+10)/S2.length):26,j;
+  L.sort(function(a,b){return b.y-a.y;});
+  for(j=1;j<L.length;j++)if(L[j-1].y-L[j].y<MIN)L[j].y=L[j-1].y-MIN;
+  for(j=L.length-1;j>=0;j--)if(L[j].y<TOP)L[j].y=TOP;for(j=L.length-2;j>=0;j--)if(L[j].y-L[j+1].y<MIN)L[j].y=L[j+1].y+MIN;
+  var dx1=g===0?-1:1;
+  L.forEach(function(o){var q=o.q,idx=S2.indexOf(q),att=idx===k2?' attivo':'',x0=XB+20*dx1,x1=XB+(stretta?48:56)*dx1,y0=Y(q.ph);
+   var dx=x1-x0,dy=o.y-y0,len=Math.sqrt(dx*dx+dy*dy),ang=Math.atan2(dy,dx)*180/Math.PI;
+   h+='<div class="filo'+att+'" style="left:'+x0+'px;top:'+y0+'px;width:'+len+'px;transform:rotate('+ang+'deg)"></div>';
+   h+='<button class="pin '+(dx1<0?'sx':'dx')+att+'" data-k="'+idx+'" style="'+(dx1>0?'left:'+x1+'px':'right:'+(W-x1)+'px')+';top:'+o.y+'px"><span class="pt" style="background:'+colCav(q.ph)+'"></span><span>'+q.n+' <small>'+virgola(q.ph)+'</small></span></button>';});});
+ box.innerHTML=h;}
+function mini(ph){var nh=Math.round(clamp(7-ph,0,7)*1.4)+2,no=Math.round(clamp(ph-7,0,7)*1.4)+2,s='',i;
+ if(Math.abs(ph-7)<.5){nh=2;no=2;}
+ function p(i,n,c){var a=i*2.399+(c===0?0:1.3),r=8+((i*29)%20);return '<circle cx="'+(46+Math.cos(a)*r*1.5).toFixed(1)+'" cy="'+(31+Math.sin(a)*r*.95).toFixed(1)+'" r="3.2" fill="'+(c===0?'#4f86e8':'#e2504a')+'"/>';}
+ for(i=0;i<nh;i++)s+=p(i,nh,0);for(i=0;i<no;i++)s+=p(i+11,no,1);$('mini').innerHTML=s;}
+function info2(){var q=S2[k2],f=fascia(q.ph);$('infoT2').textContent=q.n;$('selNome2').textContent=q.n;
+ $('phN2').textContent='pH '+virgola(q.ph);$('phN2').style.color='color-mix(in srgb,'+colCav(q.ph)+' 60%,#fff)';$('phS2').textContent=f+(q.g?'':'');
+ $('infoD2').textContent=f==='acido'?'Più ioni H⁺ che OH⁻. Più il numero è basso, più la soluzione è acida.':(f==='basico'?'Più ioni OH⁻ che H⁺. Più il numero è alto, più la soluzione è basica.':'Ioni H⁺ e OH⁻ in parti uguali, pochissimi.');
+ mini(q.ph);scala();}
+$('scala').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b){k2=+b.dataset.k;info2();}});
+$('selVoce2').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(b){k2=(k2+ +b.dataset.d+S2.length)%S2.length;info2();}});
+window.addEventListener('resize',function(){if(scheda===2)scala();});
+
+/* ---- schede ---- */
+function apri(p){scheda=p;
+ document.querySelectorAll('.scheda').forEach(function(x){var on=+x.dataset.p===p;x.classList.toggle('attiva',on);x.setAttribute('aria-selected',on);});
+ centraScheda(document.querySelector('.schede'));$('sub').textContent=SUB[p];
+ $('p-3d').classList.toggle('hide',p===2||p===4);$('p-ph').classList.toggle('hide',p!==2);$('p-quiz').classList.toggle('hide',p!==4);
+ if(p===1||p===3){var b=$('b3d');b.dataset.s=p;$('selScheda').querySelector('span').textContent=NOMI_S[p];$('anc3d').innerHTML=ANC[p];
+  $('barra').classList.toggle('hide',p!==1);$('modi1').classList.toggle('hide',p!==1);$('leva1').classList.toggle('hide',p!==1);$('leg1').classList.toggle('hide',p!==1);$('verd').classList.toggle('hide',p!==1);
+  $('az3').classList.toggle('hide',p!==3);$('phv').classList.toggle('hide',p!==3);
+  $('hint3d').textContent=p===1?'Trascina per ruotare. Con la barra vai avanti e indietro nel tempo.':'Trascina per ruotare. Aggiungi la base e guarda il pH che sale.';
+  chips();if(p===1){info1();dici('Scegli una sostanza e tocca ▶.'+(visto[1]?'':CONSOLE),'hi');}else{info3();dici('Aggiungi la base un poco alla volta e guarda il pH.'+(visto[3]?'':CONSOLE),'idle');}}
+ if(p===2){$('anc2').innerHTML=ANC[2];$('bub2').innerHTML='Tocca una sostanza sulla scala.'+(visto[2]?'':CONSOLE);setTimeout(info2,20);}
+ visto[p]=1;}
+document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){apri(+t.dataset.p);});});
+function giro(d){var o=[1,2,3],i=o.indexOf(scheda);if(i<0)return;var p=o[(i+d+3)%3];
+ var era2=scheda===2,va2=p===2;if(era2!==va2){/* si passa da una console all'altra */var c=document.querySelector('.intero [class*=comando-console]');if(c)c.click();apri(p);setTimeout(function(){(va2?$('bIntero2'):$('bIntero')).click();},60);}else apri(p);}
+$('selScheda').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(b)giro(+b.dataset.d);});
+$('selScheda2').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(b)giro(+b.dataset.d);});
+$('legcav').innerHTML=CAVOLO.map(function(c){return '<i style="background:'+c+'"></i>';}).join('');
+schermoIntero($('b3d'),$('bIntero'),function(){});
+schermoIntero($('bph'),$('bIntero2'),function(){setTimeout(scala,40);setTimeout(scala,300);});
+window.__apri=apri;
+apri(1);
+})();
+</script>
+
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Acidi e basi riconosciuti con gli indicatori, il succo di cavolo rosso e la cartina tornasole; la scala del pH da 0 a 14 con sostanze di casa e liquidi del corpo; la neutralizzazione, con gli ioni H⁺ e OH⁻ che formano acqua.</p>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#ffb454!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(255,180,84,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
+<a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Chimica</a>
+</body>
+</html>
