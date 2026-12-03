@@ -359,6 +359,14 @@ S2.sort(function(a,b){return a.ph-b.ph;});
 var M3=Molecole3D(window.THREE,{T_VOLO:T_VOLO,T_ATOMO:T_ATOMO,T_SMONTA:T_SMONTA});
 var V=M3.V,COLA=M3.COLA,Scena=M3.Scena,palla=M3.palla,cil=M3.cil,posCil=M3.posCil,sfera=M3.sfera;
 var scena=Scena($('stage'));
+/* distanza della camera: sugli schermi stretti (telefono in verticale) la scena si allontana
+   quanto serve perché il banco entri tutto in larghezza. L = larghezza del banco in rapporto alla distanza base */
+var L_INDIC=1.85,L_NEUTRA=1.55,L_DENTRO=1.25,VISTA={b:7,L:1,a:0};
+function raggioPer(b,L){var el=$('stage'),a=el.clientWidth/Math.max(1,el.clientHeight);if(!a)return b;VISTA.a=a;
+ return b*Math.max(1,L/a)/Math.max(1,1.25/a);}   /* il file comune moltiplica già per max(1, 1,25/a) */
+function usa(W,b,L,agg){VISTA.b=b;VISTA.L=L;scena.usa(W,raggioPer(b,L),agg);}
+if(scena&&window.ResizeObserver)new ResizeObserver(function(){var el=$('stage'),a=el.clientWidth/Math.max(1,el.clientHeight);
+ if(a&&Math.abs(a-VISTA.a)/a>.03)scena.raggio(raggioPer(VISTA.b,VISTA.L));}).observe($('stage'));
 
 /* ---- materiali e pezzi del banco (come in Trasformazioni e reazioni) ---- */
 function mVetro(){var m=new THREE.MeshStandardMaterial({color:0xd6ebff,roughness:.06,metalness:0,transparent:true,opacity:.17,side:THREE.DoubleSide,depthWrite:false});m.userData.vetro=true;return m;}
@@ -570,7 +578,7 @@ function voce3(k){S3.k=k;S3.passo=0;S3.t=9;S3.ph=VOCI3[k].PH[0];ult3='';chips();
  var v=VOCI3[k];$('infoT').textContent=v.n;$('selNome').textContent=v.n;$('etAgg').textContent=v.agg;$('sottoT').textContent=v.sotto||'';$('sottoT').classList.toggle('hide',!v.sotto);
  $('bAggiungi').setAttribute('aria-label',k?'Aggiungi una compressa':'Aggiungi un cucchiaino di bicarbonato');$('bAggiungi').title=k?'Aggiungi una compressa':'Aggiungi un cucchiaino';
  if(S3.dentro){S3.dentro=false;$('leg3').classList.add('hide');}
- if(scena){S3.lab=labNeutra(k);scena.usa(S3.lab.W,7,agg3);render3(0);}
+ if(scena){S3.lab=labNeutra(k);usa(S3.lab.W,7,L_NEUTRA,agg3);render3(0);}
  $('cap').textContent='Banco di laboratorio, pH e colori indicativi';info3();
  dici(k?'L\'acido dello stomaco si chiama acido cloridrico. Tocca + per aggiungere una compressa.':'Aceto e succo di cavolo rosso. Tocca + per aggiungere un cucchiaino di bicarbonato.','phmetro');}
 $('bAggiungi').onclick=function(){var v=VOCI3[S3.k];if(S3.passo>=v.PH.length-1||(S3.t<T_AGG&&S3.passo>0))return;S3.passo++;S3.t=0;
@@ -641,8 +649,8 @@ function dentro3(){var k=S3.k,W=new THREE.Group(),D={t:0,mol:[]},i;
 var PALLINO=function(c,n,alone){return '<span><i style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:'+c+(alone?';box-shadow:0 0 0 3px '+alone+'66':'')+'"></i>'+n+'</span>';};
 function legenda3(){return PALLINO('#f4f4f4','H⁺','#4f86e8')+PALLINO(COLA.O,S3.k?'OH⁻':'bicarbonato','#e2504a')+PALLINO(COLA.O,'ossigeno')+PALLINO(COLA.H,'idrogeno')+(S3.k?'':PALLINO(COLA.C,'carbonio'));}
 $('bLente').onclick=function(){if(!scena)return;S3.dentro=!S3.dentro;ult3='';
- if(S3.dentro){S3.D=dentro3();scena.usa(S3.D.W,7.4,agg3);$('leg3').innerHTML=legenda3();$('leg3').classList.remove('hide');$('cap').textContent='Modello, ioni e molecole molto ingranditi';dici('Siamo dentro la beuta! Tocca + e guarda gli ioni. La lente ti riporta fuori.','atomo');}
- else{$('leg3').classList.add('hide');scena.usa(S3.lab.W,7,agg3);$('cap').textContent='Banco di laboratorio, pH e colori indicativi';dici('Di nuovo sul banco.','phmetro');}
+ if(S3.dentro){S3.D=dentro3();usa(S3.D.W,7.4,L_DENTRO,agg3);$('leg3').innerHTML=legenda3();$('leg3').classList.remove('hide');$('cap').textContent='Modello, ioni e molecole molto ingranditi';dici('Siamo dentro la beuta! Tocca + e guarda gli ioni. La lente ti riporta fuori.','atomo');}
+ else{$('leg3').classList.add('hide');usa(S3.lab.W,7,L_NEUTRA,agg3);$('cap').textContent='Banco di laboratorio, pH e colori indicativi';dici('Di nuovo sul banco.','phmetro');}
  $('bLente').classList.toggle('pieno',false);$('bLente').setAttribute('aria-pressed',S3.dentro);info3();};
 
 /* =================== SCHEDA 02, la scala del pH =================== */
@@ -758,7 +766,7 @@ function apri(p){scheda=p;
   ['az3','phv'].forEach(function(id){$(id).classList.toggle('hide',p!==3);});if(p!==3)$('sottoT').classList.add('hide');$('leg3').classList.add('hide');
   $('hint3d').textContent=p===1?'Trascina per ruotare. Con la barra vai avanti e indietro nel tempo.':'Trascina per ruotare. Tocca + per aggiungere la base, la lente per guardare dentro.';
   chips();
-  if(p===1){if(scena)scena.usa(S1.L.W,5.6,agg1);sostanza(S1.k);}else voce3(S3.k);
+  if(p===1){if(scena)usa(S1.L.W,5.6,L_INDIC,agg1);sostanza(S1.k);}else voce3(S3.k);
   if(!visto[p])dici(BUB[p]+CONSOLE,p===1?'cavolo':'phmetro');
   setTimeout(function(){if(scena)scena.resize();},30);}
  if(p===2){$('anc2').innerHTML=ANC[2];$('bub2').innerHTML=BUB[2]+(visto[2]?'':CONSOLE);setTimeout(info2,20);}
