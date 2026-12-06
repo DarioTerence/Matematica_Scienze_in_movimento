@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Prof. T">
+<!-- © 2026 Prof. T. Tutti i diritti riservati. -->
+<!--
+  SCHEDE STACCABILI. Le schede 05 (Dalla fecondazione alla nascita) e 06 (La prevenzione) si tolgono intere
+  cancellando i blocchi compresi tra "INIZIO SCHEDA 05" e "FINE SCHEDA 05" (e lo stesso per 06) in quattro punti
+  della pagina: linguetta, pannello, script e voci della riga Fonti. Vanno tolte anche le domande del quiz con
+  s:'05' e s:'06' e, se si vuole, le parole corrispondenti nel paragrafo "di cosa parla". Lo script controlla che
+  gli elementi esistano, quindi la pagina funziona anche senza.
+-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'apparato riproduttore - Scienza in Movimento</title>
+<meta name="description" content="Gli apparati riproduttori in sezione schematica, pubertà e ormoni, gameti, ciclo mestruale, dalla fecondazione alla nascita e prevenzione. Con un quiz per allenarti.">
+<link rel="canonical" href="https://scienzainmovimento.it/anatomia/apparato_riproduttore.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scienza in Movimento">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="L'apparato riproduttore - Scienza in Movimento">
+<meta property="og:description" content="Gli apparati riproduttori in sezione schematica, pubertà e ormoni, gameti, ciclo mestruale, dalla fecondazione alla nascita e prevenzione. Con un quiz per allenarti.">
+<meta property="og:url" content="https://scienzainmovimento.it/anatomia/apparato_riproduttore.html">
+<meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prof. T - La Matematica e le Scienze in Movimento">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+/* ---- base della pagina (uguale in tutte le animazioni) ---- */
+:root{--bg:#0a0f1a;--panel:#111a2b;--line:#22304a;--txt:#e6ecf5;--mut:#8fa0b8;--warn:#FF8A80}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(106,165,255,.14),transparent 60%),linear-gradient(rgba(143,160,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,160,184,.05) 1px,transparent 1px),#0a0f1a;background-size:auto,36px 36px,36px 36px;color:var(--txt);font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
+.eyebrow{color:var(--disciplina);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px;color:#fff}
+.sub{color:var(--mut);margin:0 0 4px}
+button{font-family:inherit}
+.hide{display:none!important}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+.layout>*{min-width:0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+.stage{position:relative;background:#FDFCF9;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-height:640px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.card h2{font:700 20px/1.2 Cambria,Georgia,serif;margin:0 0 6px;color:var(--disciplina)}
+.card p{margin:0 0 8px;line-height:1.45}
+.sect{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:4px 0 6px}
+.hint{color:var(--mut);font-size:14px;margin:8px 2px 0}
+.anchor{background:rgba(255,180,84,.12);border-left:4px solid #ffb454;padding:10px 12px;border-radius:0 8px 8px 0;margin-bottom:12px;line-height:1.45}
+.quiz{max-width:820px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;margin-bottom:8px}
+.qwrap{display:grid;grid-template-columns:1fr 130px;gap:14px;align-items:end}
+.qwrap img{width:130px;height:auto}
+@media(max-width:560px){.qwrap{grid-template-columns:1fr}.qwrap img{display:none}}
+.qq{font-size:19px;font-weight:700;margin:4px 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{border:1px solid var(--line);background:#0d1626;color:var(--txt);border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer;text-align:left}
+.opt.ok{background:rgba(142,224,166,.2);border-color:#8ee0a6}
+.opt.ko{background:rgba(255,138,128,.16);border-color:var(--warn)}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;line-height:1.45}
+/* ---- stili propri dell'animazione ---- */
+.proft{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:end;margin-bottom:12px}
+.proft img{height:150px;width:auto}
+.fumetto{background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 12px 2px;padding:9px 12px;line-height:1.4;font-size:15px}
+@media(max-width:760px){.proft img{height:120px}}
+.card .chips{margin:0 0 8px}
+.card .chips:last-child{margin-bottom:0}
+.modalita{margin-bottom:12px}
+.parte{cursor:pointer;transition:opacity .15s}
+svg.sel .parte:not(.on){opacity:.2}
+.parte.on{filter:drop-shadow(0 0 3px rgba(0,0,0,.4))}
+svg text{font-family:Calibri,Carlito,"Segoe UI",sans-serif;fill:#26323f;pointer-events:none}
+svg .pic{font-size:12px}
+svg .gr{font-size:13px;font-weight:700}
+.passo-testo{color:var(--mut);font-size:14px;margin:8px 2px 2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 0}
+.ctrl input[type=range]{flex:1 1 200px;accent-color:var(--disciplina)}
+.fase-badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;color:#0a0f1a}
+.big{font-size:17px;line-height:1.55}
+.big p{margin:0 0 10px}
+</style>
+<link rel="stylesheet" href="../animazioni.css">
+</head>
+<body style="--area:#6fd08c;--disciplina:#5cc47f">
+<div class="wrap">
+<div class="eyebrow">Anatomia</div>
+<h1>L'apparato riproduttore</h1>
+<p class="sub" id="sub"></p>
+
+<nav class="schede" role="tablist" aria-label="Schede">
+ <button class="scheda" role="tab" aria-selected="true" data-p="01"><span class="num">01</span>Gli apparati</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="02"><span class="num">02</span>La pubertà e gli ormoni</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="03"><span class="num">03</span>I gameti</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="04"><span class="num">04</span>Il ciclo</button>
+ <!-- INIZIO SCHEDA 05 (linguetta) --><button class="scheda" role="tab" aria-selected="false" data-p="05"><span class="num">05</span>Dalla fecondazione alla nascita</button><!-- FINE SCHEDA 05 (linguetta) -->
+ <!-- INIZIO SCHEDA 06 (linguetta) --><button class="scheda" role="tab" aria-selected="false" data-p="06"><span class="num">06</span>La prevenzione</button><!-- FINE SCHEDA 06 (linguetta) -->
+ <button class="scheda" role="tab" aria-selected="false" data-p="07"><span class="num">07</span>Allenati</button>
+</nav>
+
+<!-- 01 Gli apparati -->
+<section id="p-01">
+ <div class="modalita" id="mApp" role="group" aria-label="Apparato"><button data-m="f" aria-pressed="true">Apparato femminile</button><button data-m="m" aria-pressed="false">Apparato maschile</button></div>
+ <div class="layout">
+  <div>
+   <div class="stage"><svg id="svg1" viewBox="0 0 420 400" role="img" aria-label="Schema dell'apparato riproduttore"></svg></div>
+   <p class="hint" id="hint1"></p>
+  </div>
+  <aside>
+   <div class="card" aria-live="polite"><h2 id="infoT1"></h2><p id="infoD1"></p></div>
+   <div class="card"><div class="sect">Parti</div><div class="chips" id="chips1"></div></div>
+   <div class="proft"><img src="../immagini/prof_t/prof_t_biologo_vetrino_pensieroso.webp" alt="Prof. T biologo"><div class="fumetto">Scegli una parte dall'elenco o toccala nello schema. Con i due pulsanti in alto passi dall'apparato femminile a quello maschile.</div></div>
+   <div class="anchor">Ogni apparato ha le gonadi, che producono i gameti e gli ormoni, le vie che portano i gameti e le ghiandole che aggiungono liquidi.</div>
+  </aside>
+ </div>
+</section>
+
+<!-- 02 La pubertà e gli ormoni -->
+<section id="p-02" class="hide">
+ <div class="layout">
+  <div>
+   <div class="stage"><svg id="svg2" viewBox="0 0 420 330" role="img" aria-label="La catena degli ormoni della pubertà e l'età di inizio"></svg></div>
+   <p class="hint">Tocca un riquadro della catena o scegli un cambiamento dall'elenco. Le barre sono intervalli di normalità, ognuno ha i suoi tempi.</p>
+  </div>
+  <aside>
+   <div class="card" aria-live="polite"><h2 id="infoT2"></h2><p id="infoD2"></p></div>
+   <div class="card" id="pan2"></div>
+   <div class="anchor">La pubertà comincia nel cervello. Un segnale ormonale arriva alle gonadi, che producono gli ormoni sessuali, e questi cambiano il corpo.</div>
+  </aside>
+ </div>
+</section>
+
+<!-- 03 I gameti -->
+<section id="p-03" class="hide">
+ <div class="layout">
+  <div>
+   <div class="stage"><svg id="svg3" viewBox="0 0 420 400" role="img" aria-label="Ovocita e spermatozoo alla stessa scala"></svg></div>
+   <p class="hint">Ovocita e spermatozoo sono disegnati alla stessa scala.</p>
+  </div>
+  <aside>
+   <div class="card" aria-live="polite"><h2 id="infoT3"></h2><p id="infoD3"></p></div>
+   <div class="card"><div class="sect">Gameti</div><div class="chips" id="chips3"></div></div>
+   <div class="anchor">I gameti hanno metà dei cromosomi delle altre cellule. Unendosi, ricostruiscono il numero completo.</div>
+  </aside>
+ </div>
+</section>
+
+<!-- 04 Il ciclo -->
+<section id="p-04" class="hide">
+ <div class="layout">
+  <div>
+   <div class="stage"><svg id="svg4" viewBox="0 0 420 440" role="img" aria-label="Il ciclo mestruale giorno per giorno"></svg></div>
+   <div class="ctrl">
+    <button class="azione primaria" id="bPlay4" style="flex:none;padding:10px 24px">Riproduci</button>
+    <input type="range" id="rg4" min="1" max="28" value="1" step="1" aria-label="Giorno del ciclo">
+   </div>
+   <p class="passo-testo">Un ciclo tipico di 28 giorni. Nella realtà i cicli variano da persona a persona e da un mese all'altro, e le curve sono schematiche.</p>
+  </div>
+  <aside>
+   <div class="card" aria-live="polite"><h2 id="infoT4"></h2><p id="infoD4"></p></div>
+   <div class="anchor">Il ciclo è un doppio ritmo. Nell'ovaio matura un ovocita, nell'utero la parete si prepara. Se non c'è gravidanza, la parete si sfalda.</div>
+  </aside>
+ </div>
+</section>
+
+<!-- INIZIO SCHEDA 05 (pannello) -->
+<section id="p-05" class="hide">
+ <div class="layout">
+  <div>
+   <div class="stage"><svg id="svg5" viewBox="0 0 420 330" role="img" aria-label="Le tappe dalla fecondazione alla nascita"></svg></div>
+   <div id="pas5"></div>
+   <div class="azioni" id="az5"></div>
+  </div>
+  <aside>
+   <div class="card" aria-live="polite"><h2 id="infoT5"></h2><p id="infoD5"></p></div>
+   <div class="anchor">Le settimane di gravidanza si contano dal primo giorno dell'ultima mestruazione, per questo la fecondazione cade verso la seconda settimana.</div>
+  </aside>
+ </div>
+</section>
+<!-- FINE SCHEDA 05 (pannello) -->
+
+<!-- INIZIO SCHEDA 06 (pannello) -->
+<section id="p-06" class="hide">
+ <div class="layout">
+  <div>
+   <div class="card big" aria-live="polite"><h2 id="infoT6"></h2><div id="infoD6"></div></div>
+  </div>
+  <aside>
+   <div class="card"><div class="sect">Argomenti</div><div class="chips" id="chips6"></div></div>
+   <div class="proft"><img src="../immagini/prof_t/prof_t_biologo_cromosomi.webp" alt="Prof. T biologo"><div class="fumetto">Qui trovi informazioni sulle infezioni sessualmente trasmissibili e su come si prevengono. Scegli un argomento dall'elenco.</div></div>
+  </aside>
+ </div>
+</section>
+<!-- FINE SCHEDA 06 (pannello) -->
+
+<section id="p-07" class="hide">
+ <div class="card quiz" id="quiz"></div>
+</section>
+</div>
+
+<script src="../animazioni.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- schede ---- */
+var SUB={'01':'Due apparati, due schemi in sezione. Scegli una parte per leggerne la funzione.','02':'Dal cervello alle gonadi, e che cosa cambia durante la pubertà.','03':'Le due cellule da cui comincia un nuovo individuo.','04':'Giorno per giorno, nell\'ovaio e nell\'utero.','05':'Le tappe di una gravidanza, passo dopo passo.','06':'Le infezioni sessualmente trasmissibili e come ci si protegge.','07':'Alcune domande per verificare quello che hai imparato.'};
+function vaiScheda(p){
+ document.querySelectorAll('.scheda').forEach(function(x){x.setAttribute('aria-selected',x.dataset.p===p);});
+ document.querySelectorAll('section[id^="p-"]').forEach(function(s){s.classList.toggle('hide',s.id!=='p-'+p);});
+ $('sub').textContent=SUB[p]||'';
+ centraScheda(document.querySelector('.schede'));
+ if(p!=='04')ferma4();
+ if(p==='07'&&!Q.round)avviaQuiz();}
+document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){vaiScheda(t.dataset.p);});});
+
+/* ---- utilità per le schede con elenco e scheda informativa ---- */
+function chipsHTML(lista,sel){return lista.map(function(p){return '<button class="chip'+(p.id===sel?' attivo':'')+'" data-k="'+p.id+'" style="--chip:'+p.c+'">'+p.n+'</button>';}).join('');}
+function evidenzia(svg,id){svg.classList.toggle('sel',!!id);svg.querySelectorAll('.parte').forEach(function(g){g.classList.toggle('on',g.dataset.k===id);});}
+
+/* ================= 01 GLI APPARATI ================= */
+var SVGF=''
++'<g class="parte" data-k="tube"><g><path d="M165 112 C135 82 98 78 80 100 C70 113 74 128 86 136" fill="none" stroke="#e58f9a" stroke-width="11" stroke-linecap="round"/><path d="M86 136 l-13 9 M86 136 l-3 13 M86 136 l9 11" stroke="#e58f9a" stroke-width="4" stroke-linecap="round"/></g>'
++'<g transform="translate(420,0) scale(-1,1)"><path d="M165 112 C135 82 98 78 80 100 C70 113 74 128 86 136" fill="none" stroke="#e58f9a" stroke-width="11" stroke-linecap="round"/><path d="M86 136 l-13 9 M86 136 l-3 13 M86 136 l9 11" stroke="#e58f9a" stroke-width="4" stroke-linecap="round"/></g>'
++'<text class="pic" x="14" y="72">Tuba uterina</text></g>'
++'<g class="parte" data-k="ovaie"><g><ellipse cx="80" cy="166" rx="28" ry="20" transform="rotate(-20 80 166)" fill="#f0b36a"/><circle cx="70" cy="162" r="5" fill="#fbe3b8"/><circle cx="90" cy="170" r="5" fill="#fbe3b8"/><circle cx="79" cy="176" r="4" fill="#fbe3b8"/><circle cx="93" cy="158" r="7" fill="#fbe3b8"/></g>'
++'<g transform="translate(420,0) scale(-1,1)"><ellipse cx="80" cy="166" rx="28" ry="20" transform="rotate(-20 80 166)" fill="#f0b36a"/><circle cx="70" cy="162" r="5" fill="#fbe3b8"/><circle cx="90" cy="170" r="5" fill="#fbe3b8"/><circle cx="79" cy="176" r="4" fill="#fbe3b8"/><circle cx="93" cy="158" r="7" fill="#fbe3b8"/></g>'
++'<text class="pic" x="14" y="206">Ovaia</text></g>'
++'<g class="parte" data-k="utero"><path d="M210 70 C252 70 280 110 270 167 C263 207 244 227 234 248 L186 248 C176 227 157 207 150 167 C140 110 168 70 210 70 Z" fill="#ee9aa2"/><polygon points="210,125 240,153 222,210 198,210 180,153" fill="#f9d6d9"/><text class="pic" x="284" y="130">Utero</text></g>'
++'<g class="parte" data-k="cervice"><path d="M186 248 L234 248 L229 290 L191 290 Z" fill="#d97b85"/><path d="M210 248 V290" stroke="#f9d6d9" stroke-width="5"/><text class="pic" x="246" y="274">Cervice</text></g>'
++'<g class="parte" data-k="vagina"><path d="M191 290 L229 290 L240 372 L180 372 Z" fill="#e6a3a8"/><path d="M210 294 V368" stroke="#fbe6e8" stroke-width="8" opacity=".8"/><text class="pic" x="252" y="336">Vagina</text></g>'
++'<g class="parte" data-k="vulva"><path d="M168 382 H252" stroke="#6d7b8c" stroke-width="2" stroke-dasharray="5 4"/><rect x="160" y="376" width="100" height="22" fill="transparent"/><text class="pic" x="168" y="396">Vulva (esterna)</text></g>';
+var SVGM=''
++'<g><ellipse cx="120" cy="78" rx="46" ry="38" fill="#f3e6a8"/><text class="pic" x="22" y="30">Vescica urinaria</text></g>'
++'<g class="parte" data-k="deferente"><path d="M100 278 C92 240 62 205 60 152 C58 125 84 142 126 160" fill="none" stroke="#7aa7d8" stroke-width="6" stroke-linecap="round"/><text class="pic" x="8" y="214">Dotto deferente</text></g>'
++'<g class="parte" data-k="vescicole"><ellipse cx="90" cy="126" rx="27" ry="11" transform="rotate(-30 90 126)" fill="#e0b04a"/><text class="pic" x="8" y="100">Vescicola seminale</text></g>'
++'<g class="parte" data-k="prostata"><ellipse cx="150" cy="152" rx="30" ry="24" fill="#d9a066"/><text class="pic" x="190" y="150">Prostata</text></g>'
++'<g class="parte" data-k="pene"><path d="M168 205 L232 292" stroke="#efb8a3" stroke-width="40" stroke-linecap="round" fill="none"/><text class="pic" x="262" y="262">Pene</text></g>'
++'<g class="parte" data-k="uretra"><path d="M150 112 L151 178 C154 196 162 204 172 214 L232 292" fill="none" stroke="#d4605a" stroke-width="6" stroke-linecap="round"/><text class="pic" x="262" y="232">Uretra</text></g>'
++'<g class="parte" data-k="scroto"><ellipse cx="120" cy="318" rx="54" ry="62" transform="rotate(12 120 318)" fill="#f1c8a5" stroke="#d9a982" stroke-width="2"/><text class="pic" x="196" y="372">Scroto</text></g>'
++'<g class="parte" data-k="testicoli"><ellipse cx="118" cy="324" rx="30" ry="40" transform="rotate(12 118 324)" fill="#d98c5f"/><text class="pic" x="196" y="338">Testicolo</text></g>'
++'<g class="parte" data-k="epididimo"><path d="M98 290 C80 318 86 356 110 364" fill="none" stroke="#a3708a" stroke-width="12" stroke-linecap="round"/><text class="pic" x="8" y="392">Epididimo</text></g>';
+var ORG={
+ ovaie:{n:'Ovaie',c:'#f0b36a',d:'Due ghiandole a forma di mandorla. Producono le cellule uovo (ovociti) e gli ormoni femminili, estrogeni e progesterone. Di norma una volta al mese un ovocita viene liberato, è l\'ovulazione.'},
+ tube:{n:'Tube uterine',c:'#e58f9a',d:'Due tubi, detti anche tube di Falloppio, che portano dalle ovaie all\'utero. Raccolgono l\'ovocita liberato e lo spingono verso l\'utero. La fecondazione avviene spesso qui.'},
+ utero:{n:'Utero',c:'#ee9aa2',d:'Organo muscolare a forma di pera. La sua parete interna si chiama endometrio. In caso di gravidanza l\'embrione si impianta nell\'endometrio e l\'utero ospita lo sviluppo fino alla nascita.'},
+ cervice:{n:'Cervice',c:'#d97b85',d:'Il collo dell\'utero, la parte inferiore e stretta, dove l\'utero si unisce alla vagina.'},
+ vagina:{n:'Vagina',c:'#e6a3a8',d:'Canale muscolare che va dall\'esterno del corpo alla cervice. Da qui esce il sangue mestruale e, al momento del parto, può uscire il bambino.'},
+ vulva:{n:'Vulva',c:'#c9d3df',d:'Con vulva si indicano gli organi genitali esterni femminili, dove si apre la vagina. Nello schema è solo indicata.'},
+ testicoli:{n:'Testicoli',c:'#d98c5f',d:'Due gonadi ovali. Producono gli spermatozoi e il testosterone, l\'ormone sessuale maschile.'},
+ scroto:{n:'Scroto',c:'#f1c8a5',d:'La sacca di pelle che contiene e protegge i testicoli.'},
+ epididimo:{n:'Epididimo',c:'#a3708a',d:'Un tubicino avvolto contro ciascun testicolo. Durante il passaggio nell\'epididimo gli spermatozoi maturano.'},
+ deferente:{n:'Dotto deferente',c:'#7aa7d8',d:'Il condotto che porta gli spermatozoi dall\'epididimo al dotto eiaculatore, passando dietro la vescica.'},
+ vescicole:{n:'Vescicole seminali',c:'#e0b04a',d:'Due ghiandole dietro la vescica. Producono molti dei componenti del liquido seminale.'},
+ prostata:{n:'Prostata',c:'#d9a066',d:'Ghiandola sotto la vescica, attraversata dall\'uretra. Produce il liquido seminale che si unisce agli spermatozoi.'},
+ uretra:{n:'Uretra',c:'#d4605a',d:'Il condotto interno al pene, usato per eliminare sia l\'urina sia il seme, mai nello stesso momento.'},
+ pene:{n:'Pene',c:'#efb8a3',d:'Organo esterno attraversato dall\'uretra, da cui escono urina e seme.'}};
+var LISTA={f:['ovaie','tube','utero','cervice','vagina','vulva'],m:['testicoli','scroto','epididimo','deferente','vescicole','prostata','uretra','pene']};
+var HINT1={f:'Veduta frontale schematica, non in scala. Le due tube e le due ovaie sono simmetriche.',m:'Sezione laterale schematica, non in scala. La vescica urinaria appartiene all\'apparato urinario ed è disegnata per orientarsi.'};
+var S1={m:'f',sel:null};
+function info1(){var p=S1.sel&&ORG[S1.sel];$('infoT1').textContent=p?p.n:(S1.m==='f'?'Apparato femminile':'Apparato maschile');
+ $('infoD1').textContent=p?p.d:'Scegli una parte dall\'elenco o toccala nello schema. Le altre si attenuano e qui compaiono nome e funzione.';
+ $('infoD1').className=p?'':'hint';$('infoD1').style.margin=p?'':'0';}
+function disegna1(){$('svg1').innerHTML=S1.m==='f'?SVGF:SVGM;$('hint1').textContent=HINT1[S1.m];
+ $('chips1').innerHTML=chipsHTML(LISTA[S1.m].map(function(k){return {id:k,n:ORG[k].n,c:ORG[k].c};}),S1.sel);info1();evidenzia($('svg1'),S1.sel);}
+function scegli1(id){S1.sel=id;$('chips1').innerHTML=chipsHTML(LISTA[S1.m].map(function(k){return {id:k,n:ORG[k].n,c:ORG[k].c};}),id);info1();evidenzia($('svg1'),id);}
+$('chips1').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)scegli1(S1.sel===b.dataset.k?null:b.dataset.k);});
+$('svg1').addEventListener('click',function(e){var g=e.target.closest('.parte');scegli1(g&&S1.sel!==g.dataset.k?g.dataset.k:null);});
+$('mApp').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;S1.m=b.dataset.m;S1.sel=null;
+ Array.prototype.forEach.call($('mApp').children,function(x){x.setAttribute('aria-pressed',x===b);});disegna1();});
+
+/* ================= 02 LA PUBERTA' E GLI ORMONI ================= */
+var P2={
+ ipotalamo:{n:'Ipotalamo',c:'#b38cff',d:'Una zona del cervello. All\'inizio della pubertà comincia a rilasciare a impulsi un ormone, il GnRH, che dà il segnale di avvio.'},
+ ipofisi:{n:'Ipofisi',c:'#6aa5ff',d:'Una ghiandola alla base del cervello. In risposta al GnRH produce due ormoni, LH e FSH, che passano nel sangue.'},
+ gonadi:{n:'Gonadi',c:'#f0b36a',d:'Ovaie e testicoli. LH e FSH le stimolano a produrre gli ormoni sessuali, estrogeni e progesterone nelle ovaie, testosterone nei testicoli.'},
+ ormoni:{n:'Ormoni sessuali',c:'#ee9aa2',d:'Quando estrogeni e testosterone aumentano, producono i cambiamenti del corpo tipici della pubertà.'},
+ crescita:{n:'Scatto di crescita',c:'#8ee0a6',g:'Per tutti',d:'In altezza si cresce più in fretta del solito. Nelle ragazze lo scatto avviene di solito prima che nei ragazzi.'},
+ peli:{n:'Peli',c:'#c9aaff',g:'Per tutti',d:'Compaiono peli nelle ascelle e nella zona genitale, all\'inizio radi, poi più spessi e scuri.'},
+ pelle:{n:'Pelle',c:'#ffd08a',g:'Per tutti',d:'Le ghiandole sebacee e sudoripare diventano più attive. In pubertà sono frequenti pelle più grassa e acne. Per sapere come funziona la pelle guarda la pagina sul tegumento.'},
+ seno:{n:'Seno',c:'#ee9aa2',g:'Nelle ragazze',d:'Di solito il primo segno è un piccolo nodulo sodo sotto il capezzolo, che poi si sviluppa.'},
+ mestr:{n:'Prime mestruazioni',c:'#d97b85',g:'Nelle ragazze',d:'La prima mestruazione, il menarca, arriva di solito due o tre anni dopo l\'inizio dello sviluppo del seno.'},
+ testic:{n:'Testicoli e pene',c:'#d98c5f',g:'Nei ragazzi',d:'Testicoli e pene diventano più grandi.'},
+ voce:{n:'Voce',c:'#7aa7d8',g:'Nei ragazzi',d:'Nei ragazzi la laringe cresce in modo più marcato e la voce diventa più profonda.'},
+ corpo:{n:'Corporatura',c:'#e0b04a',g:'Nei ragazzi',d:'Il corpo diventa di solito più muscoloso.'}};
+var G2=['Per tutti','Nelle ragazze','Nei ragazzi'],S2={sel:null};
+var X2=function(a){return 40+(a-6)*34;};
+function disegna2(){
+ var box=function(k,x,t1,t2){return '<g class="parte" data-k="'+k+'"><rect x="'+x+'" y="26" width="86" height="58" rx="10" fill="'+P2[k].c+'" opacity=".9"/><text class="pic" x="'+(x+43)+'" y="52" text-anchor="middle" style="font-weight:700">'+t1+'</text><text class="pic" x="'+(x+43)+'" y="68" text-anchor="middle">'+t2+'</text></g>';};
+ var fr=function(x,t){return '<path d="M'+x+' 55 h22" stroke="#6d7b8c" stroke-width="2"/><path d="M'+(x+22)+' 55 l-7 -5 v10 z" fill="#6d7b8c"/><text class="pic" x="'+(x+11)+'" y="40" text-anchor="middle">'+t+'</text>';};
+ var h='<text class="gr" x="14" y="16">La catena degli ormoni</text>'
+  +box('ipotalamo',10,'Ipotalamo','cervello')+fr(98,'')+box('ipofisi',122,'Ipofisi','cervello')+fr(210,'')+box('gonadi',234,'Gonadi','ovaie, testicoli')+fr(322,'')+box('ormoni',334,'Ormoni','sessuali');
+ h=h.replace('x="334" y="26" width="86"','x="332" y="26" width="84"');
+ h+='<text class="pic" x="109" y="102" text-anchor="middle">GnRH</text><text class="pic" x="221" y="102" text-anchor="middle">LH e FSH</text><text class="pic" x="333" y="102" text-anchor="middle">ormoni</text><text class="gr" x="14" y="128">Quando comincia la pubertà (intervallo di normalità)</text>';
+ for(var a=6;a<=16;a+=2){h+='<path d="M'+X2(a)+' 150 V232" stroke="#d9dee5"/><text class="pic" x="'+X2(a)+'" y="248" text-anchor="middle">'+a+'</text>';}
+ h+='<text class="pic" x="210" y="270" text-anchor="middle">età in anni</text>';
+ h+='<rect x="'+X2(8)+'" y="160" width="'+(X2(13)-X2(8))+'" height="26" rx="6" fill="#ee9aa2"/><text class="pic" x="'+(X2(8)+8)+'" y="177">Ragazze 8-13</text><path d="M'+X2(11)+' 156 v34" stroke="#26323f" stroke-width="2.5"/>'
+  +'<rect x="'+X2(9)+'" y="198" width="'+(X2(14)-X2(9))+'" height="26" rx="6" fill="#7aa7d8"/><text class="pic" x="'+(X2(9)+8)+'" y="215">Ragazzi 9-14</text><path d="M'+X2(12)+' 194 v34" stroke="#26323f" stroke-width="2.5"/>'
+  +'<text class="pic" x="14" y="300">Il trattino scuro indica l\'età media di inizio, 11 anni per le ragazze</text><text class="pic" x="14" y="316">e 12 per i ragazzi.</text>';
+ $('svg2').innerHTML=h;}
+function pan2(){var h='<div class="sect">La catena</div><div class="chips">'+['ipotalamo','ipofisi','gonadi','ormoni'].map(function(k){return '<button class="chip'+(k===S2.sel?' attivo':'')+'" data-k="'+k+'" style="--chip:'+P2[k].c+'">'+P2[k].n+'</button>';}).join('')+'</div>';
+ G2.forEach(function(g){h+='<div class="sect">'+g+'</div><div class="chips">'+Object.keys(P2).filter(function(k){return P2[k].g===g;}).map(function(k){return '<button class="chip'+(k===S2.sel?' attivo':'')+'" data-k="'+k+'" style="--chip:'+P2[k].c+'">'+P2[k].n+'</button>';}).join('')+'</div>';});
+ $('pan2').innerHTML=h;}
+function scegli2(id){S2.sel=id;var p=id&&P2[id];$('infoT2').textContent=p?p.n:'La pubertà';
+ $('infoD2').textContent=p?p.d:'Scegli un riquadro della catena o un cambiamento. È un periodo di crescita e di cambiamenti del corpo, che avvengono con tempi diversi da persona a persona.';
+ $('infoD2').className=p?'':'hint';$('infoD2').style.margin=p?'':'0';pan2();evidenzia($('svg2'),id);}
+$('pan2').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)scegli2(S2.sel===b.dataset.k?null:b.dataset.k);});
+$('svg2').addEventListener('click',function(e){var g=e.target.closest('.parte');scegli2(g&&S2.sel!==g.dataset.k?g.dataset.k:null);});
+
+/* ================= 03 I GAMETI ================= */
+var P3={
+ ovocita:{n:'Ovocita',c:'#ee9aa2',d:'È tra le cellule più grandi del corpo, circa 0,1 mm di diametro, e non si muove da solo. Di norma in ogni ciclo ne viene liberato uno, che può essere fecondato per un tempo breve, circa 12 ore.'},
+ sperma:{n:'Spermatozoo',c:'#7aa7d8',d:'Una cellula molto più piccola, circa 50 µm in tutto, formata da una testa con il nucleo, un tratto intermedio ricco di mitocondri e una coda con cui nuota. Può sopravvivere da 3 a 5 giorni nelle vie genitali femminili.'},
+ cromosomi:{n:'Cromosomi',c:'#c9aaff',d:'Ovociti e spermatozoi si formano per meiosi e hanno 23 cromosomi, la metà delle altre cellule del corpo, che ne hanno 46. Quando i gameti si uniscono nello zigote il numero torna a 46.'}};
+var S3={sel:null};
+function disegna3(){
+ /* scala 3 px per micrometro, ovocita 100 µm */
+ var h='<g class="parte" data-k="ovocita"><circle cx="110" cy="190" r="100" fill="#fbe3e6" stroke="#e58f9a" stroke-width="4"/><circle cx="110" cy="190" r="84" fill="#f7cdd3"/><circle cx="122" cy="178" r="22" fill="#e7a9b2"/><circle cx="122" cy="178" r="7" fill="#c97a86"/><text class="gr" x="110" y="318" text-anchor="middle">Ovocita, circa 0,1 mm</text></g>'
+  +'<g class="parte" data-k="sperma"><path d="M308 190 C 322 182 334 198 348 190 S 366 186 390 190" fill="none" stroke="#7aa7d8" stroke-width="2" stroke-linecap="round"/><rect x="298" y="187" width="10" height="6" fill="#3f6aa5"/><ellipse cx="293" cy="190" rx="6" ry="4" fill="#5b87c0"/><text class="pic" x="340" y="168" text-anchor="middle">Spermatozoo</text><text class="pic" x="340" y="228" text-anchor="middle">circa 50 µm</text></g>'
+  +'<g class="parte" data-k="cromosomi"><rect x="236" y="262" width="176" height="86" rx="10" fill="#efe6ff" stroke="#b38cff"/><text class="gr" x="324" y="284" text-anchor="middle">Cromosomi</text><text class="pic" x="324" y="304" text-anchor="middle">gameti 23</text><text class="pic" x="324" y="322" text-anchor="middle">altre cellule 46</text><text class="pic" x="324" y="340" text-anchor="middle">zigote 46</text></g>'
+  +'<text class="pic" x="14" y="372">Scala 1 µm = 2 px, uguale per i due gameti</text>';
+ $('svg3').innerHTML=h;}
+function scegli3(id){S3.sel=id;var p=id&&P3[id];$('infoT3').textContent=p?p.n:'I gameti';
+ $('infoD3').textContent=p?p.d:'Scegli un gameto dall\'elenco o toccalo nello schema. Le cellule per la riproduzione si chiamano gameti. Nell\'apparato maschile sono gli spermatozoi, in quello femminile gli ovociti.';
+ $('infoD3').className=p?'':'hint';$('infoD3').style.margin=p?'':'0';
+ $('chips3').innerHTML=chipsHTML(Object.keys(P3).map(function(k){return {id:k,n:P3[k].n,c:P3[k].c};}),id);evidenzia($('svg3'),id);}
+$('chips3').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)scegli3(S3.sel===b.dataset.k?null:b.dataset.k);});
+$('svg3').addEventListener('click',function(e){var g=e.target.closest('.parte');scegli3(g&&S3.sel!==g.dataset.k?g.dataset.k:null);});
+
+/* ================= 04 IL CICLO ================= */
+var GIORNO_MS=420;     /* durata di un giorno nella riproduzione, valore unico */
+var g=function(d,c,s){return Math.exp(-(d-c)*(d-c)/(2*s*s));};
+var EST=function(d){return Math.min(1,.15+.85*g(d,12.5,2.6)+.45*g(d,21,3.2));};
+var PRO=function(d){return .04+.96*g(d,21,3.4);};
+var LH=function(d){return .12+.88*g(d,13.5,.9);};
+var ENDO=function(d){var P=[[1,.8],[3,.4],[5,.15],[14,.65],[22,1],[28,.95]];for(var i=1;i<P.length;i++)if(d<=P[i][0]){var a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(d-a[0])/(b[0]-a[0]);}return .95;};
+var FASI=[{a:1,b:5,n:'Mestruazione',c:'#e58f9a'},{a:6,b:13,n:'Fase follicolare',c:'#f0b36a'},{a:14,b:14,n:'Ovulazione',c:'#8ee0a6'},{a:15,b:28,n:'Fase luteale',c:'#c9aaff'}];
+var TESTO4={
+ 1:['Mestruazione','L\'endometrio, la parete interna dell\'utero, si sfalda ed esce con il sangue mestruale, di solito per 4-8 giorni. Il primo giorno di mestruazione è il giorno 1 del ciclo. Intanto l\'ipofisi aumenta un poco la produzione di FSH.'],
+ 6:['Fase follicolare','L\'FSH fa crescere alcuni follicoli, ognuno con un ovocita. Poi continua a crescere solo il follicolo dominante, che produce estrogeni. Gli estrogeni fanno ispessire di nuovo l\'endometrio.'],
+ 14:['Ovulazione','Quando gli estrogeni sono alti arriva un picco di LH. Il follicolo dominante si rompe e libera l\'ovocita, che entra nella tuba. L\'ovocita può essere fecondato solo per circa 12 ore.'],
+ 15:['Fase luteale','Dopo l\'ovulazione i resti del follicolo formano il corpo luteo. Il livello di progesterone aumenta e l\'endometrio si prepara ad accogliere un embrione. Questa fase dura circa 14 giorni.'],
+ 27:['Fine del ciclo','Se l\'ovocita non è stato fecondato, o l\'embrione non si è impiantato, il corpo luteo degenera dopo circa 14 giorni. Estrogeni e progesterone scendono e comincia un nuovo ciclo.']};
+function faseDi(d){return FASI.filter(function(f){return d>=f.a&&d<=f.b;})[0];}
+function testoDi(d){var k=d>=27?27:(d>=15?15:(d>=14?14:(d>=6?6:1)));return TESTO4[k];}
+var S4={d:1,play:false,acc:0};
+var XD=function(d){return 30+(d-1)/27*360;};
+function disegna4(){
+ var d=S4.d,f=faseDi(d),h='';
+ /* ovaio */
+ h+='<text class="gr" x="14" y="18">Ovaio</text><ellipse cx="110" cy="80" rx="82" ry="48" fill="#f0b36a"/><ellipse cx="110" cy="80" rx="70" ry="38" fill="#f7c98f"/>';
+ var seg=function(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';};
+ if(d<=5){[[70,70],[100,95],[130,66],[150,90],[90,62]].forEach(function(p){h+=seg(p[0],p[1],6,'#fbe3b8');});}
+ else if(d<=13){var r=8+(d-5)*3.2;h+=seg(150,80,r,'#fbe3b8')+seg(150,80,r*.32,'#f0b36a');[[70,70],[100,95],[90,62]].forEach(function(p){h+=seg(p[0],p[1],5,'#fbe3b8');});}
+ else if(d===14){h+=seg(172,64,22,'#fbe3b8')+'<circle cx="214" cy="40" r="9" fill="#ee9aa2" stroke="#c97a86" stroke-width="2"/><path d="M185 56 L204 44" stroke="#6d7b8c" stroke-width="2" stroke-dasharray="3 3"/>';}
+ else{var lut=d<=26?1:(1-(d-26)*.3);h+=seg(150,80,20*lut+4,'#e6b52e')+seg(150,80,9*lut,'#d19a1c');}
+ /* endometrio */
+ h+='<text class="gr" x="236" y="18">Parete dell\'utero</text><rect x="236" y="30" width="170" height="96" rx="8" fill="#f2c4c9"/>';
+ var e=ENDO(d);h+='<rect x="236" y="'+(126-96*.15-70*e)+'" width="170" height="'+(70*e+96*.15)+'" rx="8" fill="#c0505f" opacity=".85"/><rect x="236" y="30" width="170" height="'+(96-70*e-96*.15)+'" rx="8" fill="#fbe6e8"/>';
+ h+='<text class="pic" x="321" y="144" text-anchor="middle">Endometrio più o meno spesso</text>';
+ /* fasi */
+ h+='<text class="gr" x="14" y="172">Giorni del ciclo</text>';
+ FASI.forEach(function(p){h+='<rect x="'+(XD(p.a)-(p.a===p.b?5:6))+'" y="180" width="'+(XD(p.b)-XD(p.a)+(p.a===p.b?10:12))+'" height="16" fill="'+p.c+'" opacity="'+(p===f?1:.45)+'"/>';});
+ h+='<text class="pic" x="'+XD(3)+'" y="212" text-anchor="middle">mestruazione</text><text class="pic" x="'+XD(9.5)+'" y="226" text-anchor="middle">follicolare</text><text class="pic" x="'+XD(14)+'" y="212" text-anchor="middle">ovul.</text><text class="pic" x="'+XD(21.5)+'" y="226" text-anchor="middle">luteale</text>';
+ /* curve */
+ var y0=410,H=150,curve=function(fn,c){var p='';for(var i=1;i<=28;i++)p+=(i===1?'M':'L')+XD(i).toFixed(1)+' '+(y0-H*fn(i)).toFixed(1)+' ';return '<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-linejoin="round"/>';};
+ h+='<path d="M30 '+y0+' H390 M30 '+(y0-H-8)+' V'+y0+'" stroke="#9aa6b5" stroke-width="1.5"/>'
+  +curve(EST,'#e0605a')+curve(PRO,'#6a8fd8')+curve(LH,'#3fa862');
+ h+='<path d="M'+XD(d)+' 262 V'+y0+'" stroke="#26323f" stroke-width="2" stroke-dasharray="5 4"/><circle cx="'+XD(d)+'" cy="'+(y0-H*EST(d))+'" r="4" fill="#e0605a"/><circle cx="'+XD(d)+'" cy="'+(y0-H*PRO(d))+'" r="4" fill="#6a8fd8"/><circle cx="'+XD(d)+'" cy="'+(y0-H*LH(d))+'" r="4" fill="#3fa862"/>';
+ h+='<text class="pic" x="30" y="'+(y0+16)+'">1</text><text class="pic" x="'+XD(14)+'" y="'+(y0+16)+'" text-anchor="middle">14</text><text class="pic" x="390" y="'+(y0+16)+'" text-anchor="end">28</text>';
+ h+='<text class="pic" x="36" y="252" style="fill:#e0605a;font-weight:700">Estrogeni</text><text class="pic" x="104" y="252" style="fill:#4a6fc0;font-weight:700">Progesterone</text><text class="pic" x="190" y="252" style="fill:#2f8f52;font-weight:700">LH</text>';
+ $('svg4').innerHTML=h;
+ var t=testoDi(d);$('infoT4').innerHTML='Giorno '+d+' <span class="fase-badge" style="background:'+f.c+'">'+f.n+'</span>';
+ $('infoD4').textContent=t[1];$('rg4').value=d;}
+function ferma4(){S4.play=false;$('bPlay4').textContent='Riproduci';}
+$('rg4').addEventListener('input',function(){ferma4();S4.d=+this.value;disegna4();});
+$('bPlay4').addEventListener('click',function(){if(S4.play){ferma4();return;}S4.play=true;S4.acc=0;this.textContent='Pausa';});
+var ultimo=performance.now();
+(function giro(now){requestAnimationFrame(giro);
+ var dt=Math.max(0,Math.min(.1,(now-ultimo)/1000));ultimo=now;
+ if(!S4.play||reduce&&false)return;
+ S4.acc+=dt*1000;
+ while(S4.acc>=GIORNO_MS){S4.acc-=GIORNO_MS;S4.d=S4.d>=28?1:S4.d+1;disegna4();}})(ultimo);
+
+/* INIZIO SCHEDA 05 (script) ------------------------------------------------------------ */
+var T5=[
+ {t:'La fecondazione',w:2,d:'Un ovocita e uno spermatozoo, di solito nella tuba uterina, si uniscono e formano lo zigote, la prima cellula del nuovo individuo, con 46 cromosomi. Nello schema si vede soltanto il risultato.'},
+ {t:'Le prime divisioni',w:2,d:'Lo zigote si divide molte volte mentre scende lungo la tuba verso l\'utero, che raggiunge in 3-5 giorni. Prima diventa una palla piena di cellule, poi una palla cava.'},
+ {t:'L\'impianto',w:3,d:'La palla cava si chiama blastocisti. Circa 6 giorni dopo la fecondazione si attacca alla parete dell\'utero, l\'endometrio, e l\'impianto è completo al nono o decimo giorno. Le cellule interne formeranno l\'embrione, quelle esterne la placenta e le membrane.'},
+ {t:'L\'embrione e la placenta',w:8,d:'Il cuore e i grandi vasi si formano presto e il cuore comincia a pompare verso la quinta settimana di gravidanza. La placenta porta ossigeno e nutrimento dalla madre e porta via i rifiuti. A 8 settimane gli organi principali hanno iniziato a formarsi.'},
+ {t:'Il feto',w:12,d:'Dalla fine della decima settimana si parla di feto. Il feto cresce, i suoi organi si sviluppano e maturano, protetto dal liquido amniotico.'},
+ {t:'La nascita',w:40,d:'La gravidanza dura in media 40 settimane contate dal primo giorno dell\'ultima mestruazione. Travaglio e parto sono il processo con cui feto e placenta lasciano l\'utero, per via vaginale o con il taglio cesareo.'}];
+var S5={i:0};
+var XW=function(w){return 20+w/42*380;};
+function draw5(i){
+ var parete='<path d="M0 220 Q210 175 420 220 V250 H0 Z" fill="#f2c4c9"/><path d="M0 220 Q210 175 420 220" fill="none" stroke="#c0505f" stroke-width="6"/>';
+ var cell=function(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#f6dede" stroke="#c97a86" stroke-width="2.5"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.3)+'" fill="#e7a9b2"/>';};
+ var sac=function(r,ex,ey){return '<path d="M210 205 C205 170 215 150 210 140" fill="none" stroke="#d9777f" stroke-width="3"/><ellipse cx="210" cy="212" rx="'+(r+14)+'" ry="14" fill="#c0505f"/><circle cx="210" cy="'+(205-r)+'" r="'+r+'" fill="#dcecf8" stroke="#9cbfe0" stroke-width="3"/><path d="M210 205 C206 '+(190-r*.2)+' 212 '+(170-r*.4)+' 210 '+(160-r*.5)+'" fill="none" stroke="#d9777f" stroke-width="3"/><ellipse cx="210" cy="'+(205-r-4)+'" rx="'+ex+'" ry="'+ey+'" fill="#f4b78f" stroke="#d58b64" stroke-width="2"/>';};
+ var h='';
+ if(i===0)h=cell(210,100,52)+'<text class="gr" x="210" y="190" text-anchor="middle">Zigote, 46 cromosomi</text>';
+ else if(i===1){h=cell(60,100,24)+cell(96,100,24)+cell(190,84,20)+cell(230,84,20)+cell(190,124,20)+cell(230,124,20);
+  [[330,86],[360,86],[390,86],[315,112],[345,112],[375,112],[330,138],[360,138],[390,138]].forEach(function(p){h+='<circle cx="'+(p[0]-10)+'" cy="'+p[1]+'" r="13" fill="#f6dede" stroke="#c97a86" stroke-width="2"/>';});
+  h+='<path d="M124 100 h20 M258 100 h20" stroke="#6d7b8c" stroke-width="2"/><path d="M144 100 l-7 -5 v10z M278 100 l-7 -5 v10z" fill="#6d7b8c"/><text class="pic" x="78" y="164" text-anchor="middle">2 cellule</text><text class="pic" x="210" y="164" text-anchor="middle">4 cellule</text><text class="pic" x="345" y="164" text-anchor="middle">palla di cellule</text>';}
+ else if(i===2)h=parete+'<circle cx="210" cy="168" r="48" fill="#fff" stroke="#7aa7d8" stroke-width="9"/><circle cx="190" cy="160" r="20" fill="#e7a9b2"/><text class="pic" x="190" y="164" text-anchor="middle">interne</text><text class="gr" x="210" y="92" text-anchor="middle">Blastocisti, impianto</text><text class="pic" x="330" y="190">endometrio</text><text class="pic" x="268" y="150">cellule esterne</text>';
+ else if(i===3)h=parete+sac(60,15,10)+'<text class="pic" x="290" y="215">placenta</text><text class="pic" x="282" y="120">liquido amniotico</text><text class="pic" x="236" y="100">embrione</text><text class="pic" x="226" y="170">cordone</text>';
+ else h=parete+sac(80,26,18)+'<text class="pic" x="304" y="215">placenta</text><text class="pic" x="296" y="110">liquido amniotico</text><text class="pic" x="246" y="86">feto</text>';
+ if(i>=3)h=h.replace(/<text class="pic" x="236" y="100">embrione<\/text>/,i===3?'<text class="pic" x="236" y="100">embrione</text>':'');
+ /* linea del tempo */
+ var tm='<text class="gr" x="14" y="272">Settimane di gravidanza</text>'
+  +'<rect x="'+XW(0)+'" y="282" width="'+(XW(14)-XW(0))+'" height="14" fill="#f0b36a"/><rect x="'+XW(14)+'" y="282" width="'+(XW(28)-XW(14))+'" height="14" fill="#8ee0a6"/><rect x="'+XW(28)+'" y="282" width="'+(XW(42)-XW(28))+'" height="14" fill="#c9aaff"/>'
+  +'<text class="pic" x="'+XW(7)+'" y="310" text-anchor="middle">1° trimestre</text><text class="pic" x="'+XW(21)+'" y="310" text-anchor="middle">2° trimestre</text><text class="pic" x="'+XW(35)+'" y="310" text-anchor="middle">3° trimestre</text>'
+  +'<path d="M'+XW(T5[i].w)+' 280 l-6 -9 h12z" fill="#26323f"/><text class="pic" x="'+Math.min(380,Math.max(30,XW(T5[i].w)))+'" y="268" text-anchor="middle" style="font-weight:700">settimana '+T5[i].w+'</text>';
+ tm=tm.replace('<text class="gr" x="14" y="272">Settimane di gravidanza</text>','');
+ $('svg5').innerHTML=h+tm;}
+function mostra5(){var i=S5.i;draw5(i);$('infoT5').textContent=(i+1)+'. '+T5[i].t;$('infoD5').textContent=T5[i].d;
+ $('pas5').innerHTML=passoHTML(i,T5.length);
+ var ult=i===T5.length-1;
+ $('az5').innerHTML='<button class="azione icona" id="b5p" aria-label="Indietro"'+(i===0?' disabled':'')+'>‹</button>'+(ult?'<button class="azione primaria" id="b5r">Ricomincia</button>':'<button class="azione primaria" id="b5n">Avanti</button>');
+ var p=$('b5p'),n=$('b5n'),r=$('b5r');
+ if(p)p.onclick=function(){S5.i--;mostra5();};
+ if(n)n.onclick=function(){S5.i++;mostra5();};
+ if(r)r.onclick=function(){S5.i=0;mostra5();};}
+/* FINE SCHEDA 05 (script) -------------------------------------------------------------- */
+
+/* INIZIO SCHEDA 06 (script) ------------------------------------------------------------ */
+var P6={
+ ist:{n:'Le IST',c:'#ffd08a',d:'<p>Le infezioni sessualmente trasmissibili (IST) sono causate da più di 30 tra batteri, virus e parassiti. Si trasmettono soprattutto con i rapporti sessuali, e alcune anche in gravidanza, al parto e con il sangue.</p><p>Quattro sono curabili, sifilide, gonorrea, clamidia e tricomoniasi. Le altre quattro, epatite B, herpes, HIV e HPV, sono virali e non si curano con gli antibiotici.</p>'},
+ vaccini:{n:'I vaccini',c:'#8ee0a6',d:'<p>Esistono vaccini contro l\'epatite B e contro il papillomavirus umano (HPV). L\'HPV è l\'infezione a cui si può attribuire quasi ogni caso di tumore del collo dell\'utero.</p><p>In Italia la vaccinazione anti-HPV è offerta gratuitamente a ragazze e ragazzi nella preadolescenza, secondo il Piano nazionale di prevenzione vaccinale.</p>'},
+ profilattico:{n:'Il preservativo',c:'#7aa7d8',d:'<p>Il preservativo, usato in modo corretto e costante, riduce il rischio di molte IST, ma non elimina il rischio di quelle che si trasmettono per contatto con la pelle, come HPV, herpes e sifilide. Per questo i vaccini contano.</p>'},
+ test:{n:'Test e controlli',c:'#c9aaff',d:'<p>Molte IST non danno sintomi, quindi i test servono a scoprirle presto, quando le cure funzionano meglio.</p><p>In Italia lo screening del collo dell\'utero, con Pap test o HPV test, è offerto gratuitamente alle donne tra i 25 e i 64 anni.</p>'},
+ chiedere:{n:'A chi rivolgersi',c:'#f0b36a',d:'<p>Per informazioni e visite ci si può rivolgere al medico di famiglia o al pediatra e ai consultori familiari, servizi sociosanitari dedicati alla salute delle donne, delle coppie e dei giovani.</p><p>L\'Istituto Superiore di Sanità offre il Telefono Verde AIDS e IST, 800 861061.</p>'}};
+var S6={sel:'ist'};
+function scegli6(id){S6.sel=id;var p=P6[id];$('infoT6').textContent=p.n;$('infoD6').innerHTML=p.d;
+ $('chips6').innerHTML=chipsHTML(Object.keys(P6).map(function(k){return {id:k,n:P6[k].n,c:P6[k].c};}),id);}
+/* FINE SCHEDA 06 (script) -------------------------------------------------------------- */
+
+/* ---- avvio, con controllo che le schede staccabili esistano ---- */
+$('chips3').parentNode;
+if($('p-05')){}
+disegna1();
+disegna2();scegli2(null);
+disegna3();scegli3(null);
+disegna4();
+if($('p-05'))mostra5();
+if($('p-06')){$('chips6').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)scegli6(b.dataset.k);});scegli6('ist');}
+$('sub').textContent=SUB['01'];
+
+/* ---- quiz ---- */
+var Q={round:null,i:0,punti:0};
+var IMG={hi:'../immagini/prof_t/prof_t_biologo_saluto.webp',idle:'../immagini/prof_t/prof_t_biologo_microscopio.webp',
+ ok:'../immagini/prof_t/prof_t_biologo_occhiolino_indica.webp',ko:'../immagini/prof_t/prof_t_biologo_braccia_conserte.webp'};
+precarica(IMG);
+var DOMANDE=[   /* s = scheda di riferimento; q = domanda; o = risposte, la prima è la giusta; d = perché le altre sono sbagliate */
+ {s:'01',q:'Dove avviene di solito la fecondazione?',o:['Nella tuba uterina','Nella vagina','Nella cervice'],d:['','La vagina è il canale che porta all\'esterno.','La cervice è la parte inferiore dell\'utero.']},
+ {s:'01',q:'Che cosa producono i testicoli?',o:['Spermatozoi e testosterone','Il liquido seminale e gli estrogeni','Solo il liquido seminale'],d:['','Gli estrogeni sono ormoni prevalentemente femminili e il liquido seminale viene da vescicole e prostata.','Il liquido seminale viene soprattutto da vescicole seminali e prostata.']},
+ {s:'01',q:'Che cos\'è l\'endometrio?',o:['La parete interna dell\'utero','Il collo dell\'utero','Lo strato esterno dell\'ovaio'],d:['','Il collo dell\'utero è la cervice.','L\'endometrio è dentro l\'utero, non nell\'ovaio.']},
+ {s:'01',q:'Che cosa porta gli spermatozoi dall\'epididimo verso l\'uretra?',o:['Il dotto deferente','La tuba uterina','Il dotto della prostata'],d:['','La tuba uterina fa parte dell\'apparato femminile.','La prostata aggiunge liquido ma non porta gli spermatozoi dall\'epididimo.']},
+ {s:'02',q:'Quale ghiandola del cervello produce LH e FSH?',o:['L\'ipofisi','La tiroide','Il pancreas'],d:['','La tiroide è nel collo e regola il metabolismo.','Il pancreas è nell\'addome e produce insulina.']},
+ {s:'02',q:'In quale intervallo di età comincia di solito la pubertà nelle ragazze?',o:['Da 8 a 13 anni','Da 14 a 17 anni','Da 4 a 6 anni'],d:['','A 14-17 anni la pubertà è di solito già avviata.','A 4-6 anni sarebbe molto prima della norma.']},
+ {s:'02',q:'Quale ormone sessuale producono i testicoli?',o:['Il testosterone','Il progesterone','L\'insulina'],d:['','Il progesterone è prodotto soprattutto dalle ovaie.','L\'insulina è un ormone del pancreas.']},
+ {s:'03',q:'Quanti cromosomi ha un gamete umano?',o:['23','46','92'],d:['','46 è il numero delle altre cellule del corpo e dello zigote.','92 è il doppio del normale.']},
+ {s:'03',q:'Quale gamete è molto più grande?',o:['L\'ovocita','Lo spermatozoo','Hanno la stessa grandezza'],d:['','Lo spermatozoo è molto più piccolo, circa 50 µm.','Differiscono molto, l\'ovocita è circa 0,1 mm.']},
+ {s:'03',q:'Quanti cromosomi ha lo zigote?',o:['46','23','69'],d:['','23 è il numero di ciascun gamete.','69 non è un numero corretto per lo zigote umano.']},
+ {s:'04',q:'Che cosa provoca l\'ovulazione?',o:['Un picco di LH','La fine della mestruazione','L\'arrivo del progesterone'],d:['','La mestruazione è all\'inizio del ciclo, non provoca l\'ovulazione.','Il progesterone aumenta dopo l\'ovulazione.']},
+ {s:'04',q:'Quanto dura circa la fase luteale?',o:['14 giorni','3 giorni','40 giorni'],d:['','3 giorni sarebbero pochissimi.','Un ciclo intero dura circa un mese.']},
+ {s:'04',q:'Che cosa succede all\'endometrio se non c\'è gravidanza?',o:['Si sfalda e viene eliminato','Diventa sempre più spesso','Si trasforma nell\'ovaio'],d:['','Si ispessisce nella fase luteale, ma poi si sfalda.','L\'endometrio resta parte dell\'utero.']},
+ /* INIZIO SCHEDA 05 (domande) */
+ {s:'05',q:'Circa quanti giorni dopo la fecondazione la blastocisti si attacca all\'utero?',o:['Circa 6','Circa 1','Circa 40'],d:['','Dopo un solo giorno lo zigote è ancora nella tuba.','Quaranta sono le settimane di una gravidanza, non i giorni.']},
+ {s:'05',q:'Da quando si parla di feto?',o:['Dalla fine della decima settimana','Dal primo giorno','Dal momento della nascita'],d:['','Nei primi giorni si parla di zigote e poi di embrione.','Alla nascita il feto è già nato, si parla di neonato.']},
+ {s:'05',q:'Quanto dura in media una gravidanza, contando dall\'ultima mestruazione?',o:['40 settimane','20 settimane','60 settimane'],d:['','Venti settimane sono circa la metà.','Sessanta settimane sono troppe.']},
+ /* FINE SCHEDA 05 (domande) */
+ /* INIZIO SCHEDA 06 (domande) */
+ {s:'06',q:'Contro quale infezione sessualmente trasmissibile esiste un vaccino?',o:['HPV','Clamidia','Sifilide'],d:['','La clamidia si cura con antibiotici ma non c\'è vaccino.','La sifilide si cura con antibiotici ma non c\'è vaccino.']},
+ {s:'06',q:'Perché i test sono utili per le IST?',o:['Molte non danno sintomi','Servono a vaccinarsi','Evitano di prendersi un\'infezione'],d:['','I test non sono vaccini.','Un test scopre un\'infezione, non la evita.']},
+ {s:'06',q:'Gli antibiotici funzionano contro',o:['Le infezioni batteriche','Le infezioni virali','Tutte le infezioni'],d:['','I virus non sono bersaglio degli antibiotici.','Contro i virus gli antibiotici non servono.']}
+ /* FINE SCHEDA 06 (domande) */
+];
+var PER_GIRO=10;
+function mescola(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function avviaQuiz(){Q.round=mescola(DOMANDE).slice(0,PER_GIRO);Q.i=0;Q.punti=0;domanda();}
+function domanda(){
+ var D=Q.round[Q.i],ord=mescola(D.o.map(function(t,k){return k;}));
+ $('quiz').innerHTML='<div class="qhead"><span>Domanda '+(Q.i+1)+' di '+Q.round.length+'</span><span>Punti '+Q.punti+'</span></div>'
+  +'<div class="qwrap"><div><p class="qq">'+D.q+'</p><div class="opts">'
+  +ord.map(function(k){return '<button class="opt" data-k="'+k+'">'+D.o[k]+'</button>';}).join('')
+  +'</div><div class="fb" id="qfb" aria-live="polite"></div><div class="azioni" id="qaz"></div></div><img id="qimg" src="'+IMG.idle+'" alt="Prof. T"></div>';
+ $('quiz').querySelector('.opts').onclick=function(e){
+  var b=e.target.closest('.opt');if(!b)return;var k=+b.dataset.k,giusta=k===0;
+  this.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(+x.dataset.k===0)x.classList.add('ok');});
+  if(giusta){Q.punti++;$('qfb').innerHTML='<b>Esatto.</b>';$('qimg').src=IMG.ok;}
+  else{b.classList.add('ko');$('qfb').innerHTML='<b>Non proprio.</b> '+D.d[k];$('qimg').src=IMG.ko;}
+  var ultima=Q.i+1>=Q.round.length;
+  $('qaz').innerHTML='<button class="azione primaria" id="qNext" style="flex:none;padding:10px 30px">'+(ultima?'Vedi il risultato':'Avanti')+'</button>';
+  $('qNext').onclick=function(){if(ultima)fine();else{Q.i++;domanda();}};};}
+function fine(){
+ $('quiz').innerHTML='<div class="qwrap"><div><p class="qq">Hai fatto '+Q.punti+' su '+Q.round.length+'.</p>'
+  +'<div class="azioni"><button class="azione primaria" id="qAgain" style="flex:none;padding:10px 30px">↻ Ricomincia</button></div></div><img src="'+IMG.hi+'" alt="Prof. T"></div>';
+ $('qAgain').onclick=avviaQuiz;}
+})();
+</script>
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Gli apparati riproduttori femminile e maschile in sezione schematica, la pubertà e gli ormoni, i gameti, il ciclo mestruale, le tappe dalla fecondazione alla nascita e la prevenzione delle infezioni sessualmente trasmissibili.</p>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Ovaie che producono cellule uovo e ormoni, tube uterine dove spesso avviene la fecondazione, utero muscolare a forma di pera con endometrio, cervice come collo dell'utero, vagina, vulva come organi genitali esterni. <a href="https://en.wikipedia.org/wiki/Female_reproductive_system" target="_blank" rel="noopener">Wikipedia, Female reproductive system</a></li><li>Testicoli che producono spermatozoi e testosterone, scroto, epididimo dove gli spermatozoi maturano, dotto deferente, vescicole seminali, prostata, uretra per seme e urina. <a href="https://en.wikipedia.org/wiki/Male_reproductive_system" target="_blank" rel="noopener">Wikipedia, Male reproductive system</a></li><li>Ovaie che producono estrogeni e progesterone sotto l'azione degli ormoni dell'ipofisi, fasi del ciclo, mestruazione di 4-8 giorni, ovulazione dopo il picco di LH, ovocita fecondabile per circa 12 ore, spermatozoi vitali 3-5 giorni, fase luteale di circa 14 giorni, corpo luteo che degenera. <a href="https://www.merckmanuals.com/home/women-s-health-issues/biology-of-the-female-reproductive-system/menstrual-cycle" target="_blank" rel="noopener">MSD Manual, Menstrual cycle</a></li><li>Pubertà con GnRH dell'ipotalamo, LH e FSH dell'ipofisi, estradiolo e testosterone, peli, acne, primo segno del seno, menarca circa due anni dopo, voce che si approfondisce. <a href="https://en.wikipedia.org/wiki/Puberty" target="_blank" rel="noopener">Wikipedia, Puberty</a></li><li>Pubertà tra 8 e 13 anni nelle ragazze, tra 9 e 14 nei ragazzi, età media 11 e 12 anni. <a href="https://www2.hse.ie/conditions/early-or-delayed-puberty/" target="_blank" rel="noopener">HSE, Early or delayed puberty</a></li><li>Scatto di crescita che avviene prima nelle ragazze, menarca 2-3 anni dopo lo sviluppo del seno. <a href="https://patient.info/doctor/paediatrics/normal-and-abnormal-puberty" target="_blank" rel="noopener">Patient, Normal and abnormal puberty</a></li><li>Ovocita di circa 0,1 mm di diametro. <a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111184" target="_blank" rel="noopener">BioNumbers, Egg diameter</a></li><li>Spermatozoo lungo circa 50 µm, con testa, tratto intermedio e coda. <a href="https://embryology.med.unsw.edu.au/embryology/index.php/BGDA_Practical_3_-_Gametogenesis" target="_blank" rel="noopener">UNSW Embryology, Gametogenesis</a></li><li>Gameti con 23 cromosomi e zigote con 46. <a href="https://www.embryology.ch/old/anglais/cgametogen/objectgametogen01.html" target="_blank" rel="noopener">Embryology.ch, Gametogenesis</a></li><!-- INIZIO SCHEDA 05 (fonti) --><li>Zigote che raggiunge l'utero in 3-5 giorni, blastocisti che si impianta dopo circa 6 giorni, impianto completo al nono o decimo giorno, cuore che pompa verso la quinta settimana, organi principali iniziati a 8 settimane, placenta, fase fetale dalla fine della decima settimana. <a href="https://www.merckmanuals.com/home/women-s-health-issues/normal-pregnancy/stages-of-development-of-the-fetus" target="_blank" rel="noopener">MSD Manual, Stages of development of the fetus</a></li><li>Gravidanza di circa 40 settimane dall'ultimo ciclo e trimestri. <a href="https://nichd.nih.gov/health/topics/pregnancy/conditioninfo" target="_blank" rel="noopener">NICHD, About pregnancy</a>; <a href="https://www.msdmanuals.com/home/multimedia/table/pregnancy-week-by-week" target="_blank" rel="noopener">MSD Manual, Pregnancy week by week</a></li><li>Travaglio e parto per via vaginale o con taglio cesareo. <a href="https://www.nichd.nih.gov/health/topics/pregnancy" target="_blank" rel="noopener">NICHD, Pregnancy</a></li><!-- FINE SCHEDA 05 (fonti) --><!-- INIZIO SCHEDA 06 (fonti) --><li>Più di 30 batteri, virus e parassiti trasmessi per via sessuale, quattro IST curabili e quattro virali, vaccini contro epatite B e HPV, HPV all'origine di quasi tutti i tumori del collo dell'utero. <a href="https://www.who.int/westernpacific/health-topics/sexually-transmitted-infections" target="_blank" rel="noopener">OMS, Sexually transmitted infections</a>; <a href="https://who.int/news-room/fact-sheets/detail/sexually-transmitted-infections-(stis)" target="_blank" rel="noopener">OMS, scheda sulle IST</a></li><li>Preservativo che riduce il rischio di molte IST senza coprire quelle trasmesse per contatto con la pelle come HPV, herpes e sifilide. <a href="https://www.cdc.gov/CONDOMEFFECTIVENESS/brief.html" target="_blank" rel="noopener">CDC, Condom fact sheet in brief</a>; <a href="https://www.who.int/mediacentre/factsheets/fs110/en/" target="_blank" rel="noopener">OMS, Sexually transmitted infections</a></li><li>Vaccino anti-HPV gratuito per ragazze e ragazzi nel dodicesimo anno di età. <a href="https://www.epicentro.iss.it/hpv/coperture-vaccinali-anti-hpv-dati-2018" target="_blank" rel="noopener">ISS Epicentro, Vaccinazione anti-HPV</a></li><li>Screening del collo dell'utero con Pap test o HPV test per le donne tra 25 e 64 anni. <a href="https://www.epicentro.iss.it/screening/default" target="_blank" rel="noopener">ISS Epicentro, Screening</a></li><li>Consultori familiari come servizi sociosanitari per donne, coppie e giovani. <a href="https://www.epicentro.iss.it/ivg/pdf/4_Opuscolo%20servizi%20sanitari-STAMPA.pdf" target="_blank" rel="noopener">ISS, Opuscolo sui servizi sanitari</a></li><li>Telefono Verde AIDS e IST dell'ISS, numero 800 861061. <a href="https://www.epicentro.iss.it/ben/2023/3/BEN_70/BEN_70.pdf" target="_blank" rel="noopener">ISS, Bollettino epidemiologico nazionale 2023</a></li><!-- FINE SCHEDA 06 (fonti) --><li>Materiali. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
+<a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Anatomia</a>
+<script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
