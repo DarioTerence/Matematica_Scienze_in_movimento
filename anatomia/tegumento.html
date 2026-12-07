@@ -81,8 +81,13 @@ button{font-family:inherit}
 #b3d.intero #mC{margin:0 0 8px;width:100%}
 #b3d.intero #mC button{flex:1}
 @media(orientation:landscape){
- #b3d.intero .stage{right:calc(340px + var(--sr));bottom:var(--sb)}
- #b3d.intero aside{left:auto;right:calc(10px + var(--sr));top:calc(10px + var(--st,env(safe-area-inset-top,0px)));bottom:calc(10px + var(--sb));width:320px;height:auto}
+ #b3d.intero .stage{left:calc(250px + var(--sl));right:calc(250px + var(--sr));bottom:var(--sb);overflow:visible}
+ #b3d.intero .stage canvas{width:100%;height:100%}
+ #b3d.intero aside{display:contents}
+ #b3d.intero .aA,#b3d.intero .aB{position:absolute;z-index:3;overflow:auto;background:#232b3b;border:1px solid #2a3850;border-radius:16px;padding:10px 12px;bottom:calc(10px + var(--sb));width:230px;box-sizing:border-box}
+ #b3d.intero .aA{left:calc(10px + var(--sl));top:calc(10px + var(--st,env(safe-area-inset-top,0px)))}
+ #b3d.intero .aB{right:calc(10px + var(--sr));top:calc(186px + var(--st,env(safe-area-inset-top,0px)))}
+ #b3d.intero .comando-scena{right:-240px!important}
 }
 </style>
 <link rel="stylesheet" href="../animazioni.css">
@@ -94,8 +99,8 @@ button{font-family:inherit}
 <p class="sub" id="sub"></p>
 
 <nav class="schede" role="tablist" aria-label="Schede">
- <button class="scheda" role="tab" aria-selected="true" data-p="0"><span class="num">01</span>Gli strati e le parti</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="1"><span class="num">02</span>Il ricambio dell'epidermide</button>
+ <button class="scheda" role="tab" aria-selected="true" data-p="0"><span class="num">01</span>Gli strati</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="1"><span class="num">02</span>Turnover cellulare</button>
  <button class="scheda" role="tab" aria-selected="false" data-p="quiz"><span class="num">03</span>Allenati</button>
 </nav>
 
@@ -112,8 +117,11 @@ button{font-family:inherit}
    <p class="hint solo-pagina" id="hint3d">Trascina per ruotare il blocco di pelle, pizzica o usa la rotella per avvicinarti, tocca una parte per leggerne la descrizione.</p>
   </div>
   <aside>
-   <div class="modalita solo-intero" id="mC" role="group" aria-label="Scheda"><button data-s="0" aria-pressed="true">Strati e parti</button><button data-s="1" aria-pressed="false">Il ricambio</button></div>
+   <div class="aA">
+   <div class="modalita solo-intero" id="mC" role="group" aria-label="Scheda"><button data-s="0" aria-pressed="true">Gli strati</button><button data-s="1" aria-pressed="false">Turnover</button></div>
    <div class="card" aria-live="polite"><h2 id="infoT"></h2><p id="infoD"></p></div>
+   </div>
+   <div class="aB">
    <div class="card hide" id="ctrlR"><div class="azioni" style="margin-bottom:8px"><button class="azione primaria" id="bPlay" style="flex:none;padding:8px 22px">Riproduci</button></div><div class="passo"><span id="gLab">Giorno 0</span></div><input type="range" id="rgG" min="0" max="27.99" step="0.01" value="0" style="width:100%;accent-color:#5cc47f" aria-label="Giorni"></div>
    <div class="card" id="pannello"></div>
    <div class="proft solo-pagina"><img src="../immagini/prof_t/prof_t_biologo_vetrino_pensieroso.webp" alt="Prof. T biologo"><div class="fumetto" id="fumetto"></div></div>
@@ -122,6 +130,7 @@ button{font-family:inherit}
     <summary><b>Opzioni</b></summary>
     <button class="levetta" role="switch" id="oRot" aria-checked="false">Rotazione automatica</button>
    </details>
+   </div>
   </aside>
  </div>
 </section>
@@ -556,7 +565,7 @@ function Scena(el){
  kit.ombre(scene);
 (function loop(now){requestAnimationFrame(loop);
   var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
-  if(auto&&!reduce&&vi===0){th+=dt*.25;dirty=true;}
+  if(auto&&!reduce){th+=dt*.25;dirty=true;}
   if(!dirty||el.offsetParent===null)return;dirty=false;
   var d=rad*fit;cam.position.set(d*Math.sin(ph)*Math.sin(th),ty+d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.lookAt(0,ty,0);R.render(scene,cam);})(last);
  resize();
