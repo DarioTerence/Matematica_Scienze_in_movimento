@@ -66,6 +66,7 @@ button{font-family:inherit}
 .card .chips{margin:0 0 8px}
 .card .chips:last-child{margin-bottom:0}
 .opzioni{margin-top:0}
+#opz{margin-top:8px}
 /* modalità console */
 #b3d .solo-intero{display:none}
 #b3d.intero{display:block!important;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
@@ -77,7 +78,7 @@ button{font-family:inherit}
 #b3d.intero aside .card{background:none;border:0;padding:0;margin:0 0 8px}
 #b3d.intero aside .card h2{font-size:18px;margin-bottom:2px}
 #b3d.intero aside .card p{font-size:14px;line-height:1.35;margin:0}
-#b3d.intero aside .opzioni{margin-top:8px}
+#b3d.intero .opzioni{margin-top:8px}
 #b3d.intero #mC{margin:0 0 8px;width:100%}
 #b3d.intero #mC button{flex:1}
 @media(orientation:landscape){
@@ -114,6 +115,10 @@ button{font-family:inherit}
     <button class="comando-scena" id="bPiu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
     <button class="comando-scena" id="bMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
    </div>
+   <details class="opzioni" id="opz">
+    <summary><b>Opzioni</b></summary>
+    <button class="levetta" role="switch" id="oRot" aria-checked="false">Rotazione automatica</button>
+   </details>
    <p class="hint solo-pagina" id="hint3d">Trascina per ruotare il blocco di pelle, pizzica o usa la rotella per avvicinarti, tocca una parte per leggerne la descrizione.</p>
   </div>
   <aside>
@@ -126,10 +131,6 @@ button{font-family:inherit}
    <div class="card" id="pannello"></div>
    <div class="proft solo-pagina"><img src="../immagini/prof_t/prof_t_biologo_vetrino_pensieroso.webp" alt="Prof. T biologo"><div class="fumetto" id="fumetto"></div></div>
    <div class="anchor solo-pagina" id="ancora"></div>
-   <details class="opzioni">
-    <summary><b>Opzioni</b></summary>
-    <button class="levetta" role="switch" id="oRot" aria-checked="false">Rotazione automatica</button>
-   </details>
    </div>
   </aside>
  </div>
@@ -579,7 +580,10 @@ $('bReset').onclick=function(){if(scena)scena.reset();};
 $('bPiu').onclick=function(){if(scena)scena.zoom(.8);};
 $('bMeno').onclick=function(){if(scena)scena.zoom(1.25);};
 $('oRot').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);if(scena)scena.ruota(on);};
-schermoIntero($('b3d'),$('bIntero'),function(){setTimeout(function(){if(scena)scena.resize();},30);});
+schermoIntero($('b3d'),$('bIntero'),function(){
+ var op=$('opz'),B=$('b3d'),dentro=B.classList.contains('intero');
+ if(dentro){B.querySelector('.aB').appendChild(op);}else{var st=$('stage');st.parentNode.insertBefore(op,st.nextSibling);op.open=false;}
+ setTimeout(function(){if(scena)scena.resize();},30);});
 
 /* ---- tempo del ricambio ---- */
 var DPS=1.4;   /* giorni simulati per secondo reale, valore unico */
