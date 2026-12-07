@@ -67,29 +67,77 @@ button{font-family:inherit}
 .card .chips:last-child{margin-bottom:0}
 .opzioni{margin-top:0}
 #opz{margin-top:8px}
-/* modalità console */
+/* modalità console, stesso schema delle altre pagine 3D (croce, colonne sinistra e destra, tasti della vista a destra) */
+.csel,.cpan,.cdesc{display:none}
+.aA,.aB{display:block}
+.freccia{width:44px;height:44px;border:0;border-radius:12px;background:#1a2333;color:#e6ecf5;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.freccia svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cnome{flex:1;text-align:center;font-size:16px;font-weight:700;color:#9be0b0;line-height:1.2}
+.barra{margin:0}
 #b3d .solo-intero{display:none}
-#b3d.intero{display:block!important;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
-#b3d.intero>div:first-child{display:contents}
+#b3d.intero{display:block!important;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--pan:#232b3b;--bordo:#2a3850}
+#b3d.intero>div:first-child,#b3d.intero aside,#b3d.intero .aA,#b3d.intero .aB,#b3d.intero .azioni{display:contents}
 #b3d.intero .solo-intero{display:flex}
-#b3d.intero .stage{position:absolute!important;left:var(--sl);right:var(--sr);top:var(--st,env(safe-area-inset-top,0px));bottom:calc(46% + var(--sb));height:auto!important;border:0;border-radius:0}
-#b3d.intero .cap{display:none}
-#b3d.intero aside{position:absolute;z-index:3;left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));height:calc(46% - 10px);overflow:auto;background:#232b3b;border:1px solid #2a3850;border-radius:16px;padding:10px 12px}
-#b3d.intero aside .card{background:none;border:0;padding:0;margin:0 0 8px}
-#b3d.intero aside .card h2{font-size:18px;margin-bottom:2px}
-#b3d.intero aside .card p{font-size:14px;line-height:1.35;margin:0}
-#b3d.intero .opzioni{margin-top:8px}
-#b3d.intero #mC{margin:0 0 8px;width:100%}
-#b3d.intero #mC button{flex:1}
+#b3d.intero .stage{position:absolute!important;inset:0;height:auto!important;border:0;border-radius:0;overflow:visible}
+#b3d.intero .cap,#b3d.intero .card:not(#ctrlR),#b3d.intero #pannello{display:none}
+#b3d.intero #ctrlR{display:contents;background:none;border:0;padding:0}
+#b3d.intero #ctrlR.hide{display:none!important}
+#b3d.intero .cpan{display:block;position:absolute;z-index:2;background:var(--pan);border:1px solid var(--bordo);border-radius:16px}
+#b3d.intero .csel{display:flex;align-items:center;justify-content:space-between;gap:6px;position:absolute;z-index:4}
+#b3d.intero .cdesc{display:block;position:absolute;z-index:4;margin:0;color:#c8d3e3;font-size:13px;line-height:1.35;overflow:auto}
+#b3d.intero .cdesc b{color:#9be0b0}
+#b3d.intero .modalita{position:absolute;z-index:4;margin:0;max-width:none}
+#b3d.intero #bPlay{position:absolute;z-index:4;width:60px;height:60px;border-radius:50%;padding:4px;margin:0;font-size:12px;line-height:1.1;white-space:normal;box-shadow:0 0 0 4px rgba(111,208,140,.22),inset 0 -4px 0 rgba(0,0,0,.25);flex:none}
+#b3d.intero #bPlay:active{transform:scale(.94)}
+#b3d.intero .passo{position:absolute;z-index:4;margin:0;font-size:13px;color:#c8d3e3}
+#b3d.intero .barra{position:absolute;z-index:4}
+#b3d.intero .barra input{width:100%;margin:0;accent-color:var(--disciplina)}
+#b3d.intero .opzioni{position:absolute;z-index:5;margin:0;background:var(--pan);border-color:var(--bordo)}
+#b3d.intero .opzioni summary{padding:10px 14px;gap:8px}
+#b3d.intero .opzioni[open] summary::after{content:"\2715"}
+#b3d.intero .comando-console{top:calc(12px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#b3d.intero #bReset{top:calc(54px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#b3d.intero #bPiu{top:calc(96px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#b3d.intero #bMeno{top:calc(138px + var(--st))!important;right:calc(12px + var(--sr))!important}
+@media(orientation:portrait){
+ #b3d.intero .cpan.sx,#b3d.intero .cpan.dx{display:none}
+ #b3d.intero .modalita{top:calc(12px + var(--st));left:calc(12px + var(--sl));right:calc(60px + var(--sr))}
+ #b3d.intero .opzioni{left:calc(12px + var(--sl));top:calc(62px + var(--st));width:150px}
+ #b3d.intero .opzioni[open]{width:auto;right:calc(60px + var(--sr))}
+ #b3d.intero .cpan.basso{left:calc(12px + var(--sl));right:calc(12px + var(--sr));bottom:calc(12px + var(--sb));height:176px}
+ #b3d.intero .csel{left:calc(20px + var(--sl));right:calc(20px + var(--sr));bottom:calc(124px + var(--sb))}
+ #b3d.intero .cdesc{left:calc(26px + var(--sl));right:calc(26px + var(--sr));bottom:calc(22px + var(--sb));max-height:92px}
+ #b3d.intero .stage{bottom:calc(188px + var(--sb))}
+ #b3d[data-sc="1"].intero .cpan.basso{height:250px}
+ #b3d[data-sc="1"].intero .csel{bottom:calc(198px + var(--sb))}
+ #b3d[data-sc="1"].intero .cdesc{bottom:calc(98px + var(--sb));max-height:90px}
+ #b3d[data-sc="1"].intero .stage{bottom:calc(262px + var(--sb))}
+ #b3d.intero #bPlay{left:calc(24px + var(--sl));bottom:calc(20px + var(--sb))}
+ #b3d.intero .passo{left:calc(96px + var(--sl));bottom:calc(56px + var(--sb))}
+ #b3d.intero .barra{left:calc(96px + var(--sl));right:calc(26px + var(--sr));bottom:calc(22px + var(--sb))}}
 @media(orientation:landscape){
- #b3d.intero .stage{left:calc(250px + var(--sl));right:calc(250px + var(--sr));bottom:var(--sb);overflow:visible}
- #b3d.intero .stage canvas{width:100%;height:100%}
- #b3d.intero aside{display:contents}
- #b3d.intero .aA,#b3d.intero .aB{position:absolute;z-index:3;overflow:auto;background:#232b3b;border:1px solid #2a3850;border-radius:16px;padding:10px 12px;bottom:calc(10px + var(--sb));width:230px;box-sizing:border-box}
- #b3d.intero .aA{left:calc(10px + var(--sl));top:calc(10px + var(--st,env(safe-area-inset-top,0px)))}
- #b3d.intero .aB{right:calc(10px + var(--sr));top:calc(186px + var(--st,env(safe-area-inset-top,0px)))}
- #b3d.intero .comando-scena{right:-240px!important}
-}
+ /* la scena sta tra le due colonne; i tasti della vista, misurati dal bordo destro della scena, vanno nella colonna destra */
+ #b3d.intero .stage{left:calc(236px + var(--sl));right:calc(164px + var(--sr))}
+ #b3d.intero .cpan.sx{left:calc(12px + var(--sl));top:calc(12px + var(--st))!important;bottom:calc(12px + var(--sb));width:220px}
+ #b3d.intero .cpan.dx{right:calc(12px + var(--sr));top:calc(12px + var(--st))!important;bottom:calc(12px + var(--sb));width:148px}
+ #b3d.intero .cpan.basso{display:none}
+ #b3d.intero .modalita{left:calc(24px + var(--sl));width:196px;top:calc(22px + var(--st));flex-direction:column;border-radius:14px}
+ #b3d.intero .modalita button{padding:7px 10px;font-size:14px}
+ #b3d.intero .csel{flex-direction:column;left:calc(24px + var(--sl));width:196px;top:calc(110px + var(--st))}
+ #b3d.intero .csel .freccia svg{transform:rotate(90deg)}
+ #b3d.intero .cnome{flex:none;width:100%;font-size:15px}
+ #b3d.intero .cdesc{left:calc(26px + var(--sl));width:192px;top:calc(232px + var(--st));bottom:calc(22px + var(--sb))}
+ #b3d.intero .comando-console{right:-96px!important;top:calc(22px + var(--st))!important}
+ #b3d.intero #bReset{right:-138px!important;top:calc(22px + var(--st))!important}
+ #b3d.intero #bPiu{right:-96px!important;top:calc(64px + var(--st))!important}
+ #b3d.intero #bMeno{right:-138px!important;top:calc(64px + var(--st))!important}
+ #b3d.intero .opzioni{right:calc(20px + var(--sr));top:calc(112px + var(--st));width:132px}
+ #b3d.intero .opzioni[open]{width:260px}
+ #b3d[data-sc="1"].intero .cpan.basso{display:block;left:calc(244px + var(--sl));right:calc(172px + var(--sr));bottom:calc(12px + var(--sb));height:92px}
+ #b3d[data-sc="1"].intero .stage{bottom:calc(104px + var(--sb))}
+ #b3d.intero #bPlay{left:calc(256px + var(--sl));bottom:calc(24px + var(--sb))}
+ #b3d.intero .passo{left:calc(334px + var(--sl));bottom:calc(58px + var(--sb))}
+ #b3d.intero .barra{left:calc(334px + var(--sl));right:calc(190px + var(--sr));bottom:calc(24px + var(--sb))}}
 </style>
 <link rel="stylesheet" href="../animazioni.css">
 </head>
@@ -107,6 +155,9 @@ button{font-family:inherit}
 
 <section id="p-3d">
  <div class="layout" id="b3d" data-intero>
+  <div class="cpan sx" aria-hidden="true"></div><div class="cpan dx" aria-hidden="true"></div><div class="cpan basso" aria-hidden="true"></div>
+  <div class="csel" id="pSel"><button class="freccia" data-d="-1" aria-label="Voce precedente" title="Voce precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="cnome" id="pNome"></span><button class="freccia" data-d="1" aria-label="Voce successiva" title="Voce successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <p class="cdesc" id="pDesc"></p>
   <div>
    <div class="stage" id="stage">
     <div class="cap">Modello stilizzato, non in scala</div>
@@ -127,7 +178,7 @@ button{font-family:inherit}
    <div class="card" aria-live="polite"><h2 id="infoT"></h2><p id="infoD"></p></div>
    </div>
    <div class="aB">
-   <div class="card hide" id="ctrlR"><div class="azioni" style="margin-bottom:8px"><button class="azione primaria" id="bPlay" style="flex:none;padding:8px 22px">Riproduci</button></div><div class="passo"><span id="gLab">Giorno 0</span></div><input type="range" id="rgG" min="0" max="27.99" step="0.01" value="0" style="width:100%;accent-color:#5cc47f" aria-label="Giorni"></div>
+   <div class="card hide" id="ctrlR"><div class="azioni" style="margin-bottom:8px"><button class="azione primaria" id="bPlay" style="flex:none;padding:8px 22px">Riproduci</button></div><div class="passo"><span id="gLab">Giorno 0</span></div><div class="barra"><input type="range" id="rgG" min="0" max="27.99" step="0.01" value="0" style="width:100%;accent-color:#5cc47f" aria-label="Giorni"></div></div>
    <div class="card" id="pannello"></div>
    <div class="proft solo-pagina"><img src="../immagini/prof_t/prof_t_biologo_vetrino_pensieroso.webp" alt="Prof. T biologo"><div class="fumetto" id="fumetto"></div></div>
    <div class="anchor solo-pagina" id="ancora"></div>
@@ -231,7 +282,7 @@ function infoRicambio(forza){
  aggiornaInfo('Giorno '+Math.floor(S.day),'La cellula dorata è nata nello strato basale il giorno 0. Oggi è nello strato '+(fz.id==='desq'?'corneo e sta per staccarsi':fz.n.replace('Strato ',''))+'. Le altre cellule sono nate in momenti diversi, per questo in ogni strato ce ne sono molte.',false);}
 function aggPlay(){$('bPlay').textContent=S.play?'Pausa':'Riproduci';}
 function impostaScheda(sc){
- S.sc=sc;S.sel=null;S.fase=null;
+ S.sc=sc;S.sel=null;S.fase=null;$('b3d').dataset.sc=sc;
  $('sub').textContent=TESTI[sc].sub;$('fumetto').textContent=TESTI[sc].fum;$('ancora').textContent=TESTI[sc].anc;$('hint3d').textContent=TESTI[sc].hint;
  Array.prototype.forEach.call($('mC').children,function(b){b.setAttribute('aria-pressed',+b.dataset.s===sc);});
  $('ctrlR').classList.toggle('hide',sc!==1);
@@ -580,10 +631,22 @@ $('bReset').onclick=function(){if(scena)scena.reset();};
 $('bPiu').onclick=function(){if(scena)scena.zoom(.8);};
 $('bMeno').onclick=function(){if(scena)scena.zoom(1.25);};
 $('oRot').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);if(scena)scena.ruota(on);};
-schermoIntero($('b3d'),$('bIntero'),function(){
- var op=$('opz'),B=$('b3d'),dentro=B.classList.contains('intero');
- if(dentro){B.querySelector('.aB').appendChild(op);}else{var st=$('stage');st.parentNode.insertBefore(op,st.nextSibling);op.open=false;}
- setTimeout(function(){if(scena)scena.resize();},30);});
+schermoIntero($('b3d'),$('bIntero'),function(){setTimeout(function(){if(scena)scena.resize();},30);});
+/* croce e descrizione della console: le frecce toccano il chip vicino, nome e testo si copiano dalla pagina */
+(function(){
+ var C=$('pannello');
+ function chips(){return Array.prototype.slice.call(C.querySelectorAll('.chip'));}
+ function agg(){
+  var a=C.querySelector('.chip.attivo');$('pNome').textContent=a?a.textContent.trim():(S.sc===0?'Scegli una parte':'Scegli uno strato');
+  var p=$('pDesc');p.textContent='';var t=$('infoT').textContent.trim();
+  if(t){var b=document.createElement('b');b.textContent=t+' ';p.appendChild(b);}
+  p.appendChild(document.createTextNode($('infoD').textContent));}
+ $('pSel').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;
+  var k=chips(),n=k.length;if(!n)return;var i=k.indexOf(C.querySelector('.chip.attivo')),d=+b.dataset.d;
+  k[i<0?(d>0?0:n-1):(i+d+n)%n].click();});
+ var mo=new MutationObserver(agg);
+ [C,$('infoT'),$('infoD')].forEach(function(x){mo.observe(x,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});});
+ agg();})();
 
 /* ---- tempo del ricambio ---- */
 var DPS=1.4;   /* giorni simulati per secondo reale, valore unico */
