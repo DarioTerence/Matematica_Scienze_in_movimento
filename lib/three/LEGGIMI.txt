@@ -1,0 +1,2 @@
+three_r187.min.js: Three.js r187 (licenza MIT, vedi LICENSE_three.txt) in un unico file da caricare con un normale <script src>, come la vecchia versione da cdnjs, ma con in piu gli add-on RoomEnvironment, EffectComposer, RenderPass, GTAOPass e OutputPass (tutto dentro THREE).
+Come e stato ottenuto (una volta sola, serve Node): npm install three@0.187.0 esbuild; file entry.js con "export * from 'three'" e gli export degli add-on da three/examples/jsm; npx esbuild entry.js --bundle --format=iife --global-name=THREE --minify --legal-comments=none --outfile=three_r187.min.js
