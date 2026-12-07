@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Prof. T">
+<!-- © 2026 Prof. T. Tutti i diritti riservati. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prova render - Il tegumento (la pelle)</title>
+<meta name="description" content="La pelle in un blocco 3D (epidermide, derma, ipoderma, peli, ghiandole, vasi, nervi) e il ricambio dell'epidermide, dalla cellula che nasce alla scaglia che si stacca. Con un quiz.">
+<meta name="robots" content="noindex"><link rel="canonical" href="https://scienzainmovimento.it/anatomia/tegumento.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scienza in Movimento">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Il tegumento (la pelle) - Scienza in Movimento">
+<meta property="og:description" content="La pelle in un blocco 3D (epidermide, derma, ipoderma, peli, ghiandole, vasi, nervi) e il ricambio dell'epidermide, dalla cellula che nasce alla scaglia che si stacca. Con un quiz.">
+<meta property="og:url" content="https://scienzainmovimento.it/anatomia/tegumento.html">
+<meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prof. T - La Matematica e le Scienze in Movimento">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+/* ---- base della pagina (uguale in tutte le animazioni) ---- */
+:root{--bg:#0a0f1a;--panel:#111a2b;--line:#22304a;--txt:#e6ecf5;--mut:#8fa0b8;--warn:#FF8A80}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(106,165,255,.14),transparent 60%),linear-gradient(rgba(143,160,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,160,184,.05) 1px,transparent 1px),#0a0f1a;background-size:auto,36px 36px,36px 36px;color:var(--txt);font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
+.eyebrow{color:var(--disciplina);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px;color:#fff}
+.sub{color:var(--mut);margin:0 0 4px}
+button{font-family:inherit}
+.hide{display:none!important}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+.layout>*{min-width:0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+.stage{position:relative;height:clamp(320px,60vh,600px);background:#FDFCF9;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.cap{position:absolute;left:10px;bottom:8px;font-size:12px;color:#5c6572;pointer-events:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.card h2{font:700 20px/1.2 Cambria,Georgia,serif;margin:0 0 6px;color:var(--disciplina)}
+.card p{margin:0 0 8px;line-height:1.45}
+.sect{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:4px 0 6px}
+.hint{color:var(--mut);font-size:14px;margin:8px 2px 0}
+.anchor{background:rgba(255,180,84,.12);border-left:4px solid #ffb454;padding:10px 12px;border-radius:0 8px 8px 0;margin-bottom:12px;line-height:1.45}
+.fail{padding:24px;color:#26282B}
+.quiz{max-width:820px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;margin-bottom:8px}
+.qwrap{display:grid;grid-template-columns:1fr 130px;gap:14px;align-items:end}
+.qwrap img{width:130px;height:auto}
+@media(max-width:560px){.qwrap{grid-template-columns:1fr}.qwrap img{display:none}}
+.qq{font-size:19px;font-weight:700;margin:4px 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{border:1px solid var(--line);background:#0d1626;color:var(--txt);border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer;text-align:left}
+.opt.ok{background:rgba(142,224,166,.2);border-color:#8ee0a6}
+.opt.ko{background:rgba(255,138,128,.16);border-color:var(--warn)}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;line-height:1.45}
+/* ---- stili propri dell'animazione ---- */
+.proft{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:end;margin-bottom:12px}
+.proft img{height:170px;width:auto}
+.fumetto{background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 12px 2px;padding:9px 12px;line-height:1.4;font-size:15px}
+@media(max-width:760px){.proft img{height:130px}}
+.card .chips{margin:0 0 8px}
+.card .chips:last-child{margin-bottom:0}
+.opzioni{margin-top:0}
+/* modalità console */
+#b3d .solo-intero{display:none}
+#b3d.intero{display:block!important;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
+#b3d.intero>div:first-child{display:contents}
+#b3d.intero .solo-intero{display:flex}
+#b3d.intero .stage{position:absolute!important;left:var(--sl);right:var(--sr);top:var(--st,env(safe-area-inset-top,0px));bottom:calc(46% + var(--sb));height:auto!important;border:0;border-radius:0}
+#b3d.intero .cap{display:none}
+#b3d.intero aside{position:absolute;z-index:3;left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));height:calc(46% - 10px);overflow:auto;background:#232b3b;border:1px solid #2a3850;border-radius:16px;padding:10px 12px}
+#b3d.intero aside .card{background:none;border:0;padding:0;margin:0 0 8px}
+#b3d.intero aside .card h2{font-size:18px;margin-bottom:2px}
+#b3d.intero aside .card p{font-size:14px;line-height:1.35;margin:0}
+#b3d.intero aside .opzioni{margin-top:8px}
+#b3d.intero #mC{margin:0 0 8px;width:100%}
+#b3d.intero #mC button{flex:1}
+@media(orientation:landscape){
+ #b3d.intero .stage{right:calc(340px + var(--sr));bottom:var(--sb)}
+ #b3d.intero aside{left:auto;right:calc(10px + var(--sr));top:calc(10px + var(--st,env(safe-area-inset-top,0px)));bottom:calc(10px + var(--sb));width:320px;height:auto}
+}
+</style>
+<link rel="stylesheet" href="../animazioni.css">
+</head>
+<body style="--area:#6fd08c;--disciplina:#5cc47f">
+<div class="wrap">
+<div class="eyebrow">Anatomia</div>
+<h1>Il tegumento (la pelle)</h1>
+<p class="sub" id="sub"></p>
+
+<nav class="schede" role="tablist" aria-label="Schede">
+ <button class="scheda" role="tab" aria-selected="true" data-p="0"><span class="num">01</span>Gli strati e le parti</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="1"><span class="num">02</span>Il ricambio dell'epidermide</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="quiz"><span class="num">03</span>Allenati</button>
+</nav>
+
+<section id="p-3d">
+ <div class="layout" id="b3d" data-intero>
+  <div>
+   <div class="stage" id="stage">
+    <div class="cap">Modello stilizzato, non in scala</div>
+    <button class="comando-scena" id="bIntero" style="right:8px;top:8px;z-index:3"></button>
+    <button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
+    <button class="comando-scena" id="bPiu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
+    <button class="comando-scena" id="bMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
+   </div>
+   <p class="hint solo-pagina" id="hint3d">Trascina per ruotare il blocco di pelle, pizzica o usa la rotella per avvicinarti, tocca una parte per leggerne la descrizione.</p>
+  </div>
+  <aside>
+   <div class="modalita solo-intero" id="mC" role="group" aria-label="Scheda"><button data-s="0" aria-pressed="true">Strati e parti</button><button data-s="1" aria-pressed="false">Il ricambio</button></div>
+   <div class="card" aria-live="polite"><h2 id="infoT"></h2><p id="infoD"></p></div>
+   <div class="card hide" id="ctrlR"><div class="azioni" style="margin-bottom:8px"><button class="azione primaria" id="bPlay" style="flex:none;padding:8px 22px">Riproduci</button></div><div class="passo"><span id="gLab">Giorno 0</span></div><input type="range" id="rgG" min="0" max="27.99" step="0.01" value="0" style="width:100%;accent-color:#5cc47f" aria-label="Giorni"></div>
+   <div class="card" id="pannello"></div>
+   <div class="proft solo-pagina"><img src="../immagini/prof_t/prof_t_biologo_vetrino_pensieroso.webp" alt="Prof. T biologo"><div class="fumetto" id="fumetto"></div></div>
+   <div class="anchor solo-pagina" id="ancora"></div>
+   <details class="opzioni">
+    <summary><b>Opzioni</b></summary>
+    <button class="levetta" role="switch" id="oRot" aria-checked="false">Rotazione automatica</button>
+   </details>
+  </aside>
+ </div>
+</section>
+
+<section id="p-quiz" class="hide">
+ <div class="card quiz" id="quiz"></div>
+</section>
+</div>
+
+<script src="../lib/three/three_r187.min.js"></script>
+<script src="../lib/kit_luce.js"></script>
+<script src="../animazioni.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- dati ---- */
+var GRUPPI=[
+ {t:'Strati',ids:['epidermide','derma','ipoderma']},
+ {t:'Annessi',ids:['pelo','sebacea','erettore','sudoripara']},
+ {t:'Vasi e nervi',ids:['vasi','nervi']},
+ {t:'Cellule',ids:['melanociti']}];
+var PARTI={
+ epidermide:{n:'Epidermide',c:'#e7a08c',d:'Lo strato più esterno e sottile. Non ha vasi sanguigni e si nutre per diffusione dal derma. Le sue cellule nascono in basso, salgono, si riempiono di cheratina e muoiono, formando lo strato corneo che trattiene l\'acqua e ostacola l\'ingresso dei germi. Qui i raggi UVB trasformano una molecola in vitamina D3. Per vedere come si rinnova guarda la scheda 02.'},
+ derma:{n:'Derma',c:'#f0a29d',d:'Lo strato intermedio, molto più spesso dell\'epidermide. È una rete di fibre collagene ed elastiche che dà resistenza ed elasticità. Contiene vasi sanguigni e linfatici, terminazioni nervose, follicoli e ghiandole. Verso l\'alto forma le papille, che si incastrano nell\'epidermide.'},
+ ipoderma:{n:'Ipoderma',c:'#f2d776',d:'Lo strato più profondo, formato da tessuto connettivo lasso e tessuto adiposo. Il grasso fa da cuscinetto, da isolante e da riserva di energia. Alcuni autori non lo considerano parte della pelle in senso stretto.'},
+ pelo:{n:'Pelo e follicolo',c:'#6b4a3a',d:'Il pelo nasce dal follicolo, un incavo che scende nel derma. Alla base il bulbo produce nuove cellule, che si riempiono di cheratina e muoiono. La parte che spunta sopra la pelle è fatta di cellule morte.'},
+ sebacea:{n:'Ghiandola sebacea',c:'#f0c35e',d:'Sbocca nel follicolo e produce il sebo, una sostanza oleosa che lubrifica il pelo e la superficie della pelle.'},
+ erettore:{n:'Muscolo erettore del pelo',c:'#b55a52',d:'Un piccolissimo muscolo liscio che collega il follicolo al derma superficiale. Contraendosi, per esempio con il freddo, raddrizza il pelo e forma la pelle d\'oca.'},
+ sudoripara:{n:'Ghiandola sudoripara',c:'#e3ad62',d:'Un gomitolo di tubicino nel derma profondo, con un dotto a cavatappi che sale e sbocca in un poro. Produce il sudore, acqua con sali disciolti, che evaporando raffredda il corpo.'},
+ vasi:{n:'Vasi sanguigni',c:'#d8403f',d:'Arteriole in rosso e venule in blu, nel derma, e piccolissimi capillari che salgono fin sotto l\'epidermide. Nutrono la pelle e portano il calore dall\'interno alla superficie: con il caldo i vasi si dilatano e disperdono calore, con il freddo si restringono.'},
+ nervi:{n:'Nervi e recettori',c:'#f1d56b',d:'Fibre nervose con terminazioni libere che arrivano nell\'epidermide e recettori specializzati. I corpuscoli di Meissner, nelle papille del derma, sono sensibili al tocco leggero. I corpuscoli di Pacini, in profondità, sono formati da lamelle sovrapposte e sentono pressione e vibrazioni.'},
+ melanociti:{n:'Melanociti',c:'#6a3d24',d:'Cellule con prolungamenti, nella base dell\'epidermide. Producono la melanina, il pigmento che dà colore alla pelle e assorbe parte dei raggi ultravioletti, che possono danneggiare il DNA.'}};
+/* fasi del ricambio. a0 e a1 sono frazioni del viaggio completo di una cellula (28 giorni) */
+var CYC=28;
+var FASI=[
+ {id:'basale',n:'Strato basale',c:'#e8736d',a0:0,a1:.1,d:'Una sola fila di cellule appoggiata sul derma. Qui, e di norma solo qui, le cellule si dividono. Delle due cellule figlie una resta in basso, l\'altra comincia la salita. Tra le cellule ci sono i melanociti.'},
+ {id:'spinoso',n:'Strato spinoso',c:'#f0a099',a0:.1,a1:.38,d:'Otto o dieci file di cellule poligonali, unite da giunzioni chiamate desmosomi. Al microscopio, dopo la preparazione, le cellule sembrano coperte di piccole spine. Producono cheratina.'},
+ {id:'granuloso',n:'Strato granuloso',c:'#c97c96',a0:.38,a1:.5,d:'Tre o cinque file di cellule che si appiattiscono e si riempiono di granuli. Nucleo e organuli si dissolvono: la cellula sta morendo.'},
+ {id:'corneo',n:'Strato corneo',c:'#f1d6c4',a0:.5,a1:.93,d:'Venti o trenta file di scaglie piatte e senza nucleo, cellule morte piene di cheratina, tenute insieme da lipidi. È la barriera che trattiene l\'acqua e ostacola i germi.'},
+ {id:'desq',n:'Desquamazione',c:'#e0cdbd',a0:.93,a1:1.1,d:'Le scaglie più esterne perdono il collegamento con le vicine e si staccano. Intanto in basso nascono nuove cellule, che tengono costante lo spessore dell\'epidermide.'}];
+var TESTI=[
+ {sub:'Un blocco di pelle in sezione. Scegli una parte per vederla in evidenza.',
+  fum:'Scegli una parte dall\'elenco o toccala nel modello, poi passa alla scheda 02 per vedere come si rinnova la pelle. Prova anche la modalità console, in alto a destra nella scena.',
+  anc:'La pelle ha tre strati. L\'epidermide protegge, il derma sostiene e contiene vasi, nervi e ghiandole, l\'ipoderma isola e accumula grasso.',
+  hint:'Trascina per ruotare il blocco di pelle, pizzica o usa la rotella per avvicinarti, tocca una parte per leggerne la descrizione.',
+  t:'Tocca una parte',d:'Scegli una parte dall\'elenco o toccala nel modello. Il resto si attenua e qui compaiono nome e descrizione.'},
+ {sub:'Le cellule dell\'epidermide nascono in basso, salgono, muoiono e si staccano.',
+  fum:'Guarda la cellula dorata. Nasce nello strato basale il giorno 0 e arriva in superficie dopo circa due settimane. Poi resta ancora circa due settimane nello strato corneo prima di staccarsi.',
+  anc:'L\'epidermide si rinnova di continuo. Circa ogni quattro settimane le cellule di una zona di pelle sono quasi tutte nuove.',
+  hint:'Premi Riproduci o muovi il cursore dei giorni. Tocca una cellula o scegli uno strato per leggerne le caratteristiche. Trascina per girare la vista.',
+  t:'Il viaggio di una cellula',d:''}];
+var S={sc:0,sel:null,fase:null,tab:'0',play:false,day:0};
+
+/* ---- schede ---- */
+function vaiScheda(p){
+ S.tab=p;
+ document.querySelectorAll('.scheda').forEach(function(x){x.setAttribute('aria-selected',x.dataset.p===p);});
+ $('p-3d').classList.toggle('hide',p==='quiz');$('p-quiz').classList.toggle('hide',p!=='quiz');
+ centraScheda(document.querySelector('.schede'));
+ if(p==='quiz'){S.play=false;aggPlay();if(!Q.round)avviaQuiz();return;}
+ impostaScheda(+p);
+ setTimeout(function(){if(scena)scena.resize();},0);}
+document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){vaiScheda(t.dataset.p);});});
+$('mC').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b)vaiScheda(b.dataset.s);});
+
+/* ---- pannello ---- */
+function chip(id,n,c,att,attr){return '<button class="chip'+(att?' attivo':'')+'" data-'+attr+'="'+id+'" style="--chip:'+c+'">'+n+'</button>';}
+function pannello(){
+ var h='';
+ if(S.sc===0){
+  GRUPPI.forEach(function(g){
+   h+='<div class="sect">'+g.t+'</div><div class="chips">'+g.ids.map(function(id){var p=PARTI[id];return chip(id,p.n,p.c,id===S.sel,'k');}).join('')+'</div>';});
+ }else{
+  h+='<div class="sect">Gli strati</div><div class="chips">'+FASI.map(function(f){return chip(f.id,f.n,f.c,f.id===S.fase,'f');}).join('')+'</div>';}
+ $('pannello').innerHTML=h;}
+$('pannello').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k)scegli(S.sel===b.dataset.k?null:b.dataset.k);
+ else if(b.dataset.f)scegliFase(S.fase===b.dataset.f?null:b.dataset.f);});
+function aggiornaInfo(t,d,vuoto){
+ $('infoT').textContent=t;$('infoD').textContent=d;$('infoD').className=vuoto?'hint':'';$('infoD').style.margin=vuoto?'0':'';}
+function scegli(id){
+ S.sel=id;var p=id&&PARTI[id];
+ if(p)aggiornaInfo(p.n,p.d,false);else aggiornaInfo(TESTI[0].t,TESTI[0].d,true);
+ pannello();if(scena)scena.evidenzia(id?[id]:[]);}
+function faseDi(a){for(var i=0;i<FASI.length;i++)if(a>=FASI[i].a0&&a<FASI[i].a1)return FASI[i];return FASI[0];}
+function scegliFase(id){
+ S.fase=id;pannello();if(scena)scena.fase(id);infoRicambio(true);}
+function infoRicambio(forza){
+ if(S.sc!==1)return;
+ var f=S.fase&&FASI.filter(function(x){return x.id===S.fase;})[0];
+ if(f){aggiornaInfo(f.n,f.d,false);return;}
+ var a=(S.day/CYC)%1,fz=faseDi(a);
+ aggiornaInfo('Giorno '+Math.floor(S.day),'La cellula dorata è nata nello strato basale il giorno 0. Oggi è nello strato '+(fz.id==='desq'?'corneo e sta per staccarsi':fz.n.replace('Strato ',''))+'. Le altre cellule sono nate in momenti diversi, per questo in ogni strato ce ne sono molte.',false);}
+function aggPlay(){$('bPlay').textContent=S.play?'Pausa':'Riproduci';}
+function impostaScheda(sc){
+ S.sc=sc;S.sel=null;S.fase=null;
+ $('sub').textContent=TESTI[sc].sub;$('fumetto').textContent=TESTI[sc].fum;$('ancora').textContent=TESTI[sc].anc;$('hint3d').textContent=TESTI[sc].hint;
+ Array.prototype.forEach.call($('mC').children,function(b){b.setAttribute('aria-pressed',+b.dataset.s===sc);});
+ $('ctrlR').classList.toggle('hide',sc!==1);
+  pannello();
+ if(scena){scena.vista(sc);scena.evidenzia([]);scena.fase(null);scena.giorno(S.day);}
+ if(sc===0){aggiornaInfo(TESTI[0].t,TESTI[0].d,true);S.play=false;}
+ else{S.play=!reduce;infoRicambio(true);}
+ aggPlay();}
+
+/* ================= scena 3D ================= */
+function Scena(el){
+ if(typeof THREE==='undefined'){el.insertAdjacentHTML('beforeend','<div class="fail">Il modello 3D richiede la connessione a internet. Riprova più tardi.</div>');return null;}
+ var R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){el.insertAdjacentHTML('beforeend','<div class="fail">Questo browser non supporta il 3D (WebGL).</div>');return null;}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));el.insertBefore(R.domElement,el.firstChild);
+ var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);
+ var gB=new THREE.Group(),gR=new THREE.Group();scene.add(gB);scene.add(gR);
+ var kit=KitLuce(R,scene,{ambiente:.22,hemi:.3,key:.8,fill:.22,esposizione:.92});
+ var VISTE=[{th:-.62,ph:1.22,rad:9.4,ty:.05},{th:-.3,ph:1.38,rad:7.2,ty:.35}];
+ var vi=0,V=VISTE[0],th=V.th,ph=V.ph,rad=V.rad,ty=V.ty,fit=1,dirty=true,auto=false;
+ var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+ function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+ /* ---------- texture dipinte con il canvas ---------- */
+ function cnv(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+ function ell(g,x,y,rx,ry,rot){g.beginPath();g.ellipse(x,y,rx,ry,rot||0,0,Math.PI*2);}
+ function texEpi(W,H,seed){
+  var c=cnv(W,H),g=c.getContext('2d'),r=mulberry(seed);
+  g.fillStyle='#ec9d93';g.fillRect(0,0,W,H);
+  var yC=H*.19,yG=H*.34,pe=H/250;
+  var yb=function(x){return H*.9-H*.17*Math.pow(Math.abs(Math.sin(x*Math.PI/(58*pe))),.8);};
+  var x,y,i;
+  /* spinoso e basale, sotto */
+  g.lineWidth=1.2*pe;
+  for(y=yG;y<H*.8;y+=17*pe){for(x=-10*pe+(((y/pe/17)|0)%2)*17*pe;x<W;x+=34*pe){
+   var jx=(r()-.5)*5*pe,jy=(r()-.5)*4*pe;
+   var gc=g.createRadialGradient(x+jx-5*pe,y+jy-3*pe,2*pe,x+jx,y+jy,18*pe);var bc=[['#f6b3ab','#ec9a92'],['#f3aaa2','#e68c85'],['#f8bab2','#ee9f97']][(r()*3)|0];gc.addColorStop(0,bc[0]);gc.addColorStop(1,bc[1]);
+   g.fillStyle=gc;g.strokeStyle='#bb5f60';
+   ell(g,x+jx,y+jy,17*pe,10*pe);g.fill();g.stroke();
+   g.fillStyle='rgba(140,55,100,.85)';ell(g,x+jx,y+jy,4.8*pe,4*pe);g.fill();g.fillStyle='rgba(235,190,215,.5)';ell(g,x+jx-1.2*pe,y+jy-1.2*pe,1.6*pe,1.2*pe);g.fill();
+   g.strokeStyle='rgba(170,80,80,.65)';g.lineWidth=.8*pe;
+   for(i=0;i<5;i++){var an=r()*6.28;g.beginPath();g.moveTo(x+jx+Math.cos(an)*15*pe,y+jy+Math.sin(an)*9*pe);g.lineTo(x+jx+Math.cos(an)*19*pe,y+jy+Math.sin(an)*11.5*pe);g.stroke();}
+   g.lineWidth=1.2*pe;}}
+  for(x=0;x<W;x+=15*pe){var b=yb(x);
+   g.fillStyle='#e5736c';g.strokeStyle='#b4544f';g.lineWidth=1*pe;
+   g.beginPath();g.rect(x,b-36*pe,14*pe,37*pe);g.fill();g.stroke();
+   g.fillStyle='#6b2b5e';ell(g,x+7*pe,b-9*pe,4*pe,6.5*pe);g.fill();
+   if(r()<.5){g.fillStyle='#5b3420';g.beginPath();g.moveTo(x+2*pe,b-17*pe);g.quadraticCurveTo(x+7*pe,b-33*pe,x+12*pe,b-17*pe);g.quadraticCurveTo(x+7*pe,b-23*pe,x+2*pe,b-17*pe);g.fill();}}
+  /* granuloso */
+  for(y=yC;y<yG;y+=9*pe){for(x=-20*pe+(((y/pe/9)|0)%2)*22*pe;x<W;x+=44*pe){
+   var w=(18+r()*7)*pe;g.fillStyle=['#dc8e9b','#d6859a','#e29aa3'][(r()*3)|0];g.strokeStyle='#a85868';g.lineWidth=1*pe;
+   ell(g,x,y+4*pe,w,4.8*pe);g.fill();g.stroke();
+   g.fillStyle='#5e2455';for(i=0;i<8;i++){g.beginPath();g.arc(x+(r()-.5)*w*1.6,y+4*pe+(r()-.5)*5*pe,1.3*pe,0,6.28);g.fill();}}}
+  /* corneo */
+  for(y=0;y<yC;y+=6*pe){for(x=-30*pe+(((y/pe/6)|0)%2)*40*pe;x<W;x+=(50+r()*30)*pe){
+   var wd=(26+r()*18)*pe,lift=(y<12*pe&&r()<.4)?-(r()*3)*pe:0;
+   g.fillStyle=['#f4d4c5','#eec8b7','#f8e0d3','#f1cdbb'][(r()*4)|0];g.strokeStyle='#cf9d8c';g.lineWidth=.8*pe;
+   g.beginPath();g.moveTo(x-wd,y+lift+2*pe);g.quadraticCurveTo(x,y+lift-1.5*pe,x+wd,y+lift+2*pe);g.lineTo(x+wd,y+lift+5.5*pe);g.quadraticCurveTo(x,y+lift+7*pe,x-wd,y+lift+5.5*pe);g.closePath();g.fill();g.stroke();}}
+  /* derma che sale nelle papille */
+  g.fillStyle='#f0a29d';g.strokeStyle='#b45f5a';g.lineWidth=2.2*pe;
+  g.beginPath();g.moveTo(0,H);for(x=0;x<=W;x+=3)g.lineTo(x,yb(x)+1);g.lineTo(W,H);g.closePath();g.fill();
+  g.beginPath();for(x=0;x<=W;x+=3){if(x===0)g.moveTo(x,yb(x)+1);else g.lineTo(x,yb(x)+1);}g.stroke();
+  var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(255,255,255,.14)');gr.addColorStop(1,'rgba(120,40,40,.1)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  return c;}
+ function texDerma(W,H,seed){
+  var c=cnv(W,H),g=c.getContext('2d'),r=mulberry(seed),i,k;
+  var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#f3a8a2');gr.addColorStop(.5,'#ec9692');gr.addColorStop(1,'#e68985');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  var s=W/1596;
+  g.lineCap='round';
+  for(i=0;i<900;i++){var x=r()*W,y=r()*H*.24,l=(14+r()*30)*s;g.strokeStyle='rgba(255,226,220,'+(.25+r()*.35)+')';g.lineWidth=(.8+r())*s;
+   g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l*.5*(r()-.2),y+(r()-.5)*l,x+l*(r()-.3),y+(r()-.5)*l);g.stroke();}
+  for(i=0;i<300;i++){var x2=r()*W,y2=H*.2+r()*H*.8,l2=(120+r()*320)*s,sl=(r()-.5)*.35,ph2=r()*6;
+   var lig=r()<.6;g.strokeStyle=lig?'rgba(250,208,203,'+(.3+r()*.4)+')':'rgba(205,112,110,'+(.2+r()*.25)+')';g.lineWidth=(lig?3.5:2.2)*s*(.6+r()*.8);
+   g.beginPath();g.moveTo(x2,y2);for(k=1;k<=8;k++)g.lineTo(x2+l2*k/8,y2+sl*l2*k/8+Math.sin(ph2+k*.9)*5*s);g.stroke();}
+  g.strokeStyle='rgba(130,50,60,.45)';
+  for(i=0;i<180;i++){var x3=r()*W,y3=H*.1+r()*H*.9,l3=(60+r()*160)*s;g.lineWidth=.9*s;g.beginPath();g.moveTo(x3,y3);g.bezierCurveTo(x3+l3*.3,y3+(r()-.5)*14*s,x3+l3*.7,y3+(r()-.5)*14*s,x3+l3,y3+(r()-.5)*10*s);g.stroke();}
+  g.fillStyle='rgba(176,84,112,.8)';
+  for(i=0;i<80;i++){ell(g,r()*W,H*.15+r()*H*.85,(5+r()*3)*s,(2+r()*1.5)*s,(r()-.5)*.8);g.fill();}
+  return c;}
+ function texIpo(W,H,seed){
+  /* tessuto adiposo come in una sezione colorata con ematossilina-eosina: adipociti chiari con sottile parete rosa, nuclei schiacciati ai bordi, setti di collagene con capillari */
+  var c=cnv(W,H),g=c.getContext('2d'),r=mulberry(seed),s=W/1596,i,x,y,k;
+  g.fillStyle='#c98fb3';g.fillRect(0,0,W,H);
+  var sp=58*s,rw=Math.sqrt(3)/2*sp,row=0,cel=[];
+  for(y=-sp;y<H+sp;y+=rw*.98,row++){for(x=-sp+(row%2)*sp*.5;x<W+sp;x+=sp){
+   var cx=x+(r()-.5)*sp*.28,cy=y+(r()-.5)*sp*.28,rx=sp*(.40+r()*.07),ry=rx*(.86+r()*.18),rot=r()*3.14;
+   var gr=g.createRadialGradient(cx-rx*.2,cy-ry*.2,rx*.1,cx,cy,rx*1.05);gr.addColorStop(0,'#fbf1f6');gr.addColorStop(.75,'#f3dbe8');gr.addColorStop(1,'#e2b6cf');
+   g.fillStyle=gr;ell(g,cx,cy,rx,ry,rot);g.fill();cel.push([cx,cy,rx,ry,rot]);}}
+  /* nuclei schiacciati sulla parete di alcuni adipociti */
+  for(i=0;i<cel.length;i++){if(r()<.28){var q=cel[i],an=r()*6.28,nx=q[0]+Math.cos(an)*q[2]*.92,ny=q[1]+Math.sin(an)*q[3]*.92;
+   g.fillStyle='rgba('+(70+(r()*25|0))+',45,'+(110+(r()*30|0))+',.9)';ell(g,nx,ny,(4.5+r()*2)*s,(1.7+r()*.8)*s,an+1.57);g.fill();}}
+  /* setti di collagene che attraversano il tessuto, con fibre e nuclei di fibroblasti */
+  for(k=0;k<4;k++){var x0=r()*W,w0=(16+r()*14)*s,sl=(r()-.5)*.5,pts=[],t;
+   for(t=0;t<=1.0001;t+=.05){pts.push([x0+sl*H*t+Math.sin(t*7+k)*10*s,H*t]);}
+   g.lineCap='round';g.lineJoin='round';g.strokeStyle='#d99dbf';g.lineWidth=w0;g.beginPath();pts.forEach(function(p,j){j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);});g.stroke();
+   g.strokeStyle='rgba(236,176,206,.8)';g.lineWidth=w0*.45;g.beginPath();pts.forEach(function(p,j){j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);});g.stroke();
+   for(i=0;i<9;i++){var pp=pts[(r()*pts.length)|0];g.fillStyle='rgba(78,48,120,.85)';ell(g,pp[0]+(r()-.5)*w0*.6,pp[1],(6+r()*3)*s,(2+r())*s,1.45+(r()-.5)*.5);g.fill();}
+   if(r()<.7){var pv=pts[(3+r()*(pts.length-6))|0],vr=(9+r()*5)*s;g.fillStyle='#fbefe9';g.strokeStyle='#a85a8c';g.lineWidth=2*s;ell(g,pv[0],pv[1],vr*.7,vr,0);g.fill();g.stroke();
+    g.fillStyle='rgba(190,60,70,.75)';for(i=0;i<4;i++){ell(g,pv[0]+(r()-.5)*vr*.8,pv[1]+(r()-.5)*vr,1.6*s,1.6*s,0);g.fill();}}}
+  /* velo di grana come nelle altre micrografie */
+  for(i=0;i<2500;i++){g.fillStyle='rgba('+(r()<.5?'255,240,248':'150,90,140')+','+(.02+r()*.04)+')';g.fillRect(r()*W,r()*H,(2+r()*3)*s,(2+r()*3)*s);}
+  return c;}
+ function texTop(W,H,seed){
+  var c=cnv(W,H),g=c.getContext('2d'),r=mulberry(seed),i;
+  g.fillStyle='#eeb29c';g.fillRect(0,0,W,H);
+  for(i=0;i<420;i++){g.fillStyle='rgba('+(r()<.5?'255,225,205':'200,120,100')+','+(.04+r()*.07)+')';ell(g,r()*W,r()*H,(30+r()*90),(20+r()*60),r()*3);g.fill();}
+  g.lineCap='round';
+  for(i=0;i<2600;i++){var x=r()*W,y=r()*H,ang=(r()<.5?.55:-.55)+(r()-.5)*.35,l=24+r()*40;
+   g.strokeStyle='rgba(176,100,80,'+(.1+r()*.22)+')';g.lineWidth=1+r()*1.4;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+Math.cos(ang)*l*.5,y+Math.sin(ang)*l*.5+(r()-.5)*6,x+Math.cos(ang)*l,y+Math.sin(ang)*l);g.stroke();}
+  for(i=0;i<200;i++){g.fillStyle='rgba(160,90,70,.5)';g.beginPath();g.arc(r()*W,r()*H,1.5+r()*1.4,0,6.28);g.fill();}
+  return c;}
+ function txt(c){var t=new THREE.CanvasTexture(c);t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());t.colorSpace=THREE.SRGBColorSpace;return t;}
+
+ /* ---------- materiali e utilità ---------- */
+ function mat(c,o){o=o||{};var op=o.op==null?1:o.op;
+  var m=new THREE.MeshPhysicalMaterial({color:c,roughness:o.r==null?.55:o.r,metalness:o.m||0,transparent:op<1,opacity:op,side:o.side||THREE.FrontSide,depthWrite:op>=1,sheen:.4,sheenRoughness:.55,sheenColor:new THREE.Color(0xffd9cc),clearcoat:o.cc||0,clearcoatRoughness:.25});
+  if(o.map)m.map=o.map;m.userData.o=op;m.userData.t=op<1;return m;}
+ function mats(m){return Array.isArray(m)?m:[m];}
+ var parti={};
+ function aggiungi(id,mesh,ordine){mesh.userData.id=id;mesh.renderOrder=ordine||1;
+  if(!parti[id]){parti[id]=new THREE.Group();gB.add(parti[id]);}parti[id].add(mesh);return mesh;}
+ function curva(pts){return new THREE.CatmullRomCurve3(pts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);}));}
+ function tubo(id,pts,r,c,o){var cur=curva(pts);
+  return aggiungi(id,new THREE.Mesh(new THREE.TubeGeometry(cur,Math.max(8,pts.length*5),r,6,false),mat(c,o)),1);}
+ function conico(id,pts,r0,r1,c,o){
+  var segs=Math.max(16,pts.length*8),rad=8,cur=curva(pts),fr=cur.computeFrenetFrames(segs,false),pos=[],idx=[],i,j;
+  for(i=0;i<=segs;i++){var t=i/segs,p=cur.getPointAt(t),rr=r0+(r1-r0)*t;
+   for(j=0;j<rad;j++){var a=j/rad*Math.PI*2,n=fr.normals[i].clone().multiplyScalar(Math.cos(a)).add(fr.binormals[i].clone().multiplyScalar(Math.sin(a)));pos.push(p.x+n.x*rr,p.y+n.y*rr,p.z+n.z*rr);}}
+  for(i=0;i<segs;i++)for(j=0;j<rad;j++){var a1=i*rad+j,b1=i*rad+(j+1)%rad,c1=(i+1)*rad+j,d1=(i+1)*rad+(j+1)%rad;idx.push(a1,b1,c1,b1,d1,c1);}
+  var gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));gg.setIndex(idx);gg.computeVertexNormals();
+  o=o||{};o.side=THREE.DoubleSide;
+  return aggiungi(id,new THREE.Mesh(gg,mat(c,o)),1);}
+ function sfera(id,c,x,y,z,sx,sy,sz,o){var m=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),mat(c,o));m.scale.set(sx,sy||sx,sz||sx);m.position.set(x,y,z);return aggiungi(id,m,1);}
+ function lobulo(id,c,x,y,z,rr,seed){var g=new THREE.IcosahedronGeometry(1,2),p=g.attributes.position,rn=mulberry(seed),i,v=new THREE.Vector3();
+  for(i=0;i<p.count;i++){v.fromBufferAttribute(p,i);var k=1+(Math.sin(v.x*5+seed)*Math.cos(v.y*4)+Math.sin(v.z*6))*.07;p.setXYZ(i,v.x*k,v.y*k,v.z*k);}
+  g.computeVertexNormals();var m=new THREE.Mesh(g,mat(c,{r:.5}));m.scale.set(rr,rr*.9,rr*.8);m.position.set(x,y,z);return aggiungi(id,m,1);}
+
+ /* ---------- il blocco di pelle ---------- */
+ var W=4.2,D=3.2,YT=1.15,YE=.82,YD=-.55,YB=-1.55,ZF=D/2,XL=-W/2;
+ gB.position.y=.2;
+ var tEpiF=txt(texEpi(3192,250,3)),tEpiL=txt(texEpi(2432,250,5)),
+     tDF=txt(texDerma(1596,521,7)),tDL=txt(texDerma(1216,521,9)),
+     tIF=txt(texIpo(1596,380,11)),tIL=txt(texIpo(1216,380,13)),tTop=txt(texTop(1596,1216,17));
+ var pl=mat(0xeab9a2,{r:.8}),plD=mat(0xe58f8b,{r:.8}),plI=mat(0xd9a8c6,{r:.8});
+ function scatola(id,h,yc,mm){var m=new THREE.Mesh(new THREE.BoxGeometry(W,h,D),mm);m.position.y=yc;aggiungi(id,m,0);}
+ var mEpiF=mat(0xffffff,{map:tEpiF,r:.7}),mEpiL=mat(0xffffff,{map:tEpiL,r:.7}),mTop=mat(0xffffff,{map:tTop,r:.5,cc:.25});
+ scatola('epidermide',YT-YE,(YT+YE)/2,[mEpiL,mEpiL,mTop,pl,mEpiF,mEpiF]);
+ var mDL=mat(0xffffff,{map:tDL,r:.7}),mDF=mat(0xffffff,{map:tDF,r:.7});
+ scatola('derma',YE-YD,(YE+YD)/2,[mDL,mDL,plD,plD,mDF,mDF]);
+ /* micrografia reale (colorazione ematossilina-eosina) per epidermide e derma sulle facce del blocco, con le texture disegnate come ripiego */
+ (function(){var ld=new THREE.TextureLoader();
+  function carica(file,mm){ld.load('../immagini/anatomia/'+file,function(t){t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());mm.map=t;mm.needsUpdate=true;if(typeof dirty!=='undefined')dirty=true;});}
+  carica('tegumento_epidermide_fronte.jpg',mEpiF);carica('tegumento_epidermide_lato.jpg',mEpiL);carica('tegumento_derma_fronte.jpg',mDF);carica('tegumento_derma_lato.jpg',mDL);})();
+ var mIL=mat(0xffffff,{map:tIL,r:.7}),mIF=mat(0xffffff,{map:tIF,r:.7});
+ scatola('ipoderma',YD-YB,(YD+YB)/2,[mIL,mIL,plI,plI,mIF,mIF]);
+ var ombra=(function(){var c=cnv(256,256),g=c.getContext('2d'),gr=g.createRadialGradient(128,128,10,128,128,128);gr.addColorStop(0,'rgba(60,40,40,.38)');gr.addColorStop(1,'rgba(60,40,40,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(c);})();
+ var pom=new THREE.Mesh(new THREE.PlaneGeometry(8,6.4),new THREE.MeshBasicMaterial({map:ombra,transparent:true,depthWrite:false}));
+ pom.userData.senzaOmbra=true;pom.rotation.x=-Math.PI/2;pom.position.y=YB-.02;pom.renderOrder=-1;gB.add(pom);
+
+ /* le due facce in sezione, con coordinate (u,y) */
+ var FRONTE=function(u,y,dz){return [u,y,ZF+(dz||0)];};
+ var SINIST=function(u,y,dz){return [XL-(dz||0),y,u];};
+ var DESTRA=function(u,y,dz){return [-XL+(dz||0),y,u];};
+ var RETRO=function(u,y,dz){return [u,y,-ZF-(dz||0)];};
+ /* vasi didattici, pochi e continui. Un tronco arterioso e uno venoso in profondità, e per ogni punto
+    un'arteriola che sale, un'ansa capillare nella papilla e una venula che scende */
+ function vasiFaccia(P,u0,u1,punti){
+  var ROSSO=0xd23a3a,BLU=0x3a5bd0,DZ=.03,i,k,pa=[],pv=[];
+  for(i=0;i<=10;i++){var u=u0+(u1-u0)*i/10;pa.push(P(u,-.86+Math.sin(i*1.3)*.025,DZ));pv.push(P(u,-1.06+Math.sin(i*1.1+1)*.025,DZ));}
+  tubo('vasi',pa,.05,ROSSO);tubo('vasi',pv,.062,BLU);
+  punti.forEach(function(uc,n){
+   var art=[],ven=[],ux=uc+Math.sin(3+n)*.04;
+   for(k=0;k<=6;k++){var t=k/6;art.push(P(uc+Math.sin(t*3+n)*.04,-.86+t*1.4,DZ));}
+   tubo('vasi',art,.024,ROSSO);
+   tubo('vasi',[P(ux,.54,DZ),P(ux+.02,.68,DZ),P(ux+.07,.79,DZ),P(ux+.12,.68,DZ),P(ux+.14,.54,DZ)],.014,0xc9423f);
+   for(k=0;k<=6;k++){var t2=k/6;ven.push(P(ux+.14+Math.sin(t2*3+n+1)*.03,.54-t2*1.6,DZ));}
+   tubo('vasi',ven,.03,BLU);});}
+ vasiFaccia(FRONTE,-1.9,1.9,[-1.6,-.15,1.25]);vasiFaccia(SINIST,-1.4,1.4,[-.9,0,.9]);
+ vasiFaccia(DESTRA,-1.4,1.4,[-.8,.1,1.0]);vasiFaccia(RETRO,-1.9,1.9,[-1.3,-.2,1.1]);
+
+ /* pelo sezionato e follicolo */
+ var HX=.55,Z0=ZF;
+ var prof=[[0,-.3],[.07,-.29],[.14,-.22],[.18,-.12],[.15,-.02],[.1,.1],[.083,.3],[.085,.8],[.1,1.13],[.13,1.17]].map(function(p){return new THREE.Vector2(p[0],p[1]);});
+ var fol=new THREE.Mesh(new THREE.LatheGeometry(prof,28),mat(0xe8cdb4,{op:.5,side:THREE.DoubleSide,r:.5}));
+ fol.position.set(HX,0,Z0);aggiungi('pelo',fol,2);
+ conico('pelo',[[HX,-.12,Z0],[HX,.4,Z0],[HX,1.0,Z0],[HX+.03,1.4,Z0],[HX+.17,1.9,Z0],[HX+.43,2.35,Z0]],.058,.016,0x45291f,{r:.35});
+ sfera('pelo',0xc84a4a,HX,-.2,Z0,.075,.085,.075);
+ sfera('pelo',0xf0c7a0,HX,-.1,Z0,.15,.11,.15,{op:.55});
+ /* altri peli sulla superficie */
+ [[-1.7,.5,-.4],[-1.0,-.7,.3],[-.3,.35,-.2],[1.2,.8,.4],[1.7,-.6,-.3],[.2,-.95,.1],[-1.4,-.2,.2],[.95,-.1,-.4],[-.6,.9,.3]].forEach(function(h,i){
+  var sx=h[0],sz=h[1],d=h[2],hh=1.1+((i*37)%5)*.12;
+  conico('pelo',[[sx,YT-.02,sz],[sx+d*.1,YT+hh*.3,sz],[sx+d*.35,YT+hh*.7,sz+d*.1],[sx+d*.8,YT+hh,sz+d*.2]],.032,.009,0x3e261d,{r:.35});});
+ /* ghiandola sebacea con dotto */
+ [[.86,.5,.1,1],[.95,.37,.095,2],[.84,.3,.085,3],[1.0,.52,.08,4]].forEach(function(l){lobulo('sebacea',0xf0c35e,l[0],l[1],Z0,l[2],l[3]);});
+ tubo('sebacea',[[.8,.44,Z0],[.7,.52,Z0],[HX+.1,.58,Z0]],.026,0xf5d98a);
+ /* muscolo erettore del pelo */
+ conico('erettore',[[HX+.07,.12,Z0],[HX-.1,.3,Z0],[HX-.45,.55,Z0],[HX-.7,.74,Z0]],.032,.022,0xb55a52,{r:.7});
+ /* ghiandole sudoripare */
+ [[-1.05,-.3],[1.65,-.52]].forEach(function(s,i){
+  var cx=s[0],cy=s[1],tk=new THREE.Mesh(new THREE.TorusKnotGeometry(.15,.03,170,10,2,5+i),mat(0xe3ad62,{r:.45}));
+  tk.scale.set(1,1,.7);tk.position.set(cx,cy,Z0);aggiungi('sudoripara',tk,1);
+  var p=[],k,top=YE+.0;
+  for(k=0;k<=24;k++){var t=k/24;p.push([cx+.045*Math.sin(k*1.2),cy+.19+t*(top-cy-.19),Z0+.02*Math.cos(k*1.2)]);}
+  tubo('sudoripara',p,.024,0xe3ad62);
+  var q=[];for(k=0;k<=30;k++){var t3=k/30,a=t3*Math.PI*2*5;q.push([cx+.03*Math.cos(a),top+t3*(YT-top),Z0+.03*Math.sin(a)]);}
+  tubo('sudoripara',q,.016,0xe3ad62);
+  var por=new THREE.Mesh(new THREE.TorusGeometry(.05,.013,8,16),mat(0xa8664f));por.rotation.x=Math.PI/2;por.position.set(cx,YT+.003,Z0);aggiungi('sudoripara',por,1);});
+ /* nervi e recettori */
+ var NERVO=0xf1d56b;
+ tubo('nervi',(function(){var q=[];for(var k=0;k<=8;k++)q.push([-1.95+k*.5,-1.3+Math.sin(k)*.03,ZF]);return q;})(),.036,NERVO);
+ [[-.55,.5],[.2,.72],[1.45,.85]].forEach(function(f,i){
+  var x0=f[0],yt=f[1];
+  tubo('nervi',[[x0,-1.3,ZF],[x0+.05,-.8,ZF],[x0+.02,-.2,ZF],[x0+.06,yt-.12,ZF]],.016,NERVO);
+  if(i<2){sfera('nervi',0xf4e5a0,x0+.06,yt,ZF,.065,.11,.065,{r:.5});
+   for(var q=0;q<4;q++)tubo('nervi',[[x0+.06-.065,yt-.07+q*.05,ZF],[x0+.06+.065,yt-.07+q*.05,ZF]],.005,0xc9a43a);}
+  else{[0,.07,-.07].forEach(function(dx){tubo('nervi',[[x0+dx,yt-.12,ZF],[x0+dx+.02,yt+.05,ZF],[x0+dx+.01,YT-.1,ZF]],.007,NERVO);});}});
+ tubo('nervi',[[1.0,-1.3,ZF],[1.0,-1.18,ZF]],.016,NERVO);
+ [[.22,.17],[.18,.14],[.14,.11],[.1,.08]].forEach(function(r,i){sfera('nervi',0xf7efc9,1.0,-1.1,ZF,r[0]*.9,r[1]*1.35,r[1],{op:.28+i*.05,r:.3});});
+ sfera('nervi',0xe8c547,1.0,-1.1,ZF,.03,.18,.03);
+ /* melanociti alla base dell'epidermide */
+ for(var mi=0;mi<16;mi++){var mx=-1.9+mi*.25+((mi*13)%7)*.01,my=YE+.1;
+  sfera('melanociti',0x5b3420,mx,my,ZF,.045,.05,.04,{r:.4});
+  conico('melanociti',[[mx,my,ZF],[mx-.07,my+.07,ZF]],.013,.004,0x5b3420);
+  conico('melanociti',[[mx,my,ZF],[mx+.07,my+.08,ZF]],.013,.004,0x5b3420);
+  conico('melanociti',[[mx,my,ZF],[mx+.02,my+.12,ZF]],.011,.004,0x5b3420);}
+
+ /* ---------- il ricambio dell'epidermide ---------- */
+ var RN={nx:15,nz:3,n:16,W:3.4,Dd:1.2,H:2.3};
+ var cw=RN.W/RN.nx,cd=RN.Dd/RN.nz,DELTA=1/RN.n;
+ function ww(a){if(a<.1)return 1;if(a<.38)return 1-(a-.1)/.28*.3;if(a<.5)return .42;return .24;}
+ var NT=400,tab=[0],tot=0,ii;
+ for(ii=1;ii<=NT;ii++){tot+=ww((ii-.5)/NT)/NT;tab.push(tot);}
+ function Y(a){if(a<=0)return 0;if(a>=1)return RN.H*(1+(a-1)*ww(1)/tot);var x=a*NT,i=Math.floor(x),f=x-i;return RN.H*(tab[i]+(tab[Math.min(NT,i+1)]-tab[i])*f)/tot;}
+ var ncol=RN.nx*RN.nz,off=[],tagCol=7+(RN.nz-1)*RN.nx,rr2=mulberry(41);
+ for(ii=0;ii<ncol;ii++)off.push(ii===tagCol?0:rr2()*DELTA*.9);
+ var nCell=ncol*RN.n,nNuc=RN.nx*RN.n;
+ var cellMesh=new THREE.InstancedMesh(new THREE.SphereGeometry(.5,22,14),new THREE.MeshStandardMaterial({color:0xcdbdb9,roughness:.55}),nCell);
+ var outMesh=new THREE.InstancedMesh(new THREE.SphereGeometry(.5,22,14),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.BackSide}),nCell);
+ var nGr=RN.nx*RN.n*6,granMesh=new THREE.InstancedMesh(new THREE.SphereGeometry(.5,6,5),new THREE.MeshStandardMaterial({color:0x5e2455,roughness:.6}),nGr),outC=new THREE.Color();
+ outMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);granMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ var nucMesh=new THREE.InstancedMesh(new THREE.SphereGeometry(.5,10,8),new THREE.MeshStandardMaterial({color:0x7a2f66,roughness:.5}),nNuc);
+ cellMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);nucMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+ gR.add(cellMesh);gR.add(outMesh);gR.add(nucMesh);gR.add(granMesh);
+ var ageAt=new Float32Array(nCell),dm=new THREE.Object3D(),cc=new THREE.Color(),faseSel=null,giornoCorr=0;
+ var STOP=[[0,'#e8736d'],[.1,'#ea8076'],[.12,'#f0a099'],[.36,'#ee9a94'],[.4,'#c97c96'],[.5,'#d9a0a8'],[.53,'#ecc6ae'],[1.2,'#f1d3bf']].map(function(s){return [s[0],new THREE.Color(s[1])];});
+ function colAt(a,out){var i=0;while(i<STOP.length-2&&a>STOP[i+1][0])i++;var s0=STOP[i],s1=STOP[i+1],f=clamp((a-s0[0])/(s1[0]-s0[0]),0,1);out.copy(s0[1]).lerp(s1[1],f);}
+ var gris=new THREE.Color('#e7e2da'),oro=new THREE.Color('#ffc83d'),flash=new THREE.Color('#ffd9d2');
+ function giorno(d){
+  giornoCorr=d;var tg=d/CYC,j,k,ix,iz;
+  for(j=0;j<ncol;j++){ix=j%RN.nx;iz=(j/RN.nx)|0;
+   var dir=((ix*7+iz*3)%2)?1:-1,xc0=-RN.W/2+(ix+.5)*cw+(iz%2?cw*.25:0),zc=-RN.Dd/2+(iz+.5)*cd;
+   for(k=0;k<RN.n;k++){
+    var a=(((tg+k/RN.n+off[j])%1)+1)%1,y0=Y(a),y1=Y(a+DELTA),h=y1-y0,ac=a+DELTA/2,id=j*RN.n+k;
+    ageAt[id]=ac;
+    var sx=cw*(ac<.1?.9:(ac<.38?1.12:(ac<.5?1.2:1.34)))*1.12,sy=h*1.14,sz=cd*1.15,xc=xc0,yc=(y0+y1)/2,rz=0,f=1;
+    var g=Math.min(1,a/(DELTA*.7));
+    if(ac<.1&&g<1){sy*=g;sx*=.6+.4*g;yc=y0+sy/2;}
+    if(ac>.93){var s=Math.min(1,(ac-.93)/(1+DELTA/2-.93));yc+=s*s*.4;xc+=dir*s*.55;rz=dir*s*1.5;f=1-s*s*s;}
+    dm.position.set(xc,yc,zc);dm.rotation.set(0,0,rz);dm.scale.set(sx*f,Math.max(.002,sy*f),sz*f);dm.updateMatrix();cellMesh.setMatrixAt(id,dm.matrix);
+    dm.scale.set(sx*f*1.07,Math.max(.002,sy*f*1.07),sz*f*1.07);dm.updateMatrix();outMesh.setMatrixAt(id,dm.matrix);
+    var tag=(j===tagCol&&k===0);
+    colAt(ac,cc);var tint=1+Math.sin(j*12.9+k*7.7)*.055;cc.multiplyScalar(tint);
+    if(ac<.1&&g<1)cc.lerp(flash,.6*(1-g));
+    if(faseSel&&!(ac>=faseSel.a0&&ac<faseSel.a1))cc.lerp(gris,.88);
+    if(tag)cc.copy(oro);
+    cellMesh.setColorAt(id,cc);outC.copy(cc).multiplyScalar(.5);outMesh.setColorAt(id,outC);
+    if(iz===RN.nz-1){var nid=ix*RN.n+k,ns=0,nx2=0,ny2=0;
+     if(ac<.1){ns=1;nx2=.42;ny2=.42;}else if(ac<.38){ns=1;nx2=.4;ny2=.36;}else if(ac<.5){ns=1-(ac-.38)/.12;nx2=.3;ny2=.2;}
+     if(g<1&&ac<.1)ns*=g;
+     var dimN=faseSel&&!(ac>=faseSel.a0&&ac<faseSel.a1);
+     dm.position.set(xc,yc,zc+sz*.5*f*.92);dm.rotation.set(0,0,rz);
+     dm.scale.set(Math.max(.001,cw*nx2*ns*f),Math.max(.001,h*ny2*ns*f+.001),Math.max(.001,(dimN?.001:.05)*ns));
+     dm.updateMatrix();nucMesh.setMatrixAt(nid,dm.matrix);
+     for(var q=0;q<6;q++){var on=ac>=.38&&ac<.5&&!dimN&&f>.5;dm.position.set(xc+(((q*37)%11)/11-.5)*cw*.95,yc+(((q*53)%7)/7-.5)*h*.55,zc+sz*.5*f*.96);dm.rotation.set(0,0,0);dm.scale.setScalar(on?cw*.075:.0005);dm.updateMatrix();granMesh.setMatrixAt(nid*6+q,dm.matrix);}}
+   }}
+  cellMesh.instanceMatrix.needsUpdate=true;cellMesh.instanceColor.needsUpdate=true;outMesh.instanceMatrix.needsUpdate=true;outMesh.instanceColor.needsUpdate=true;granMesh.instanceMatrix.needsUpdate=true;nucMesh.instanceMatrix.needsUpdate=true;dirty=true;}
+ /* derma sotto lo spaccato */
+ var dBase=new THREE.Mesh(new THREE.BoxGeometry(RN.W+.02,.55,RN.Dd+.02),[plD,plD,plD,plD,mat(0xffffff,{map:txt(texDerma(1300,210,31)),r:.7}),plD]);
+ dBase.position.y=-.28;gR.add(dBase);
+ var mb=new THREE.Mesh(new THREE.BoxGeometry(RN.W+.03,.025,RN.Dd+.03),mat(0xb45f5a));mb.position.y=.005;gR.add(mb);
+ [-1.2,0,1.2].forEach(function(x){
+  var capR=new THREE.Mesh(new THREE.TubeGeometry(curva([[x-.1,-.5,RN.Dd/2],[x-.1,-.2,RN.Dd/2],[x-.04,-.06,RN.Dd/2],[x+.02,-.2,RN.Dd/2],[x+.05,-.5,RN.Dd/2]]),24,.022,6,false),mat(0xd23a3a));
+  gR.add(capR);
+  var capB=new THREE.Mesh(new THREE.TubeGeometry(curva([[x+.05,-.5,RN.Dd/2],[x+.1,-.3,RN.Dd/2],[x+.13,-.5,RN.Dd/2]]),12,.022,6,false),mat(0x3a5bd0));gR.add(capB);});
+ var ombra2=new THREE.Mesh(new THREE.PlaneGeometry(7,4.5),new THREE.MeshBasicMaterial({map:ombra,transparent:true,depthWrite:false}));
+ ombra2.rotation.x=-Math.PI/2;ombra2.position.y=-.58;gR.add(ombra2);
+ /* etichette degli strati */
+ function etich(testo,y,c){var cv2=cnv(300,64),g=cv2.getContext('2d');g.font='700 30px Calibri,Carlito,sans-serif';g.textAlign='right';g.fillStyle='#34404e';g.fillText(testo,292,42);
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv2),transparent:true,depthTest:false}));sp.scale.set(1.5,.32,1);sp.position.set(-RN.W/2-.88,y,0);sp.renderOrder=9;gR.add(sp);
+  var ln=new THREE.Mesh(new THREE.BoxGeometry(.14,.012,.01),mat(0x34404e));ln.position.set(-RN.W/2-.1,y,RN.Dd/2+.02);gR.add(ln);}
+ [['Strato corneo',.5,.93],['Strato granuloso',.38,.5],['Strato spinoso',.1,.38],['Strato basale',0,.1]].forEach(function(e){etich(e[0],Y((e[1]+e[2])/2+DELTA/2),null);});
+ etich('Derma',-.25,null);
+ gR.position.y=-.9;
+ var _lastGiorno=0;giorno(0);
+
+ /* ---------- evidenziare ---------- */
+ var STRATI={epidermide:1,derma:1,ipoderma:1};
+ function evidenzia(ids){
+  Object.keys(parti).forEach(function(k){var on=ids.indexOf(k)>=0;
+   parti[k].traverse(function(o){if(!o.material)return;
+    mats(o.material).forEach(function(mt){var b=mt.userData.o==null?1:mt.userData.o,t=!!mt.userData.t;
+     if(ids.length&&!on){mt.opacity=b*.14;mt.transparent=true;mt.depthWrite=false;}
+     else{mt.opacity=b;mt.transparent=t;mt.depthWrite=!t;}
+     if(mt.emissive)mt.emissive.copy(mt.color).multiplyScalar(ids.length&&on&&!STRATI[k]?.4:0);
+     mt.needsUpdate=true;});});});
+  dirty=true;}
+ function fase(id){faseSel=id?FASI.filter(function(f){return f.id===id;})[0]:null;giorno(giornoCorr);}
+ function vista(n){vi=n;gB.visible=n===0;gR.visible=n===1;V=VISTE[n];th=V.th;ph=V.ph;rad=V.rad;ty=V.ty;dirty=true;}
+ vista(0);
+
+ /* ---------- puntatore ---------- */
+ var cv=R.domElement,ptr=new Map(),pd=0,mosso=0,t0=0;
+ var dist=function(){var a=Array.from(ptr.values());return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);};
+ cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);mosso=0;t0=performance.now();});
+ cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY];
+  if(ptr.size===1){var dx=n[0]-o[0],dy=n[1]-o[1];mosso+=Math.abs(dx)+Math.abs(dy);th-=dx*.008;ph=clamp(ph-dy*.008,.15,Math.PI-.15);}
+  ptr.set(e.pointerId,n);
+  if(ptr.size===2){var d=dist();if(pd)rad=clamp(rad*pd/d,3.5,16);pd=d;mosso+=10;}
+  dirty=true;});
+ var su=function(e){var era=ptr.size;ptr.delete(e.pointerId);pd=0;if(e.type==='pointerup'&&era===1&&mosso<6&&performance.now()-t0<500)tocco(e);};
+ cv.addEventListener('pointerup',su);cv.addEventListener('pointercancel',su);
+ cv.addEventListener('wheel',function(e){e.preventDefault();rad=clamp(rad*(1+e.deltaY*.001),3.5,16);dirty=true;},{passive:false});
+ var ray=new THREE.Raycaster(),v2=new THREE.Vector2();
+ function tocco(e){var r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(v2,cam);
+  if(vi===1){var h2=ray.intersectObject(cellMesh);if(h2.length){var a=ageAt[h2[0].instanceId],f=faseDi(a%1>=0&&a<1.1?a:0);scegliFase(S.fase===f.id?null:f.id);}else scegliFase(null);return;}
+  var h=ray.intersectObjects(gB.children,true).filter(function(x){return x.object.userData.id;});
+  var p=h.filter(function(x){return !STRATI[x.object.userData.id];})[0]||h[0];
+  scegli(p?(S.sel===p.object.userData.id?null:p.object.userData.id):null);}
+ function resize(){var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit=Math.max(1,1.4/cam.aspect);dirty=true;}
+ if(window.ResizeObserver)new ResizeObserver(resize).observe(el);else window.addEventListener('resize',resize);
+ var last=performance.now();
+ kit.ombre(scene);
+(function loop(now){requestAnimationFrame(loop);
+  var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+  if(auto&&!reduce&&vi===0){th+=dt*.25;dirty=true;}
+  if(!dirty||el.offsetParent===null)return;dirty=false;
+  var d=rad*fit;cam.position.set(d*Math.sin(ph)*Math.sin(th),ty+d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.lookAt(0,ty,0);R.render(scene,cam);})(last);
+ resize();
+ return {evidenzia:evidenzia,fase:fase,vista:vista,giorno:giorno,resize:resize,
+  reset:function(){th=V.th;ph=V.ph;rad=V.rad;dirty=true;},
+  zoom:function(f){rad=clamp(rad*f,3.5,16);dirty=true;},
+  ruota:function(on){auto=on;dirty=true;}};
+}
+var scena=Scena($('stage'));
+$('bReset').onclick=function(){if(scena)scena.reset();};
+$('bPiu').onclick=function(){if(scena)scena.zoom(.8);};
+$('bMeno').onclick=function(){if(scena)scena.zoom(1.25);};
+$('oRot').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);if(scena)scena.ruota(on);};
+schermoIntero($('b3d'),$('bIntero'),function(){setTimeout(function(){if(scena)scena.resize();},30);});
+
+/* ---- tempo del ricambio ---- */
+var DPS=1.4;   /* giorni simulati per secondo reale, valore unico */
+var ultimoG=-1;
+function mostraGiorno(){
+ $('rgG').value=S.day;$('gLab').textContent='Giorno '+Math.floor(S.day);
+ if(scena)scena.giorno(S.day);
+ var gi=Math.floor(S.day);if(gi!==ultimoG){ultimoG=gi;infoRicambio(false);}}
+$('bPlay').onclick=function(){S.play=!S.play;aggPlay();};
+$('rgG').addEventListener('input',function(){S.play=false;aggPlay();S.day=+this.value;mostraGiorno();});
+var tPrec=performance.now();
+(function giro(now){requestAnimationFrame(giro);
+ var dt=Math.max(0,Math.min(.1,(now-tPrec)/1000));tPrec=now;
+ if(!S.play||S.sc!==1||S.tab==='quiz')return;
+ S.day=(S.day+dt*DPS)%CYC;mostraGiorno();})(tPrec);
+var Q={round:null,i:0,punti:0};
+impostaScheda(0);
+
+/* ---- quiz ---- */
+var IMG={hi:'../immagini/prof_t/prof_t_biologo_saluto.webp',idle:'../immagini/prof_t/prof_t_biologo_microscopio.webp',
+ ok:'../immagini/prof_t/prof_t_biologo_occhiolino_indica.webp',ko:'../immagini/prof_t/prof_t_biologo_braccia_conserte.webp'};
+precarica(IMG);
+var DOMANDE=[
+ {q:'Quale strato della pelle non contiene vasi sanguigni?',o:['L\'epidermide','Il derma','L\'ipoderma'],d:['','Il derma ne contiene molti, insieme a nervi e ghiandole.','Nell\'ipoderma passano i vasi più grandi.']},
+ {q:'Dove si trova il tessuto adiposo della pelle?',o:['Nell\'ipoderma','Nell\'epidermide','Nello strato corneo'],d:['','L\'epidermide è sottile e senza grasso.','Lo strato corneo è fatto di cellule morte e cheratina.']},
+ {q:'Perché il sudore raffredda il corpo?',o:['Evaporando sottrae calore','Contiene acqua fredda','Chiude i vasi del derma'],d:['','Il sudore esce alla temperatura del corpo, non più fredda.','Quando si suda i vasi del derma si dilatano, non si chiudono.']},
+ {q:'Se il corpo si scalda, che cosa fanno i vasi del derma?',o:['Si dilatano','Si restringono','Si chiudono del tutto'],d:['','Restringendosi tratterrebbero il calore, come accade con il freddo.','Non si chiudono, il sangue continua a circolare.']},
+ {q:'Che cos\'è la melanina?',o:['Un pigmento che assorbe parte dei raggi UV','Una proteina che dà elasticità','Il grasso della pelle'],d:['','Elasticità e resistenza vengono dalle fibre del derma.','Il grasso si trova soprattutto nell\'ipoderma.']},
+ {q:'Quali raggi servono alla pelle per produrre vitamina D?',o:['Gli ultravioletti B','Gli infrarossi','Le onde radio'],d:['','Gli infrarossi scaldano ma non producono vitamina D.','Le onde radio non interagiscono in questo modo con la pelle.']},
+ {q:'In quanto tempo, circa, una cellula dell\'epidermide sale dalla base alla superficie?',o:['In circa un mese','In circa un giorno','In circa un anno'],d:['','Un giorno è troppo poco per il rinnovo dell\'epidermide.','Un anno è molto più del tempo reale di rinnovo.']},
+ {q:'Che cosa produce la ghiandola sebacea?',o:['Il sebo','Il sudore','La melanina'],d:['','Il sudore lo producono le ghiandole sudoripare.','La melanina la producono i melanociti.']},
+ {q:'In quale strato dell\'epidermide si dividono le cellule?',o:['Nello strato basale','Nello strato corneo','Nello strato granuloso'],d:['','Lo strato corneo è fatto di cellule morte, che non si dividono.','Nello strato granuloso le cellule si stanno preparando a morire.']},
+ {q:'Che cosa sono le scaglie dello strato corneo?',o:['Cellule morte piene di cheratina','Cellule vive che producono sebo','Fibre del derma'],d:['','Il sebo lo producono le ghiandole sebacee, non lo strato corneo.','Le fibre appartengono al derma, non all\'epidermide.']},
+ {q:'Che cosa succede alle cellule dell\'epidermide mentre salgono verso la superficie?',o:['Si riempiono di cheratina e muoiono','Si dividono sempre più velocemente','Si trasformano in cellule del derma'],d:['','Le divisioni avvengono soprattutto nello strato basale.','Le cellule dell\'epidermide non diventano cellule del derma.']},
+ {q:'Quali fibre danno resistenza ed elasticità al derma?',o:['Fibre collagene ed elastiche','Fibre muscolari','Fibre di cheratina morta'],d:['','Nel derma non ci sono muscoli scheletrici che lavorano così.','La cheratina morta è tipica dell\'epidermide e del pelo.']},
+ {q:'I corpuscoli di Pacini, in profondità, sono sensibili soprattutto a',o:['pressione e vibrazioni','luce e colori','sapori'],d:['','La luce la rilevano gli occhi.','I sapori li rileva la lingua.']}];
+var PER_GIRO=10;
+function mescola(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function avviaQuiz(){Q.round=mescola(DOMANDE).slice(0,PER_GIRO);Q.i=0;Q.punti=0;domanda();}
+function domanda(){
+ var D=Q.round[Q.i],ord=mescola(D.o.map(function(t,k){return k;}));
+ $('quiz').innerHTML='<div class="qhead"><span>Domanda '+(Q.i+1)+' di '+Q.round.length+'</span><span>Punti '+Q.punti+'</span></div>'
+  +'<div class="qwrap"><div><p class="qq">'+D.q+'</p><div class="opts">'
+  +ord.map(function(k){return '<button class="opt" data-k="'+k+'">'+D.o[k]+'</button>';}).join('')
+  +'</div><div class="fb" id="qfb" aria-live="polite"></div><div class="azioni" id="qaz"></div></div><img id="qimg" src="'+IMG.idle+'" alt="Prof. T"></div>';
+ $('quiz').querySelector('.opts').onclick=function(e){
+  var b=e.target.closest('.opt');if(!b)return;var k=+b.dataset.k,giusta=k===0;
+  this.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(+x.dataset.k===0)x.classList.add('ok');});
+  if(giusta){Q.punti++;$('qfb').innerHTML='<b>Esatto.</b>';$('qimg').src=IMG.ok;}
+  else{b.classList.add('ko');$('qfb').innerHTML='<b>Non proprio.</b> '+D.d[k];$('qimg').src=IMG.ko;}
+  var ultima=Q.i+1>=Q.round.length;
+  $('qaz').innerHTML='<button class="azione primaria" id="qNext" style="flex:none;padding:10px 30px">'+(ultima?'Vedi il risultato':'Avanti')+'</button>';
+  $('qNext').onclick=function(){if(ultima)fine();else{Q.i++;domanda();}};};}
+function fine(){
+ $('quiz').innerHTML='<div class="qwrap"><div><p class="qq">Hai fatto '+Q.punti+' su '+Q.round.length+'.</p>'
+  +'<div class="azioni"><button class="azione primaria" id="qAgain" style="flex:none;padding:10px 30px">↻ Ricomincia</button></div></div><img src="'+IMG.hi+'" alt="Prof. T"></div>';
+ $('qAgain').onclick=avviaQuiz;}
+})();
+</script>
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">La struttura della pelle in un modello 3D (epidermide, derma, ipoderma, peli, ghiandole sebacee e sudoripare, vasi, nervi e melanociti) e il ricambio dell'epidermide. Le cellule nascono nello strato basale, salgono, si riempiono di cheratina, muoiono e si staccano.</p>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Pelle di un adulto con superficie di 1,5-2 m², tre strati (epidermide, derma, ipoderma), epidermide senza vasi sanguigni. <a href="https://en.wikipedia.org/wiki/Human_skin" target="_blank" rel="noopener">Wikipedia, Human skin</a></li><li>Strati dell'epidermide (basale, spinoso, granuloso, corneo), circa due settimane dalla base alla cima dello strato granuloso e altre settimane nello strato corneo (il modello usa 14 più 14 giorni, semplificati). <a href="https://en.wikipedia.org/wiki/Epidermis" target="_blank" rel="noopener">Wikipedia, Epidermis</a></li><li>Cellule dell'epidermide che salgono in superficie in circa quattro settimane e muoiono. <a href="https://www.informedhealth.org/how-does-skin-work_99392.html" target="_blank" rel="noopener">InformedHealth.org, How does skin work?</a></li><li>Derma con fibre collagene ed elastiche, vasi, terminazioni nervose, follicoli e ghiandole. Ipoderma con tessuto adiposo che fa da cuscinetto e isolante. Sebo prodotto dalle ghiandole sebacee. Melanina prodotta dai melanociti. Strato corneo che trattiene l'acqua. <a href="https://en.wikipedia.org/wiki/Human_skin" target="_blank" rel="noopener">Wikipedia, Human skin</a></li><li>Sudore delle ghiandole eccrine che raffredda per evaporazione e dilatazione dei vasi cutanei con il caldo. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7838243" target="_blank" rel="noopener">PubMed Central, Skin thermoregulation and heat dissipation</a></li><li>Recettori del tatto, corpuscoli di Meissner vicino all'epidermide e di Pacini in profondità, con pressione e vibrazioni. <a href="https://openbooks.lib.msu.edu/neuroscience/chapter/touch-the-skin/" target="_blank" rel="noopener">Michigan State University, Touch the skin</a></li><li>Vitamina D3 prodotta nell'epidermide dai raggi UVB a partire dal 7-deidrocolesterolo. <a href="https://lpi.oregonstate.edu/mic/health-disease/skin-health/vitamin-D" target="_blank" rel="noopener">Oregon State University, Linus Pauling Institute, Vitamin D and Skin Health</a></li><li>Melanina che assorbe parte dei raggi UV e UVB che danneggiano il DNA. <a href="https://pubmed.ncbi.nlm.nih.gov/3030826/" target="_blank" rel="noopener">PubMed, Photosynthesis of vitamin D in the skin</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7839826" target="_blank" rel="noopener">PubMed Central, Vitamin D and UVB</a></li><li>Texture di epidermide e derma ricavate da una micrografia di pelle umana (colorazione ematossilina-eosina, 10 ingrandimenti), ritagliata, raddrizzata e ripetuta a specchio. Texture dell'ipoderma disegnata dal codice sul modello del tessuto adiposo in sezione istologica (adipociti, setti di collagene, capillari), non è una fotografia. <a href="https://commons.wikimedia.org/wiki/File:Normal_Epidermis_and_Dermis_with_Intradermal_Nevus_10x.JPG" target="_blank" rel="noopener">Wikimedia Commons, immagine di Kilbad, pubblico dominio</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
+<a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Anatomia</a>
+<script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
