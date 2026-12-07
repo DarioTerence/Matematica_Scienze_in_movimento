@@ -192,11 +192,12 @@ button{font-family:inherit}
 </section>
 </div>
 
-<script src="../lib/three/three_r187.min.js"></script>
-<script src="../lib/kit_luce.js"></script>
-<script src="../animazioni.js"></script>
+<script defer src="../lib/three/three_r187.min.js"></script>
+<script defer src="../lib/kit_luce.js"></script>
+<script defer src="../animazioni.js"></script>
 <script>
-(function(){
+/* gli script con defer partono dopo che la pagina è disegnata; questo parte subito dopo di loro */
+document.addEventListener('DOMContentLoaded',function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -632,7 +633,11 @@ function Scena(el){
   zoom:function(f){rad=clamp(rad*f,3.5,16);dirty=true;},
   ruota:function(on){auto=on;dirty=true;}};
 }
-var scena=Scena($('stage'));
+var scena=null;
+/* la scena 3D si costruisce dopo che testi e comandi sono già visibili */
+function avviaScena(){scena=Scena($('stage'));if(!scena)return;
+ scena.vista(S.sc);scena.evidenzia(S.sel?[S.sel]:[]);scena.fase(S.fase);scena.giorno(S.day);scena.ruota($('oRot').getAttribute('aria-checked')==='true');}
+requestAnimationFrame(function(){setTimeout(avviaScena,0);});
 $('bReset').onclick=function(){if(scena)scena.reset();};
 $('bPiu').onclick=function(){if(scena)scena.zoom(.8);};
 $('bMeno').onclick=function(){if(scena)scena.zoom(1.25);};
@@ -710,7 +715,7 @@ function fine(){
  $('quiz').innerHTML='<div class="qwrap"><div><p class="qq">Hai fatto '+Q.punti+' su '+Q.round.length+'.</p>'
   +'<div class="azioni"><button class="azione primaria" id="qAgain" style="flex:none;padding:10px 30px">↻ Ricomincia</button></div></div><img src="'+IMG.hi+'" alt="Prof. T"></div>';
  $('qAgain').onclick=avviaQuiz;}
-})();
+});
 </script>
 <p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">La struttura della pelle in un modello 3D (epidermide, derma, ipoderma, peli, ghiandole sebacee e sudoripare, vasi, nervi e melanociti) e il ricambio dell'epidermide. Le cellule nascono nello strato basale, salgono, si riempiono di cheratina, muoiono e si staccano.</p>
 <div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Pelle di un adulto con superficie di 1,5-2 m², tre strati (epidermide, derma, ipoderma), epidermide senza vasi sanguigni. <a href="https://en.wikipedia.org/wiki/Human_skin" target="_blank" rel="noopener">Wikipedia, Human skin</a></li><li>Strati dell'epidermide (basale, spinoso, granuloso, corneo), circa due settimane dalla base alla cima dello strato granuloso e altre settimane nello strato corneo (il modello usa 14 più 14 giorni, semplificati). <a href="https://en.wikipedia.org/wiki/Epidermis" target="_blank" rel="noopener">Wikipedia, Epidermis</a></li><li>Cellule dell'epidermide che salgono in superficie in circa quattro settimane e muoiono. <a href="https://www.informedhealth.org/how-does-skin-work_99392.html" target="_blank" rel="noopener">InformedHealth.org, How does skin work?</a></li><li>Derma con fibre collagene ed elastiche, vasi, terminazioni nervose, follicoli e ghiandole. Ipoderma con tessuto adiposo che fa da cuscinetto e isolante. Sebo prodotto dalle ghiandole sebacee. Melanina prodotta dai melanociti. Strato corneo che trattiene l'acqua. <a href="https://en.wikipedia.org/wiki/Human_skin" target="_blank" rel="noopener">Wikipedia, Human skin</a></li><li>Sudore delle ghiandole eccrine che raffredda per evaporazione e dilatazione dei vasi cutanei con il caldo. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7838243" target="_blank" rel="noopener">PubMed Central, Skin thermoregulation and heat dissipation</a></li><li>Recettori del tatto, corpuscoli di Meissner vicino all'epidermide e di Pacini in profondità, con pressione e vibrazioni. <a href="https://openbooks.lib.msu.edu/neuroscience/chapter/touch-the-skin/" target="_blank" rel="noopener">Michigan State University, Touch the skin</a></li><li>Vitamina D3 prodotta nell'epidermide dai raggi UVB a partire dal 7-deidrocolesterolo. <a href="https://lpi.oregonstate.edu/mic/health-disease/skin-health/vitamin-D" target="_blank" rel="noopener">Oregon State University, Linus Pauling Institute, Vitamin D and Skin Health</a></li><li>Melanina che assorbe parte dei raggi UV e UVB che danneggiano il DNA. <a href="https://pubmed.ncbi.nlm.nih.gov/3030826/" target="_blank" rel="noopener">PubMed, Photosynthesis of vitamin D in the skin</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7839826" target="_blank" rel="noopener">PubMed Central, Vitamin D and UVB</a></li><li>Texture di epidermide e derma ricavate da una micrografia di pelle umana (colorazione ematossilina-eosina, 10 ingrandimenti), ritagliata, raddrizzata e ripetuta a specchio. Texture dell'ipoderma disegnata dal codice sul modello del tessuto adiposo in sezione istologica (adipociti, setti di collagene, capillari), non è una fotografia. <a href="https://commons.wikimedia.org/wiki/File:Normal_Epidermis_and_Dermis_with_Intradermal_Nevus_10x.JPG" target="_blank" rel="noopener">Wikimedia Commons, immagine di Kilbad, pubblico dominio</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
