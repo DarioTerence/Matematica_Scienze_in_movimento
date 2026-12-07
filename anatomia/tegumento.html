@@ -299,9 +299,9 @@ function Scena(el){
  R.setPixelRatio(Math.min(devicePixelRatio,2));el.insertBefore(R.domElement,el.firstChild);
  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);
  var gB=new THREE.Group(),gR=new THREE.Group();scene.add(gB);scene.add(gR);
- var kit=KitLuce(R,scene,{ambiente:.22,hemi:.3,key:.8,fill:.22,esposizione:.92});
+ var kit=KitLuce(R,scene,{ambiente:.22,hemi:.3,key:.8,fill:.22,esposizione:.92,mappa:1024});R.shadowMap.autoUpdate=false;
  var VISTE=[{th:-.62,ph:1.22,rad:9.4,ty:.05},{th:-.3,ph:1.38,rad:7.2,ty:.35}];
- var vi=0,V=VISTE[0],th=V.th,ph=V.ph,rad=V.rad,ty=V.ty,fit=1,dirty=true,auto=false;
+ var vi=0,V=VISTE[0],th=V.th,ph=V.ph,rad=V.rad,ty=V.ty,fit=1,dirty=true,sh=true,auto=false;
  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
  function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 
@@ -397,7 +397,9 @@ function Scena(el){
 
  /* ---------- materiali e utilità ---------- */
  function mat(c,o){o=o||{};var op=o.op==null?1:o.op;
-  var m=new THREE.MeshPhysicalMaterial({color:c,roughness:o.r==null?.55:o.r,metalness:o.m||0,transparent:op<1,opacity:op,side:o.side||THREE.FrontSide,depthWrite:op>=1,sheen:.4,sheenRoughness:.55,sheenColor:new THREE.Color(0xffd9cc),clearcoat:o.cc||0,clearcoatRoughness:.25});
+  var base={color:c,roughness:o.r==null?.55:o.r,metalness:o.m||0,transparent:op<1,opacity:op,side:o.side||THREE.FrontSide,depthWrite:op>=1};
+  /* sheen e clearcoat solo dove si vedono (superfici di pelle con texture o strati): gli altri materiali restano Standard, più leggeri da compilare */
+  var m=(o.map||o.fis)?new THREE.MeshPhysicalMaterial(Object.assign(base,{sheen:.4,sheenRoughness:.55,sheenColor:new THREE.Color(0xffd9cc),clearcoat:o.cc||0,clearcoatRoughness:.25})):new THREE.MeshStandardMaterial(base);
   if(o.map)m.map=o.map;m.userData.o=op;m.userData.t=op<1;return m;}
  function mats(m){return Array.isArray(m)?m:[m];}
  var parti={};
@@ -425,7 +427,7 @@ function Scena(el){
  var tEpiF=txt(texEpi(3192,250,3)),tEpiL=txt(texEpi(2432,250,5)),
      tDF=txt(texDerma(1596,521,7)),tDL=txt(texDerma(1216,521,9)),
      tIF=txt(texIpo(1596,380,11)),tIL=txt(texIpo(1216,380,13)),tTop=txt(texTop(1596,1216,17));
- var pl=mat(0xeab9a2,{r:.8}),plD=mat(0xe58f8b,{r:.8}),plI=mat(0xd9a8c6,{r:.8});
+ var pl=mat(0xeab9a2,{r:.8,fis:1}),plD=mat(0xe58f8b,{r:.8,fis:1}),plI=mat(0xd9a8c6,{r:.8,fis:1});
  function scatola(id,h,yc,mm){var m=new THREE.Mesh(new THREE.BoxGeometry(W,h,D),mm);m.position.y=yc;aggiungi(id,m,0);}
  var mEpiF=mat(0xffffff,{map:tEpiF,r:.7}),mEpiL=mat(0xffffff,{map:tEpiL,r:.7}),mTop=mat(0xffffff,{map:tTop,r:.5,cc:.25});
  scatola('epidermide',YT-YE,(YT+YE)/2,[mEpiL,mEpiL,mTop,pl,mEpiF,mEpiF]);
@@ -557,7 +559,7 @@ function Scena(el){
      dm.updateMatrix();nucMesh.setMatrixAt(nid,dm.matrix);
      for(var q=0;q<6;q++){var on=ac>=.38&&ac<.5&&!dimN&&f>.5;dm.position.set(xc+(((q*37)%11)/11-.5)*cw*.95,yc+(((q*53)%7)/7-.5)*h*.55,zc+sz*.5*f*.96);dm.rotation.set(0,0,0);dm.scale.setScalar(on?cw*.075:.0005);dm.updateMatrix();granMesh.setMatrixAt(nid*6+q,dm.matrix);}}
    }}
-  cellMesh.instanceMatrix.needsUpdate=true;cellMesh.instanceColor.needsUpdate=true;outMesh.instanceMatrix.needsUpdate=true;outMesh.instanceColor.needsUpdate=true;granMesh.instanceMatrix.needsUpdate=true;nucMesh.instanceMatrix.needsUpdate=true;dirty=true;}
+  cellMesh.instanceMatrix.needsUpdate=true;cellMesh.instanceColor.needsUpdate=true;outMesh.instanceMatrix.needsUpdate=true;outMesh.instanceColor.needsUpdate=true;granMesh.instanceMatrix.needsUpdate=true;nucMesh.instanceMatrix.needsUpdate=true;dirty=sh=true;}
  /* derma sotto lo spaccato */
  var dBase=new THREE.Mesh(new THREE.BoxGeometry(RN.W+.02,.55,RN.Dd+.02),[plD,plD,plD,plD,mat(0xffffff,{map:txt(texDerma(1300,210,31)),r:.7}),plD]);
  dBase.position.y=-.28;gR.add(dBase);
@@ -587,9 +589,9 @@ function Scena(el){
      else{mt.opacity=b;mt.transparent=t;mt.depthWrite=!t;}
      if(mt.emissive)mt.emissive.copy(mt.color).multiplyScalar(ids.length&&on&&!STRATI[k]?.4:0);
      mt.needsUpdate=true;});});});
-  dirty=true;}
+  dirty=sh=true;}
  function fase(id){faseSel=id?FASI.filter(function(f){return f.id===id;})[0]:null;giorno(giornoCorr);}
- function vista(n){vi=n;gB.visible=n===0;gR.visible=n===1;V=VISTE[n];th=V.th;ph=V.ph;rad=V.rad;ty=V.ty;dirty=true;}
+ function vista(n){vi=n;gB.visible=n===0;gR.visible=n===1;V=VISTE[n];th=V.th;ph=V.ph;rad=V.rad;ty=V.ty;dirty=sh=true;}
  vista(0);
 
  /* ---------- puntatore ---------- */
@@ -615,10 +617,14 @@ function Scena(el){
  if(window.ResizeObserver)new ResizeObserver(resize).observe(el);else window.addEventListener('resize',resize);
  var last=performance.now();
  kit.ombre(scene);
+/* precompila gli shader di tutte le scene (anche di quelle nascoste) senza bloccare la pagina, così il cambio di scheda è immediato */
+ (function(){var nasc=[];scene.traverse(function(o){if(!o.visible){nasc.push(o);o.visible=true;}});
+  try{var pr=R.compileAsync(scene,cam);if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
+  nasc.forEach(function(o){o.visible=false;});})();
 (function loop(now){requestAnimationFrame(loop);
   var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   if(auto&&!reduce){th+=dt*.25;dirty=true;}
-  if(!dirty||el.offsetParent===null)return;dirty=false;
+  if(!dirty||el.offsetParent===null)return;dirty=false;if(sh){R.shadowMap.needsUpdate=true;sh=false;}
   var d=rad*fit;cam.position.set(d*Math.sin(ph)*Math.sin(th),ty+d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.lookAt(0,ty,0);R.render(scene,cam);})(last);
  resize();
  return {evidenzia:evidenzia,fase:fase,vista:vista,giorno:giorno,resize:resize,
