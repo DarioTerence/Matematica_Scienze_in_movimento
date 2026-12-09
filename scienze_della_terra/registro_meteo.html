@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Prof. T">
+<!-- © 2026 Prof. T. Tutti i diritti riservati. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il mio registro meteo, dalla tabella ai grafici - Scienza in Movimento</title>
+<meta name="description" content="Scrivi le tue misure di temperatura, umidità, pressione, pioggia e vento in una tabella: i grafici nel tempo si disegnano da soli. Dati solo sul tuo dispositivo.">
+<link rel="canonical" href="https://scienzainmovimento.it/scienze_della_terra/registro_meteo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scienza in Movimento">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Il mio registro meteo, dalla tabella ai grafici - Scienza in Movimento">
+<meta property="og:description" content="Scrivi le tue misure di temperatura, umidità, pressione, pioggia e vento in una tabella: i grafici nel tempo si disegnano da soli. Dati solo sul tuo dispositivo.">
+<meta property="og:url" content="https://scienzainmovimento.it/scienze_della_terra/registro_meteo.html">
+<meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prof. T - La Matematica e le Scienze in Movimento">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{--bg:#0a0f1a;--panel:#111a2b;--line:#22304a;--txt:#e6ecf5;--mut:#8fa0b8}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(106,165,255,.14),transparent 60%),linear-gradient(rgba(143,160,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,160,184,.05) 1px,transparent 1px),var(--bg);background-size:auto,32px 32px,32px 32px,auto;color:var(--txt);font:16px/1.45 Calibri,Carlito,'Segoe UI',sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
+.eyebrow{color:var(--disciplina);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px;color:#fff}
+.sub{color:var(--mut);margin:0 0 12px;max-width:780px}
+.layout{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.layout>*{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.card h2{font:700 19px/1.2 Cambria,Georgia,serif;margin:0 0 8px;color:var(--disciplina)}
+.riga{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.luogo{display:flex;gap:8px;align-items:center;margin-top:10px}
+.luogo label{color:var(--mut);font-size:14px}
+.luogo input{flex:1;min-width:0}
+input{font:16px Calibri,Carlito,sans-serif;color:#fff;background:#0d1626;border:1.5px solid #2a3a58;border-radius:8px;padding:6px 8px}
+input:focus{outline:none;border-color:var(--disciplina)}
+input.errore{border-color:#ff7f6a}
+.tab{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{color:var(--mut);font-weight:400;text-align:left;padding:4px 4px;white-space:nowrap}
+td{padding:3px 4px;border-top:1px solid #1a2438}
+td input{width:100%;min-width:0}
+td.d input{min-width:8.6em}
+td.o input{min-width:5.6em}
+td.v input{min-width:4.2em;text-align:right}
+td.x{width:34px}
+.togli{width:30px;height:30px;border-radius:8px;border:1px solid #2a3a58;background:none;color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.togli:hover{color:#ff7f6a;border-color:#ff7f6a}
+.togli svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.vuoto{color:var(--mut);font-size:14px;margin:8px 0}
+.azioni{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.grafico{margin-bottom:10px}
+.grafico svg{display:block;width:100%;height:auto}
+.nota{color:var(--mut);font-size:13.5px;margin:6px 0 0}
+.privato{border-left:4px solid var(--area);background:rgba(179,140,255,.10);border-radius:0 8px 8px 0;padding:8px 12px;font-size:14.5px;color:var(--txt)}
+</style>
+<link rel="stylesheet" href="../animazioni.css">
+</head>
+<body style="--area:#b38cff;--disciplina:#9a6fe8">
+<div class="wrap">
+<div class="eyebrow">Scienze della Terra</div>
+<h1>Il mio registro meteo</h1>
+<p class="sub">Misura il tempo a casa o a scuola, scrivi i valori nella tabella e i grafici nel tempo si disegnano da soli. Puoi scaricare i grafici come immagine e la tabella come file da aprire con un foglio di calcolo.</p>
+
+<div class="layout">
+ <div>
+  <div class="card">
+   <h2>Che cosa misuri</h2>
+   <div class="chips" id="scelte" style="margin-top:0"></div>
+   <div class="luogo"><label for="luogo">Dove</label><input id="luogo" type="text" maxlength="60" placeholder="per esempio balcone di casa" autocomplete="off"></div>
+  </div>
+  <div class="card">
+   <h2>Le misure</h2>
+   <div class="tab"><table id="tab"></table></div>
+   <p class="vuoto" id="vuoto">Ancora nessuna misura. Premi Aggiungi misura: data e ora si scrivono da sole, poi scrivi i valori.</p>
+   <div class="azioni">
+    <button class="azione primaria" id="bAggiungi">Aggiungi misura</button>
+    <button class="azione" id="bEsempio">Prova con un esempio</button>
+    <button class="azione" id="bSvuota">Svuota il registro</button>
+   </div>
+   <p class="nota">Per i decimali puoi usare la virgola. Le caselle vuote restano vuote anche nel grafico.</p>
+  </div>
+  <p class="privato">I dati restano solo su questo dispositivo e in questo browser: non vengono mandati a nessuno. Per consegnarli scarica l'immagine o il file della tabella.</p>
+ </div>
+ <div>
+  <div class="card">
+   <h2 id="titGrafici">I grafici</h2>
+   <div id="grafici"></div>
+   <div class="azioni">
+    <button class="azione primaria" id="bPng">Scarica i grafici</button>
+    <button class="azione" id="bCsv">Scarica la tabella</button>
+   </div>
+   <p class="nota">I grafici si scaricano come immagine PNG, la tabella come file CSV che si apre con un foglio di calcolo.</p>
+  </div>
+ </div>
+</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+/* grandezze, unità e colori come nella pagina della stazione meteo */
+var Q=[
+ {k:'T',nome:'Temperatura',un:'°C',col:'#ff9a6b',min:null,max:null,dec:1},
+ {k:'U',nome:'Umidità',un:'%',col:'#6fd0c8',min:0,max:100,dec:0},
+ {k:'P',nome:'Pressione',un:'hPa',col:'#b38cff',min:null,max:null,dec:0},
+ {k:'R',nome:'Pioggia',un:'mm',col:'#5aa9ff',min:0,max:null,dec:1},
+ {k:'V',nome:'Vento',un:'km/h',col:'#e8e2a0',min:0,max:null,dec:0}];
+var CHIAVE='registro_meteo_v1';
+var D={scelte:['T','U'],luogo:'',righe:[]};
+function salva(){try{localStorage.setItem(CHIAVE,JSON.stringify(D));}catch(e){}}
+function carica(){try{var t=localStorage.getItem(CHIAVE);if(t){var o=JSON.parse(t);if(o&&Array.isArray(o.righe))D=o;}}catch(e){}}
+function due(n){return (n<10?'0':'')+n;}
+function oggi(){var d=new Date();return {d:d.getFullYear()+'-'+due(d.getMonth()+1)+'-'+due(d.getDate()),o:due(d.getHours())+':'+due(d.getMinutes())};}
+function numero(t){if(t==null)return null;t=String(t).trim().replace(',','.').replace('−','-');if(t==='')return null;var v=Number(t);return isFinite(v)?v:NaN;}
+function testoNum(v,dec){return v.toFixed(dec).replace('.',',').replace('-','−');}
+
+/* ---- scelta delle grandezze ---- */
+function disegnaScelte(){var b=$('scelte');b.innerHTML='';
+ Q.forEach(function(q){var c=document.createElement('button');c.className='chip';c.style.setProperty('--chip',q.col);c.textContent=q.nome+' ('+q.un+')';
+  c.setAttribute('aria-pressed',D.scelte.indexOf(q.k)>=0);
+  c.onclick=function(){var i=D.scelte.indexOf(q.k);if(i>=0){if(D.scelte.length>1)D.scelte.splice(i,1);}else D.scelte.push(q.k);
+   D.scelte=Q.map(function(x){return x.k;}).filter(function(k){return D.scelte.indexOf(k)>=0;});salva();disegnaScelte();disegnaTabella();disegnaGrafici();};
+  b.appendChild(c);});}
+function scelte(){return Q.filter(function(q){return D.scelte.indexOf(q.k)>=0;});}
+
+/* ---- tabella ---- */
+var CESTINO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>';
+function disegnaTabella(){var t=$('tab'),qs=scelte(),h='<tr><th>Data</th><th>Ora</th>';
+ qs.forEach(function(q){h+='<th>'+q.nome+'<br><span style="font-size:12px">'+q.un+'</span></th>';});h+='<th></th></tr>';
+ D.righe.forEach(function(r,i){h+='<tr data-i="'+i+'"><td class="d"><input type="date" data-c="d" value="'+(r.d||'')+'" aria-label="Data"></td><td class="o"><input type="time" data-c="o" value="'+(r.o||'')+'" aria-label="Ora"></td>';
+  qs.forEach(function(q){var v=r[q.k]==null?'':r[q.k];h+='<td class="v"><input type="text" inputmode="decimal" data-c="'+q.k+'" value="'+String(v).replace(/"/g,'')+'" aria-label="'+q.nome+'"></td>';});
+  h+='<td class="x"><button class="togli" data-togli="'+i+'" aria-label="Togli questa misura" title="Togli questa misura">'+CESTINO+'</button></td></tr>';});
+ t.innerHTML=D.righe.length?h:'';$('vuoto').style.display=D.righe.length?'none':'';
+ t.querySelectorAll('input').forEach(controlla);}
+function controlla(inp){var c=inp.dataset.c;if(c==='d'||c==='o'){inp.classList.toggle('errore',!inp.value);return;}var v=numero(inp.value);inp.classList.toggle('errore',v!=null&&isNaN(v));}
+$('tab').addEventListener('input',function(e){var inp=e.target;if(!inp.dataset.c)return;var i=+inp.closest('tr').dataset.i,c=inp.dataset.c;
+ D.righe[i][c]=inp.value;controlla(inp);salva();disegnaGrafici();});
+$('tab').addEventListener('click',function(e){var b=e.target.closest('[data-togli]');if(!b)return;D.righe.splice(+b.dataset.togli,1);salva();disegnaTabella();disegnaGrafici();});
+$('bAggiungi').onclick=function(){var n=oggi();D.righe.push({d:n.d,o:n.o});salva();disegnaTabella();disegnaGrafici();
+ var ins=$('tab').querySelectorAll('tr:last-child td.v input');if(ins.length)ins[0].focus();};
+var conferma=0;
+$('bSvuota').onclick=function(){if(!D.righe.length)return;if(!conferma){conferma=1;this.textContent='Sicuro? Tocca ancora';var b=this;setTimeout(function(){conferma=0;b.textContent='Svuota il registro';},4000);return;}
+ conferma=0;this.textContent='Svuota il registro';D.righe=[];salva();disegnaTabella();disegnaGrafici();};
+/* esempio: tre giorni di misure alle 8, alle 14 e alle 20 */
+$('bEsempio').onclick=function(){var oggiD=new Date(),T=[2.5,9.8,5.1,1.2,8.4,4.0,3.1,7.2,5.5],U=[92,55,78,95,60,82,90,80,88],P=[1021,1019,1017,1014,1011,1009,1007,1006,1008],R=[0,0,0,0,0,1.5,4.2,6.8,2.0],V=[3,8,4,5,12,9,14,18,10],k=0;
+ D.righe=[];for(var g=2;g>=0;g--){var d=new Date(oggiD.getTime()-g*864e5),ds=d.getFullYear()+'-'+due(d.getMonth()+1)+'-'+due(d.getDate());
+  ['08:00','14:00','20:00'].forEach(function(o){D.righe.push({d:ds,o:o,T:String(T[k]).replace('.',','),U:String(U[k]),P:String(P[k]),R:String(R[k]).replace('.',','),V:String(V[k])});k++;});}
+ if(!D.luogo){D.luogo='Esempio';$('luogo').value='Esempio';}salva();disegnaTabella();disegnaGrafici();};
+$('luogo').addEventListener('input',function(){D.luogo=this.value;salva();disegnaGrafici();});
+
+/* ---- grafici in SVG, con l'asse del tempo vero (date e ore come scritte) ---- */
+var GIORNI=['dom','lun','mar','mer','gio','ven','sab'];
+function tempo(r){if(!r.d||!r.o)return null;var p=r.d.split('-'),q=r.o.split(':');var t=new Date(+p[0],+p[1]-1,+p[2],+q[0],+q[1]).getTime();return isNaN(t)?null:t;}
+function passoBello(span,n){var c=[.1,.2,.5,1,2,5,10,20,50,100],g=span/n;for(var i=0;i<c.length;i++)if(c[i]>=g)return c[i];return 200;}
+function grafico(q,pts,t0,t1){var W=600,H=200,ML=48,MR=12,MT=26,MB=34,vs=pts.map(function(p){return p.v;}),mn=Math.min.apply(null,vs),mx=Math.max.apply(null,vs);
+ if(q.min!=null)mn=Math.min(mn,q.min);if(q.max!=null)mx=Math.max(mx,q.max);
+ if(q.k==='R')mx=Math.max(mx,2);if(q.k==='V')mx=Math.max(mx,10);if(q.k==='P'){mn=Math.min(mn,mx-10);}if(q.k==='T'){mn=Math.min(mn,mx-5);}
+ var st=passoBello(mx-mn||1,5);mn=Math.floor(mn/st)*st;mx=Math.ceil(mx/st)*st;if(mx===mn)mx=mn+st;
+ if(t1-t0<36e5){t0-=18e5;t1+=18e5;}
+ var pad=(t1-t0)*.03;t0-=pad;t1+=pad;
+ var X=function(t){return ML+(W-ML-MR)*(t-t0)/(t1-t0);},Y=function(v){return MT+(H-MT-MB)*(1-(v-mn)/(mx-mn));},s='';
+ s+='<rect width="'+W+'" height="'+H+'" fill="#111a2b"/>';
+ for(var v=mn;v<=mx+1e-9;v+=st){var z=Math.abs(v)<1e-9&&mn<0;s+='<line x1="'+ML+'" x2="'+(W-MR)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+(z?'#5b6f93':'#1d2840')+'"/><text x="'+(ML-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="#8fa0b8" font-family="Calibri,Carlito,sans-serif">'+testoNum(v,st<1?1:0)+'</text>';}
+ /* tacche del tempo: mezzanotte di ogni giorno, oppure ogni 1, 3, 6 o 12 ore se i dati coprono poche ore */
+ var ore=(t1-t0)/36e5,pt=ore<=8?1:ore<=24?3:ore<=48?6:ore<=96?12:24,dd=new Date(t0);dd.setMinutes(0,0,0);dd.setHours(Math.ceil(dd.getHours()/pt)*pt);
+ for(var tt=dd.getTime(),n=0;tt<=t1&&n<60;tt+=pt*36e5,n++){var D2=new Date(tt),mezz=D2.getHours()===0,x=X(tt);
+  s+='<line x1="'+x+'" x2="'+x+'" y1="'+MT+'" y2="'+(H-MB)+'" stroke="'+(mezz?'#2b3a58':'#151e31')+'"/>';
+  var gg=GIORNI[D2.getDay()]+' '+D2.getDate()+'/'+(D2.getMonth()+1),lab=pt>=24?gg:(pt>=6?(D2.getHours()===12?gg:''):(mezz?gg:D2.getHours()+':00'));   /* più giorni: il nome del giorno a mezzogiorno; poche ore: le ore */
+  s+='<text x="'+x+'" y="'+(H-MB+15)+'" text-anchor="middle" font-size="11.5" fill="'+(mezz||pt>=6?'#c9d3e3':'#8fa0b8')+'" font-family="Calibri,Carlito,sans-serif">'+lab+'</text>';}
+ s+='<text x="'+ML+'" y="'+(MT-9)+'" font-size="14" font-weight="700" fill="'+q.col+'" font-family="Calibri,Carlito,sans-serif">'+q.nome+' ('+q.un+')</text>';
+ if(q.k==='R'){var bw=Math.max(4,Math.min(24,(W-ML-MR)/Math.max(8,pts.length*2)));pts.forEach(function(p){var y=Y(p.v);s+='<rect x="'+(X(p.t)-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+Math.max(.5,Y(0)-y)+'" fill="'+q.col+'"/>';});}
+ else{var seg=[],ultimo=null;pts.forEach(function(p){seg.push(X(p.t).toFixed(1)+','+Y(p.v).toFixed(1));});
+  if(seg.length>1)s+='<polyline points="'+seg.join(' ')+'" fill="none" stroke="'+q.col+'" stroke-width="2.4" stroke-linejoin="round"/>';
+  pts.forEach(function(p){s+='<circle cx="'+X(p.t).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="4" fill="'+q.col+'" stroke="#0a0f1a" stroke-width="1.2"/>';});}
+ return '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafico '+q.nome+'">'+s+'</svg>';}
+function disegnaGrafici(){var g=$('grafici'),h='',ok=0;$('titGrafici').textContent=D.luogo?'I grafici · '+D.luogo:'I grafici';
+ var righe=D.righe.map(function(r){return {r:r,t:tempo(r)};}).filter(function(x){return x.t!=null;}).sort(function(a,b){return a.t-b.t;});
+ scelte().forEach(function(q){var pts=[];righe.forEach(function(x){var v=numero(x.r[q.k]);if(v!=null&&!isNaN(v))pts.push({t:x.t,v:v});});
+  if(!pts.length){h+='<div class="grafico"><p class="vuoto" style="color:'+q.col+'">'+q.nome+': ancora nessun valore.</p></div>';return;}
+  ok++;h+='<div class="grafico">'+grafico(q,pts,pts[0].t,pts[pts.length-1].t)+'</div>';});
+ g.innerHTML=h;$('bPng').disabled=!ok;$('bCsv').disabled=!D.righe.length;}
+
+/* ---- scaricare ---- */
+function scarica(blob,nome){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);}
+function nomeFile(est){var n=(D.luogo||'registro meteo').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');return 'registro_meteo'+(D.luogo?'_'+n:'')+'.'+est;}
+$('bCsv').onclick=function(){var qs=scelte(),r=['data;ora;'+qs.map(function(q){return q.nome.toLowerCase()+' ('+q.un+')';}).join(';')];
+ D.righe.forEach(function(x){r.push([x.d||'',x.o||''].concat(qs.map(function(q){var v=numero(x[q.k]);return v==null||isNaN(v)?'':String(v).replace('.',',');})).join(';'));});
+ scarica(new Blob(['﻿'+r.join('\r\n')],{type:'text/csv;charset=utf-8'}),nomeFile('csv'));};
+$('bPng').onclick=function(){var svgs=[].slice.call($('grafici').querySelectorAll('svg'));if(!svgs.length)return;
+ var S=2,W=600,H=200,TIT=40,cv=document.createElement('canvas');cv.width=W*S;cv.height=(TIT+svgs.length*(H+10))*S;var x=cv.getContext('2d');x.scale(S,S);
+ x.fillStyle='#0a0f1a';x.fillRect(0,0,W,cv.height/S);x.fillStyle='#ffffff';x.font='700 20px Cambria, Georgia, serif';x.fillText('Il mio registro meteo'+(D.luogo?' · '+D.luogo:''),12,27);
+ var i=0;(function prossimo(){if(i>=svgs.length){cv.toBlob(function(b){if(b)scarica(b,nomeFile('png'));},'image/png');return;}
+  var img=new Image(),u=URL.createObjectURL(new Blob([svgs[i].outerHTML],{type:'image/svg+xml'}));
+  img.onload=function(){x.drawImage(img,0,TIT+i*(H+10),W,H);URL.revokeObjectURL(u);i++;prossimo();};img.onerror=function(){URL.revokeObjectURL(u);i++;prossimo();};img.src=u;})();};
+
+carica();$('luogo').value=D.luogo||'';disegnaScelte();disegnaTabella();disegnaGrafici();
+})();
+</script>
+
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Un registro meteo da compilare con le proprie misure di temperatura, umidità, pressione, pioggia e vento: la tabella diventa grafici nel tempo, da scaricare come immagine o come file per il foglio di calcolo.</p>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Materiali. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#b38cff!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(179,140,255,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
+<a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Scienze della Terra</a>
+<script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
