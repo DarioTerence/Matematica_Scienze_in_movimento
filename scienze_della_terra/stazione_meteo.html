@@ -38,10 +38,15 @@ a{color:#9cc5ff}
 @media(max-width:760px){.layout{grid-template-columns:1fr}}
 .stage{position:relative;height:clamp(300px,56vh,520px);background:#0b1120;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
 @media(max-width:760px){.stage{height:52vh;min-height:300px}}
-.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage canvas{display:block;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
 .cap{position:absolute;left:10px;bottom:8px;font-size:12px;color:#c9d3e3;pointer-events:none;text-shadow:0 1px 2px #000;z-index:2}
 .lettura{position:absolute;transform:translate(-50%,-100%);font:700 15px Calibri,Carlito,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none;white-space:nowrap;text-align:center;line-height:1.15;z-index:1}
 .stretto .lettura{font-size:12px}
+.fum3d{position:absolute;z-index:3;max-width:min(300px,58%);max-height:46%;overflow:auto;background:rgba(23,35,58,.96);border:1.5px solid #f3d47e;border-radius:12px;padding:8px 11px;font:15px/1.35 Calibri,Carlito,sans-serif;color:#e6ecf5;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
+.fum3d.chiuso{display:none}
+.stretto .fum3d{font-size:13.5px;max-width:62%;max-height:38%}
+.prof3d{position:absolute;z-index:2;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.prof3d.nuovo::after{content:"";position:absolute;top:-4px;right:-2px;width:12px;height:12px;border-radius:50%;background:#f3d47e;box-shadow:0 0 6px #f3d47e}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
 .card h2{font:700 20px/1.2 Cambria,Georgia,serif;margin:0 0 6px;color:var(--disciplina)}
 .card p{margin:0 0 8px;line-height:1.45}
@@ -178,7 +183,10 @@ a{color:#9cc5ff}
 #b3d.intero.s3 .info{max-height:156px!important}
 /* la richiesta in console: i pulsanti restano sempre visibili, i testi scorrono */
 #b3d.intero.sfida #sfida{display:flex!important;flex-direction:column}
-#b3d.intero.sfida #sfida>.dq,#b3d.intero.sfida #sfida>.rfb{min-height:0;overflow:auto;flex:0 1 auto}
+#b3d.intero.sfida #sfida>.dq{flex:0 0 auto}
+#b3d.intero.sfida #sfida>.rfb{min-height:0;overflow:auto;flex:0 1 auto}
+#b3d.intero .rin{flex-wrap:wrap}
+#b3d.intero .rin label{flex:1 1 100%;margin-bottom:2px}
 #b3d.intero.sfida #sfida>.azioni{order:5;margin-top:auto;flex:none}
 #b3d.intero.sfida .info{display:block;left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(196px + var(--sb));max-height:126px;overflow:auto}
 #b3d.intero.sfida #selGr{display:none}
@@ -394,6 +402,8 @@ var ORE=168;          /* la settimana, in ore */
 var T_GIORNO=8;       /* s di animazione per ogni giorno */
 var T_RIPARTE=1.1;    /* s di attesa dopo una lettura giusta, prima che il tempo riparta */
 var T_AVVICINA=1.2;   /* s per avvicinare o allontanare la camera dalla stazione */
+var PROF_H=1.7,PROF_W={hi:141,ok:124,idle:125,baro:124};   /* altezza di Prof. T nella scena e larghezza delle pose (immagini alte 300 px) */
+var T_FUM_MIN=5,T_FUM_MAX=12;   /* s minimi e massimi in cui il fumetto resta aperto */
 
 /* ================= dati della settimana tipo (valori indicativi) ================= */
 var GIORNI=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'],BREVI=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
@@ -683,7 +693,7 @@ var SFIDE=[
 var SF={i:0,segni:[],risolta:false,errori:0};
 function sfida(i){SF.i=(i+SFIDE.length)%SFIDE.length;SF.segni=[];SF.risolta=false;SF.errori=0;var c=SFIDE[SF.i];
  $('sfN').textContent='Richiesta '+(SF.i+1)+' di '+SFIDE.length;$('sfQ').textContent=c.q;$('sfFb').textContent='';
- $('sfEsc').classList.toggle('hide',!c.esc);$('sfVal').value='';$('sfOk').textContent='Conferma';
+ $('sfEsc').classList.toggle('hide',!c.esc);$('sfPadBox').classList.toggle('hide',!c.esc);$('sfVal').value='';$('sfOk').textContent='Conferma';
  if(c.g==='U'||c.g==='V'||c.g==='R')$('chipsTerzo').querySelector('[data-g="g'+c.g+'"]').click();
  grMini(TIPI.indexOf(c.g));
  ['T','P','R','U','V'].forEach(function(k){$('g'+k).classList.toggle('scelto',k===c.g);});
@@ -800,7 +810,7 @@ function fine(){if(!CURVA)$('oCurva').click();dici('Registro completo! Guarda: i
 var P_IMG='../immagini/prof_t/prof_t_meteo_';
 var IMG={hi:P_IMG+'saluto.webp',ok:P_IMG+'occhiolino_indica.webp',idle:P_IMG+'braccia_conserte.webp',baro:P_IMG+'barometro.webp'};
 precarica(IMG);
-function dici(t,posa){$('bub').innerHTML=t;if(posa)$('imgP').src=IMG[posa];}
+function dici(t,posa){$('bub').innerHTML=t;if(posa)$('imgP').src=IMG[posa];if(typeof scena!=='undefined'&&scena&&scheda<=3)scena.parla(t,posa);}   /* nelle schede della scena 3D Prof. T parla dal cortile */
 var CONSOLE=' Prova anche la modalità console, in alto a destra nella scena.';
 
 /* ================= schede ================= */
@@ -814,6 +824,7 @@ function apri(p){scheda=p;
  var con=p<=3;$('p-1').classList.toggle('hide',!con);$('p-4').classList.toggle('hide',p!==4);$('p-5').classList.toggle('hide',p!==5);$('p-prep').classList.toggle('hide',true);
  if(p===4){A.play=false;if(T4.fase==='pronto'){disegna4();icona4();$('tqN').textContent='';$('tqQ').textContent='Premi ▶ e rifai l’esperimento di Torricelli.';$('tqIn').classList.add('hide');$('tqPadBox').classList.add('hide');}
   dici(T4.fatto?'Trascina la cima della colonna per cambiare la pressione e guarda come cambia l’altezza del mercurio.':'Firenze, 1644. Evangelista Torricelli riempie di mercurio un tubo di vetro lungo circa 115 cm, lo chiude con un dito e lo capovolge in una bacinella piena di mercurio. Che cosa succederà quando toglie il dito? Premi ▶.','baro');}
+ $('prof').classList.toggle('hide',p<=3);if(p<=3&&scena)scena.parla($('bub').innerHTML);
  var pr=$('prof'),dove=p===4?'as4':(p===5?'as5':null);if(dove){if(pr.parentNode.id!==dove)$(dove).appendChild(pr);}else if(pr.parentNode.id==='as4'||pr.parentNode.id==='as5')$('anc').parentNode.insertBefore(pr,$('anc'));
  if(p===5)allena5();
  $('anc').textContent=p===5?'Prima di leggere i numeri, guarda la forma: un ciclo ogni 24 ore, un cambiamento lento di giorni, un salto improvviso raccontano grandezze diverse.':p===4?'La colonna di mercurio non è tenuta su dal vuoto: è l’aria che preme sulla bacinella a spingerla in alto. Più pressione, colonna più alta.':'Un grafico nel tempo si costruisce con le letture: ogni punto dice quanto vale una grandezza in un istante. Non è un disegno del paesaggio.';$('prepT').textContent=NOMI_S[p];
@@ -1274,7 +1285,7 @@ function coloraCielo(alto,orizz,caldo,sole){var g=E.cieloCol,p=g.attributes.posi
  kit.key.target.position.set(-6,0,-6);scene.add(kit.key.target);
  scene.fog=new THREE.Fog(0xa9b8c8,300,9000);
  E.prato=mat(0x6f7a4f,{r:1});var pr=mesh(new THREE.PlaneGeometry(20000,20000),E.prato);pr.rotation.x=-Math.PI/2;
- costruisciCielo();costruisciMonti();costruisciSerra();costruisciScuola();costruisciStazione();costruisciFoglie();
+ costruisciCielo();costruisciMonti();costruisciSerra();costruisciScuola();costruisciStazione();costruisciFoglie();costruisciProf();
  kit.ombre(scene);scene.traverse(function(o){if(o.isPoints||o.isSprite||o.isLineSegments||o===E.cupola||o.isInstancedMesh){o.castShadow=false;}});
  L.T=lettura();L.R=lettura();L.P=lettura();L.C=lettura();L.V=lettura();E.vento=1;E.verso=2.6;
  var V0={yaw:0,su:0},stretto=false,ZF=1,VK=0,VKt=0,BT=new THREE.Vector3(),BD=26,FOC=new THREE.Vector3(-10.4,2.3,.6);
@@ -1312,6 +1323,7 @@ function draw(s){ultimo=s;
   var luceN=(.18+.82*giorno)*(1-.4*c);E.nubiMat.opacity=Math.min(.95,Math.max(0,c-.12)*1.2);E.nubiMat.color.setRGB(luceN,luceN,luceN*1.04);
   E.pioggia.visible=s.R>0;E.pioggia.material.opacity=Math.min(.6,.18+s.R*.3)*(.4+.6*giorno);
   var lv=Math.max(.001,Math.min(1,(s.mm||0)/22))*.6;E.acqua.scale.y=lv;E.acqua.position.y=1.24+lv/2;
+  if(E.prof)E.prof.material.color.setScalar(.3+.7*giorno*(1-.3*c)+.25*(buio>0?Math.min(1,buio*1.5):0));
   E.lanc.rotation.z=-(-135+270*(s.P-970)/80)*Math.PI/180;
   /* luci della scuola nei giorni feriali dalle 16 alle 20, se fuori e buio */
   var feriale=s.d<5,acc=feriale&&s.ora>=16&&s.ora<20?Math.min(1,Math.max(0,(.3-s.sole)/.2)):0;
@@ -1345,11 +1357,31 @@ function draw(s){ultimo=s;
    else{p.y+=(.04-p.y)*Math.min(1,dt*1.5);o.rotation.set(-Math.PI/2+(p.y-.04)*3*Math.sin(t*2+f.ph),0,f.ph);}
    o.position.copy(p);o.updateMatrix();Fo.G[f.g].setMatrixAt(f.j,o.matrix);});
   Fo.G.forEach(function(im){im.instanceMatrix.needsUpdate=true;});}
+ /* Prof. T nel cortile, accanto alla stazione: una figura ritagliata che guarda sempre la camera, con il fumetto in sovraimpressione.
+    Il fumetto si apre quando parla, si chiude da solo dopo un tempo che dipende dalla lunghezza; toccando Prof. T si riapre */
+ function costruisciProf(){var tl=new THREE.TextureLoader();E.profTex={};
+  Object.keys(IMG).forEach(function(k){var t=tl.load(IMG[k],function(){if(ultimo)render();});t.colorSpace=THREE.SRGBColorSpace;E.profTex[k]=t;});
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:E.profTex.hi,transparent:true,alphaTest:.25}));sp.center.set(.5,0);sp.position.set(-6.2,.02,4);scene.add(sp);E.prof=sp;posaProf('hi');
+  E.fum=document.createElement('div');E.fum.className='fum3d chiuso';E.fum.setAttribute('aria-live','polite');stage.appendChild(E.fum);
+  E.fumTap=document.createElement('button');E.fumTap.className='prof3d';E.fumTap.setAttribute('aria-label','Prof. T: rileggi il suggerimento');stage.appendChild(E.fumTap);
+  E.fumTap.onclick=function(){if(E.fum.classList.contains('chiuso'))apriFum(false);else chiudiFum();};
+  E.fum.onclick=chiudiFum;E.fumT=0;}
+ function posaProf(k){if(!E.profTex[k])return;E.prof.material.map=E.profTex[k];E.prof.material.needsUpdate=true;E.prof.scale.set(PROF_H*PROF_W[k]/300,PROF_H,1);}
+ function apriFum(nuovo){E.fum.classList.remove('chiuso');E.fumTap.classList.remove('nuovo');E.fumT=nuovo?Math.max(T_FUM_MIN,Math.min(T_FUM_MAX,3+E.fum.textContent.length*.045)):T_FUM_MAX;render();}
+ function chiudiFum(){E.fum.classList.add('chiuso');E.fumT=0;render();}
+ function parla(t,posa){if(posa)posaProf(posa);E.fum.innerHTML=t;apriFum(true);}
  function render(){R.render(scene,cam);
   var w=stage.clientWidth,h=stage.clientHeight;
+  if(E.prof){var pz=E.prof.position,a=pz.clone().project(cam),b=pz.clone().add(new THREE.Vector3(0,PROF_H,0)).project(cam),dentro=a.z<1&&Math.abs(a.x)<1.1&&a.y>-1.3&&b.y<1.1;
+   var xa=(a.x+1)/2*w,ya=(1-a.y)/2*h,yb=(1-b.y)/2*h,hh=Math.max(20,ya-yb),ww=hh*.45;
+   E.fumTap.style.display=dentro?'':'none';E.fumTap.style.left=(xa-ww/2)+'px';E.fumTap.style.top=yb+'px';E.fumTap.style.width=ww+'px';E.fumTap.style.height=hh+'px';
+   var fw=E.fum.offsetWidth,fh=E.fum.offsetHeight,fx,fy;
+   if(dentro){fx=xa+ww/2+6;if(fx+fw>w-6)fx=xa-ww/2-6-fw;fy=yb-fh*.35;}else{fx=10;fy=h-fh-10;}
+   fx=Math.max(6,Math.min(w-fw-6,fx));fy=Math.max(6,Math.min(h-fh-6,fy));E.fum.style.left=fx+'px';E.fum.style.top=fy+'px';E.fum.classList.toggle('sx',dentro&&fx<xa);}
   [[L.T,E.capPos],[L.R,E.pluPos],[L.P,E.barPos],[L.C,E.serraPos],[L.V,E.anemPos]].forEach(function(a){var v=a[1].clone().project(cam),fuori=v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05;a[0].style.display=fuori||!E.val||(a[0]===L.C&&!E.inv)?'none':'';a[0].style.left=((v.x+1)/2*w)+'px';a[0].style.top=((1-v.y)/2*h)+'px';});}
  E.val=true;
  function tick(dt){if(!ultimo)return;deriva+=dt;tempo+=dt;
+  if(E.fumT>0){E.fumT-=dt;if(E.fumT<=0)chiudiFum();}
   E.nubi.forEach(function(g,i){g.position.x=((g.userData.x0+2600+deriva*(18+i%3*6))%5200)-2600;});
   E.sventola(tempo);muoviFoglie(Math.min(dt,.1),tempo);E.anem.rotation.y-=dt*E.vento*4;var dv=E.verso+Math.sin(tempo*.7)*.12-E.vane.rotation.y;dv=Math.atan2(Math.sin(dv),Math.cos(dv));E.vane.rotation.y+=dv*Math.min(1,dt*2);
   VK+=(VKt-VK)*Math.min(1,dt*3/T_AVVICINA);camera();
@@ -1357,9 +1389,10 @@ function draw(s){ultimo=s;
   render();}
  resize();
  return {draw:draw,tick:tick,resize:resize,reset:function(){yaw=V0.yaw;su=0;ZF=1;camera();render();},valori:function(on){E.val=on;render();},
-  collina:function(on){E.inv=on;render();},zoom:function(f){ZF=Math.max(.3,Math.min(1.6,ZF*f));camera();render();},vicino:function(on){VKt=on?1:0;}};
+  collina:function(on){E.inv=on;render();},parla:parla,zoom:function(f){ZF=Math.max(.3,Math.min(1.6,ZF*f));camera();render();},vicino:function(on){VKt=on?1:0;}};
 }
 var scena=Scena($('stage'));
+if(scena&&window.ResizeObserver)new ResizeObserver(function(){scena.resize();}).observe($('stage'));   /* la tela segue sempre la scena, anche quando si gira il telefono */
 
 /* ================= ciclo ================= */
 var t0=performance.now(),visibile=true;
@@ -1378,7 +1411,7 @@ tabella();grMini(0);A.h=6;apri(1);
 </script>
 
 <p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Una stazione meteo nel cortile di una scuola registra una settimana d'inverno: letture degli strumenti e registro, grafici nel tempo di temperatura, pressione, umidità, pioggia e vento, escursione termica, inversione termica tra pianura e collina, foehn, previsione del tempo dalla pressione, barometro di Torricelli ed esercizi sui grafici.</p>
-<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Settimana tipo con valori indicativi, coerenti con le temperature medie di dicembre in pianura vicino a Torino (circa −2 °C di minima e 8 °C di massima, aeroporto di Caselle). <a href="https://www.climieviaggi.it/clima/italia/torino" target="_blank" rel="noopener">Climi e viaggi, Clima di Torino</a></li><li>Termometro a massima e minima letto ogni mattina alle 9, con la minima assegnata al giorno stesso e la massima al giorno prima; pioggia del giorno misurata alle 9 come quella caduta nelle 24 ore precedenti. <a href="https://www.isprambiente.gov.it/it/progetti/cartella-progetti-in-corso/acque-interne-e-marino-costiere-1/progetti-conclusi/progetto-annali/struttura-e-contenuti-della-versione-consolidata-degli-annali-idrologici" target="_blank" rel="noopener">ISPRA, Struttura degli Annali Idrologici</a></li><li>Un millimetro di pioggia è un litro d'acqua su un metro quadrato. <a href="https://www.isac.cnr.it/sites/default/files/2020-03/costruire%20un%20pluviometro_scuola%20primaria.pdf" target="_blank" rel="noopener">CNR ISAC, Costruire un pluviometro</a></li><li>Temperatura massima nel primo pomeriggio e minima poco prima dell'alba, ciclo diurno dovuto all'altezza del Sole. <a href="https://www.ilmeteo.net/notizie/scienza/caldo-di-giorno-freddo-di-notte-ma-e-cosi-ovunque.html" target="_blank" rel="noopener">Meteored, Caldo di giorno, freddo di notte</a></li><li>Notti serene più fredde, brina e inversione termica: senza nuvole il suolo perde calore e raffredda l'aria vicina, che resta in basso sotto aria più calda. <a href="https://www.eea.europa.eu/en/analysis/maps-and-charts/temperature-inversion-traps-pollution-at/l2019inversione-termica-intrappola-l2019inquinamento-a" target="_blank" rel="noopener">Agenzia europea dell'ambiente, L'inversione termica</a></li><li>La pressione che scende o sale segnala l'arrivo di sistemi meteorologici come i fronti: la tendenza del barometro serve per le previsioni. <a href="https://www.meteoweb.eu/glossario/barometro/" target="_blank" rel="noopener">MeteoWeb, Glossario, Barometro</a></li><li>Foehn, vento di caduta dalle Alpi tipico del Piemonte, che fa salire le temperature in pianura. <a href="https://www.arpa.piemonte.it/sites/default/files/media/2023-11/Febbraio2022.pdf" target="_blank" rel="noopener">ARPA Piemonte, Il Clima in Piemonte, febbraio 2022</a></li><li>Il foehn è caldo e secco, abbassa molto l'umidità ed è frequente anche nel Canavese. <a href="https://www.meteoweb.eu/2025/05/meteo-notte-tropicale-in-piemonte-effetto-foehn-e-temperature-oltre-i-21c-a-fine-maggio/1001796588/" target="_blank" rel="noopener">MeteoWeb, Effetto foehn in Piemonte</a></li><li>Esperimento di Torricelli, tubo di vetro di due braccia (circa 115 cm) pieno di mercurio capovolto in una bacinella, lettera a Michelangelo Ricci dell'11 giugno 1644. <a href="https://catalogue.museogalileo.it/indepth/TorricellianExperiment.html" target="_blank" rel="noopener">Museo Galileo, Esperimento torricelliano</a></li><li>Colonna di mercurio ferma a circa 76 cm, mercurio circa 13,5 volte più pesante dell'acqua, con l'acqua servirebbe un tubo di più di 10 metri. <a href="https://www2.museogalileo.it/images/impara/online/video_storia_scienza/testo_vuoto.pdf" target="_blank" rel="noopener">Museo Galileo, Il vuoto</a></li><li>Pressione di 1013,25 hPa pari a 760 mm di mercurio. <a href="https://it.wikipedia.org/wiki/Pressione_atmosferica" target="_blank" rel="noopener">Wikipedia, Pressione atmosferica</a></li><li>Pressione di circa 750 hPa a circa 2500 m di quota nell'atmosfera standard. <a href="https://www.engineeringtoolbox.com/international-standard-atmosphere-d_985.html" target="_blank" rel="noopener">Engineering ToolBox, International Standard Atmosphere</a></li><li>Stella Polare alta sull'orizzonte quanto la latitudine del luogo; cielo calcolato in modo indicativo per metà dicembre. <a href="https://lnx.scmncamogli.org/wp-content/uploads/2023/01/sferacel-1.pdf" target="_blank" rel="noopener">Scuola Camogli, La sfera celeste</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Settimana tipo con valori indicativi; per confronto, nel dicembre 2024, più caldo della norma, la media delle temperature massime nella pianura piemontese è stata di 9,1 °C. <a href="https://www.arpa.piemonte.it/sites/default/files/media/2025-01/Dicembre_2024.pdf" target="_blank" rel="noopener">ARPA Piemonte, Il Clima in Piemonte, dicembre 2024</a></li><li>Termometro a massima e minima letto ogni mattina alle 9, con la minima assegnata al giorno stesso e la massima al giorno prima; pioggia del giorno misurata alle 9 come quella caduta nelle 24 ore precedenti. <a href="https://www.isprambiente.gov.it/it/progetti/cartella-progetti-in-corso/acque-interne-e-marino-costiere-1/progetti-conclusi/progetto-annali/struttura-e-contenuti-della-versione-consolidata-degli-annali-idrologici" target="_blank" rel="noopener">ISPRA, Struttura degli Annali Idrologici</a></li><li>Un millimetro di pioggia è un litro d'acqua su un metro quadrato. <a href="https://www.ilmeteo.net/notizie/divulgazione/cosa-sono-millimetri-pioggia.html" target="_blank" rel="noopener">Meteored, Cosa sono i millimetri di pioggia?</a></li><li>Temperatura massima nel primo pomeriggio e minima poco prima dell'alba, ciclo diurno dovuto all'altezza del Sole. <a href="https://www.ilmeteo.net/notizie/scienza/caldo-di-giorno-freddo-di-notte-ma-e-cosi-ovunque.html" target="_blank" rel="noopener">Meteored, Caldo di giorno, freddo di notte</a></li><li>Notti serene più fredde, brina e inversione termica: senza nuvole il suolo perde calore e raffredda l'aria vicina, che resta in basso sotto aria più calda. <a href="https://www.eea.europa.eu/en/analysis/maps-and-charts/temperature-inversion-traps-pollution-at/l2019inversione-termica-intrappola-l2019inquinamento-a" target="_blank" rel="noopener">Agenzia europea dell'ambiente, L'inversione termica</a></li><li>La pressione che scende o sale segnala l'arrivo di sistemi meteorologici come i fronti: la tendenza del barometro serve per le previsioni. <a href="https://www.meteoweb.eu/glossario/barometro/" target="_blank" rel="noopener">MeteoWeb, Glossario, Barometro</a></li><li>Foehn, vento di caduta dalle Alpi tipico del Piemonte, che fa salire le temperature in pianura. <a href="https://www.arpa.piemonte.it/sites/default/files/media/2023-11/Febbraio2022.pdf" target="_blank" rel="noopener">ARPA Piemonte, Il Clima in Piemonte, febbraio 2022</a></li><li>Il foehn è caldo e secco, abbassa molto l'umidità ed è frequente anche nel Canavese. <a href="https://www.meteoweb.eu/2025/05/meteo-notte-tropicale-in-piemonte-effetto-foehn-e-temperature-oltre-i-21c-a-fine-maggio/1001796588/" target="_blank" rel="noopener">MeteoWeb, Effetto foehn in Piemonte</a></li><li>Esperimento di Torricelli, tubo di vetro di due braccia (circa 115 cm) pieno di mercurio capovolto in una bacinella, lettera a Michelangelo Ricci dell'11 giugno 1644. <a href="https://catalogue.museogalileo.it/indepth/TorricellianExperiment.html" target="_blank" rel="noopener">Museo Galileo, Esperimento torricelliano</a></li><li>Colonna di mercurio ferma a circa 76 cm, mercurio circa 13,5 volte più pesante dell'acqua, con l'acqua servirebbe un tubo di più di 10 metri. <a href="https://www2.museogalileo.it/images/impara/online/video_storia_scienza/testo_vuoto.pdf" target="_blank" rel="noopener">Museo Galileo, Il vuoto</a></li><li>Pressione di 1013,25 hPa pari a 760 mm di mercurio. <a href="https://it.wikipedia.org/wiki/Pressione_atmosferica" target="_blank" rel="noopener">Wikipedia, Pressione atmosferica</a></li><li>Pressione di circa 750 hPa a circa 2500 m di quota nell'atmosfera standard. <a href="https://www.engineeringtoolbox.com/international-standard-atmosphere-d_985.html" target="_blank" rel="noopener">Engineering ToolBox, International Standard Atmosphere</a></li><li>Stella Polare alta sull'orizzonte quanto la latitudine del luogo; cielo calcolato in modo indicativo per metà dicembre. <a href="https://lnx.scmncamogli.org/wp-content/uploads/2023/01/sferacel-1.pdf" target="_blank" rel="noopener">Scuola Camogli, La sfera celeste</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#b38cff!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(179,140,255,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Scienze della Terra</a>
 <script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
