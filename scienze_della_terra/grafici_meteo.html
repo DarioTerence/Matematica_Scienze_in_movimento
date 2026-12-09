@@ -5,15 +5,15 @@
 <meta name="author" content="Prof. T">
 <!-- © 2026 Prof. T. Tutti i diritti riservati. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Il mio registro meteo, dalla tabella ai grafici - Scienza in Movimento</title>
+<title>Crea i tuoi grafici meteorologici - Scienza in Movimento</title>
 <meta name="description" content="Scrivi le tue misure di temperatura, umidità, pressione, pioggia e vento in una tabella: i grafici nel tempo si disegnano da soli. Dati solo sul tuo dispositivo.">
-<link rel="canonical" href="https://scienzainmovimento.it/scienze_della_terra/registro_meteo.html">
+<link rel="canonical" href="https://scienzainmovimento.it/scienze_della_terra/grafici_meteo.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scienza in Movimento">
 <meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Il mio registro meteo, dalla tabella ai grafici - Scienza in Movimento">
+<meta property="og:title" content="Crea i tuoi grafici meteorologici - Scienza in Movimento">
 <meta property="og:description" content="Scrivi le tue misure di temperatura, umidità, pressione, pioggia e vento in una tabella: i grafici nel tempo si disegnano da soli. Dati solo sul tuo dispositivo.">
-<meta property="og:url" content="https://scienzainmovimento.it/scienze_della_terra/registro_meteo.html">
+<meta property="og:url" content="https://scienzainmovimento.it/scienze_della_terra/grafici_meteo.html">
 <meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -65,7 +65,7 @@ td.x{width:34px}
 <body style="--area:#b38cff;--disciplina:#9a6fe8">
 <div class="wrap">
 <div class="eyebrow">Scienze della Terra</div>
-<h1>Il mio registro meteo</h1>
+<h1>Crea i tuoi grafici meteorologici</h1>
 <p class="sub">Misura il tempo a casa o a scuola, scrivi i valori nella tabella e i grafici nel tempo si disegnano da soli. Puoi scaricare i grafici come immagine e la tabella come file da aprire con un foglio di calcolo.</p>
 
 <div class="layout">
@@ -82,7 +82,7 @@ td.x{width:34px}
    <div class="azioni">
     <button class="azione primaria" id="bAggiungi">Aggiungi misura</button>
     <button class="azione" id="bEsempio">Prova con un esempio</button>
-    <button class="azione" id="bSvuota">Svuota il registro</button>
+    <button class="azione" id="bSvuota">Svuota la tabella</button>
    </div>
    <p class="nota">Per i decimali puoi usare la virgola. Le caselle vuote restano vuote anche nel grafico.</p>
   </div>
@@ -147,8 +147,8 @@ $('tab').addEventListener('click',function(e){var b=e.target.closest('[data-togl
 $('bAggiungi').onclick=function(){var n=oggi();D.righe.push({d:n.d,o:n.o});salva();disegnaTabella();disegnaGrafici();
  var ins=$('tab').querySelectorAll('tr:last-child td.v input');if(ins.length)ins[0].focus();};
 var conferma=0;
-$('bSvuota').onclick=function(){if(!D.righe.length)return;if(!conferma){conferma=1;this.textContent='Sicuro? Tocca ancora';var b=this;setTimeout(function(){conferma=0;b.textContent='Svuota il registro';},4000);return;}
- conferma=0;this.textContent='Svuota il registro';D.righe=[];salva();disegnaTabella();disegnaGrafici();};
+$('bSvuota').onclick=function(){if(!D.righe.length)return;if(!conferma){conferma=1;this.textContent='Sicuro? Tocca ancora';var b=this;setTimeout(function(){conferma=0;b.textContent='Svuota la tabella';},4000);return;}
+ conferma=0;this.textContent='Svuota la tabella';D.righe=[];salva();disegnaTabella();disegnaGrafici();};
 /* esempio: tre giorni di misure alle 8, alle 14 e alle 20 */
 $('bEsempio').onclick=function(){var oggiD=new Date(),T=[2.5,9.8,5.1,1.2,8.4,4.0,3.1,7.2,5.5],U=[92,55,78,95,60,82,90,80,88],P=[1021,1019,1017,1014,1011,1009,1007,1006,1008],R=[0,0,0,0,0,1.5,4.2,6.8,2.0],V=[3,8,4,5,12,9,14,18,10],k=0;
  D.righe=[];for(var g=2;g>=0;g--){var d=new Date(oggiD.getTime()-g*864e5),ds=d.getFullYear()+'-'+due(d.getMonth()+1)+'-'+due(d.getDate());
@@ -190,13 +190,13 @@ function disegnaGrafici(){var g=$('grafici'),h='',ok=0;$('titGrafici').textConte
 
 /* ---- scaricare ---- */
 function scarica(blob,nome){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);}
-function nomeFile(est){var n=(D.luogo||'registro meteo').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');return 'registro_meteo'+(D.luogo?'_'+n:'')+'.'+est;}
+function nomeFile(est){var n=(D.luogo||'grafici meteo').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');return 'grafici_meteo'+(D.luogo?'_'+n:'')+'.'+est;}
 $('bCsv').onclick=function(){var qs=scelte(),r=['data;ora;'+qs.map(function(q){return q.nome.toLowerCase()+' ('+q.un+')';}).join(';')];
  D.righe.forEach(function(x){r.push([x.d||'',x.o||''].concat(qs.map(function(q){var v=numero(x[q.k]);return v==null||isNaN(v)?'':String(v).replace('.',',');})).join(';'));});
  scarica(new Blob(['﻿'+r.join('\r\n')],{type:'text/csv;charset=utf-8'}),nomeFile('csv'));};
 $('bPng').onclick=function(){var svgs=[].slice.call($('grafici').querySelectorAll('svg'));if(!svgs.length)return;
  var S=2,W=600,H=200,TIT=40,cv=document.createElement('canvas');cv.width=W*S;cv.height=(TIT+svgs.length*(H+10))*S;var x=cv.getContext('2d');x.scale(S,S);
- x.fillStyle='#0a0f1a';x.fillRect(0,0,W,cv.height/S);x.fillStyle='#ffffff';x.font='700 20px Cambria, Georgia, serif';x.fillText('Il mio registro meteo'+(D.luogo?' · '+D.luogo:''),12,27);
+ x.fillStyle='#0a0f1a';x.fillRect(0,0,W,cv.height/S);x.fillStyle='#ffffff';x.font='700 20px Cambria, Georgia, serif';x.fillText('I miei grafici meteorologici'+(D.luogo?' · '+D.luogo:''),12,27);
  var i=0;(function prossimo(){if(i>=svgs.length){cv.toBlob(function(b){if(b)scarica(b,nomeFile('png'));},'image/png');return;}
   var img=new Image(),u=URL.createObjectURL(new Blob([svgs[i].outerHTML],{type:'image/svg+xml'}));
   img.onload=function(){x.drawImage(img,0,TIT+i*(H+10),W,H);URL.revokeObjectURL(u);i++;prossimo();};img.onerror=function(){URL.revokeObjectURL(u);i++;prossimo();};img.src=u;})();};
@@ -205,7 +205,7 @@ carica();$('luogo').value=D.luogo||'';disegnaScelte();disegnaTabella();disegnaGr
 })();
 </script>
 
-<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Un registro meteo da compilare con le proprie misure di temperatura, umidità, pressione, pioggia e vento: la tabella diventa grafici nel tempo, da scaricare come immagine o come file per il foglio di calcolo.</p>
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Una tabella da compilare con le proprie misure di temperatura, umidità, pressione, pioggia e vento: la tabella diventa grafici nel tempo, da scaricare come immagine o come file per il foglio di calcolo.</p>
 <div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Materiali. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#b38cff!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(179,140,255,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Scienze della Terra</a>

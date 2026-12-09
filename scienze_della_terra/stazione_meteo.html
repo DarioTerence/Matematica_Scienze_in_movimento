@@ -65,6 +65,12 @@ a{color:#9cc5ff}
 .freccia{width:40px;height:40px;border:1px solid #34476b;border-radius:10px;background:#16233a;color:#e6ecf5;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;padding:0}
 .freccia svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .freccia:hover{border-color:var(--disciplina)}
+/* invito alla pagina dei grafici, sotto la scena nella 01 */
+.invito-grafici{display:block;margin:14px 0 0;padding:12px 16px;border:1px solid #b38cff;border-left-width:5px;border-radius:8px;background:rgba(179,140,255,.12);color:var(--txt);text-decoration:none;transition:box-shadow .2s}
+.invito-grafici:hover,.invito-grafici:focus-visible{box-shadow:0 0 14px 1px rgba(179,140,255,.45)}
+.invito-grafici b{display:block;font:700 18px Cambria,Georgia,serif;color:#d7c8ff}
+.invito-grafici b::after{content:' \2192'}
+.invito-grafici span{font-size:14.5px;color:var(--mut)}
 /* barra del tempo */
 .barra{display:flex;align-items:center;gap:10px;margin-top:10px}
 .barra input[type=range]{flex:1;min-width:0;accent-color:var(--disciplina)}
@@ -267,8 +273,8 @@ a{color:#9cc5ff}
 
 <nav class="schede" role="tablist" aria-label="Schede">
  <button class="scheda attiva" role="tab" aria-selected="true" data-p="1"><span class="num">01</span>Il registro</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="2"><span class="num">02</span>Trova il momento</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="3"><span class="num">03</span>Prevedi</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="2"><span class="num">02</span>Il meteorologo</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="3"><span class="num">03</span>Le previsioni</button>
  <button class="scheda" role="tab" aria-selected="false" data-p="4"><span class="num">04</span>Il barometro di Torricelli</button>
  <button class="scheda" role="tab" aria-selected="false" data-p="5"><span class="num">05</span>Allenati</button>
 </nav>
@@ -299,7 +305,7 @@ a{color:#9cc5ff}
   </div>
   <p class="hint solo-pagina solo-s3 hide">Disegna con il dito o con il mouse nella fascia dorata del grafico illuminato, da giovedì a mezzogiorno a venerdì a mezzogiorno. Sul passato puoi toccare per rivedere la scena.</p>
   <p class="hint solo-pagina solo-s2 hide">Tocca il grafico illuminato: il cursore e la scena vanno a quel momento. Trascina sulla scena per girarti.</p>
-  <p class="hint solo-pagina solo-s1">Vuoi fare le tue misure? Con <a href="registro_meteo.html" style="color:#c9b8f2">Il mio registro meteo</a> scrivi i valori in una tabella e i grafici si disegnano da soli.</p>
+  <a class="invito-grafici solo-pagina solo-s1" href="grafici_meteo.html"><b>Crea i tuoi grafici meteorologici</b><span>Misura il tempo a casa o a scuola, scrivi i valori in una tabella e i grafici si disegnano da soli.</span></a>
   <p class="hint solo-pagina solo-s1">Trascina sulla scena in orizzontale per girarti, in verticale per alzare lo sguardo; con + e − (o con due dita) ti avvicini. Sui grafici i punti sono le letture del registro.</p>
   <details class="opzioni">
    <summary><b>Opzioni</b></summary>
@@ -739,7 +745,7 @@ var TESTI_PV=[
 var ULT_TIPO=null;
 function prev(f){PV.fase=f;A.play=false;
  if(f===0){var tt=['A','B','C'].filter(function(x){return x!==ULT_TIPO;}),tipo=tt[Math.floor(Math.random()*tt.length)];ULT_TIPO=tipo;usa(nuovaSettimana(tipo));SETT=tipo;vuotaPrev();A.h=PV_A;}
- $('sfN').textContent=f<2?'Prevedi · passo '+(f+1)+' di 2':'Prevedi · il confronto';$('sfQ').textContent=TESTI_PV[f];$('sfFb').textContent='';
+ $('sfN').textContent=f<2?'Le previsioni · passo '+(f+1)+' di 2':'Le previsioni · il confronto';$('sfQ').textContent=TESTI_PV[f];$('sfFb').textContent='';
  $('sfOk').textContent=f<2?'Fatto':'Salta al risultato';$('sfCanc').classList.toggle('hide',f>=2);
  var k=f===0?'P':'R';if(f===1)$('chipsTerzo').querySelector('[data-g="gR"]').click();
  ['T','P','R','U','V'].forEach(function(q){$('g'+q).classList.toggle('scelto',f<2&&q===k);});
@@ -772,7 +778,7 @@ function risultatoPrev(){PV.fase=3;var e=0;for(var i=0;i<=24;i++)e+=Math.abs(PV.
  var piove=tv>=1,okP=e<=4,okR=piove?(tp>=5&&ip>=0&&Math.abs(ip-iv)<=4):tp<2;
  var t='Pressione: per venerdì a mezzogiorno avevi previsto '+num(pf,0)+' hPa, è stata '+num(vf,0)+' hPa. In media la tua curva si scosta di '+num(e,0)+' hPa da quella vera. ';
  t+='Pioggia: '+(tp>0?'avevi previsto '+num(tp,0)+' mm a partire da '+quando(PV_A+ip):'avevi previsto niente pioggia')+'; '+(piove?'sono caduti '+num(tv,0)+' mm a partire da '+quando(PV_A+iv)+'.':'non è piovuto.');
- $('sfFb').textContent=t;$('sfOk').textContent='Un’altra settimana';$('sfCanc').classList.add('hide');$('sfN').textContent='Prevedi · il risultato';
+ $('sfFb').textContent=t;$('sfOk').textContent='Un’altra settimana';$('sfCanc').classList.add('hide');$('sfN').textContent='Le previsioni · il risultato';
  $('sfQ').textContent=okP&&okR?'Previsione riuscita.':(okP||okR?'Previsione riuscita a metà.':'Questa volta il tempo ti ha sorpreso.');
  var perche={A:'La pressione scendeva sempre più in fretta, il vento girava a sud-ovest e le nuvole si infittivano: è arrivata una perturbazione.',
   B:'La pressione scendeva piano e poi si è fermata, le nuvole sono rimaste sottili: un falso allarme, niente pioggia.',
@@ -806,7 +812,7 @@ function avanza(dt){
  if(scheda===3&&PV.fase<2&&nh>=PV_A){A.h=PV_A;A.play=false;aggiorna();return;}
  if(scheda===3&&PV.fase===2&&nh>=PV_B){A.h=PV_B;A.play=false;risultatoPrev();return;}
  A.h=nh;if(A.h>=ORE){A.play=false;if(scheda===1&&completo())fine();}aggiorna();}
-function fine(){if(!CURVA)$('oCurva').click();dici('Registro completo! Guarda: i tuoi segmenti diventano la curva della stazione automatica, che misura di continuo. Tra una lettura e l’altra il tempo continua a cambiare.','ok');}
+function fine(){if(!CURVA)$('oCurva').click();dici('Registro completo! Guarda, i tuoi segmenti diventano la curva della stazione automatica, che misura di continuo. Tra una lettura e l’altra il tempo continua a cambiare. Vuoi provare con le tue misure? Sotto la scena trovi Crea i tuoi grafici meteorologici.','ok');}
 
 /* ================= Prof. T ================= */
 var P_IMG='../immagini/prof_t/prof_t_meteo_';
@@ -816,11 +822,11 @@ function dici(t,posa){$('bub').innerHTML=t;if(posa)$('imgP').src=IMG[posa];if(ty
 var CONSOLE=' Prova anche la modalità console, in alto a destra nella scena.';
 
 /* ================= schede ================= */
-var NOMI_S={1:'Il registro',2:'Trova il momento',3:'Prevedi',4:'Il barometro di Torricelli',5:'Allenati'};
+var NOMI_S={1:'Il registro',2:'Il meteorologo',3:'Le previsioni',4:'Il barometro di Torricelli',5:'Allenati'};
 var INTRO1='Sei l\u2019osservatore della stazione meteo. Premi \u25b6: alle 9, alle 15 e alle 21 il tempo si ferma e tocca a te leggere gli strumenti e scriverli nel registro.'+CONSOLE;
 var SUB={1:'Una settimana d’inverno nel cortile di una scuola. Alle 9, alle 15 e alle 21 la stazione si ferma: leggi gli strumenti e scrivi i valori nel registro. Alle 9 c’è anche la lettura del giorno: minima, massima e pioggia.',2:'Leggi i grafici della settimana come un meteorologo: tocca il momento giusto e conferma.',3:'Un’altra settimana, ogni volta diversa. Giovedì a mezzogiorno leggi gli indizi, prevedi la pressione e la pioggia delle 24 ore successive, poi confronta con quello che succede davvero.',4:'Rifai l’esperimento del 1644: un tubo di mercurio capovolto misura la pressione dell’aria. Cambia la pressione e leggi la colonna.',5:'Settimane sempre nuove: riconosci la grandezza dal grafico, leggi massime e minime, prevedi il tempo. Più esercizi fai, più diventano difficili.'};
-var scheda=1,AUTO=false,INV=false;
-function apri(p){scheda=p;
+var scheda=1,AUTO=false,INV=false,H12=6;   /* H12 ora della settimana base nelle schede 01 e 02: la 03 usa la sua e uscendo si torna a questa */
+function apri(p){var da=scheda;if(da<=2)H12=A.h;scheda=p;
  document.querySelectorAll('.scheda').forEach(function(x){var on=+x.dataset.p===p;x.classList.toggle('attiva',on);x.setAttribute('aria-selected',on);});
  centraScheda(document.querySelector('.schede'));$('sub').textContent=SUB[p];
  var con=p<=3;$('p-1').classList.toggle('hide',!con);$('p-4').classList.toggle('hide',p!==4);$('p-5').classList.toggle('hide',p!==5);$('p-prep').classList.toggle('hide',true);
@@ -832,6 +838,7 @@ function apri(p){scheda=p;
  $('anc').textContent=p===5?'Prima di leggere i numeri, guarda la forma: un ciclo ogni 24 ore, un cambiamento lento di giorni, un salto improvviso raccontano grandezze diverse.':p===4?'La colonna di mercurio non è tenuta su dal vuoto: è l’aria che preme sulla bacinella a spingerla in alto. Più pressione, colonna più alta.':'Un grafico nel tempo si costruisce con le letture: ogni punto dice quanto vale una grandezza in un istante. Non è un disegno del paesaggio.';$('prepT').textContent=NOMI_S[p];
  if(p!==1&&RG.f){autoCompila(RG.f);chiudi();}
  if(p!==3&&p!==5&&SETT!=='base'){usa(BASE);SETT='base';if(PV.fase<3)PV.fase=0;}
+ if(p<=2&&da>=3){A.play=false;A.h=H12;}
  document.querySelectorAll('.solo-s1').forEach(function(x){x.classList.toggle('hide',p!==1);});document.querySelectorAll('.solo-s2').forEach(function(x){x.classList.toggle('hide',p!==2);});document.querySelectorAll('.solo-s3').forEach(function(x){x.classList.toggle('hide',p!==3);});
  $('sfida').classList.toggle('hide',p!==2&&p!==3);$('b3d').classList.toggle('sfida',p===2||p===3);$('b3d').classList.toggle('s3',p===3);$('sfPadBox').classList.toggle('hide',p===3);
  ['T','P','R','U','V'].forEach(function(k){$('g'+k).classList.remove('scelto');});
