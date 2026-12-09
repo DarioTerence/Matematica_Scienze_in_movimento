@@ -32,7 +32,8 @@ h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px;col
 button{font-family:inherit}
 .hide{display:none!important}
 a{color:#9cc5ff}
-.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start;margin-top:12px}
+.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start;margin-top:12px}
+.layout.sotto{grid-template-columns:1fr 1fr}
 .layout>*{min-width:0}
 @media(max-width:760px){.layout{grid-template-columns:1fr}}
 .stage{position:relative;height:clamp(300px,56vh,520px);background:#0b1120;border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
@@ -65,10 +66,14 @@ a{color:#9cc5ff}
 .play svg{width:20px;height:20px;fill:currentColor;pointer-events:none}
 .tappa{font-size:14px;color:var(--mut);flex:none;width:9.6em;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* larghezza fissa: la barra non cambia lunghezza quando cambia la scritta */
 /* grafici */
-.grafici{padding:8px 10px 6px}
+.grafici{padding:8px 10px 6px;margin:0}
 .grafici svg{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 .grafici .chips{margin:2px 0 2px 6px}
 .mini{display:none}
+.mini .reg{display:none}
+.mini.registro svg{display:none}
+.mini.registro .reg{display:block;height:100%;max-height:none;font-size:12px}
+.intero .mini.registro{background:#1a2131;border-radius:10px}
 /* domande */
 .dom{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .dom .n{flex:1;color:var(--mut);font-size:14px;text-align:center}
@@ -104,7 +109,7 @@ a{color:#9cc5ff}
 .intero aside{display:contents}
 .intero .card{background:none;border:0;padding:0;margin:0}
 .intero .csel{position:absolute;z-index:4}
-.intero .csel>span{font-size:15px;color:#f3d47e;white-space:normal!important;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15;padding:0 4px}
+.intero .csel>span{font-size:15px;color:#f3d47e;white-space:normal!important;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;-webkit-box-pack:center;align-content:center;text-align:center;line-height:1.15;padding:0 4px}
 .intero .opzioni{position:absolute;z-index:6;margin:0;background:#232b3b;border-color:#2a3850}
 .intero .opzioni summary{padding:10px 14px}
 .intero .opzioni[open] summary::after{content:"\2715"}
@@ -114,6 +119,9 @@ a{color:#9cc5ff}
 .intero .play{width:58px;height:58px}
 .intero .mini{display:block;position:absolute;z-index:4}
 .intero .mini svg{display:block;width:100%;height:100%}
+.intero .mini.registro svg{display:none}
+.intero .mini.registro .reg{display:block;height:100%;overflow:auto}
+.intero .mini.registro .reg th{background:#1a2131}
 .intero .info{position:absolute;z-index:4}
 .intero .dq{font-size:15px;margin:2px 0 6px}
 .intero .dr{font-size:14px;line-height:1.35}
@@ -129,6 +137,7 @@ a{color:#9cc5ff}
 #b3d.intero.chiede{--h:330px}
 #b3d.intero.chiede .info{display:block;left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(92px + var(--sb));max-height:230px;overflow:auto}
 #b3d.intero.chiede .mini,#b3d.intero.chiede #selGr{display:none}
+#b3d.intero .mini.registro{bottom:calc(88px + var(--sb));height:94px}
 #b3d.intero #bPiu{right:calc(12px + var(--sr))!important;top:calc(104px + var(--st))!important}
 #b3d.intero #bMeno{right:calc(12px + var(--sr))!important;top:calc(150px + var(--st))!important}
 #b3d.intero .stage{bottom:calc(var(--h) + 24px + var(--sb))}
@@ -194,7 +203,7 @@ a{color:#9cc5ff}
    <button class="comando-scena" id="bMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
    <button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
   </div>
-  <div class="mini" id="mini"><svg id="gMini"></svg></div>
+  <div class="mini" id="mini"><svg id="gMini"></svg><div class="reg" id="regMini"></div></div>
   <div class="barra" id="barra">
    <button class="play" id="play" aria-label="Avvia"></button>
    <input type="range" id="tempo" min="0" max="1000" value="0" aria-label="Tempo">
@@ -207,13 +216,10 @@ a{color:#9cc5ff}
    <p class="rfb" id="rFb" aria-live="polite"></p>
   </div>
   <p class="hint solo-pagina">Trascina sulla scena in orizzontale per girarti, in verticale per alzare lo sguardo; con + e − (o con due dita) ti avvicini. Sui grafici i punti sono le letture del registro.</p>
-  <div class="card grafici solo-pagina">
-   <svg id="gT"></svg><svg id="gP"></svg><svg id="gR"></svg><svg id="gU" class="hide"></svg><svg id="gV" class="hide"></svg>
-   <div class="chips" id="chipsTerzo"><button class="chip attivo" data-g="gR" style="--chip:#5aa9ff">Pioggia</button><button class="chip" data-g="gU" style="--chip:#6fd0c8">Umidità</button><button class="chip" data-g="gV" style="--chip:#e8e2a0">Vento</button></div>
-  </div>
   <details class="opzioni">
    <summary><b>Opzioni</b></summary>
    <button class="levetta" role="switch" id="oVal" aria-checked="true">Valori sugli strumenti</button>
+   <button class="levetta" role="switch" id="oInv" aria-checked="false">Collina e inversione termica</button>
    <button class="levetta" role="switch" id="oCurva" aria-checked="false">Curva della stazione automatica</button>
    <button class="levetta" role="switch" id="oAuto" aria-checked="false">Compila da solo il registro</button>
    <div class="scelta"><button class="azione" id="bNuovo">Pulisci il registro</button></div>
@@ -222,13 +228,18 @@ a{color:#9cc5ff}
  <aside>
   <div class="csel solo-intero" id="selScheda"><button class="freccia" data-d="-1" aria-label="Scheda precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>Il registro</span><button class="freccia" data-d="1" aria-label="Scheda successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="csel solo-intero" id="selGr"><button class="freccia" data-d="-1" aria-label="Grandezza precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="grNome"></span><button class="freccia" data-d="1" aria-label="Grandezza successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="card solo-pagina">
-   <h2>Il registro della stazione</h2>
-   <div class="reg" id="reg"></div>
+  <div class="card grafici solo-pagina">
+   <svg id="gT"></svg><svg id="gP"></svg><svg id="gR"></svg><svg id="gU" class="hide"></svg><svg id="gV" class="hide"></svg>
+   <div class="chips" id="chipsTerzo"><button class="chip attivo" data-g="gR" style="--chip:#5aa9ff">Pioggia</button><button class="chip" data-g="gU" style="--chip:#6fd0c8">Umidità</button><button class="chip" data-g="gV" style="--chip:#e8e2a0">Vento</button></div>
   </div>
-  <div class="prof solo-pagina"><img id="imgP" alt="Prof. T vestito da meteorologo" src="../immagini/prof_t/prof_t_meteo_saluto.webp"><div class="bubble" id="bub" aria-live="polite"></div></div>
-  <div class="anchor solo-pagina">Un grafico nel tempo si costruisce con le letture: ogni punto dice quanto vale una grandezza in un istante. Non è un disegno del paesaggio.</div>
  </aside>
+</div>
+<div class="layout sotto">
+ <div>
+  <div class="prof"><img id="imgP" alt="Prof. T vestito da meteorologo" src="../immagini/prof_t/prof_t_meteo_saluto.webp"><div class="bubble" id="bub" aria-live="polite"></div></div>
+  <div class="anchor">Un grafico nel tempo si costruisce con le letture: ogni punto dice quanto vale una grandezza in un istante. Non è un disegno del paesaggio.</div>
+ </div>
+ <div class="card"><h2>Il registro della stazione</h2><div class="reg" id="reg"></div></div>
 </div>
 </section>
 
@@ -284,26 +295,26 @@ var SERIE={T:[],Tc:[],P:[],U:[],R:[],V:[]};
 for(var k0=0;k0<=ORE*4;k0++){var s0=stato(k0/4);SERIE.T.push(s0.T);SERIE.Tc.push(s0.Tc);SERIE.P.push(s0.P);SERIE.U.push(s0.U);SERIE.R.push(s0.cum);SERIE.V.push(s0.V);}
 var num=function(v,c){return v.toFixed(c==null?1:c).replace('.',',');};
 
-/* ================= il registro: letture alle 8, alle 14 e alle 20 ================= */
+/* ================= il registro: letture alle 7, alle 13 e alle 19 ================= */
 var GRANDEZZE={
- T:{nome:'la temperatura',un:'°C',dec:1,tol:.15,dove:'Leggi la temperatura sulla capannina: è il primo numero.'},
+ T:{nome:'la temperatura del cortile',un:'°C',dec:1,tol:.15,dove:'Leggi la temperatura sulla capannina del cortile: è il primo numero.'},
  P:{nome:'la pressione',un:'hPa',dec:0,tol:1.01,dove:'Leggi la pressione sul barometro, in ettopascal.'},
- U:{nome:'l’umidità',un:'%',dec:0,tol:1.01,dove:'L’umidità è il secondo numero sulla capannina.'},
+ U:{nome:'l’umidità del cortile',un:'%',dec:0,tol:1.01,dove:'L’umidità è il secondo numero sulla capannina del cortile.'},
  V:{nome:'la velocità del vento',un:'km/h',dec:0,tol:1.01,dove:'Leggi il vento sotto l’anemometro, in cima al palo.'},
  R:{nome:'la pioggia caduta da lunedì',un:'mm',dec:1,tol:.15,dove:'Leggi sul pluviometro quanti millimetri sono caduti da lunedì.'}};
 var ORDINE=['T','P','U','V','R'];
-var REG=[];for(var d0=0;d0<7;d0++)[8,14,20].forEach(function(o,j){var s=stato(d0*24+o),k=REG.length;
+var REG=[];for(var d0=0;d0<7;d0++)[7,13,19].forEach(function(o,j){var s=stato(d0*24+o),k=REG.length;
  REG.push({h:d0*24+o,v:{T:+s.T.toFixed(1),P:Math.round(s.P),U:Math.round(s.U),V:Math.round(s.V),R:+s.cum.toFixed(1)},chi:ORDINE[k%5],ris:null,esito:null});});
 var RG={k:-1,errori:0,attesa:0};
 function valoreReg(e,q){return q===e.chi?(e.esito?e.ris:null):(e.esito?e.v[q]:null);}
 function tabella(){
  var h='<table><thead><tr><th></th><th>°C</th><th>hPa</th><th>%</th><th>km/h</th><th>mm</th></tr></thead><tbody>';
  REG.forEach(function(e,k){h+='<tr'+(k===RG.k?' class="ora"':'')+'><td>'+BREVI[Math.floor(e.h/24)]+' '+(e.h%24)+'</td>';
-  ORDINE.forEach(function(q){var v=valoreReg(e,q),cl=q===e.chi?(e.esito==='ok'?'tuo':(e.esito==='aiuto'?'aiuto':(k===RG.k?'chiesto':''))):'auto';
+  ORDINE.forEach(function(q){var v=valoreReg(e,q),cl=q===e.chi?(e.esito==='ok'?'tuo':(e.esito==='aiuto'?'aiuto':(e.esito==='auto'?'auto':(k===RG.k?'chiesto':'')))):'auto';
    h+='<td class="'+cl+'">'+(v==null?(k===RG.k&&q===e.chi?'?':'·'):num(v,GRANDEZZE[q].dec))+'</td>';});h+='</tr>';});
- $('reg').innerHTML=h+'</tbody></table>';
- var r=$('reg').querySelector('tr.ora')||$('reg').querySelectorAll('tbody tr')[Math.max(0,REG.filter(function(e){return e.esito;}).length-1)];
- if(r)$('reg').scrollTop=r.offsetTop-$('reg').clientHeight/2;}
+ h+='</tbody></table>';['reg','regMini'].forEach(function(id){var el=$(id);el.innerHTML=h;
+  var r=el.querySelector('tr.ora')||el.querySelectorAll('tbody tr')[Math.max(0,REG.filter(function(e){return e.esito;}).length-1)];
+  if(r)el.scrollTop=r.offsetTop-el.clientHeight/2;});}
 function chiedi(k){RG.k=k;RG.errori=0;var e=REG[k],G=GRANDEZZE[e.chi];
  ORDINE.forEach(function(q){if(q!==e.chi)e.v[q]=e.v[q];});
  $('rq').innerHTML=GIORNI[Math.floor(e.h/24)]+', ore '+(e.h%24)+'. Scrivi nel registro '+G.nome+'.';$('rUn').textContent=G.un;
@@ -354,14 +365,15 @@ function Grafico(el,tipo,piccolo){
  function linea(arr,h,col,tratt,sottile){var n=Math.round(h*4),p=[];for(var k=0;k<=n;k++)p.push(g.X(k/4).toFixed(1)+','+g.y(arr[k]).toFixed(1));
   return p.length>1?'<polyline points="'+p.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+(sottile?1.4:(piccolo?2:2.4))+'" stroke-linejoin="round"'+(tratt?' stroke-dasharray="7 5"':'')+(sottile?' opacity=".75"':'')+'/>':'';}
  g.disegna=function(s){if(!g.y)return;var c=CONF[g.tipo],h=s.h,html='',q=g.tipo;
-  if(CURVA){if(q==='T')html+=linea(SERIE.Tc,h,COL_COLLINA,true,true);html+=linea(SERIE[q],h,c.col,false,true);}
+  if(INV&&q==='T')html+=linea(SERIE.Tc,h,COL_COLLINA,true,false);
+  if(CURVA)html+=linea(SERIE[q],h,c.col,false,true);
   /* punti del registro, uniti da segmenti */
   var pt=[],cerchi='';REG.forEach(function(e){var v=valoreReg(e,q);if(v==null)return;var x=g.X(e.h),y=g.y(v);pt.push(x.toFixed(1)+','+y.toFixed(1));
    var mio=q===e.chi&&(e.esito==='ok'||e.esito==='aiuto');
    cerchi+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(mio?(piccolo?3.5:4.5):(piccolo?2.2:3))+'" fill="'+(mio&&e.esito==='aiuto'?'#ffb454':(mio?c.col:'#0a0f1a'))+'" stroke="'+c.col+'" stroke-width="1.5"/>';});
   if(pt.length>1)html+='<polyline points="'+pt.join(' ')+'" fill="none" stroke="'+c.col+'" stroke-width="'+(piccolo?1.8:2.2)+'"/>';
   html+=cerchi;el.querySelector('.dati').innerHTML=html;
-  var lg=el.querySelector('.leg');if(lg)lg.innerHTML=CURVA?'<tspan fill="'+c.col+'">● registro  ━ cortile</tspan>  <tspan fill="'+COL_COLLINA+'">╌ collina</tspan>':'<tspan fill="'+c.col+'">● registro</tspan>';
+  var lg=el.querySelector('.leg');if(lg)lg.innerHTML='<tspan fill="'+c.col+'">● cortile'+(CURVA?', ━ stazione automatica':'')+'</tspan>'+(INV?'  <tspan fill="'+COL_COLLINA+'">╌ collina</tspan>':'');
   var cx=g.X(h),cur=el.querySelector('.cur');cur.setAttribute('x1',cx);cur.setAttribute('x2',cx);};
  function tocca(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*g.W;vaiA((x-g.ML)/(g.W-g.ML-g.MR)*ORE);}
  el.addEventListener('pointerdown',function(e){el.setPointerCapture(e.pointerId);tocca(e);});
@@ -373,7 +385,8 @@ function creaGrafici(){TIPI.forEach(function(k){GR[k].crea();});MINI.crea();}
 $('chipsTerzo').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;
  this.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('attivo',x===b);});
  ['gR','gU','gV'].forEach(function(id){$(id).classList.toggle('hide',b.dataset.g!==id);});creaGrafici();aggiorna(true);});
-function grMini(k){miniK=(k+TIPI.length)%TIPI.length;MINI.tipo=TIPI[miniK];$('grNome').textContent=CONF[MINI.tipo].nome;MINI.crea();aggiorna(true);}
+function grMini(k){miniK=(k+TIPI.length+1)%(TIPI.length+1);var reg=miniK===TIPI.length;$('mini').classList.toggle('registro',reg);
+ $('grNome').textContent=reg?'Registro':CONF[TIPI[miniK]].nome;if(!reg){MINI.tipo=TIPI[miniK];MINI.crea();}else tabella();aggiorna(true);}
 $('selGr').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(b)grMini(miniK+ +b.dataset.d);});
 
 /* ================= tempo ================= */
@@ -396,7 +409,7 @@ function avanza(dt){
  if(RG.attesa>0){RG.attesa-=dt;if(RG.attesa<=0){RG.attesa=0;chiudi();if(completo())fine();else{A.play=true;aggiorna();}}return;}
  if(!A.play)return;
  var nh=Math.min(ORE,A.h+dt*24/T_GIORNO),k=prossima(A.h,nh);
- while(k>=0&&AUTO){autoCompila(k);k=prossima(REG[k].h,nh);}
+ while(k>=0&&AUTO){autoCompila(k);tabella();k=prossima(REG[k].h,nh);}
  if(k>=0){A.h=REG[k].h;A.play=false;aggiorna();chiedi(k);return;}
  A.h=nh;if(A.h>=ORE){A.play=false;if(completo())fine();}aggiorna();}
 function fine(){if(!CURVA)$('oCurva').click();dici('Registro completo! Ho acceso la curva della stazione automatica, che misura di continuo: confrontala con i tuoi punti. Tra una lettura e l’altra il tempo continua a cambiare.','ok');}
@@ -410,8 +423,8 @@ var CONSOLE=' Prova anche la modalità console, in alto a destra nella scena.';
 
 /* ================= schede ================= */
 var NOMI_S={1:'Il registro',2:'Trova il momento',3:'Prevedi',4:'Il barometro di Torricelli',5:'Allenati'};
-var SUB={1:'Una settimana d’inverno nel cortile di una scuola. Alle 8, alle 14 e alle 20 la stazione si ferma: leggi gli strumenti e scrivi i valori nel registro.',2:'',3:'',4:'',5:''};
-var scheda=1,AUTO=false;
+var SUB={1:'Una settimana d’inverno nel cortile di una scuola. Alle 7, alle 13 e alle 19 la stazione si ferma: leggi gli strumenti e scrivi i valori nel registro.',2:'',3:'',4:'',5:''};
+var scheda=1,AUTO=false,INV=false;
 function apri(p){scheda=p;
  document.querySelectorAll('.scheda').forEach(function(x){var on=+x.dataset.p===p;x.classList.toggle('attiva',on);x.setAttribute('aria-selected',on);});
  centraScheda(document.querySelector('.schede'));$('sub').textContent=SUB[p];
@@ -425,7 +438,10 @@ $('bMeno').onclick=function(){if(scena)scena.zoom(1.25);};
 function levetta(id,f){$(id).onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);f(on);};}
 levetta('oVal',function(on){if(scena)scena.valori(on);});
 levetta('oCurva',function(on){CURVA=on;aggiorna();});
-levetta('oAuto',function(on){AUTO=on;if(on&&RG.k>=0){autoCompila(RG.k);chiudi();A.play=true;aggiorna();}});
+levetta('oAuto',function(on){AUTO=on;if(on){if(RG.k>=0){autoCompila(RG.k);chiudi();}A.play=true;aggiorna();
+  dici('Il registro si compila da solo: guarda i punti che si aggiungono sui grafici.','idle');}});
+levetta('oInv',function(on){INV=on;if(scena)scena.collina(on);aggiorna();
+ if(on)dici('Sulla collina c’è una seconda stazione. Nelle notti serene e senza vento l’aria fredda, più pesante, scende e ristagna in pianura: all’alba il cortile è più freddo della collina e la brina si posa solo in basso. È l’inversione termica. Con le nuvole e il vento quasi sparisce: confronta martedì e venerdì sul grafico.','idle');});
 $('bNuovo').onclick=function(){REG.forEach(function(e){e.ris=null;e.esito=null;});RG.k=-1;RG.attesa=0;if(CURVA)$('oCurva').click();chiudi();vaiA(6);
  dici('Registro pulito. Premi ▶ e ricomincia da lunedì.','hi');};
 schermoIntero($('b3d'),$('bIntero'),function(){setTimeout(function(){if(scena)scena.resize();creaGrafici();aggiorna();},40);});
@@ -718,7 +734,7 @@ function draw(s){ultimo=s;
 
  function render(){R.render(scene,cam);
   var w=stage.clientWidth,h=stage.clientHeight;
-  [[L.T,E.capPos],[L.R,E.pluPos],[L.P,E.barPos],[L.C,E.serraPos],[L.V,E.anemPos]].forEach(function(a){var v=a[1].clone().project(cam),fuori=v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05;a[0].style.display=fuori||!E.val?'none':'';a[0].style.left=((v.x+1)/2*w)+'px';a[0].style.top=((1-v.y)/2*h)+'px';});}
+  [[L.T,E.capPos],[L.R,E.pluPos],[L.P,E.barPos],[L.C,E.serraPos],[L.V,E.anemPos]].forEach(function(a){var v=a[1].clone().project(cam),fuori=v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05;a[0].style.display=fuori||!E.val||(a[0]===L.C&&!E.inv)?'none':'';a[0].style.left=((v.x+1)/2*w)+'px';a[0].style.top=((1-v.y)/2*h)+'px';});}
  E.val=true;
  function tick(dt){if(!ultimo)return;deriva+=dt;tempo+=dt;
   E.nubi.forEach(function(g,i){g.position.x=((g.userData.x0+2600+deriva*(18+i%3*6))%5200)-2600;});
@@ -728,7 +744,7 @@ function draw(s){ultimo=s;
   render();}
  resize();
  return {draw:draw,tick:tick,resize:resize,reset:function(){yaw=V0.yaw;su=0;ZF=1;camera();render();},valori:function(on){E.val=on;render();},
-  zoom:function(f){ZF=Math.max(.3,Math.min(1.6,ZF*f));camera();render();},vicino:function(on){VKt=on?1:0;}};
+  collina:function(on){E.inv=on;render();},zoom:function(f){ZF=Math.max(.3,Math.min(1.6,ZF*f));camera();render();},vicino:function(on){VKt=on?1:0;}};
 }
 var scena=Scena($('stage'));
 
@@ -742,7 +758,7 @@ document.addEventListener('visibilitychange',function(){visibile=!document.hidde
   if(scena)scena.tick(dt);}
  requestAnimationFrame(ciclo);})(t0);
 
-dici('Sei l\u2019osservatore della stazione meteo. Premi \u25b6: alle 8, alle 14 e alle 20 il tempo si ferma e tocca a te leggere uno strumento e scriverlo nel registro.'+CONSOLE,'hi');
+dici('Sei l\u2019osservatore della stazione meteo. Premi \u25b6: alle 7, alle 13 e alle 19 il tempo si ferma e tocca a te leggere uno strumento e scriverlo nel registro.'+CONSOLE,'hi');
 tabella();grMini(0);A.h=6;apri(1);
 })();
 </script>
