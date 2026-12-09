@@ -86,6 +86,10 @@ a{color:#9cc5ff}
 .rin span{color:var(--mut);min-width:3em}
 .rfb{min-height:1.4em;margin:6px 0 0;font-size:15px}
 .reg{max-height:300px;overflow:auto}
+.regcard{padding:8px 12px 6px;margin-bottom:10px}
+.regcard h2{font-size:17px;margin:0 0 4px}
+.regcard .reg{max-height:168px}
+.layout.sotto{align-items:center}
 #rChiede{margin-top:10px;border-color:var(--disciplina)}
 .reg table{border-collapse:collapse;width:100%;font-size:14px}
 .reg th{position:sticky;top:0;background:var(--panel);color:var(--mut);font-weight:400;padding:4px 4px;text-align:right}
@@ -228,6 +232,7 @@ a{color:#9cc5ff}
  <aside>
   <div class="csel solo-intero" id="selScheda"><button class="freccia" data-d="-1" aria-label="Scheda precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>Il registro</span><button class="freccia" data-d="1" aria-label="Scheda successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="csel solo-intero" id="selGr"><button class="freccia" data-d="-1" aria-label="Grandezza precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="grNome"></span><button class="freccia" data-d="1" aria-label="Grandezza successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="card regcard solo-pagina"><h2>Il registro della stazione</h2><div class="reg" id="reg"></div></div>
   <div class="card grafici solo-pagina">
    <svg id="gT"></svg><svg id="gP"></svg><svg id="gR"></svg><svg id="gU" class="hide"></svg><svg id="gV" class="hide"></svg>
    <div class="chips" id="chipsTerzo"><button class="chip attivo" data-g="gR" style="--chip:#5aa9ff">Pioggia</button><button class="chip" data-g="gU" style="--chip:#6fd0c8">Umidità</button><button class="chip" data-g="gV" style="--chip:#e8e2a0">Vento</button></div>
@@ -235,11 +240,8 @@ a{color:#9cc5ff}
  </aside>
 </div>
 <div class="layout sotto">
- <div>
   <div class="prof"><img id="imgP" alt="Prof. T vestito da meteorologo" src="../immagini/prof_t/prof_t_meteo_saluto.webp"><div class="bubble" id="bub" aria-live="polite"></div></div>
   <div class="anchor">Un grafico nel tempo si costruisce con le letture: ogni punto dice quanto vale una grandezza in un istante. Non è un disegno del paesaggio.</div>
- </div>
- <div class="card"><h2>Il registro della stazione</h2><div class="reg" id="reg"></div></div>
 </div>
 </section>
 
@@ -346,7 +348,7 @@ var CONF={
  V:{tit:'Vento (km/h)',min:0,max:30,passo:10,col:'#e8e2a0',nome:'Vento',dec:0}};
 var COL_COLLINA='#ffd2a8',CURVA=false;
 function Grafico(el,tipo,piccolo){
- var g={el:el,tipo:tipo,W:600,H:piccolo?100:150,ML:piccolo?40:46,MR:10,MT:piccolo?20:24,MB:piccolo?18:22,fs:piccolo?12:13};
+ var g={el:el,tipo:tipo,W:600,H:piccolo?100:118,ML:piccolo?40:46,MR:10,MT:piccolo?20:22,MB:piccolo?18:20,fs:piccolo?12:12.5};
  g.X=function(h){return g.ML+(g.W-g.ML-g.MR)*h/ORE;};
  g.crea=function(){
   var c=CONF[g.tipo],w=el.parentNode.clientWidth-(piccolo?0:20);if(w<50)return;
