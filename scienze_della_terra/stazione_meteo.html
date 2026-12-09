@@ -70,6 +70,8 @@ a{color:#9cc5ff}
 .grafici svg{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 .grafici .chips{margin:2px 0 2px 6px}
 .grafici svg.scelto{outline:2px solid #f3d47e;outline-offset:2px;border-radius:6px}
+.grafici svg,.mini svg{-webkit-user-select:none;user-select:none}
+.grafici svg.scelto,#b3d.s3 .mini svg{touch-action:none}   /* nella 03 si disegna sul grafico: niente scorrimento della pagina */
 #sfida{border-color:#f3d47e;margin-bottom:10px}
 #sfida .rfb{color:#e6ecf5}
 .mini{display:none}
@@ -152,6 +154,12 @@ a{color:#9cc5ff}
 #b3d.intero.chiede .mini,#b3d.intero.chiede #selGr{display:none}
 #b3d.intero .mini.registro{bottom:calc(88px + var(--sb));height:94px}
 #b3d.intero.sfida{--h:330px}
+#b3d.intero.s3{--h:360px}
+#b3d.intero.s3 .info{max-height:156px!important}
+/* la richiesta in console: i pulsanti restano sempre visibili, i testi scorrono */
+#b3d.intero.sfida #sfida{display:flex!important;flex-direction:column}
+#b3d.intero.sfida #sfida>.dq,#b3d.intero.sfida #sfida>.rfb{min-height:0;overflow:auto;flex:0 1 auto}
+#b3d.intero.sfida #sfida>.azioni{order:5;margin-top:auto;flex:none}
 #b3d.intero.sfida .info{display:block;left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(196px + var(--sb));max-height:126px;overflow:auto}
 #b3d.intero.sfida #selGr{display:none}
 #b3d.intero #bPiu{right:calc(12px + var(--sr))!important;top:calc(104px + var(--st))!important}
@@ -180,6 +188,7 @@ a{color:#9cc5ff}
  #b3d.intero .rin input{width:6em}
  #b3d.intero.chiede .info{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(80px + var(--st));bottom:calc(24px + var(--sb));max-height:none}
  #b3d.intero #selScheda{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(24px + var(--st))}
+ #b3d.intero.sfida .info{max-height:none!important;bottom:calc(24px + var(--sb));right:auto}
  #b3d.intero .info{display:block;left:calc(24px + var(--sl));width:216px;top:calc(80px + var(--st));bottom:calc(24px + var(--sb));overflow:auto}
  #b3d.intero #selGr{left:auto;right:calc(24px + var(--sr));width:116px;top:calc(124px + var(--st));bottom:auto;flex-direction:column;height:auto}
  #b3d.intero #selGr>span{font-size:14px;width:100%}
@@ -233,6 +242,7 @@ a{color:#9cc5ff}
    <div id="rPadBox"></div>
    <p class="rfb" id="rFb" aria-live="polite"></p>
   </div>
+  <p class="hint solo-pagina solo-s3 hide">Disegna con il dito o con il mouse nella fascia dorata del grafico illuminato, da giovedì a mezzogiorno a venerdì a mezzogiorno. Sul passato puoi toccare per rivedere la scena.</p>
   <p class="hint solo-pagina solo-s2 hide">Tocca il grafico illuminato: il cursore e la scena vanno a quel momento. Trascina sulla scena per girarti.</p>
   <p class="hint solo-pagina solo-s1">Trascina sulla scena in orizzontale per girarti, in verticale per alzare lo sguardo; con + e − (o con due dita) ti avvicini. Sui grafici i punti sono le letture del registro.</p>
   <details class="opzioni">
@@ -252,7 +262,7 @@ a{color:#9cc5ff}
    <p class="dq" id="sfQ"></p>
    <div class="rin hide" id="sfEsc"><label for="sfVal">Escursione</label><input id="sfVal" type="text" inputmode="decimal" autocomplete="off"><span>°C</span></div>
    <div id="sfPadBox"></div>
-   <div class="azioni"><button class="azione primaria" id="sfOk">Conferma</button></div>
+   <div class="azioni"><button class="azione solo-s3 hide" id="sfCanc">Cancella</button><button class="azione primaria" id="sfOk">Conferma</button></div>
    <p class="rfb" id="sfFb"></p>
   </div>
   <div class="card regcard solo-pagina solo-s1"><div class="regtesta"><h2>Il registro della stazione</h2><div class="modalita" id="modReg" role="group" aria-label="Tabella"><button data-t="o" aria-pressed="true">Ore</button><button data-t="g" aria-pressed="false">Giorni</button></div></div><div class="reg" id="reg"></div></div>
@@ -421,9 +431,10 @@ function Grafico(el,tipo,piccolo){
  g.X=function(h){return g.ML+(g.W-g.ML-g.MR)*h/ORE;};
  g.crea=function(){
   var c=CONF[g.tipo],w=el.parentNode.clientWidth-(piccolo?0:20);if(w<50)return;
-  if(g.tipo==='R'&&scheda===2)c={tit:'Pioggia ora per ora (mm in un’ora)',min:0,max:2,passo:.5,col:CONF.R.col};
+  if(g.tipo==='R'&&scheda>=2)c={tit:'Pioggia ora per ora (mm in un’ora)',min:0,max:2,passo:.5,col:CONF.R.col};
   g.W=Math.round(Math.max(300,Math.min(1060,w)));
   g.y=function(v){return g.MT+(g.H-g.MT-g.MB)*(1-(v-c.min)/(c.max-c.min));};
+  g.v=function(y){return c.min+(c.max-c.min)*(1-(y-g.MT)/(g.H-g.MT-g.MB));};g.c=c;
   var s='';
   for(var v=c.min;v<=c.max+1e-9;v+=c.passo){var z=c.zero&&Math.abs(v)<1e-9;
    s+='<line x1="'+g.ML+'" x2="'+(g.W-g.MR)+'" y1="'+g.y(v)+'" y2="'+g.y(v)+'" stroke="'+(z?'#5b6f93':'#1d2840')+'" stroke-width="'+(z?1.5:1)+'"/>'
@@ -437,6 +448,16 @@ function Grafico(el,tipo,piccolo){
  function linea(arr,h,col,tratt,sottile){var n=Math.round(h*4),p=[];for(var k=0;k<=n;k++)p.push(g.X(k/4).toFixed(1)+','+g.y(arr[k]).toFixed(1));
   return p.length>1?'<polyline points="'+p.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+(sottile?1.4:(piccolo?2:2.4))+'" stroke-linejoin="round"'+(tratt?' stroke-dasharray="7 5"':'')+(sottile?' opacity=".75"':'')+'/>':'';}
  g.disegna=function(s){if(!g.y)return;var c=CONF[g.tipo],h=s.h,html='',q=g.tipo;
+  if(scheda===3){var lim=PV.fase<2?Math.min(h,PV_A):h,x0=g.X(PV_A),x1=g.X(PV_B),sc=(PV.fase===0&&q==='P')||(PV.fase===1&&q==='R');
+   html+='<rect x="'+x0+'" y="'+g.MT+'" width="'+(x1-x0)+'" height="'+(g.H-g.MT-g.MB)+'" fill="#f3d47e" opacity="'+(sc?.12:.05)+'"/>';
+   if(q==='R'){var w3=(g.W-g.ML-g.MR)/ORE;for(var i3=0;i3<Math.ceil(lim)&&i3<ORE;i3++)if(PIOGGIA[i3]){var y3=g.y(PIOGGIA[i3]);html+='<rect x="'+(g.X(i3)+.4)+'" y="'+y3+'" width="'+Math.max(.6,w3-.8)+'" height="'+(g.y(0)-y3)+'" fill="'+c.col+'"/>';}
+    PV.R.forEach(function(v,i){if(v>0){var yy=g.y(v);html+='<rect x="'+(g.X(PV_A+i)+.6)+'" y="'+yy+'" width="'+Math.max(.6,w3-1.2)+'" height="'+(g.y(0)-yy)+'" fill="none" stroke="#f3d47e" stroke-width="1.6"/>';}});}
+   else{if(q==='T'&&INV)html+=linea(SERIE.Tc,lim,COL_COLLINA,true,false);html+=linea(SERIE[q],lim,c.col,false,false);}
+   if(q==='P'){var pp=[];PV.P.forEach(function(v,i){if(v!=null)pp.push(g.X(PV_A+i).toFixed(1)+','+g.y(v).toFixed(1));else if(pp.length>1){html+='<polyline points="'+pp.join(' ')+'" fill="none" stroke="#f3d47e" stroke-width="2.4" stroke-dasharray="6 4"/>';pp=[];}else pp=[];});
+    if(pp.length>1)html+='<polyline points="'+pp.join(' ')+'" fill="none" stroke="#f3d47e" stroke-width="2.4" stroke-dasharray="6 4"/>';}
+   el.querySelector('.dati').innerHTML=html;var lg3=el.querySelector('.leg');if(lg3)lg3.innerHTML=INV?'<tspan fill="'+COL_COLLINA+'">╌ collina</tspan>':'';
+   if(!piccolo&&(q==='P'||q==='R')&&!el.querySelector('.lgp'))el.insertAdjacentHTML('beforeend','<text class="lgp" x="'+(g.W-g.MR)+'" y="'+(g.MT-8)+'" text-anchor="end" font-size="'+g.fs+'"><tspan fill="#f3d47e">╌ la tua previsione</tspan></text>');
+   var cx3=g.X(h),cur3=el.querySelector('.cur');cur3.setAttribute('x1',cx3);cur3.setAttribute('x2',cx3);return;}
   if(scheda===2){var cs=SFIDE[SF.i];
    if(q==='R'){var w=(g.W-g.ML-g.MR)/ORE;for(var i=0;i<ORE;i++)if(PIOGGIA[i]){var yy=g.y(PIOGGIA[i]);html+='<rect x="'+(g.X(i)+.4)+'" y="'+yy+'" width="'+Math.max(.6,w-.8)+'" height="'+(g.y(0)-yy)+'" fill="'+c.col+'"/>';}}
    else{if(q==='T'&&(cs.coll||INV))html+=linea(SERIE.Tc,ORE,COL_COLLINA,true,false);html+=linea(SERIE[q],ORE,c.col,false,false);}
@@ -461,8 +482,9 @@ function Grafico(el,tipo,piccolo){
   el.querySelector('.dati').innerHTML=html;
   var lg=el.querySelector('.leg');if(lg)lg.innerHTML='<tspan fill="'+c.col+'">● letture'+(CURVA?', ━ stazione automatica':'')+'</tspan> <tspan fill="#8fb8ff">▬ min</tspan> <tspan fill="#ff7f6a">▬ max</tspan>'+(INV?'  <tspan fill="'+COL_COLLINA+'">╌ collina</tspan>':'');
   var cx=g.X(h),cur=el.querySelector('.cur');cur.setAttribute('x1',cx);cur.setAttribute('x2',cx);};
- function tocca(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*g.W,hh=(x-g.ML)/(g.W-g.ML-g.MR)*ORE;if(scheda===2)toccoSfida(g.tipo,hh);else vaiA(hh);}
- el.addEventListener('pointerdown',function(e){el.setPointerCapture(e.pointerId);tocca(e);});
+ function tocca(e,primo){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*g.W,hh=(x-g.ML)/(g.W-g.ML-g.MR)*ORE;
+  if(scheda===2)toccoSfida(g.tipo,hh);else if(scheda===3)toccoPrev(g,hh,g.v((e.clientY-r.top)/r.height*g.H),primo);else vaiA(hh);}
+ el.addEventListener('pointerdown',function(e){el.setPointerCapture(e.pointerId);tocca(e,true);});
  el.addEventListener('pointermove',function(e){if(e.buttons&&scheda!==2)tocca(e);});
  return g;}
 var TIPI=['T','P','R','U','V'],GR={};TIPI.forEach(function(k){GR[k]=Grafico($('g'+k),k);});
@@ -546,9 +568,59 @@ function confermaSfida(){var c=SFIDE[SF.i];
  var h=SF.segni[0];
  if(c.ok(h))risolta(c);else{SF.errori++;$('sfFb').textContent=c.ko(h);dici(SF.errori>=2?'Ti aiuto: guarda bene la forma della curva, non i numeri.':'Non ancora. Leggi il suggerimento e tocca di nuovo.','idle');}}
 function risolta(c){SF.risolta=true;$('sfFb').textContent=c.bravo;$('sfOk').textContent=SF.i===SFIDE.length-1?'Ricomincia':'Avanti';dici(SF.i===SFIDE.length-1?'Hai trovato tutti i momenti! Sei pronto per prevedere il tempo nella scheda 03.':'Trovato!','ok');aggiorna();}
-$('sfOk').onclick=confermaSfida;
+$('sfOk').onclick=function(){if(scheda===3)fattoPrev();else confermaSfida();};
+$('sfCanc').onclick=function(){cancellaPrev();};
 $('sfVal').addEventListener('keydown',function(e){if(e.key==='Enter')confermaSfida();});
 if(typeof TOUCH!=='undefined'&&TOUCH){tastierinaCampo($('sfVal'));$('sfPadBox').innerHTML=tastierinaHTML({virgola:true,meno:true,verifica:false,id:'sfPad'});tastierinaCollega($('sfPad'),$('sfVal'),{max:5});}
+
+/* ================= scheda 03: prevedi ================= */
+/* la settimana si ferma giovedì a mezzogiorno: si disegnano pressione (ora per ora) e pioggia (barre orarie) fino a venerdì a mezzogiorno,
+   poi il tempo riparte e i dati veri si sovrappongono alla previsione */
+var PV_A=84,PV_B=108,PV={fase:0,P:[],R:[],ult:null};
+function vuotaPrev(){PV.P=[];PV.R=[];for(var i=0;i<=24;i++)PV.P.push(i?null:stato(PV_A).P);for(var j=0;j<24;j++)PV.R.push(0);PV.ult=null;}
+vuotaPrev();
+var TESTI_PV=[
+ 'Giovedì, mezzogiorno. La pressione scende da ieri. Disegna come continuerà fino a venerdì a mezzogiorno.',
+ 'Pioverà? Disegna le barre della pioggia ora per ora. Se pensi di no, premi Fatto senza disegnare.',
+ 'Il tempo riparte. In oro la tua previsione, a colori i dati veri.'];
+function prev(f){PV.fase=f;A.play=false;if(f===0){vuotaPrev();A.h=PV_A;}
+ $('sfN').textContent=f<2?'Prevedi · passo '+(f+1)+' di 2':'Prevedi · il confronto';$('sfQ').textContent=TESTI_PV[f];$('sfFb').textContent='';
+ $('sfOk').textContent=f<2?'Fatto':'Salta al risultato';$('sfCanc').classList.toggle('hide',f>=2);
+ var k=f===0?'P':'R';if(f===1)$('chipsTerzo').querySelector('[data-g="gR"]').click();
+ ['T','P','R','U','V'].forEach(function(q){$('g'+q).classList.toggle('scelto',f<2&&q===k);});
+ grMini(TIPI.indexOf(f===0?'P':'R'));
+ if(f===0)dici('Sei il meteorologo. Prima guarda gli indizi: il cielo nella scena, il vento e la pressione fino a ora. Poi disegna la tua previsione. Domani vedremo chi ha ragione.','idle');
+ if(f===1)dici('Ora la pioggia. Ricorda gli indizi: pressione che scende, vento da sud-ovest che rinforza, nuvole sempre più fitte.','idle');
+ if(f===2){A.h=PV_A;A.play=true;dici('Vediamo che cosa succede davvero.','hi');}
+ aggiorna();}
+function toccoPrev(g,hh,v,primo){
+ if(PV.fase>=2||hh<PV_A-.3){if(PV.fase!==2)vaiA(hh);return;}
+ if(PV.fase===0&&g.tipo==='P'){var i=Math.round(Math.min(PV_B,Math.max(PV_A,hh))-PV_A);if(i<1)i=1;
+  v=Math.round(Math.max(995,Math.min(1035,v))*2)/2;PV.P[i]=v;
+  if(!primo&&PV.ult!=null&&Math.abs(PV.ult-i)>1){var a=PV.ult,b=i,va=PV.P[a],d=b>a?1:-1;for(var k=a+d;k!==b;k+=d)PV.P[k]=va+(v-va)*(k-a)/(b-a);}
+  PV.ult=i;$('sfFb').textContent='';aggiorna();return;}
+ if(PV.fase===1&&g.tipo==='R'){var j=Math.floor(Math.min(PV_B-.01,Math.max(PV_A,hh))-PV_A);v=Math.round(Math.max(0,Math.min(2,v))*10)/10;if(v<.1)v=0;
+  if(!primo&&PV.ult!=null&&Math.abs(PV.ult-j)>1){var a2=PV.ult,d2=j>a2?1:-1,va2=PV.R[a2];for(var k2=a2+d2;k2!==j;k2+=d2)PV.R[k2]=Math.round((va2+(v-va2)*(k2-a2)/(j-a2))*10)/10;}
+  PV.R[j]=v;PV.ult=j;$('sfFb').textContent='';aggiorna();return;}
+ $('sfFb').textContent='Disegna sul grafico '+(PV.fase===0?'della pressione':'della pioggia')+', quello illuminato.';}
+function cancellaPrev(){if(PV.fase===0){vuotaPrev();}else if(PV.fase===1){PV.R=PV.R.map(function(){return 0;});}PV.ult=null;$('sfFb').textContent='';aggiorna();}
+function fattoPrev(){
+ if(PV.fase===0){var n=PV.P.filter(function(v){return v!=null;}).length;
+  if(n<18){$('sfFb').textContent='Disegna la curva fino a venerdì a mezzogiorno, alla fine della fascia dorata.';return;}
+  for(var i=1;i<=24;i++)if(PV.P[i]==null){var a=i-1,b=i+1;while(b<=24&&PV.P[b]==null)b++;PV.P[i]=b>24?PV.P[a]:PV.P[a]+(PV.P[b]-PV.P[a])/(b-a);}
+  PV.ult=null;prev(1);return;}
+ if(PV.fase===1){PV.ult=null;prev(2);return;}
+ if(PV.fase===2){A.h=PV_B;A.play=false;risultatoPrev();return;}
+ prev(0);}
+function risultatoPrev(){PV.fase=3;var e=0;for(var i=0;i<=24;i++)e+=Math.abs(PV.P[i]-stato(PV_A+i).P);e/=25;
+ var pf=PV.P[24],vf=stato(PV_B).P,tp=0,tv=0,ip=-1;for(var j=0;j<24;j++){tp+=PV.R[j];tv+=PIOGGIA[PV_A+j];if(ip<0&&PV.R[j]>0)ip=j;}
+ var iv=INIZIO_PIOGGIA-PV_A,okP=e<=4,okR=tp>=5&&ip>=0&&Math.abs(ip-iv)<=4;
+ var t='Pressione: per venerdì a mezzogiorno avevi previsto '+num(pf,0)+' hPa, è stata '+num(vf,0)+' hPa. In media la tua curva si scosta di '+num(e,0)+' hPa da quella vera. ';
+ t+=tp===0?'Pioggia: avevi previsto niente pioggia, invece da giovedì alle '+(INIZIO_PIOGGIA%24)+' sono caduti '+num(tv,0)+' mm.':'Pioggia: avevi previsto '+num(tp,0)+' mm a partire da '+quando(PV_A+ip)+'; sono caduti '+num(tv,0)+' mm a partire da giovedì alle '+(INIZIO_PIOGGIA%24)+'.';
+ $('sfFb').textContent=t;$('sfOk').textContent='Riprova';$('sfCanc').classList.add('hide');$('sfN').textContent='Prevedi · il risultato';
+ $('sfQ').textContent=okP&&okR?'Previsione riuscita.':(okP||okR?'Previsione riuscita a metà.':'Questa volta il tempo ti ha sorpreso.');
+ dici(okP&&okR?'Bravo meteorologo! Pressione che scende in fretta, vento da sud-ovest e nuvole fitte: tutti indizi di una perturbazione in arrivo.':(okP?'La pressione l’hai indovinata. Quando scende così in fretta, di solito arriva la pioggia: la prossima volta fidati del barometro.':'Una pressione che scende sempre più in fretta, con il vento da sud-ovest e le nuvole fitte, di solito porta pioggia. Riprova: ora sai che cosa guardare.'),okP&&okR?'ok':'idle');
+ aggiorna();}
 
 /* ================= tempo ================= */
 var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>',PAUSA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',RIVEDI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.6l1.9.7A5 5 0 1 0 12 7v3L7.5 6 12 2z"/></svg>';
@@ -560,10 +632,11 @@ var ultimaTappa='';
 function aggiorna(){var s=stato(A.h),lt=letture(A.h,!!(RG.f&&RG.f.tipo==='giorno'&&Math.abs(A.h-RG.f.h)<1e-6));s.mm=lt.mm;s.tmin=lt.tmin;s.tmax=lt.tmax;
  $('tempo').value=Math.round(A.h/ORE*1000);var t=etichetta(s);if(t!==ultimaTappa){$('tappa').textContent=t;ultimaTappa=t;}
  icona();TIPI.forEach(function(k){GR[k].disegna(s);});MINI.disegna(s);if(scena)scena.draw(s);}
-function vaiA(h){A.play=false;RG.attesa=0;if(RG.f)chiudi();A.h=Math.max(0,Math.min(ORE,h));aggiorna();}
+function vaiA(h){A.play=false;RG.attesa=0;if(RG.f)chiudi();if(scheda===3&&PV.fase<3)h=Math.min(h,PV.fase===2?A.h:PV_A);A.h=Math.max(0,Math.min(ORE,h));aggiorna();}
 $('play').addEventListener('click',function(){
  if(A.play){A.play=false;aggiorna();return;}
  if(RG.f){autoCompila(RG.f);chiudi();}         /* chi riparte senza scrivere lascia la lettura alla stazione automatica */
+ if(scheda===3&&PV.fase<2&&A.h>=PV_A)A.h=Math.max(0,PV_A-24);
  if(A.h>=ORE)A.h=0;A.play=true;RG.attesa=0;aggiorna();});
 $('tempo').addEventListener('input',function(){vaiA(this.value/1000*ORE);});
 function avanza(dt){
@@ -572,6 +645,8 @@ function avanza(dt){
  var nh=Math.min(ORE,A.h+dt*24/T_GIORNO),f=scheda===1?prossima(A.h,nh):null;
  while(f&&AUTO){autoCompila(f);tabella();f=prossima(f.h,nh);}
  if(f){A.h=f.h;A.play=false;aggiorna();chiedi(f);return;}
+ if(scheda===3&&PV.fase<2&&nh>=PV_A){A.h=PV_A;A.play=false;aggiorna();return;}
+ if(scheda===3&&PV.fase===2&&nh>=PV_B){A.h=PV_B;A.play=false;risultatoPrev();return;}
  A.h=nh;if(A.h>=ORE){A.play=false;if(scheda===1&&completo())fine();}aggiorna();}
 function fine(){if(!CURVA)$('oCurva').click();dici('Registro completo! Ho acceso la curva della stazione automatica, che misura di continuo: confrontala con i tuoi punti. Tra una lettura e l’altra il tempo continua a cambiare.','ok');}
 
@@ -585,17 +660,17 @@ var CONSOLE=' Prova anche la modalità console, in alto a destra nella scena.';
 /* ================= schede ================= */
 var NOMI_S={1:'Il registro',2:'Trova il momento',3:'Prevedi',4:'Il barometro di Torricelli',5:'Allenati'};
 var INTRO1='Sei l\u2019osservatore della stazione meteo. Premi \u25b6: alle 9, alle 15 e alle 21 il tempo si ferma e tocca a te leggere gli strumenti e scriverli nel registro.'+CONSOLE;
-var SUB={1:'Una settimana d’inverno nel cortile di una scuola. Alle 9, alle 15 e alle 21 la stazione si ferma: leggi gli strumenti e scrivi i valori nel registro. Alle 9 c’è anche la lettura del giorno: minima, massima e pioggia.',2:'Leggi i grafici della settimana come un meteorologo: tocca il momento giusto e conferma.',3:'',4:'',5:''};
+var SUB={1:'Una settimana d’inverno nel cortile di una scuola. Alle 9, alle 15 e alle 21 la stazione si ferma: leggi gli strumenti e scrivi i valori nel registro. Alle 9 c’è anche la lettura del giorno: minima, massima e pioggia.',2:'Leggi i grafici della settimana come un meteorologo: tocca il momento giusto e conferma.',3:'Giovedì a mezzogiorno: prevedi la pressione e la pioggia delle 24 ore successive, poi confronta con quello che succede davvero.',4:'',5:''};
 var scheda=1,AUTO=false,INV=false;
 function apri(p){scheda=p;
  document.querySelectorAll('.scheda').forEach(function(x){var on=+x.dataset.p===p;x.classList.toggle('attiva',on);x.setAttribute('aria-selected',on);});
  centraScheda(document.querySelector('.schede'));$('sub').textContent=SUB[p];
- var con=p<=2;$('p-1').classList.toggle('hide',!con);$('p-prep').classList.toggle('hide',con);$('prepT').textContent=NOMI_S[p];
+ var con=p<=3;$('p-1').classList.toggle('hide',!con);$('p-prep').classList.toggle('hide',con);$('prepT').textContent=NOMI_S[p];
  if(p!==1&&RG.f){autoCompila(RG.f);chiudi();}
- document.querySelectorAll('.solo-s1').forEach(function(x){x.classList.toggle('hide',p!==1);});document.querySelectorAll('.solo-s2').forEach(function(x){x.classList.toggle('hide',p!==2);});
- $('sfida').classList.toggle('hide',p!==2);$('b3d').classList.toggle('sfida',p===2);
+ document.querySelectorAll('.solo-s1').forEach(function(x){x.classList.toggle('hide',p!==1);});document.querySelectorAll('.solo-s2').forEach(function(x){x.classList.toggle('hide',p!==2);});document.querySelectorAll('.solo-s3').forEach(function(x){x.classList.toggle('hide',p!==3);});
+ $('sfida').classList.toggle('hide',p!==2&&p!==3);$('b3d').classList.toggle('sfida',p===2||p===3);$('b3d').classList.toggle('s3',p===3);$('sfPadBox').classList.toggle('hide',p===3);
  ['T','P','R','U','V'].forEach(function(k){$('g'+k).classList.remove('scelto');});
- if(con){$('selScheda').querySelector('span').textContent=NOMI_S[p];if(p===2){A.play=false;sfida(SF.i);}else{if(!REGG.some(function(g){return g.min.esito;}))dici(INTRO1,'hi');}
+ if(con){$('selScheda').querySelector('span').textContent=NOMI_S[p];if(p===2){A.play=false;sfida(SF.i);}else if(p===3){$('sfEsc').classList.add('hide');if(PV.fase===3)risultatoPrev();else prev(PV.fase===2?0:PV.fase);}else{if(!REGG.some(function(g){return g.min.esito;}))dici(INTRO1,'hi');}
   setTimeout(function(){creaGrafici();if(scena)scena.resize();aggiorna();},30);}}
 document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){apri(+t.dataset.p);});});
 $('selScheda').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(!b)return;apri(((scheda-1+ +b.dataset.d)+5)%5+1);});
@@ -702,9 +777,9 @@ function costruisciScuola(){
  box(6,6.5,18,into,-3,3.25,-15,S);box(6.6,.5,18.4,rame,-3,3.35,-15,S);box(6.6,.5,18.4,rame,-3,6.6,-15,S);
  for(var f=0;f<5;f++)for(var r=0;r<2;r++){box(.08,1.5,2.4,vetro,.02,1.8+r*3.2,-8-f*3.2,S);box(.12,1.6,.12,telaio,.05,1.8+r*3.2,-8-f*3.2,S);}
  /* scritta sulla facciata cieca */
- var scritta=tela(1024,128,function(x,w,h){x.fillStyle='#e7bc98';x.fillRect(0,0,w,h);x.fillStyle='#5a3a2e';x.font='bold 62px Cambria, Georgia, serif';x.textAlign='center';x.textBaseline='middle';x.fillText('SCUOLA SECONDARIA',w/2,h/2);});
+ var scritta=tela(1024,128,function(x,w,h){x.fillStyle='#e7bc98';x.fillRect(0,0,w,h);x.fillStyle='#5a3a2e';x.font='bold 62px Cambria, Georgia, serif';x.textAlign='center';x.textBaseline='middle';x.fillText('ACCADEMIA',w/2,h/2);});
  mesh(new THREE.PlaneGeometry(7.4,.92),new THREE.MeshStandardMaterial({map:scritta,roughness:.9}),-4.6,5.25,.03,S);
- var scritta2=tela(1024,128,function(x,w,h){x.fillStyle='#e7bc98';x.fillRect(0,0,w,h);x.fillStyle='#5a3a2e';x.font='bold 54px Cambria, Georgia, serif';x.textAlign='center';x.textBaseline='middle';x.fillText('DI PRIMO GRADO',w/2,h/2);});
+ var scritta2=tela(1024,128,function(x,w,h){x.fillStyle='#e7bc98';x.fillRect(0,0,w,h);x.fillStyle='#5a3a2e';x.font='bold 54px Cambria, Georgia, serif';x.textAlign='center';x.textBaseline='middle';x.fillText('DEL BEL TEMPO',w/2,h/2);});
  mesh(new THREE.PlaneGeometry(6,.75),new THREE.MeshStandardMaterial({map:scritta2,roughness:.9}),-4.6,4.4,.03,S);
  /* pannelli solari sul tetto, rivolti a sud: di giorno caricano le batterie che di sera accendono luci e lampioni */
  var celle=tela(128,192,function(x,w,h){x.fillStyle='#16264a';x.fillRect(0,0,w,h);x.strokeStyle='#7f93b3';x.lineWidth=2;
@@ -712,11 +787,11 @@ function costruisciScuola(){
   x.strokeStyle='#c9d2de';x.lineWidth=6;x.strokeRect(3,3,w-6,h-6);});
  var pv=mat(0xffffff,{r:.25,m:.3,extra:{map:celle,clearcoat:1,clearcoatRoughness:.15}});
  function fila(x0,n,z,y){for(var k3=0;k3<n;k3++){var x3=x0+k3*1.15;box(1.05,.04,1.5,pv,x3,y+.36,z,S).rotation.x=.5;box(.06,.42,.06,telaio,x3-.4,y+.2,z-.62,S);box(.06,.42,.06,telaio,x3+.4,y+.2,z-.62,S);}}
- fila(-24.8,20,-4.9,6.83);fila(-24.8,20,-2.5,6.83);
- for(var r3=0;r3<5;r3++)fila(-4.75,4,-9.5-r3*2.4,6.85);
+ fila(-19.3,12,-4.9,6.83);fila(-19.3,12,-2.5,6.83);
+ for(var r3=0;r3<2;r3++)fila(-4.75,4,-10-r3*2.4,6.85);
  /* targa accanto all'ingresso */
  var targa=tela(512,320,function(x,w,h){x.fillStyle='#f4f1ea';x.fillRect(0,0,w,h);x.strokeStyle='#8a8070';x.lineWidth=10;x.strokeRect(5,5,w-10,h-10);x.fillStyle='#22324a';x.textAlign='center';
-  x.font='bold 44px Cambria, Georgia, serif';x.fillText('ISTITUTO',w/2,85);x.fillText('COMPRENSIVO',w/2,140);x.font='34px Calibri, sans-serif';x.fillText('Scuola Secondaria',w/2,210);x.fillText('di Primo Grado',w/2,255);});
+  x.font='bold 44px Cambria, Georgia, serif';x.fillText('ACCADEMIA',w/2,85);x.fillText('DEL BEL TEMPO',w/2,140);x.font='34px Calibri, sans-serif';x.fillText('Scuola Secondaria',w/2,210);x.fillText('di Primo Grado',w/2,255);});
  mesh(new THREE.PlaneGeometry(1.1,.7),new THREE.MeshStandardMaterial({map:targa,roughness:.5}),-.9,1.9,-2.98,S);
  /* pavimentazione, cordoli, panchine, rastrelliera */
  var mattoni=rip(tela(256,256,function(x,w,h){x.fillStyle='#a8a49c';x.fillRect(0,0,w,h);for(var j=0;j<8;j++)for(var i=0;i<8;i++){x.fillStyle='hsl(35,6%,'+(58+Math.random()*10)+'%)';x.fillRect(i*32+(j%2)*16+1,j*32+1,30,30);}}),16,10);
@@ -907,19 +982,29 @@ function draw(s){ultimo=s;
   L.T.innerHTML=f(s.T)+' °C<br>'+Math.round(s.U)+' %<br><span style="font-weight:400;font-size:.85em">min '+f(s.tmin)+' · max '+f(s.tmax)+'</span>';L.R.textContent=f(s.mm||0)+' mm';L.P.textContent=Math.round(s.P)+' hPa';L.C.innerHTML='collina<br>'+f(s.Tc)+' °C';L.V.innerHTML=Math.round(s.V)+' km/h<br>da '+s.da;E.vento=s.V/6;E.verso=Math.PI/2-s.dir*Math.PI/180;
   render();}
 
- /* foglie secche nel cortile: si alzano e volano via quando il vento supera 8 km/h, tanto più quanto è forte */
- function costruisciFoglie(){var N=70,g=new THREE.PlaneGeometry(.3,.2),im=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.9}),N),C=new THREE.Color();
-  var col=[0x9a5b2c,0xb5762f,0x7a4a25,0xc08a3e,0x8c6a32];E.foglie={im:im,F:[],o:new THREE.Object3D(),zona:[-28,6,-10,16]};
-  for(var i=0;i<N;i++){C.set(col[i%5]);im.setColorAt(i,C);E.foglie.F.push({p:new THREE.Vector3(-28+Math.random()*34,.04,-10+Math.random()*26),ph:Math.random()*6.3,k:.6+Math.random()*.4,soglia:(i+.5)/N});}
-  im.frustumCulled=false;scene.add(im);muoviFoglie(0,0);}
- function muoviFoglie(dt,t){var Fo=E.foglie,z=Fo.zona,w=Math.max(0,Math.min(1,(E.vento*6-8)/16)),vx=-Math.cos(E.verso),vz=Math.sin(E.verso);
-  Fo.F.forEach(function(f,i){var p=f.p,o=Fo.o,su2=f.soglia<w;
+ /* foglie secche nel cortile: tre forme (ovale con punta, quercia, acero), un po' incurvate;
+    si alzano e volano via quando il vento supera 8 km/h, tanto più quanto è forte */
+ function formaFoglia(k){var sh=new THREE.Shape(),P=[],n=40,y,w,i;
+  if(k===2){for(i=0;i<=n;i++){var a=i/n*Math.PI*2,r=.22+.26*Math.pow(Math.abs(Math.cos(a*2.5)),3)+.03*Math.cos(a*15);P.push([Math.sin(a)*r,Math.cos(a)*r+.1]);}}
+  else{var R=[],L=[];for(i=0;i<=n;i++){y=i/n;w=k===0?.3*Math.pow(Math.sin(Math.PI*y),.9)*(1-.35*y):.27*Math.pow(Math.sin(Math.PI*y),.7)*(.7+.3*Math.abs(Math.cos(y*Math.PI*3.5)));R.push([w,y-.5]);L.unshift([-w,y-.5]);}P=R.concat(L);}
+  sh.moveTo(P[0][0],P[0][1]);P.slice(1).forEach(function(p){sh.lineTo(p[0],p[1]);});
+  sh.lineTo(.02,-.5);sh.lineTo(.02,-.68);sh.lineTo(-.02,-.68);sh.lineTo(-.02,-.5);
+  var g=new THREE.ShapeGeometry(sh),p=g.attributes.position;
+  for(i=0;i<p.count;i++)p.setZ(i,-.35*p.getX(i)*p.getX(i)+.08*p.getY(i)*p.getY(i));   /* incurvata */
+  g.scale(.42,.42,.42);g.computeVertexNormals();return g;}
+ function costruisciFoglie(){var N=72,col=[0x9a5b2c,0xb5762f,0x7a4a25,0xc08a3e,0x8c6a32,0xa8432a],C=new THREE.Color(),mt=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.9});
+  E.foglie={G:[0,1,2].map(function(k){var im=new THREE.InstancedMesh(formaFoglia(k),mt,N/3);im.frustumCulled=false;scene.add(im);return im;}),F:[],o:new THREE.Object3D(),zona:[-28,6,-10,16]};
+  for(var i=0;i<N;i++){var gi=i%3,j=Math.floor(i/3);C.set(col[(i*7)%6]);E.foglie.G[gi].setColorAt(j,C);
+   E.foglie.F.push({g:gi,j:j,p:new THREE.Vector3(-28+Math.random()*34,.04,-10+Math.random()*26),ph:Math.random()*6.3,k:.6+Math.random()*.4,soglia:(i+.5)/N});}
+  muoviFoglie(0,0);}
+ function muoviFoglie(dt,t){var Fo=E.foglie,z=Fo.zona,w=Math.max(0,Math.min(1,((E.vento||0)*6-8)/16)),vx=-Math.cos(E.verso||0),vz=Math.sin(E.verso||0);
+  Fo.F.forEach(function(f){var p=f.p,o=Fo.o,su2=f.soglia<w;
    if(su2){var v=(1.5+4*w)*f.k;p.x+=vx*v*dt;p.z+=vz*v*dt;var yt=.25+(.4+1.8*w)*f.k*(.5+.5*Math.sin(t*1.7+f.ph));p.y+=(yt-p.y)*Math.min(1,dt*2);
     if(p.x<z[0])p.x+=z[1]-z[0];if(p.x>z[1])p.x-=z[1]-z[0];if(p.z<z[2])p.z+=z[3]-z[2];if(p.z>z[3])p.z-=z[3]-z[2];
     o.rotation.set(t*3.1*f.k+f.ph,f.ph,t*2.3+f.ph);}
    else{p.y+=(.04-p.y)*Math.min(1,dt*1.5);o.rotation.set(-Math.PI/2+(p.y-.04)*3*Math.sin(t*2+f.ph),0,f.ph);}
-   o.position.copy(p);o.updateMatrix();Fo.im.setMatrixAt(i,o.matrix);});
-  Fo.im.instanceMatrix.needsUpdate=true;}
+   o.position.copy(p);o.updateMatrix();Fo.G[f.g].setMatrixAt(f.j,o.matrix);});
+  Fo.G.forEach(function(im){im.instanceMatrix.needsUpdate=true;});}
  function render(){R.render(scene,cam);
   var w=stage.clientWidth,h=stage.clientHeight;
   [[L.T,E.capPos],[L.R,E.pluPos],[L.P,E.barPos],[L.C,E.serraPos],[L.V,E.anemPos]].forEach(function(a){var v=a[1].clone().project(cam),fuori=v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05;a[0].style.display=fuori||!E.val||(a[0]===L.C&&!E.inv)?'none':'';a[0].style.left=((v.x+1)/2*w)+'px';a[0].style.top=((1-v.y)/2*h)+'px';});}
@@ -941,7 +1026,7 @@ var t0=performance.now(),visibile=true;
 document.addEventListener('visibilitychange',function(){visibile=!document.hidden;t0=performance.now();});
 (function ciclo(t){
  var dt=Math.max(0,Math.min(.1,(t-t0)/1000));t0=t;
- if(visibile&&scheda===1){
+ if(visibile){
   avanza(dt);
   if(scena)scena.tick(dt);}
  requestAnimationFrame(ciclo);})(t0);
