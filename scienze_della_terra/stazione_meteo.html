@@ -123,6 +123,18 @@ a{color:#9cc5ff}
 #as4 .prof img{height:170px}
 #tq .rfb{color:#e6ecf5}
 
+/* ===== scheda 05: allenati ===== */
+.al{padding:10px 12px}
+.alT{font:700 15px Calibri,Carlito,sans-serif;color:var(--mut);margin:0 0 4px;min-height:1.2em}
+#g5{display:block;width:100%;height:auto;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#al{border-color:#f3d47e}
+#al .rfb{color:#e6ecf5}
+.scelte{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.scelte .chip.giusta{background:rgba(111,208,140,.25);border-color:#6fd08c}
+.scelte .chip.sbagliata{background:rgba(255,120,100,.2);border-color:#ff7f6a}
+#as5 .prof{margin-top:8px}
+#as5 .prof img{height:170px}
+
 /* ===== modalità console ===== */
 .cpan{display:none}
 .intero{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);display:block!important;gap:0;margin:0}
@@ -322,10 +334,6 @@ a{color:#9cc5ff}
    <span class="tappa" id="lab4">1013 hPa</span>
   </div>
   <p class="hint solo-pagina">Premi ▶ per rifare l'esperimento di Torricelli. Poi trascina in su o in giù la cima della colonna, o la barra sotto la scena, per cambiare la pressione dell'aria; con la lente leggi l'altezza al millimetro.</p>
-  <details class="opzioni" id="opz4">
-   <summary><b>Opzioni</b></summary>
-   <button class="levetta" role="switch" id="oSett" aria-checked="false">La settimana della stazione</button>
-  </details>
  </div>
  <aside id="as4">
   <div class="card info" id="tq" aria-live="polite">
@@ -335,6 +343,29 @@ a{color:#9cc5ff}
    <div id="tqPadBox"></div>
    <div class="azioni"><button class="azione primaria" id="tqOk">Conferma</button></div>
    <p class="rfb" id="tqFb"></p>
+  </div>
+ </aside>
+</div>
+</section>
+
+<section id="p-5" class="hide">
+<div class="layout">
+ <div>
+  <div class="card al">
+   <div class="alT" id="alT"></div>
+   <svg id="g5" aria-label="Grafico dell'esercizio"></svg>
+   <p class="hint" id="al5h"></p>
+  </div>
+ </div>
+ <aside id="as5">
+  <div class="card info" id="al" aria-live="polite">
+   <div class="dom"><span class="n" id="alN"></span></div>
+   <p class="dq" id="alQ"></p>
+   <div class="chips scelte" id="alS"></div>
+   <div class="rin hide" id="alIn"><label for="alVal">Escursione</label><input id="alVal" type="text" inputmode="decimal" autocomplete="off"><span>°C</span></div>
+   <div id="alPadBox"></div>
+   <div class="azioni"><button class="azione primaria" id="alOk">Conferma</button></div>
+   <p class="rfb" id="alFb"></p>
   </div>
  </aside>
 </div>
@@ -526,7 +557,7 @@ var CONF={
  R:{tit:'Pioggia del giorno (mm)',min:0,max:20,passo:5,col:'#5aa9ff',nome:'Pioggia',dec:1},
  U:{tit:'Umidità relativa (%)',min:20,max:100,passo:20,col:'#6fd0c8',nome:'Umidità',dec:0},
  V:{tit:'Vento (km/h)',min:0,max:30,passo:10,col:'#e8e2a0',nome:'Vento',dec:0}};
-var COL_COLLINA='#ffd2a8',CURVA=false;
+var COL_COLLINA='#ffd2a8',CURVA=false,CURV_M=0,T_CURVA=1.6;   /* s per trasformare i segmenti nella curva */
 function Grafico(el,tipo,piccolo){
  var g={el:el,tipo:tipo,W:600,H:piccolo?100:118,ML:piccolo?40:46,MR:10,MT:piccolo?20:22,MB:piccolo?18:20,fs:piccolo?12:12.5};
  g.X=function(h){return g.ML+(g.W-g.ML-g.MR)*h/ORE;};
@@ -571,12 +602,20 @@ function Grafico(el,tipo,piccolo){
    if(mn.esito&&mx.esito){var y1=g.y(mx.ris),y2=g.y(mn.ris);html+='<rect x="'+x0+'" y="'+y1+'" width="'+w0+'" height="'+Math.max(1,y2-y1)+'" fill="'+col+'" opacity="'+(aiuto?.22:.14)+'" rx="2"/>';}
    else[[mn,'#8fb8ff'],[mx,'#ff7f6a']].forEach(function(m){if(!m[0].esito)return;var y=g.y(m[0].ris);html+='<line x1="'+x0+'" x2="'+(x0+w0)+'" y1="'+y+'" y2="'+y+'" stroke="'+m[1]+'" stroke-dasharray="4 4" opacity=".6"/>';});});
   if(INV&&q==='T')html+=linea(SERIE.Tc,h,COL_COLLINA,true,false);
-  if(CURVA&&q!=='R')html+=linea(SERIE[q],h,c.col,false,true);
-  /* letture a ore fisse, unite da segmenti */
-  if(q!=='R'){var pt=[],cerchi='';REGO.forEach(function(e){var v=valoreO(e,q);if(v==null)return;var x=g.X(e.h),y=g.y(v);pt.push(x.toFixed(1)+','+y.toFixed(1));
+  /* letture a ore fisse, unite da segmenti; con la curva della stazione automatica i segmenti si piegano fino a diventare la curva vera (CURV_M da 0 a 1) */
+  if(q!=='R'){var pt=[],cerchi='',LT2=[];REGO.forEach(function(e){var v=valoreO(e,q);if(v!=null)LT2.push([e.h,v]);});
+   if(CURV_M>0&&LT2.length){var a0=LT2[0][0],b0=LT2[LT2.length-1][0],mm=CURV_M,pp=[],pr2=[],pd=[];
+    for(var k=0;k<=Math.round(h*4);k++){var t=k/4,vv=SERIE[q][k],X=g.X(t).toFixed(1);
+     if(t<a0)pr2.push(X+','+g.y(vv).toFixed(1));
+     else if(t>b0)pd.push(X+','+g.y(vv).toFixed(1));
+     else{var j2=0;while(j2<LT2.length-2&&LT2[j2+1][0]<t)j2++;var A1=LT2[j2],B1=LT2[Math.min(LT2.length-1,j2+1)],u2=B1[0]>A1[0]?(t-A1[0])/(B1[0]-A1[0]):0,lin=A1[1]+(B1[1]-A1[1])*Math.max(0,Math.min(1,u2));
+      pp.push(X+','+g.y(lin+(vv-lin)*mm).toFixed(1));}}
+    [pr2,pd].forEach(function(z){if(z.length>1)html+='<polyline points="'+z.join(' ')+'" fill="none" stroke="'+c.col+'" stroke-width="'+(piccolo?1.8:2.2)+'" opacity="'+mm+'"/>';});
+    if(pp.length>1)html+='<polyline points="'+pp.join(' ')+'" fill="none" stroke="'+c.col+'" stroke-width="'+(piccolo?1.8:2.2)+'"/>';}
+REGO.forEach(function(e){var v=valoreO(e,q);if(v==null)return;var x=g.X(e.h),y=g.y(v);pt.push(x.toFixed(1)+','+y.toFixed(1));
    var mio=q===e.chi&&(e.esito==='ok'||e.esito==='aiuto');
    cerchi+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(mio?(piccolo?3.5:4.5):(piccolo?2.2:3))+'" fill="'+(mio&&e.esito==='aiuto'?'#ffb454':(mio?c.col:'#0a0f1a'))+'" stroke="'+c.col+'" stroke-width="1.5"/>';});
-   if(pt.length>1)html+='<polyline points="'+pt.join(' ')+'" fill="none" stroke="'+c.col+'" stroke-width="'+(piccolo?1.8:2.2)+'"/>';html+=cerchi;}
+   if(pt.length>1&&!(CURV_M>0))html+='<polyline points="'+pt.join(' ')+'" fill="none" stroke="'+c.col+'" stroke-width="'+(piccolo?1.8:2.2)+'"/>';html+=cerchi;}
   /* pioggia del giorno, una barra per giorno */
   if(q==='R')REGG.forEach(function(gg,d){var c2=gg.R,fineG=d<6?(d+1)*24+9:ORE;
    if(CURVA&&h>=fineG-1e-6)html+='<rect x="'+g.X(d*24+4)+'" y="'+g.y(c2.v)+'" width="'+(g.X(20)-g.X(4))+'" height="'+(g.y(0)-g.y(c2.v))+'" fill="none" stroke="'+c.col+'" stroke-dasharray="4 3"/>';
@@ -755,7 +794,7 @@ function avanza(dt){
  if(scheda===3&&PV.fase<2&&nh>=PV_A){A.h=PV_A;A.play=false;aggiorna();return;}
  if(scheda===3&&PV.fase===2&&nh>=PV_B){A.h=PV_B;A.play=false;risultatoPrev();return;}
  A.h=nh;if(A.h>=ORE){A.play=false;if(scheda===1&&completo())fine();}aggiorna();}
-function fine(){if(!CURVA)$('oCurva').click();dici('Registro completo! Ho acceso la curva della stazione automatica, che misura di continuo: confrontala con i tuoi punti. Tra una lettura e l’altra il tempo continua a cambiare.','ok');}
+function fine(){if(!CURVA)$('oCurva').click();dici('Registro completo! Guarda: i tuoi segmenti diventano la curva della stazione automatica, che misura di continuo. Tra una lettura e l’altra il tempo continua a cambiare.','ok');}
 
 /* ================= Prof. T ================= */
 var P_IMG='../immagini/prof_t/prof_t_meteo_';
@@ -767,18 +806,19 @@ var CONSOLE=' Prova anche la modalità console, in alto a destra nella scena.';
 /* ================= schede ================= */
 var NOMI_S={1:'Il registro',2:'Trova il momento',3:'Prevedi',4:'Il barometro di Torricelli',5:'Allenati'};
 var INTRO1='Sei l\u2019osservatore della stazione meteo. Premi \u25b6: alle 9, alle 15 e alle 21 il tempo si ferma e tocca a te leggere gli strumenti e scriverli nel registro.'+CONSOLE;
-var SUB={1:'Una settimana d’inverno nel cortile di una scuola. Alle 9, alle 15 e alle 21 la stazione si ferma: leggi gli strumenti e scrivi i valori nel registro. Alle 9 c’è anche la lettura del giorno: minima, massima e pioggia.',2:'Leggi i grafici della settimana come un meteorologo: tocca il momento giusto e conferma.',3:'Un’altra settimana, ogni volta diversa. Giovedì a mezzogiorno leggi gli indizi, prevedi la pressione e la pioggia delle 24 ore successive, poi confronta con quello che succede davvero.',4:'Rifai l’esperimento del 1644: un tubo di mercurio capovolto misura la pressione dell’aria. Cambia la pressione e leggi la colonna.',5:''};
+var SUB={1:'Una settimana d’inverno nel cortile di una scuola. Alle 9, alle 15 e alle 21 la stazione si ferma: leggi gli strumenti e scrivi i valori nel registro. Alle 9 c’è anche la lettura del giorno: minima, massima e pioggia.',2:'Leggi i grafici della settimana come un meteorologo: tocca il momento giusto e conferma.',3:'Un’altra settimana, ogni volta diversa. Giovedì a mezzogiorno leggi gli indizi, prevedi la pressione e la pioggia delle 24 ore successive, poi confronta con quello che succede davvero.',4:'Rifai l’esperimento del 1644: un tubo di mercurio capovolto misura la pressione dell’aria. Cambia la pressione e leggi la colonna.',5:'Settimane sempre nuove: riconosci la grandezza dal grafico, leggi massime e minime, prevedi il tempo. Più esercizi fai, più diventano difficili.'};
 var scheda=1,AUTO=false,INV=false;
 function apri(p){scheda=p;
  document.querySelectorAll('.scheda').forEach(function(x){var on=+x.dataset.p===p;x.classList.toggle('attiva',on);x.setAttribute('aria-selected',on);});
  centraScheda(document.querySelector('.schede'));$('sub').textContent=SUB[p];
- var con=p<=3;$('p-1').classList.toggle('hide',!con);$('p-4').classList.toggle('hide',p!==4);$('p-prep').classList.toggle('hide',p<=4);
+ var con=p<=3;$('p-1').classList.toggle('hide',!con);$('p-4').classList.toggle('hide',p!==4);$('p-5').classList.toggle('hide',p!==5);$('p-prep').classList.toggle('hide',true);
  if(p===4){A.play=false;if(T4.fase==='pronto'){disegna4();icona4();$('tqN').textContent='';$('tqQ').textContent='Premi ▶ e rifai l’esperimento di Torricelli.';$('tqIn').classList.add('hide');$('tqPadBox').classList.add('hide');}
   dici(T4.fatto?'Trascina la cima della colonna per cambiare la pressione e guarda come cambia l’altezza del mercurio.':'Firenze, 1644. Evangelista Torricelli riempie di mercurio un tubo di vetro lungo circa 115 cm, lo chiude con un dito e lo capovolge in una bacinella piena di mercurio. Che cosa succederà quando toglie il dito? Premi ▶.','baro');}
- var pr=$('prof');if(p===4){if(pr.parentNode.id!=='as4')$('as4').appendChild(pr);}else if(pr.parentNode.id==='as4')$('anc').parentNode.insertBefore(pr,$('anc'));
- $('anc').textContent=p===4?'La colonna di mercurio non è tenuta su dal vuoto: è l’aria che preme sulla bacinella a spingerla in alto. Più pressione, colonna più alta.':'Un grafico nel tempo si costruisce con le letture: ogni punto dice quanto vale una grandezza in un istante. Non è un disegno del paesaggio.';$('prepT').textContent=NOMI_S[p];
+ var pr=$('prof'),dove=p===4?'as4':(p===5?'as5':null);if(dove){if(pr.parentNode.id!==dove)$(dove).appendChild(pr);}else if(pr.parentNode.id==='as4'||pr.parentNode.id==='as5')$('anc').parentNode.insertBefore(pr,$('anc'));
+ if(p===5)allena5();
+ $('anc').textContent=p===5?'Prima di leggere i numeri, guarda la forma: un ciclo ogni 24 ore, un cambiamento lento di giorni, un salto improvviso raccontano grandezze diverse.':p===4?'La colonna di mercurio non è tenuta su dal vuoto: è l’aria che preme sulla bacinella a spingerla in alto. Più pressione, colonna più alta.':'Un grafico nel tempo si costruisce con le letture: ogni punto dice quanto vale una grandezza in un istante. Non è un disegno del paesaggio.';$('prepT').textContent=NOMI_S[p];
  if(p!==1&&RG.f){autoCompila(RG.f);chiudi();}
- if(p!==3&&SETT!=='base'){usa(BASE);SETT='base';if(PV.fase<3)PV.fase=0;}
+ if(p!==3&&p!==5&&SETT!=='base'){usa(BASE);SETT='base';if(PV.fase<3)PV.fase=0;}
  document.querySelectorAll('.solo-s1').forEach(function(x){x.classList.toggle('hide',p!==1);});document.querySelectorAll('.solo-s2').forEach(function(x){x.classList.toggle('hide',p!==2);});document.querySelectorAll('.solo-s3').forEach(function(x){x.classList.toggle('hide',p!==3);});
  $('sfida').classList.toggle('hide',p!==2&&p!==3);$('b3d').classList.toggle('sfida',p===2||p===3);$('b3d').classList.toggle('s3',p===3);$('sfPadBox').classList.toggle('hide',p===3);
  ['T','P','R','U','V'].forEach(function(k){$('g'+k).classList.remove('scelto');});
@@ -791,7 +831,7 @@ $('bPiu').onclick=function(){if(scena)scena.zoom(.8);};
 $('bMeno').onclick=function(){if(scena)scena.zoom(1.25);};
 function levetta(id,f){$(id).onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);f(on);};}
 levetta('oVal',function(on){if(scena)scena.valori(on);});
-levetta('oCurva',function(on){CURVA=on;aggiorna();});
+levetta('oCurva',function(on){CURVA=on;if(on)CURV_M=Math.max(CURV_M,.001);aggiorna();});
 levetta('oAuto',function(on){AUTO=on;if(on){if(RG.f){autoCompila(RG.f);chiudi();}A.play=true;aggiorna();
   dici('Il registro si compila da solo: guarda i punti che si aggiungono sui grafici.','idle');}});
 levetta('oInv',function(on){INV=on;if(scena)scena.collina(on);aggiorna();
@@ -867,7 +907,7 @@ function tick4(dt){var cambia=false;
   var hT=hMm(T4.p),d=hT-T4.h;if(Math.abs(d)>.01){T4.h+=Math.sign(d)*Math.min(Math.abs(d),V_COLONNA*dt);cambia=true;}}
  if(cambia)disegna4();}
 function etichetta4(){var t=Math.round(T4.p)+' hPa';if(T4.sett){var s=stato(T4.hs);t=BREVI[s.d]+' ore '+Math.floor(s.ora)+' · '+t;}$('lab4').textContent=t;}
-function esperimento(){T4.fase='capovolgi';T4.t=0;T4.sett=false;$('oSett').setAttribute('aria-checked','false');T4.p=1013;$('pr4').value=1013;etichetta4();icona4();
+function esperimento(){T4.fase='capovolgi';T4.t=0;T4.sett=false;T4.p=1013;$('pr4').value=1013;etichetta4();icona4();
  dici('Il tubo pieno di mercurio, chiuso con il dito, si capovolge nella bacinella. Ora il dito si toglie...','baro');}
 function fineEsperimento(){icona4();T4.fatto=true;
  dici('Il mercurio scende, ma non tutto: si ferma a circa 76 cm sopra la bacinella e sopra resta il vuoto. A sostenere la colonna è il peso dell’aria che preme sul mercurio della bacinella. Torricelli lo racconta in una lettera all’amico Michelangelo Ricci, l’11 giugno 1644. Ora trascina in su o in giù la cima della colonna: cambi la pressione dell’aria.','ok');
@@ -877,12 +917,10 @@ $('play4').onclick=function(){if(T4.fase==='capovolgi'||T4.fase==='scende')retur
 /* trascinare sulla scena in su o in giù cambia la pressione: la cima della colonna segue il dito */
 (function(){var sv=$('tor'),y0=null,p0=0;
  function sc(){var r=sv.getBoundingClientRect();return Math.max(640/r.width,520/r.height);}
- sv.addEventListener('pointerdown',function(e){if(T4.fase!=='fatto')return;sv.setPointerCapture(e.pointerId);y0=e.clientY;p0=T4.p;T4.trascina=true;T4.sett=false;$('oSett').setAttribute('aria-checked','false');});
+ sv.addEventListener('pointerdown',function(e){if(T4.fase!=='fatto')return;sv.setPointerCapture(e.pointerId);y0=e.clientY;p0=T4.p;T4.trascina=true;T4.sett=false;});
  sv.addEventListener('pointermove',function(e){if(y0==null)return;var dmm=-(e.clientY-y0)*sc()/K;T4.p=Math.max(740,Math.min(1050,Math.round(p0+dmm*1013.25/760)));T4.h=hMm(T4.p);T4.mai=false;$('pr4').value=T4.p;etichetta4();disegna4();});
  function su(){if(y0==null)return;y0=null;T4.trascina=false;disegna4();}sv.addEventListener('pointerup',su);sv.addEventListener('pointercancel',su);})();
-$('pr4').addEventListener('input',function(){if(T4.fase!=='fatto'){this.value=1013;return;}T4.sett=false;$('oSett').setAttribute('aria-checked','false');T4.p=+this.value;etichetta4();});
-levetta('oSett',function(on){if(T4.fase!=='fatto'){$('oSett').setAttribute('aria-checked','false');dici('Prima fai l’esperimento con ▶.','idle');return;}
- T4.sett=on;if(on){T4.hs=0;dici('La pressione della settimana della stazione, ora per ora: guarda la colonna scendere fino a venerdì e risalire con il foehn.','idle');}etichetta4();});
+$('pr4').addEventListener('input',function(){if(T4.fase!=='fatto'){this.value=1013;return;}T4.sett=false;T4.p=+this.value;etichetta4();});
 /* tre richieste da leggere sulla lente */
 var TQ={i:-1,errori:0,risolta:false};
 var DOM4=[
@@ -899,13 +937,97 @@ function conferma4(){if(TQ.i<0){$('tqFb').textContent='Prima premi ▶ e fai l�
  var d=DOM4[TQ.i],t=$('tqVal').value.replace(',','.').trim(),v=parseFloat(t),g=d.ris();
  if(t===''||isNaN(v)){$('tqFb').textContent='Scrivi un numero in millimetri.';return;}
  if(Math.abs(v-g)<=d.tol){TQ.risolta=true;$('tqFb').textContent=d.bravo;$('tqOk').textContent=TQ.i===DOM4.length-1?'Ricomincia':'Avanti';$('tqIn').classList.add('hide');$('tqPadBox').classList.add('hide');
-  dici(TQ.i===DOM4.length-1?'Ora sai leggere un barometro come Torricelli. Prova anche la settimana della stazione nelle Opzioni.':'Giusto!','ok');return;}
+  dici(TQ.i===DOM4.length-1?'Ora sai leggere un barometro come Torricelli.':'Giusto!','ok');return;}
  TQ.errori++;var lontano=d.p&&Math.abs(T4.p-d.p)>.5;
  $('tqFb').textContent=lontano?'La pressione è a '+Math.round(T4.p)+' hPa: portala a '+d.p+' hPa e rileggi con la lente.':(TQ.errori>=2?'Guarda nella lente la tacca alla cima del mercurio: ogni tacca piccola è un millimetro.':'Non ancora. Rileggi con calma la lente.');
  if(TQ.i===1&&TQ.errori>=2)$('tqFb').textContent='Leggi l’altezza a 1030 hPa e quella a 1001 hPa, poi fai la sottrazione.';}
 $('tqOk').onclick=conferma4;$('tqVal').addEventListener('keydown',function(e){if(e.key==='Enter')conferma4();});
 if(typeof TOUCH!=='undefined'&&TOUCH){tastierinaCampo($('tqVal'));$('tqPadBox').innerHTML=tastierinaHTML({virgola:true,meno:false,verifica:false,id:'tqPad'});tastierinaCollega($('tqPad'),$('tqVal'),{max:5});}
 schermoIntero($('b4'),$('b4Intero'),function(){setTimeout(disegna4,40);});
+
+/* ================= scheda 05: allenati ================= */
+/* tre tipi a rotazione su settimane nuove (nuovaSettimana della 03): grafico misterioso, leggi il grafico della temperatura, che tempo farà;
+   la difficoltà cresce da sola ogni tre esercizi riusciti */
+var AL={n:0,tipo:0,es:null,errori:0,fatto:false,segni:[],ultQ:null};
+function livello(){return Math.floor(AL.n/3)+1;}
+var NOME_Q={T:'Temperatura',P:'Pressione',U:'Umidità',V:'Vento',R:'Pioggia'};
+var PERCHE_Q={T:'Sale di giorno e scende di notte: un ciclo ogni 24 ore, con la massima nel primo pomeriggio.',
+ P:'Cambia lentamente, nell’arco di giorni, senza un ciclo giornaliero: è la pressione.',
+ U:'Fa il contrario della temperatura: alta di notte e all’alba, bassa nel primo pomeriggio.',
+ V:'Più forte nelle ore del pomeriggio e quando passa una perturbazione, debole nelle notti calme.',
+ R:'Barre che compaiono solo in alcune ore e poi spariscono: è la pioggia, ora per ora.'};
+function gr5(o){var el=$('g5'),W=600,H=210,ML=o.num?46:16,MR=10,MT=14,MB=22,q=o.q,c=CONF[q],h0=o.da||0,h1=o.a||ORE,fino=o.fino==null?h1:o.fino;
+ if(q==='R')c={min:0,max:2,passo:.5,col:CONF.R.col};
+ var X=function(h){return ML+(W-ML-MR)*(h-h0)/(h1-h0);},Y=function(v){return MT+(H-MT-MB)*(1-(v-c.min)/(c.max-c.min));},s='';
+ for(var v=c.min;v<=c.max+1e-9;v+=c.passo){var z=c.zero&&Math.abs(v)<1e-9;s+='<line x1="'+ML+'" x2="'+(W-MR)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+(z?'#5b6f93':'#1d2840')+'"/>'+(o.num?'<text x="'+(ML-7)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="13" fill="#8fa0b8">'+num(v,c.passo<1?1:0)+'</text>':'');}
+ for(var hh=Math.ceil(h0/6)*6;hh<=h1;hh+=6)s+='<line x1="'+X(hh)+'" x2="'+X(hh)+'" y1="'+MT+'" y2="'+(H-MB)+'" stroke="'+(hh%24===0?'#2b3a58':'#151e31')+'"/>';
+ for(var d=Math.floor(h0/24);d<Math.ceil(h1/24);d++){var xm=X(Math.max(h0,Math.min(h1,d*24+12)));s+='<text x="'+xm+'" y="'+(H-6)+'" text-anchor="middle" font-size="13" fill="#8fa0b8">'+BREVI[d]+'</text>';}
+ if(o.fascia)s+='<rect x="'+X(o.fascia[0])+'" y="'+MT+'" width="'+(X(o.fascia[1])-X(o.fascia[0]))+'" height="'+(H-MT-MB)+'" fill="#f3d47e" opacity=".08"/>';
+ var col=o.colore===false?'#c9d3e3':c.col;
+ if(q==='R'){var w=(W-ML-MR)/(h1-h0);for(var i=Math.floor(h0);i<Math.min(fino,h1);i++)if(PIOGGIA[i]){var yy=Y(PIOGGIA[i]);s+='<rect x="'+(X(i)+.4)+'" y="'+yy+'" width="'+Math.max(.6,w-.8)+'" height="'+(Y(0)-yy)+'" fill="'+col+'"/>';}}
+ else{var p=[];for(var k=Math.round(h0*4);k<=Math.round(Math.min(fino,h1)*4);k++)p.push(X(k/4).toFixed(1)+','+Y(SERIE[q][k]).toFixed(1));s+='<polyline points="'+p.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"/>';}
+ if(o.fino!=null&&o.fino<h1)s+='<line x1="'+X(o.fino)+'" x2="'+X(o.fino)+'" y1="'+MT+'" y2="'+(H-MB)+'" stroke="#e6ecf5" stroke-width="1.5"/>';
+ (o.segni||[]).forEach(function(m){var x=X(m[0]),y=Y(m[1]);s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="none" stroke="'+(m[2]||'#f3d47e')+'" stroke-width="2.6"/>'+(m[3]?'<text x="'+(x+10)+'" y="'+(y-8)+'" font-size="13" fill="'+(m[2]||'#f3d47e')+'">'+m[3]+'</text>':'');});
+ el.setAttribute('viewBox','0 0 '+W+' '+H);el.innerHTML=s;el.dataset.h0=h0;el.dataset.h1=h1;el.dataset.ml=ML;}
+function scelte5(arr,f){var b=$('alS');b.innerHTML='';b.classList.toggle('hide',!arr);if(!arr)return;
+ arr.forEach(function(a){var k=document.createElement('button');k.className='chip';k.textContent=a[1];k.dataset.k=a[0];k.onclick=function(){f(a[0],k);};b.appendChild(k);});}
+function nuova5(){var tt=['A','B','C'];usa(nuovaSettimana(tt[Math.floor(Math.random()*3)]));SETT='al';}
+function allena5(){esercizio5();}
+function esercizio5(){nuova5();AL.errori=0;AL.fatto=false;AL.segni=[];var lv=livello(),t=AL.tipo%3;
+ $('alN').textContent='Esercizio '+(AL.n+1)+' · livello '+lv;$('alFb').textContent='';$('alOk').textContent='Conferma';$('alOk').classList.add('hide');
+ $('alIn').classList.add('hide');$('alPadBox').classList.add('hide');$('alVal').value='';
+ if(t===0){var qs=['T','P','U','V','R'].filter(function(x){return x!==AL.ultQ;}),q=qs[Math.floor(Math.random()*qs.length)];AL.ultQ=q;
+  if(q==='R')usa(nuovaSettimana('A'));   /* la pioggia solo in una settimana in cui piove */
+  var da=0,a=ORE;if(lv>=2){da=q==='R'?72:24*Math.floor(Math.random()*5);a=da+48;}
+  AL.es={t:0,q:q,da:da,a:a};$('alT').textContent='Grafico misterioso';
+  $('alQ').textContent='Di quale grandezza è questo grafico? Guarda la forma: i numeri non ci sono.';
+  $('al5h').textContent=lv>=2?'Solo due giorni: guarda bene se c’è un ciclo giornaliero.':'Una settimana intera, da lunedì a domenica.';
+  gr5({q:q,num:false,colore:false,da:da,a:a});
+  scelte5(['T','P','U','V','R'].map(function(x){return [x,NOME_Q[x]];}),function(k,b){if(AL.fatto)return;
+   if(k===q){b.classList.add('giusta');finito5('Giusto, è '+NOME_Q[q].toLowerCase()+'. '+PERCHE_Q[q]);gr5({q:q,num:true,da:da,a:a});$('alT').textContent=CONF[q].tit;}
+   else{b.classList.add('sbagliata');AL.errori++;if(AL.errori>=2){var g=$('alS').querySelector('[data-k="'+q+'"]');g.classList.add('giusta');finito5('Era '+NOME_Q[q].toLowerCase()+'. '+PERCHE_Q[q],true);gr5({q:q,num:true,da:da,a:a});}
+    else $('alFb').textContent=k==='R'&&q!=='R'?'La pioggia si disegna a barre, qui c’è una linea continua.':(k==='T'&&q==='U'?'Guarda quando sale: di notte o di giorno?':'Non è questa. Guarda se c’è un ciclo ogni 24 ore e quanto in fretta cambia.');}});
+  dici('Un grafico senza titolo né numeri: quale grandezza racconta? La forma basta.','idle');}
+ if(t===1){var d=Math.floor(Math.random()*7),mx=arg(d*24,d*24+24,function(i){return SERIE.T[i];},maggior),mn=arg(d*24,d*24+24,function(i){return SERIE.T[i];},minor),passi=lv===1?['max']:(lv===2?['min']:['max','min','esc']);
+  AL.es={t:1,d:d,mx:mx,mn:mn,passi:passi,i:0};$('alT').textContent=CONF.T.tit;$('al5h').textContent='Tocca il grafico: compare un cerchio dove hai toccato.';
+  gr5({q:'T',num:true,fascia:[d*24,d*24+24]});scelte5(null);testo1();$('alOk').classList.remove('hide');
+  dici('Ora leggi il grafico della temperatura di una settimana nuova. Il giorno da guardare è evidenziato.','idle');}
+ if(t===2){var h84=84,s84=stato(h84),nub=s84.nubi>.7?'cielo coperto':(s84.nubi>.35?'nuvole sparse e velature':'cielo quasi sereno');
+  AL.es={t:2};$('alT').textContent=CONF.P.tit;
+  $('al5h').textContent=lv>=2?'Solo il barometro: guarda come cambia la pressione nelle ultime ore.':'Giovedì a mezzogiorno: vento '+Math.round(s84.V)+' km/h da '+s84.da+', '+nub+'.';
+  gr5({q:'P',num:true,fino:84});$('alQ').textContent='Giovedì, mezzogiorno. Che tempo farà nelle prossime 24 ore?';
+  scelte5([['A','Arriva la pioggia'],['B','Nuvole, ma niente pioggia'],['C','Bel tempo']],function(k,b){if(AL.fatto)return;var giusto=SETT_TIPO();
+   var spiega={A:'La pressione scendeva sempre più in fretta: è arrivata una perturbazione con la pioggia.',B:'La pressione scendeva piano e poi si è fermata: nuvole, ma niente pioggia.',C:'La pressione saliva: alta pressione e bel tempo.'}[giusto];
+   if(k===giusto){b.classList.add('giusta');finito5('Giusto! '+spiega);}else{b.classList.add('sbagliata');AL.errori++;if(AL.errori>=2){$('alS').querySelector('[data-k="'+giusto+'"]').classList.add('giusta');finito5(spiega,true);}else $('alFb').textContent='Non ancora. Guarda la pendenza della curva nelle ultime 12 ore: scende in fretta, piano, o sale?';}});
+  dici('Come un meteorologo con il barometro: guarda come scende o sale la pressione prima di mezzogiorno.','idle');}}
+function SETT_TIPO(){return ULT_T5;}
+var ULT_T5='A';var _ns=nuovaSettimana;nuovaSettimana=function(t){ULT_T5=t;return _ns(t);};
+function testo1(){var e=AL.es,g=GIORNI[e.d].toLowerCase(),p=e.passi[e.i];
+ $('alQ').textContent=p==='max'?'Tocca la temperatura massima di '+g+'.':p==='min'?'Tocca la temperatura minima di '+g+'.':'Ora scrivi l’escursione di '+g+': la massima meno la minima.';
+ if(p==='esc'){$('alIn').classList.remove('hide');$('alPadBox').classList.remove('hide');}}
+$('g5').addEventListener('pointerdown',function(e){var es=AL.es;if(!es||es.t!==1||AL.fatto)return;var p=es.passi[es.i];if(p==='esc')return;
+ var r=this.getBoundingClientRect(),ml=+this.dataset.ml,x=(e.clientX-r.left)/r.width*600,h=Math.max(0,Math.min(ORE,(x-ml)/(600-ml-10)*ORE));
+ AL.segni=AL.segni.filter(function(m){return m[4];});AL.segni.push([h,stato(h).T,'#f3d47e','',false]);AL.tocco=h;gr5({q:'T',num:true,fascia:[es.d*24,es.d*24+24],segni:AL.segni});
+ $('alFb').textContent=quando(h)+': '+num(stato(h).T)+' °C. Premi Conferma.';});
+$('alOk').onclick=function(){var es=AL.es;if(AL.fatto){AL.n+=AL.errori<2?1:0;AL.tipo++;esercizio5();return;}
+ if(es.t!==1)return;var p=es.passi[es.i],ok,rif=p==='max'?es.mx:es.mn;
+ if(p==='esc'){var v=parseFloat($('alVal').value.replace(',','.'));if(isNaN(v)){$('alFb').textContent='Scrivi l’escursione in °C.';return;}
+  var gv=es.mx.v-es.mn.v;if(Math.abs(v-gv)<=1){finito5('Giusto: '+num(es.mx.v)+' − ('+num(es.mn.v)+') = '+num(gv)+' °C.'+(es.mn.v<0?' Togliere un numero negativo vuol dire aggiungere.':''));return;}
+  AL.errori++;if(AL.errori>=2){finito5('L’escursione è '+num(es.mx.v)+' − ('+num(es.mn.v)+') = '+num(gv)+' °C.',true);return;}$('alFb').textContent='Non torna. Leggi bene la massima e la minima sull’asse e fai la sottrazione.';return;}
+ if(AL.tocco==null){$('alFb').textContent='Prima tocca il grafico.';return;}
+ ok=giornoDi(AL.tocco)===es.d&&Math.abs(AL.tocco-rif.h)<=1.5;
+ if(ok){AL.segni=AL.segni.filter(function(m){return m[4];});AL.segni.push([rif.h,rif.v,p==='max'?'#ff7f6a':'#8fb8ff',p+' '+num(rif.v)+' °C',true]);AL.tocco=null;AL.errori=0;
+  gr5({q:'T',num:true,fascia:[es.d*24,es.d*24+24],segni:AL.segni});es.i++;
+  if(es.i>=es.passi.length){finito5(p==='max'?'Giusto: la massima di '+GIORNI[es.d].toLowerCase()+' è '+num(rif.v)+' °C, nel primo pomeriggio.':'Giusto: la minima è '+num(rif.v)+' °C, verso l’alba.');return;}
+  $('alFb').textContent='Giusto!';testo1();return;}
+ AL.errori++;$('alFb').textContent=giornoDi(AL.tocco)!==es.d?'Cerca dentro '+GIORNI[es.d].toLowerCase()+', la fascia evidenziata.':(p==='max'?'C’è un punto più alto in quel giorno.':'C’è un punto più basso in quel giorno.');
+ if(AL.errori>=2){AL.segni.push([rif.h,rif.v,'#ffb454',p+' '+num(rif.v)+' °C',true]);gr5({q:'T',num:true,fascia:[es.d*24,es.d*24+24],segni:AL.segni});es.i++;AL.errori=0;AL.tocco=null;
+  if(es.i>=es.passi.length){finito5('Ecco il punto giusto, in arancione.',true);return;}$('alFb').textContent='Ecco il punto giusto, in arancione. Andiamo avanti.';testo1();}};
+function finito5(t,aiuto){AL.fatto=true;if(aiuto)AL.errori=2;$('alFb').textContent=t;$('alOk').textContent='Nuovo esercizio';$('alOk').classList.remove('hide');$('alIn').classList.add('hide');$('alPadBox').classList.add('hide');
+ if(AL.es.t===2)gr5({q:'P',num:true,fino:ORE});
+ var fatti=AL.n+(aiuto?0:1);dici(aiuto?'Nessun problema: con il prossimo esercizio ci riprovi.':(fatti%3===0?'Bravo! Esercizi riusciti: '+fatti+'. Si sale al livello '+(Math.floor(fatti/3)+1)+'.':'Bene! Esercizi riusciti: '+fatti+'.'),aiuto?'idle':'ok');}
+$('alVal').addEventListener('keydown',function(e){if(e.key==='Enter')$('alOk').click();});
+if(typeof TOUCH!=='undefined'&&TOUCH){tastierinaCampo($('alVal'));$('alPadBox').innerHTML=tastierinaHTML({virgola:true,meno:true,verifica:false,id:'alPad'});tastierinaCollega($('alPad'),$('alVal'),{max:5});}
 
 /* ================= scena 3D ================= */
 function Scena(st){
@@ -1245,6 +1367,7 @@ document.addEventListener('visibilitychange',function(){visibile=!document.hidde
 (function ciclo(t){
  var dt=Math.max(0,Math.min(.1,(t-t0)/1000));t0=t;
  if(visibile){
+  var mt=CURVA?1:0;if(CURV_M!==mt){CURV_M=Math.max(0,Math.min(1,CURV_M+(mt>CURV_M?1:-1)*dt/T_CURVA));if(scheda===1)aggiorna();}
   if(scheda===4)tick4(dt);
   else{avanza(dt);if(scena)scena.tick(dt);}}
  requestAnimationFrame(ciclo);})(t0);
