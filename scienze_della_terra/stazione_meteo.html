@@ -69,6 +69,9 @@ a{color:#9cc5ff}
 .grafici{padding:8px 10px 6px;margin:0}
 .grafici svg{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 .grafici .chips{margin:2px 0 2px 6px}
+.grafici svg.scelto{outline:2px solid #f3d47e;outline-offset:2px;border-radius:6px}
+#sfida{border-color:#f3d47e;margin-bottom:10px}
+#sfida .rfb{color:#e6ecf5}
 .mini{display:none}
 .mini .reg{display:none}
 .mini.registro svg{display:none}
@@ -148,6 +151,9 @@ a{color:#9cc5ff}
 #b3d.intero.chiede .info{display:block;left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(92px + var(--sb));max-height:230px;overflow:auto}
 #b3d.intero.chiede .mini,#b3d.intero.chiede #selGr{display:none}
 #b3d.intero .mini.registro{bottom:calc(88px + var(--sb));height:94px}
+#b3d.intero.sfida{--h:330px}
+#b3d.intero.sfida .info{display:block;left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(196px + var(--sb));max-height:126px;overflow:auto}
+#b3d.intero.sfida #selGr{display:none}
 #b3d.intero #bPiu{right:calc(12px + var(--sr))!important;top:calc(104px + var(--st))!important}
 #b3d.intero #bMeno{right:calc(12px + var(--sr))!important;top:calc(150px + var(--st))!important}
 #b3d.intero .stage{bottom:calc(var(--h) + 24px + var(--sb))}
@@ -226,20 +232,29 @@ a{color:#9cc5ff}
    <div id="rPadBox"></div>
    <p class="rfb" id="rFb" aria-live="polite"></p>
   </div>
-  <p class="hint solo-pagina">Trascina sulla scena in orizzontale per girarti, in verticale per alzare lo sguardo; con + e − (o con due dita) ti avvicini. Sui grafici i punti sono le letture del registro.</p>
+  <p class="hint solo-pagina solo-s2 hide">Tocca il grafico illuminato: il cursore e la scena vanno a quel momento. Trascina sulla scena per girarti.</p>
+  <p class="hint solo-pagina solo-s1">Trascina sulla scena in orizzontale per girarti, in verticale per alzare lo sguardo; con + e − (o con due dita) ti avvicini. Sui grafici i punti sono le letture del registro.</p>
   <details class="opzioni">
    <summary><b>Opzioni</b></summary>
    <button class="levetta" role="switch" id="oVal" aria-checked="true">Valori sugli strumenti</button>
    <button class="levetta" role="switch" id="oInv" aria-checked="false">Collina e inversione termica</button>
-   <button class="levetta" role="switch" id="oCurva" aria-checked="false">Curva della stazione automatica</button>
-   <button class="levetta" role="switch" id="oAuto" aria-checked="false">Compila da solo il registro</button>
-   <div class="scelta"><button class="azione" id="bNuovo">Pulisci il registro</button></div>
+   <button class="levetta solo-s1" role="switch" id="oCurva" aria-checked="false">Curva della stazione automatica</button>
+   <button class="levetta solo-s1" role="switch" id="oAuto" aria-checked="false">Compila da solo il registro</button>
+   <div class="scelta solo-s1"><button class="azione" id="bNuovo">Pulisci il registro</button></div>
   </details>
  </div>
  <aside>
   <div class="csel solo-intero" id="selScheda"><button class="freccia" data-d="-1" aria-label="Scheda precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>Il registro</span><button class="freccia" data-d="1" aria-label="Scheda successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="csel solo-intero" id="selGr"><button class="freccia" data-d="-1" aria-label="Grandezza precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="grNome"></span><button class="freccia" data-d="1" aria-label="Grandezza successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="card regcard solo-pagina"><div class="regtesta"><h2>Il registro della stazione</h2><div class="modalita" id="modReg" role="group" aria-label="Tabella"><button data-t="o" aria-pressed="true">Ore</button><button data-t="g" aria-pressed="false">Giorni</button></div></div><div class="reg" id="reg"></div></div>
+  <div class="card info hide" id="sfida" aria-live="polite">
+   <div class="dom"><span class="n" id="sfN"></span></div>
+   <p class="dq" id="sfQ"></p>
+   <div class="rin hide" id="sfEsc"><label for="sfVal">Escursione</label><input id="sfVal" type="text" inputmode="decimal" autocomplete="off"><span>°C</span></div>
+   <div id="sfPadBox"></div>
+   <div class="azioni"><button class="azione primaria" id="sfOk">Conferma</button></div>
+   <p class="rfb" id="sfFb"></p>
+  </div>
+  <div class="card regcard solo-pagina solo-s1"><div class="regtesta"><h2>Il registro della stazione</h2><div class="modalita" id="modReg" role="group" aria-label="Tabella"><button data-t="o" aria-pressed="true">Ore</button><button data-t="g" aria-pressed="false">Giorni</button></div></div><div class="reg" id="reg"></div></div>
   <div class="card grafici solo-pagina">
    <svg id="gT"></svg><svg id="gP"></svg><svg id="gR"></svg><svg id="gU" class="hide"></svg><svg id="gV" class="hide"></svg>
    <div class="chips" id="chipsTerzo"><button class="chip attivo" data-g="gR" style="--chip:#5aa9ff">Pioggia</button><button class="chip" data-g="gU" style="--chip:#6fd0c8">Umidità</button><button class="chip" data-g="gV" style="--chip:#e8e2a0">Vento</button></div>
@@ -302,7 +317,7 @@ function stato(h){h=Math.max(0,Math.min(ORE,h));
   brina:(1-c)*Math.max(0,Math.min(1,(-T+.5)/2))*(x<11?1:0)};}
 var SERIE={T:[],Tc:[],P:[],U:[],R:[],V:[]};
 for(var k0=0;k0<=ORE*4;k0++){var s0=stato(k0/4);SERIE.T.push(s0.T);SERIE.Tc.push(s0.Tc);SERIE.P.push(s0.P);SERIE.U.push(s0.U);SERIE.R.push(s0.cum);SERIE.V.push(s0.V);}
-var num=function(v,c){var t=v.toFixed(c==null?1:c);if(/^-0[.,]?0*$/.test(t))t=t.slice(1);return t.replace('.',',');};
+var num=function(v,c){var t=v.toFixed(c==null?1:c);if(/^-0[.,]?0*$/.test(t))t=t.slice(1);return t.replace('.',',').replace('-','−');};
 
 /* ================= il registro ================= */
 /* letture a ore fisse alle 9, alle 15 e alle 21 (alle 15 e alle 21 una grandezza a rotazione);
@@ -405,12 +420,13 @@ function Grafico(el,tipo,piccolo){
  g.X=function(h){return g.ML+(g.W-g.ML-g.MR)*h/ORE;};
  g.crea=function(){
   var c=CONF[g.tipo],w=el.parentNode.clientWidth-(piccolo?0:20);if(w<50)return;
+  if(g.tipo==='R'&&scheda===2)c={tit:'Pioggia ora per ora (mm in un’ora)',min:0,max:2,passo:.5,col:CONF.R.col};
   g.W=Math.round(Math.max(300,Math.min(1060,w)));
   g.y=function(v){return g.MT+(g.H-g.MT-g.MB)*(1-(v-c.min)/(c.max-c.min));};
   var s='';
   for(var v=c.min;v<=c.max+1e-9;v+=c.passo){var z=c.zero&&Math.abs(v)<1e-9;
    s+='<line x1="'+g.ML+'" x2="'+(g.W-g.MR)+'" y1="'+g.y(v)+'" y2="'+g.y(v)+'" stroke="'+(z?'#5b6f93':'#1d2840')+'" stroke-width="'+(z?1.5:1)+'"/>'
-    +(piccolo&&Math.round((v-c.min)/c.passo)%2&&!z?'':'<text x="'+(g.ML-7)+'" y="'+(g.y(v)+4)+'" text-anchor="end" font-size="'+g.fs+'" fill="#8fa0b8">'+num(v,0)+'</text>');}
+    +(piccolo&&Math.round((v-c.min)/c.passo)%2&&!z?'':'<text x="'+(g.ML-7)+'" y="'+(g.y(v)+4)+'" text-anchor="end" font-size="'+g.fs+'" fill="#8fa0b8">'+num(v,c.passo<1?1:0)+'</text>');}
   for(var h=0;h<=ORE;h+=6){var gg=h%24===0;s+='<line x1="'+g.X(h)+'" x2="'+g.X(h)+'" y1="'+g.MT+'" y2="'+(g.H-g.MB)+'" stroke="'+(gg?'#2b3a58':'#151e31')+'"/>';}
   for(var d=0;d<7;d++)s+='<text x="'+g.X(24*d+12)+'" y="'+(g.H-5)+'" text-anchor="middle" font-size="'+g.fs+'" fill="#8fa0b8">'+BREVI[d]+'</text>';
   s+='<text x="'+g.ML+'" y="'+(g.MT-8)+'" font-size="'+(g.fs+1)+'" fill="'+c.col+'" font-weight="700">'+c.tit+'</text>';
@@ -420,6 +436,13 @@ function Grafico(el,tipo,piccolo){
  function linea(arr,h,col,tratt,sottile){var n=Math.round(h*4),p=[];for(var k=0;k<=n;k++)p.push(g.X(k/4).toFixed(1)+','+g.y(arr[k]).toFixed(1));
   return p.length>1?'<polyline points="'+p.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+(sottile?1.4:(piccolo?2:2.4))+'" stroke-linejoin="round"'+(tratt?' stroke-dasharray="7 5"':'')+(sottile?' opacity=".75"':'')+'/>':'';}
  g.disegna=function(s){if(!g.y)return;var c=CONF[g.tipo],h=s.h,html='',q=g.tipo;
+  if(scheda===2){var cs=SFIDE[SF.i];
+   if(q==='R'){var w=(g.W-g.ML-g.MR)/ORE;for(var i=0;i<ORE;i++)if(PIOGGIA[i]){var yy=g.y(PIOGGIA[i]);html+='<rect x="'+(g.X(i)+.4)+'" y="'+yy+'" width="'+Math.max(.6,w-.8)+'" height="'+(g.y(0)-yy)+'" fill="'+c.col+'"/>';}}
+   else{if(q==='T'&&(cs.coll||INV))html+=linea(SERIE.Tc,ORE,COL_COLLINA,true,false);html+=linea(SERIE[q],ORE,c.col,false,false);}
+   if(cs.g===q)SF.segni.forEach(function(hh,j){var x=g.X(hh),v=q==='R'?0:(q==='T'?stato(hh).T:SERIE[q][Math.round(hh*4)]),y=q==='R'?g.y(0)-4:g.y(v);
+    html+='<line x1="'+x+'" x2="'+x+'" y1="'+g.MT+'" y2="'+(g.H-g.MB)+'" stroke="#f3d47e" stroke-dasharray="3 3"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="none" stroke="#f3d47e" stroke-width="2.5"/>'+(cs.esc?'<text x="'+(x+8)+'" y="'+(y-8)+'" font-size="12" fill="#f3d47e">'+(j?'min':'max')+'</text>':'');});
+   el.querySelector('.dati').innerHTML=html;var lg0=el.querySelector('.leg');if(lg0)lg0.innerHTML=(cs.coll||INV)?'<tspan fill="'+c.col+'">━ cortile</tspan>  <tspan fill="'+COL_COLLINA+'">╌ collina</tspan>':'';
+   var cx0=g.X(h),cur0=el.querySelector('.cur');cur0.setAttribute('x1',cx0);cur0.setAttribute('x2',cx0);return;}
   if(INV&&q==='T')html+=linea(SERIE.Tc,h,COL_COLLINA,true,false);
   if(CURVA&&q!=='R')html+=linea(SERIE[q],h,c.col,false,true);
   /* letture a ore fisse, unite da segmenti */
@@ -437,9 +460,9 @@ function Grafico(el,tipo,piccolo){
   el.querySelector('.dati').innerHTML=html;
   var lg=el.querySelector('.leg');if(lg)lg.innerHTML='<tspan fill="'+c.col+'">● letture'+(CURVA?', ━ stazione automatica':'')+'</tspan> <tspan fill="#8fb8ff">▬ min</tspan> <tspan fill="#ff7f6a">▬ max</tspan>'+(INV?'  <tspan fill="'+COL_COLLINA+'">╌ collina</tspan>':'');
   var cx=g.X(h),cur=el.querySelector('.cur');cur.setAttribute('x1',cx);cur.setAttribute('x2',cx);};
- function tocca(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*g.W;vaiA((x-g.ML)/(g.W-g.ML-g.MR)*ORE);}
+ function tocca(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*g.W,hh=(x-g.ML)/(g.W-g.ML-g.MR)*ORE;if(scheda===2)toccoSfida(g.tipo,hh);else vaiA(hh);}
  el.addEventListener('pointerdown',function(e){el.setPointerCapture(e.pointerId);tocca(e);});
- el.addEventListener('pointermove',function(e){if(e.buttons)tocca(e);});
+ el.addEventListener('pointermove',function(e){if(e.buttons&&scheda!==2)tocca(e);});
  return g;}
 var TIPI=['T','P','R','U','V'],GR={};TIPI.forEach(function(k){GR[k]=Grafico($('g'+k),k);});
 var MINI=Grafico($('gMini'),'T',true),miniK=0;
@@ -450,6 +473,81 @@ $('chipsTerzo').addEventListener('click',function(e){var b=e.target.closest('[da
 function grMini(k){miniK=(k+TIPI.length+1)%(TIPI.length+1);var reg=miniK===TIPI.length;$('mini').classList.toggle('registro',reg);
  $('grNome').textContent=reg?'Registro':CONF[TIPI[miniK]].nome;if(!reg){MINI.tipo=TIPI[miniK];MINI.crea();}else tabella();aggiorna(true);}
 $('selGr').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(b)grMini(miniK+ +b.dataset.d);});
+
+/* ================= scheda 02: trova il momento ================= */
+function arg(a,b,f,cmp){var best=null,bv=0;for(var i=Math.round(a*4);i<=Math.round(b*4);i++){var v=f(i);if(best===null||cmp(v,bv)){best=i;bv=v;}}return {h:best/4,v:bv};}
+var minor=function(a,b){return a<b;},maggior=function(a,b){return a>b;};
+var FREDDO_LUN=arg(0,24,function(i){return SERIE.T[i];},minor);
+var SECCO=arg(0,ORE,function(i){return SERIE.U[i];},minor);
+var VENTO_MAX=arg(0,ORE,function(i){return SERIE.V[i];},maggior);
+var CALO=arg(0,ORE-1,function(i){return SERIE.P[i]-SERIE.P[Math.min(ORE*4,i+4)];},maggior);   /* hPa persi nell'ora successiva */
+var ESC_MAX=arg(24,48,function(i){return SERIE.T[i];},maggior),ESC_MIN=arg(24,48,function(i){return SERIE.T[i];},minor);
+var INIZIO_PIOGGIA=PIOGGIA.findIndex(function(v){return v>0;});
+function quando(h){var s=stato(h);return GIORNI[s.d].toLowerCase()+' alle '+Math.floor(s.ora+.5);}
+function giornoDi(h){return Math.min(6,Math.floor(h/24));}
+var SFIDE=[
+ {g:'T',q:'Tocca sul grafico della temperatura il momento più freddo di lunedì.',
+  ok:function(h){return giornoDi(h)===0&&Math.abs(h-FREDDO_LUN.h)<=1.5;},
+  ko:function(h){return giornoDi(h)!==0?'Quello non è lunedì: lunedì è la prima colonna.':'Lì fa '+num(stato(h).T)+' °C. Cerca il punto più basso della curva di lunedì.';},
+  bravo:'Lunedì verso le 8, −2 °C: poco dopo l’alba, alla fine di una lunga notte serena. Il Sole è appena sorto e non ha ancora scaldato il terreno.'},
+ {g:'R',q:'Tocca sul grafico della pioggia il momento in cui comincia a piovere.',
+  ok:function(h){return h>=INIZIO_PIOGGIA-1.5&&h<=INIZIO_PIOGGIA+1.5;},
+  ko:function(h){return h<INIZIO_PIOGGIA?'Lì non piove ancora: la prima barra è più avanti.':'Lì piove già: torna indietro fino alla prima barra.';},
+  bravo:'Giovedì verso le 19 compare la prima barra: comincia a piovere, prima piano, poi più forte.'},
+ {g:'P',q:'Tocca sul grafico della pressione il punto in cui la pressione scende più in fretta.',
+  ok:function(h){return Math.abs(h-CALO.h)<=5;},
+  ko:function(h){var d=SERIE.P[Math.round(h*4)]-SERIE.P[Math.min(ORE*4,Math.round(h*4)+4)];return d<=0?'Lì la pressione non scende: cerca un tratto in discesa.':'Lì scende, ma piano. Cerca il tratto in discesa più ripido.';},
+  bravo:'Giovedì sera verso le '+Math.floor(stato(CALO.h).ora)+', quando piove già: la pressione perde circa '+num(CALO.v)+' hPa in un’ora. La discesa era cominciata da più di un giorno. Ripido vuol dire veloce, non vuol dire basso.'},
+ {g:'T',esc:true,q:'Tocca sul grafico della temperatura la massima di martedì, poi la minima di martedì. Poi scrivi l’escursione.',
+  bravo:'L’escursione è la massima meno la minima: '+num(ESC_MAX.v)+' − ('+num(ESC_MIN.v)+') = '+num(ESC_MAX.v-ESC_MIN.v)+' °C. Togliere un numero negativo vuol dire aggiungere.'},
+ {g:'T',coll:true,q:'Tocca un momento in cui la collina è più calda del cortile di almeno 3 °C.',
+  ok:function(h){var s=stato(h);return s.Tc-s.T>=3;},
+  ko:function(h){var s=stato(h);return 'Lì la differenza è '+num(s.Tc-s.T)+' °C. Cerca dove la curva tratteggiata sta più in alto di quella piena: di notte o di giorno? Con il cielo sereno o nuvoloso?';},
+  bravo:'Nelle notti serene e senza vento l’aria fredda scende e ristagna in basso: il cortile è più freddo della collina. È l’inversione termica.'},
+ {g:'T',q:'Tocca l’alba più tiepida della settimana.',
+  ok:function(h){return giornoDi(h)===4&&stato(h).ora>=5&&stato(h).ora<=10;},
+  ko:function(h){var s=stato(h);return s.ora<5||s.ora>10?'Cerca all’alba, verso le 8.':'L’alba di '+GIORNI[s.d].toLowerCase()+' è a '+num(s.T)+' °C. Ce n’è una più tiepida.';},
+  bravo:'Venerdì all’alba 4 °C: sotto le nuvole il terreno perde meno calore di notte. Martedì, con il cielo sereno, all’alba c’erano −3 °C.'},
+ {g:'U',q:'Tocca sul grafico dell’umidità il momento più secco della settimana.',
+  ok:function(h){return Math.abs(h-SECCO.h)<=2;},
+  ko:function(h){return 'Lì l’umidità è '+num(stato(h).U,0)+' %. Cerca il punto più basso.';},
+  bravo:'Martedì nel primo pomeriggio: con il sole l’aria si scalda e l’umidità relativa scende, anche se il vapore nell’aria è lo stesso.'},
+ {g:'V',q:'Tocca sul grafico del vento quando il vento è più forte.',
+  ok:function(h){return Math.abs(h-VENTO_MAX.h)<=4;},
+  ko:function(h){return 'Lì il vento è '+num(stato(h).V,0)+' km/h. Cerca il punto più alto.';},
+  bravo:'Venerdì, con la perturbazione: il vento arriva da sud-ovest e poi gira a nord.'}];
+var SF={i:0,segni:[],risolta:false,errori:0};
+function sfida(i){SF.i=(i+SFIDE.length)%SFIDE.length;SF.segni=[];SF.risolta=false;SF.errori=0;var c=SFIDE[SF.i];
+ $('sfN').textContent='Richiesta '+(SF.i+1)+' di '+SFIDE.length;$('sfQ').textContent=c.q;$('sfFb').textContent='';
+ $('sfEsc').classList.toggle('hide',!c.esc);$('sfVal').value='';$('sfOk').textContent='Conferma';
+ if(c.g==='U'||c.g==='V'||c.g==='R')$('chipsTerzo').querySelector('[data-g="g'+c.g+'"]').click();
+ grMini(TIPI.indexOf(c.g));
+ ['T','P','R','U','V'].forEach(function(k){$('g'+k).classList.toggle('scelto',k===c.g);});
+ dici(c.esc?'Due tocchi: prima la massima, poi la minima. Poi fai la sottrazione.':'Tocca il grafico illuminato, poi premi Conferma. Puoi toccare quante volte vuoi.','idle');aggiorna();}
+function toccoSfida(tipo,h){var c=SFIDE[SF.i];if(SF.risolta)return;
+ if(tipo!==c.g){$('sfFb').textContent='Questa richiesta è sul grafico '+CONF[c.g].nome.toLowerCase()+'.';return;}
+ h=Math.max(0,Math.min(ORE,h));
+ if(c.esc){if(SF.segni.length>=2)SF.segni=[];SF.segni.push(h);}else SF.segni=[h];
+ A.play=false;A.h=h;$('sfFb').textContent=c.esc?(SF.segni.length===1?'Massima: '+num(stato(h).T)+' °C. Ora tocca la minima.':'Minima: '+num(stato(h).T)+' °C. Scrivi l’escursione.'):quando(h)+': '+valoreTesto(c.g,h)+'. Premi Conferma.';
+ aggiorna();}
+function valoreTesto(q,h){var s=stato(h);return q==='T'?num(s.T)+' °C'+(SFIDE[SF.i].coll?', collina '+num(s.Tc)+' °C':''):q==='P'?num(s.P,0)+' hPa':q==='U'?num(s.U,0)+' %':q==='V'?num(s.V,0)+' km/h':num(PIOGGIA[Math.min(ORE-1,Math.floor(h))])+' mm in un’ora';}
+function confermaSfida(){var c=SFIDE[SF.i];
+ if(SF.risolta){sfida(SF.i+1);return;}
+ if(c.esc){
+  if(SF.segni.length<2){$('sfFb').textContent='Prima tocca la massima e la minima di martedì.';return;}
+  var hM=SF.segni[0],hm=SF.segni[1],okM=giornoDi(hM)===1&&Math.abs(hM-ESC_MAX.h)<=1.5,okm=giornoDi(hm)===1&&Math.abs(hm-ESC_MIN.h)<=1.5;
+  if(!okM||!okm){SF.errori++;SF.segni=[];$('sfFb').textContent=(!okM?'Il primo tocco non è la massima di martedì. ':'')+(!okm?'Il secondo tocco non è la minima di martedì. ':'')+'Riprova: martedì è la seconda colonna.';dici('Cerca il punto più alto e quello più basso dentro martedì.','idle');aggiorna();return;}
+  var t=$('sfVal').value.replace(',','.').trim(),v=parseFloat(t),giusto=stato(hM).T-stato(hm).T;
+  if(t===''||isNaN(v)){$('sfFb').textContent='Scrivi l’escursione in °C.';return;}
+  if(Math.abs(v-giusto)>.25){SF.errori++;$('sfFb').textContent='Non torna: l’escursione è la massima meno la minima, '+num(stato(hM).T)+' − ('+num(stato(hm).T)+').';dici('Attenzione ai segni: è una sottrazione.','idle');return;}
+  risolta(c);return;}
+ if(!SF.segni.length){$('sfFb').textContent='Prima tocca il grafico.';return;}
+ var h=SF.segni[0];
+ if(c.ok(h))risolta(c);else{SF.errori++;$('sfFb').textContent=c.ko(h);dici(SF.errori>=2?'Ti aiuto: guarda bene la forma della curva, non i numeri.':'Non ancora. Leggi il suggerimento e tocca di nuovo.','idle');}}
+function risolta(c){SF.risolta=true;$('sfFb').textContent=c.bravo;$('sfOk').textContent=SF.i===SFIDE.length-1?'Ricomincia':'Avanti';dici(SF.i===SFIDE.length-1?'Hai trovato tutti i momenti! Sei pronto per prevedere il tempo nella scheda 03.':'Trovato!','ok');aggiorna();}
+$('sfOk').onclick=confermaSfida;
+$('sfVal').addEventListener('keydown',function(e){if(e.key==='Enter')confermaSfida();});
+if(typeof TOUCH!=='undefined'&&TOUCH){tastierinaCampo($('sfVal'));$('sfPadBox').innerHTML=tastierinaHTML({virgola:true,meno:true,verifica:false,id:'sfPad'});tastierinaCollega($('sfPad'),$('sfVal'),{max:5});}
 
 /* ================= tempo ================= */
 var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>',PAUSA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',RIVEDI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.6l1.9.7A5 5 0 1 0 12 7v3L7.5 6 12 2z"/></svg>';
@@ -470,10 +568,10 @@ $('tempo').addEventListener('input',function(){vaiA(this.value/1000*ORE);});
 function avanza(dt){
  if(RG.attesa>0){RG.attesa-=dt;if(RG.attesa<=0){RG.attesa=0;chiudi();if(completo())fine();else{A.play=true;aggiorna();}}return;}
  if(!A.play)return;
- var nh=Math.min(ORE,A.h+dt*24/T_GIORNO),f=prossima(A.h,nh);
+ var nh=Math.min(ORE,A.h+dt*24/T_GIORNO),f=scheda===1?prossima(A.h,nh):null;
  while(f&&AUTO){autoCompila(f);tabella();f=prossima(f.h,nh);}
  if(f){A.h=f.h;A.play=false;aggiorna();chiedi(f);return;}
- A.h=nh;if(A.h>=ORE){A.play=false;if(completo())fine();}aggiorna();}
+ A.h=nh;if(A.h>=ORE){A.play=false;if(scheda===1&&completo())fine();}aggiorna();}
 function fine(){if(!CURVA)$('oCurva').click();dici('Registro completo! Ho acceso la curva della stazione automatica, che misura di continuo: confrontala con i tuoi punti. Tra una lettura e l’altra il tempo continua a cambiare.','ok');}
 
 /* ================= Prof. T ================= */
@@ -485,13 +583,19 @@ var CONSOLE=' Prova anche la modalità console, in alto a destra nella scena.';
 
 /* ================= schede ================= */
 var NOMI_S={1:'Il registro',2:'Trova il momento',3:'Prevedi',4:'Il barometro di Torricelli',5:'Allenati'};
-var SUB={1:'Una settimana d’inverno nel cortile di una scuola. Alle 9, alle 15 e alle 21 la stazione si ferma: leggi gli strumenti e scrivi i valori nel registro. Alle 9 c’è anche la lettura del giorno: minima, massima e pioggia.',2:'',3:'',4:'',5:''};
+var INTRO1='Sei l\u2019osservatore della stazione meteo. Premi \u25b6: alle 9, alle 15 e alle 21 il tempo si ferma e tocca a te leggere gli strumenti e scriverli nel registro.'+CONSOLE;
+var SUB={1:'Una settimana d’inverno nel cortile di una scuola. Alle 9, alle 15 e alle 21 la stazione si ferma: leggi gli strumenti e scrivi i valori nel registro. Alle 9 c’è anche la lettura del giorno: minima, massima e pioggia.',2:'Leggi i grafici della settimana come un meteorologo: tocca il momento giusto e conferma.',3:'',4:'',5:''};
 var scheda=1,AUTO=false,INV=false;
 function apri(p){scheda=p;
  document.querySelectorAll('.scheda').forEach(function(x){var on=+x.dataset.p===p;x.classList.toggle('attiva',on);x.setAttribute('aria-selected',on);});
  centraScheda(document.querySelector('.schede'));$('sub').textContent=SUB[p];
- $('p-1').classList.toggle('hide',p!==1);$('p-prep').classList.toggle('hide',p===1);$('prepT').textContent=NOMI_S[p];
- if(p===1){$('selScheda').querySelector('span').textContent=NOMI_S[1];setTimeout(function(){creaGrafici();if(scena)scena.resize();aggiorna();},30);}}
+ var con=p<=2;$('p-1').classList.toggle('hide',!con);$('p-prep').classList.toggle('hide',con);$('prepT').textContent=NOMI_S[p];
+ if(p!==1&&RG.f){autoCompila(RG.f);chiudi();}
+ document.querySelectorAll('.solo-s1').forEach(function(x){x.classList.toggle('hide',p!==1);});document.querySelectorAll('.solo-s2').forEach(function(x){x.classList.toggle('hide',p!==2);});
+ $('sfida').classList.toggle('hide',p!==2);$('b3d').classList.toggle('sfida',p===2);
+ ['T','P','R','U','V'].forEach(function(k){$('g'+k).classList.remove('scelto');});
+ if(con){$('selScheda').querySelector('span').textContent=NOMI_S[p];if(p===2){A.play=false;sfida(SF.i);}else{if(!REGG.some(function(g){return g.min.esito;}))dici(INTRO1,'hi');}
+  setTimeout(function(){creaGrafici();if(scena)scena.resize();aggiorna();},30);}}
 document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){apri(+t.dataset.p);});});
 $('selScheda').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(!b)return;apri(((scheda-1+ +b.dataset.d)+5)%5+1);});
 $('bReset').onclick=function(){if(scena)scena.reset();};
@@ -820,7 +924,7 @@ document.addEventListener('visibilitychange',function(){visibile=!document.hidde
   if(scena)scena.tick(dt);}
  requestAnimationFrame(ciclo);})(t0);
 
-dici('Sei l\u2019osservatore della stazione meteo. Premi \u25b6: alle 9, alle 15 e alle 21 il tempo si ferma e tocca a te leggere gli strumenti e scriverli nel registro.'+CONSOLE,'hi');
+dici(INTRO1,'hi');
 tabella();grMini(0);A.h=6;apri(1);
 })();
 </script>
