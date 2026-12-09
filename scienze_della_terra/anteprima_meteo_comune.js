@@ -62,7 +62,7 @@ function crea(){
   var a=asse(c),el=$(c.id);c.y=a.y;
   el.setAttribute('viewBox','0 0 '+W+' '+Hg);
   el.innerHTML=a.s+'<g class="dati"></g><line class="cur" y1="'+MT+'" y2="'+(Hg-MB)+'" stroke="#e6ecf5" stroke-width="1.5"/><g class="val"></g>';
-  if(c.id==='gT')el.insertAdjacentHTML('beforeend','<text x="'+(W-MR)+'" y="16" text-anchor="end" font-size="13" fill="#8fa0b8"><tspan fill="#ff9a6b">━ cortile</tspan>  <tspan fill="#ffd2a8">╌ collina</tspan></text>');
+  if(c.id==='gT')el.insertAdjacentHTML('beforeend','<text x="'+(W-MR)+'" y="16" text-anchor="end" font-size="13" fill="#8fa0b8"><tspan fill="#ff9a6b">━ cortile</tspan>  <tspan fill="#ffd2a8">╌ Serra</tspan></text>');
   if(!el.dataset.ok){el.dataset.ok=1;el.addEventListener('pointerdown',tocca);el.addEventListener('pointermove',function(e){if(e.buttons)tocca.call(this,e);});}
  });}
 function tocca(e){var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W;A.play=false;A.h=Math.max(0,Math.min(ORE,(x-ML)/(W-ML-MR)*ORE));aggiorna();}
@@ -74,7 +74,7 @@ function disegna(s){
  CONF.forEach(function(c){
   var el=$(c.id),g=el.querySelector('.dati'),html='',v,testo;
   if(c.barre){var w=(W-ML-MR)/ORE;for(var i=0;i<Math.floor(h);i++)if(PIOGGIA[i])html+='<rect x="'+(X(i)+.5)+'" y="'+c.y(PIOGGIA[i])+'" width="'+(w-1)+'" height="'+(c.y(0)-c.y(PIOGGIA[i]))+'" fill="'+c.col+'"/>';v=s.R;testo=(v?v.toFixed(1).replace('.',','):'0')+' mm, totale '+s.cum.toFixed(1).replace('.',',')+' mm';}
-  else if(c.id==='gT'){html=linea(c,SERIE.Tc,h,true,'#ffd2a8')+linea(c,SERIE.T,h);testo=s.T.toFixed(1).replace('.',',')+' °C, collina '+s.Tc.toFixed(1).replace('.',',')+' °C';v=s.T;}
+  else if(c.id==='gT'){html=linea(c,SERIE.Tc,h,true,'#ffd2a8')+linea(c,SERIE.T,h);testo=s.T.toFixed(1).replace('.',',')+' °C, Serra '+s.Tc.toFixed(1).replace('.',',')+' °C';v=s.T;}
   else if(c.id==='gP'){html=linea(c,SERIE.P,h);v=s.P;testo=Math.round(v)+' hPa';}
   else{html=linea(c,SERIE.U,h);v=s.U;testo=Math.round(v)+' %';}
   g.innerHTML=html;
