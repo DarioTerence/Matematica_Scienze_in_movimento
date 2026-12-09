@@ -167,11 +167,12 @@ a{color:#9cc5ff}
  #b3d.intero .cpan.sx{left:calc(12px + var(--sl));top:calc(12px + var(--st));bottom:calc(12px + var(--sb));width:240px}
  #b3d.intero .cpan.dx{right:calc(12px + var(--sr));top:calc(12px + var(--st));bottom:calc(12px + var(--sb));width:140px}
  #b3d.intero .stage{left:calc(264px + var(--sl));right:calc(164px + var(--sr));bottom:calc(202px + var(--sb))}
- #b3d.intero #bIntero,#b3d.intero #bReset{right:calc(24px + var(--sr))!important;top:calc(24px + var(--st))!important}
- #b3d.intero #bReset{right:calc(84px + var(--sr))!important}
+ /* i comandi della vista sono dentro la scena ma vanno nella colonna destra: right negativo misurato dal bordo destro della scena */
+ #b3d.intero .stage{overflow:visible}
+ #b3d.intero #bReset,#b3d.intero #bMeno{right:-78px!important}
+ #b3d.intero #bIntero,#b3d.intero #bPiu{right:-122px!important}
+ #b3d.intero #bIntero,#b3d.intero #bReset{top:calc(24px + var(--st))!important}
  #b3d.intero #bPiu,#b3d.intero #bMeno{top:calc(70px + var(--st))!important}
- #b3d.intero #bMeno{right:calc(84px + var(--sr))!important}
- #b3d.intero #bPiu{right:calc(24px + var(--sr))!important}
  #b3d.intero.chiede{--h:178px}
  #b3d.intero.chiede .mini{display:block}
  #b3d.intero.chiede #selGr{display:flex}
@@ -180,7 +181,7 @@ a{color:#9cc5ff}
  #b3d.intero.chiede .info{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(80px + var(--st));bottom:calc(24px + var(--sb));max-height:none}
  #b3d.intero #selScheda{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(24px + var(--st))}
  #b3d.intero .info{display:block;left:calc(24px + var(--sl));width:216px;top:calc(80px + var(--st));bottom:calc(24px + var(--sb));overflow:auto}
- #b3d.intero #selGr{left:auto;right:calc(24px + var(--sr));width:116px;top:calc(84px + var(--st));bottom:auto;flex-direction:column;height:auto}
+ #b3d.intero #selGr{left:auto;right:calc(24px + var(--sr));width:116px;top:calc(124px + var(--st));bottom:auto;flex-direction:column;height:auto}
  #b3d.intero #selGr>span{font-size:14px;width:100%}
  #b3d.intero .mini{left:calc(276px + var(--sl));right:calc(176px + var(--sr));bottom:calc(88px + var(--sb));height:94px}
  #b3d.intero .barra{left:calc(280px + var(--sl));right:calc(180px + var(--sr));bottom:calc(22px + var(--sb))}
@@ -288,15 +289,15 @@ var T_AVVICINA=1.2;   /* s per avvicinare o allontanare la camera dalla stazione
 
 /* ================= dati della settimana tipo (valori indicativi) ================= */
 var GIORNI=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'],BREVI=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
-var TMIN=[-2,-3,0,3,4,2,-1],TMAX=[8,9,7,6,6,9,8],TMAX_PRIMA=7,TMIN_DOPO=-1;
+var TMIN=[-2,-3,0,3,4,2,-1],TMAX=[8,9,7,6,6,12,8],TMAX_PRIMA=7,TMIN_DOPO=-1;
 function interp(A,h){if(h<=A[0][0])return A[0][1];
  for(var i=1;i<A.length;i++){if(h<=A[i][0]){var a=A[i-1],b=A[i],u=(h-a[0])/(b[0]-a[0]);u=(1-Math.cos(Math.PI*u))/2;return a[1]+(b[1]-a[1])*u;}}
  return A[A.length-1][1];}
 var PRESS=[[0,1030],[24,1030],[48,1029],[60,1027],[72,1024],[84,1018],[92,1014],[100,1007],[108,1002],[112,1001],[118,1003],[132,1010],[144,1015],[156,1019],[168,1022]];
-var NUBI=[[0,.05],[30,.05],[50,.1],[58,.35],[70,.6],[80,.85],[90,1],[114,1],[122,.8],[128,.6],[134,.4],[144,.3],[156,.1],[168,0]];
-var RUGIADA=[[0,-3],[24,-4],[48,-4],[60,-2],[72,0],[84,2],[96,4],[108,4.5],[120,4],[132,1],[144,0],[156,-2],[168,-2]];   /* punto di rugiada, per l'umidità */
-var VEL=[[0,3],[24,3],[48,4],[60,7],[72,10],[84,14],[96,17],[108,20],[114,22],[122,17],[132,12],[144,7],[156,4],[168,3]];   /* km/h, senza la brezza del pomeriggio */
-var DIR=[[0,60],[48,60],[60,200],[72,225],[110,225],[116,330],[122,360],[144,370],[168,420]];   /* gradi da cui arriva il vento (0 nord, 90 est) */
+var NUBI=[[0,.05],[30,.05],[50,.1],[58,.35],[70,.6],[80,.85],[90,1],[114,1],[122,.8],[128,.4],[132,.12],[144,.08],[156,.05],[168,0]];
+var RUGIADA=[[0,-3],[24,-4],[48,-4],[60,-2],[72,0],[84,2],[96,4],[108,4.5],[120,4],[126,1],[132,-2],[136,-3],[144,-2],[156,-2],[168,-2]];   /* punto di rugiada, per l'umidità */
+var VEL=[[0,3],[24,3],[48,4],[60,7],[72,10],[84,14],[96,17],[108,20],[114,22],[122,16],[128,24],[134,30],[140,22],[146,10],[156,4],[168,3]];   /* km/h, senza la brezza del pomeriggio; sabato il foehn da nord */
+var DIR=[[0,60],[48,60],[60,200],[72,225],[110,225],[116,330],[122,345],[140,350],[150,370],[168,420]];   /* gradi da cui arriva il vento (0 nord, 90 est) */
 var PIOGGIA=[];for(var i0=0;i0<ORE;i0++)PIOGGIA.push(0);   /* mm in ciascuna ora */
 [[91,.3],[92,.6],[93,.8],[94,1],[95,1.3],[96,1.4],[97,1.5],[98,1.6],[99,1.5],[100,1.3],[101,1.2],[102,1],[103,.9],[104,.8],[105,.7],[106,.6],[107,.5],[108,.4],[109,.3],[110,.2],[111,.1]].forEach(function(p){PIOGGIA[p[0]]=p[1];});
 var CUM=[0];for(var i1=0;i1<ORE;i1++)CUM.push(CUM[i1]+PIOGGIA[i1]);
@@ -309,7 +310,7 @@ function inversione(h){var x=((h%24)+24)%24,s=(x+7)%24;return s<6?s/6:(s<15?1:Ma
 function stato(h){h=Math.max(0,Math.min(ORE,h));
  var d=Math.min(6,Math.floor(h/24)),x=h-24*d,c=interp(NUBI,h),T=temp(h),i=Math.min(ORE-1,Math.floor(h)),piove=PIOGGIA[i];
  var sole=Math.sin(Math.PI*(x-8)/8.7);                       /* alba circa alle 8, tramonto circa alle 16:40 */
- var U=Math.max(30,Math.min(100,100-5*(T-interp(RUGIADA,h))));if(piove)U=Math.max(U,96);
+ var U=Math.max(20,Math.min(100,100-5*(T-interp(RUGIADA,h))));if(piove)U=Math.max(U,96);
  var dir=((interp(DIR,h)%360)+360)%360;
  return {h:h,d:d,ora:x,T:T,Tc:T+(1-c)*5*inversione(h)-1,P:interp(PRESS,h),U:U,R:piove,cum:CUM[i]+piove*(h-i),nubi:c,sole:sole,
   V:interp(VEL,h)+3*Math.max(0,sole)*(1-c*.5),dir:dir,da:PUNTI[Math.round(dir/45)%8],
@@ -508,14 +509,14 @@ var SFIDE=[
   ok:function(h){return giornoDi(h)===4&&stato(h).ora>=5&&stato(h).ora<=10;},
   ko:function(h){var s=stato(h);return s.ora<5||s.ora>10?'Cerca all’alba, verso le 8.':'L’alba di '+GIORNI[s.d].toLowerCase()+' è a '+num(s.T)+' °C. Ce n’è una più tiepida.';},
   bravo:'Venerdì all’alba 4 °C: sotto le nuvole il terreno perde meno calore di notte. Martedì, con il cielo sereno, all’alba c’erano −3 °C.'},
- {g:'U',q:'Tocca sul grafico dell’umidità il momento più secco della settimana.',
-  ok:function(h){return Math.abs(h-SECCO.h)<=2;},
-  ko:function(h){return 'Lì l’umidità è '+num(stato(h).U,0)+' %. Cerca il punto più basso.';},
-  bravo:'Martedì nel primo pomeriggio: con il sole l’aria si scalda e l’umidità relativa scende, anche se il vapore nell’aria è lo stesso.'},
  {g:'V',q:'Tocca sul grafico del vento quando il vento è più forte.',
   ok:function(h){return Math.abs(h-VENTO_MAX.h)<=4;},
   ko:function(h){return 'Lì il vento è '+num(stato(h).V,0)+' km/h. Cerca il punto più alto.';},
-  bravo:'Venerdì, con la perturbazione: il vento arriva da sud-ovest e poi gira a nord.'}];
+  bravo:'Sabato verso le 14, da nord: è il foehn, un vento che scende dalle Alpi dopo una perturbazione. Scendendo l’aria si comprime e si scalda, e arriva secca e tiepida. Ai piedi delle Alpi, nelle valli e sulle colline, è frequente.'},
+ {g:'U',q:'Ora guarda l’umidità: tocca il momento più secco della settimana.',
+  ok:function(h){return Math.abs(h-SECCO.h)<=2||stato(h).U<=SECCO.v+1;},
+  ko:function(h){return 'Lì l’umidità è '+num(stato(h).U,0)+' %. Cerca il punto più basso.';},
+  bravo:'Sabato pomeriggio, proprio con il foehn: l’umidità scende al '+num(SECCO.v,0)+' % e la temperatura sale a '+num(TMAX[5],0)+' °C, la più alta della settimana. Vento, umidità e temperatura cambiano insieme.'}];
 var SF={i:0,segni:[],risolta:false,errori:0};
 function sfida(i){SF.i=(i+SFIDE.length)%SFIDE.length;SF.segni=[];SF.risolta=false;SF.errori=0;var c=SFIDE[SF.i];
  $('sfN').textContent='Richiesta '+(SF.i+1)+' di '+SFIDE.length;$('sfQ').textContent=c.q;$('sfFb').textContent='';
@@ -705,6 +706,14 @@ function costruisciScuola(){
  mesh(new THREE.PlaneGeometry(7.4,.92),new THREE.MeshStandardMaterial({map:scritta,roughness:.9}),-4.6,5.25,.03,S);
  var scritta2=tela(1024,128,function(x,w,h){x.fillStyle='#e7bc98';x.fillRect(0,0,w,h);x.fillStyle='#5a3a2e';x.font='bold 54px Cambria, Georgia, serif';x.textAlign='center';x.textBaseline='middle';x.fillText('DI PRIMO GRADO',w/2,h/2);});
  mesh(new THREE.PlaneGeometry(6,.75),new THREE.MeshStandardMaterial({map:scritta2,roughness:.9}),-4.6,4.4,.03,S);
+ /* pannelli solari sul tetto, rivolti a sud: di giorno caricano le batterie che di sera accendono luci e lampioni */
+ var celle=tela(128,192,function(x,w,h){x.fillStyle='#16264a';x.fillRect(0,0,w,h);x.strokeStyle='#7f93b3';x.lineWidth=2;
+  for(var a=1;a<4;a++){x.beginPath();x.moveTo(a*w/4,0);x.lineTo(a*w/4,h);x.stroke();}for(var b=1;b<6;b++){x.beginPath();x.moveTo(0,b*h/6);x.lineTo(w,b*h/6);x.stroke();}
+  x.strokeStyle='#c9d2de';x.lineWidth=6;x.strokeRect(3,3,w-6,h-6);});
+ var pv=mat(0xffffff,{r:.25,m:.3,extra:{map:celle,clearcoat:1,clearcoatRoughness:.15}});
+ function fila(x0,n,z,y){for(var k3=0;k3<n;k3++){var x3=x0+k3*1.15;box(1.05,.04,1.5,pv,x3,y+.36,z,S).rotation.x=.5;box(.06,.42,.06,telaio,x3-.4,y+.2,z-.62,S);box(.06,.42,.06,telaio,x3+.4,y+.2,z-.62,S);}}
+ fila(-24.8,20,-4.9,6.83);fila(-24.8,20,-2.5,6.83);
+ for(var r3=0;r3<5;r3++)fila(-4.75,4,-9.5-r3*2.4,6.85);
  /* targa accanto all'ingresso */
  var targa=tela(512,320,function(x,w,h){x.fillStyle='#f4f1ea';x.fillRect(0,0,w,h);x.strokeStyle='#8a8070';x.lineWidth=10;x.strokeRect(5,5,w-10,h-10);x.fillStyle='#22324a';x.textAlign='center';
   x.font='bold 44px Cambria, Georgia, serif';x.fillText('ISTITUTO',w/2,85);x.fillText('COMPRENSIVO',w/2,140);x.font='34px Calibri, sans-serif';x.fillText('Scuola Secondaria',w/2,210);x.fillText('di Primo Grado',w/2,255);});
@@ -850,7 +859,7 @@ function coloraCielo(alto,orizz,caldo,sole){var g=E.cieloCol,p=g.attributes.posi
  kit.key.target.position.set(-6,0,-6);scene.add(kit.key.target);
  scene.fog=new THREE.Fog(0xa9b8c8,300,9000);
  E.prato=mat(0x6f7a4f,{r:1});var pr=mesh(new THREE.PlaneGeometry(20000,20000),E.prato);pr.rotation.x=-Math.PI/2;
- costruisciCielo();costruisciMonti();costruisciSerra();costruisciScuola();costruisciStazione();
+ costruisciCielo();costruisciMonti();costruisciSerra();costruisciScuola();costruisciStazione();costruisciFoglie();
  kit.ombre(scene);scene.traverse(function(o){if(o.isPoints||o.isSprite||o.isLineSegments||o===E.cupola||o.isInstancedMesh){o.castShadow=false;}});
  L.T=lettura();L.R=lettura();L.P=lettura();L.C=lettura();L.V=lettura();E.vento=1;E.verso=2.6;
  var V0={yaw:0,su:0},stretto=false,ZF=1,VK=0,VKt=0,BT=new THREE.Vector3(),BD=26,FOC=new THREE.Vector3(-10.4,2.3,.6);
@@ -898,13 +907,26 @@ function draw(s){ultimo=s;
   L.T.innerHTML=f(s.T)+' °C<br>'+Math.round(s.U)+' %<br><span style="font-weight:400;font-size:.85em">min '+f(s.tmin)+' · max '+f(s.tmax)+'</span>';L.R.textContent=f(s.mm||0)+' mm';L.P.textContent=Math.round(s.P)+' hPa';L.C.innerHTML='collina<br>'+f(s.Tc)+' °C';L.V.innerHTML=Math.round(s.V)+' km/h<br>da '+s.da;E.vento=s.V/6;E.verso=Math.PI/2-s.dir*Math.PI/180;
   render();}
 
+ /* foglie secche nel cortile: si alzano e volano via quando il vento supera 8 km/h, tanto più quanto è forte */
+ function costruisciFoglie(){var N=70,g=new THREE.PlaneGeometry(.3,.2),im=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.9}),N),C=new THREE.Color();
+  var col=[0x9a5b2c,0xb5762f,0x7a4a25,0xc08a3e,0x8c6a32];E.foglie={im:im,F:[],o:new THREE.Object3D(),zona:[-28,6,-10,16]};
+  for(var i=0;i<N;i++){C.set(col[i%5]);im.setColorAt(i,C);E.foglie.F.push({p:new THREE.Vector3(-28+Math.random()*34,.04,-10+Math.random()*26),ph:Math.random()*6.3,k:.6+Math.random()*.4,soglia:(i+.5)/N});}
+  im.frustumCulled=false;scene.add(im);muoviFoglie(0,0);}
+ function muoviFoglie(dt,t){var Fo=E.foglie,z=Fo.zona,w=Math.max(0,Math.min(1,(E.vento*6-8)/16)),vx=-Math.cos(E.verso),vz=Math.sin(E.verso);
+  Fo.F.forEach(function(f,i){var p=f.p,o=Fo.o,su2=f.soglia<w;
+   if(su2){var v=(1.5+4*w)*f.k;p.x+=vx*v*dt;p.z+=vz*v*dt;var yt=.25+(.4+1.8*w)*f.k*(.5+.5*Math.sin(t*1.7+f.ph));p.y+=(yt-p.y)*Math.min(1,dt*2);
+    if(p.x<z[0])p.x+=z[1]-z[0];if(p.x>z[1])p.x-=z[1]-z[0];if(p.z<z[2])p.z+=z[3]-z[2];if(p.z>z[3])p.z-=z[3]-z[2];
+    o.rotation.set(t*3.1*f.k+f.ph,f.ph,t*2.3+f.ph);}
+   else{p.y+=(.04-p.y)*Math.min(1,dt*1.5);o.rotation.set(-Math.PI/2+(p.y-.04)*3*Math.sin(t*2+f.ph),0,f.ph);}
+   o.position.copy(p);o.updateMatrix();Fo.im.setMatrixAt(i,o.matrix);});
+  Fo.im.instanceMatrix.needsUpdate=true;}
  function render(){R.render(scene,cam);
   var w=stage.clientWidth,h=stage.clientHeight;
   [[L.T,E.capPos],[L.R,E.pluPos],[L.P,E.barPos],[L.C,E.serraPos],[L.V,E.anemPos]].forEach(function(a){var v=a[1].clone().project(cam),fuori=v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05;a[0].style.display=fuori||!E.val||(a[0]===L.C&&!E.inv)?'none':'';a[0].style.left=((v.x+1)/2*w)+'px';a[0].style.top=((1-v.y)/2*h)+'px';});}
  E.val=true;
  function tick(dt){if(!ultimo)return;deriva+=dt;tempo+=dt;
   E.nubi.forEach(function(g,i){g.position.x=((g.userData.x0+2600+deriva*(18+i%3*6))%5200)-2600;});
-  E.sventola(tempo);E.anem.rotation.y-=dt*E.vento*4;var dv=E.verso+Math.sin(tempo*.7)*.12-E.vane.rotation.y;dv=Math.atan2(Math.sin(dv),Math.cos(dv));E.vane.rotation.y+=dv*Math.min(1,dt*2);
+  E.sventola(tempo);muoviFoglie(Math.min(dt,.1),tempo);E.anem.rotation.y-=dt*E.vento*4;var dv=E.verso+Math.sin(tempo*.7)*.12-E.vane.rotation.y;dv=Math.atan2(Math.sin(dv),Math.cos(dv));E.vane.rotation.y+=dv*Math.min(1,dt*2);
   VK+=(VKt-VK)*Math.min(1,dt*3/T_AVVICINA);camera();
   if(E.pioggia.visible){var a=E.pioggia.geometry.attributes.position,arr=a.array;for(var q=0;q<arr.length;q+=6){arr[q+1]-=dt*16;arr[q+4]-=dt*16;if(arr[q+4]<0){arr[q+1]+=30;arr[q+4]+=30;}}a.needsUpdate=true;}
   render();}
