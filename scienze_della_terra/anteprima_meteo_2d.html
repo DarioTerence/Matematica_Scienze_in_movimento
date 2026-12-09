@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Prof. T">
+<!-- © 2026 Prof. T. Tutti i diritti riservati. ANTEPRIMA, solo ramo meteo-stazione. -->
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anteprima 2D - La stazione meteo</title>
+<link rel="stylesheet" href="../animazioni.css">
+<style>
+:root{--bg:#0a0f1a;--panel:#111a2b;--line:#22304a;--txt:#e6ecf5;--mut:#8fa0b8}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#0a0f1a;color:var(--txt);font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;--area:#b38cff;--disciplina:#9a6fe8}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.eyebrow{color:var(--disciplina);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 10px;color:#fff}
+.stage{position:relative;height:clamp(240px,46vh,440px);background:#080B14;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage svg{display:block;width:100%;height:100%}
+.cap{position:absolute;left:10px;bottom:8px;font-size:12px;color:#c9d3e3;pointer-events:none;text-shadow:0 1px 2px #000}
+.barra{display:flex;align-items:center;gap:10px;margin-top:10px}
+.barra input[type=range]{flex:1;min-width:0;accent-color:var(--disciplina)}
+.play{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--disciplina);color:#0a0f1a;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.play svg{width:22px;height:22px;fill:currentColor}
+.tappa{font-size:14px;color:var(--mut);flex:none;width:11.5em;text-align:right;white-space:nowrap}
+.grafici{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:10px}
+.grafici svg{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.nota{color:var(--mut);font-size:14px;margin:10px 2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="eyebrow">Scienze della Terra · anteprima 2D</div>
+ <h1>La stazione meteo</h1>
+ <div class="stage" id="stage"><div class="cap">Valori indicativi di una settimana invernale in pianura</div></div>
+ <div class="barra">
+  <button class="play" id="play" aria-label="Avvia"></button>
+  <input type="range" id="tempo" min="0" max="1000" value="0" aria-label="Tempo">
+  <span class="tappa" id="tappa"></span>
+ </div>
+ <div class="grafici">
+  <svg id="gT"></svg><svg id="gP"></svg><svg id="gR"></svg><svg id="gU"></svg>
+  <div class="chips" id="chipsTerzo" style="margin:4px 0 4px 6px"><button class="chip attivo" data-g="gR" style="--chip:#5aa9ff">Pioggia</button><button class="chip" data-g="gU" style="--chip:#6fd0c8">Umidità</button></div>
+ </div>
+ <p class="nota">Anteprima della disposizione: scena 2D in SVG. Tocca un grafico per spostarti in quell'ora.</p>
+</div>
+<script src="anteprima_meteo_comune.js"></script>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',svg,E={},gocce=[],ultimo=null,deriva=0;
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+function mix(a,b,u){return a.map(function(v,i){return v+(b[i]-v)*u;});}
+function rgb(c){return 'rgb('+c.map(function(v){return Math.round(Math.max(0,Math.min(255,v)));}).join(',')+')';}
+window.SCENA={
+ init:function(stage){
+  svg=el('svg',{viewBox:'0 0 800 420',preserveAspectRatio:'xMidYMid slice'},stage);
+  var defs=el('defs',{});
+  var lg=el('linearGradient',{id:'cielo',x1:0,y1:0,x2:0,y2:1},defs);E.c1=el('stop',{offset:0},lg);E.c2=el('stop',{offset:1},lg);
+  var nb=el('linearGradient',{id:'neb',x1:0,y1:0,x2:0,y2:1},defs);el('stop',{offset:0,'stop-color':'#dfe5ec','stop-opacity':0},nb);el('stop',{offset:.55,'stop-color':'#dfe5ec','stop-opacity':.95},nb);el('stop',{offset:1,'stop-color':'#dfe5ec','stop-opacity':1},nb);
+  E.cielo=el('rect',{x:0,y:0,width:800,height:420,fill:'url(#cielo)'});
+  E.stelle=el('g',{});for(var i=0;i<60;i++)el('circle',{cx:(i*137.5)%800,cy:(i*61.3)%230,r:i%5?0.9:1.5,fill:'#fff'},E.stelle);
+  E.sole=el('circle',{r:20,fill:'#ffe9a8'});
+  E.alpi=el('path',{d:'M0 250 L60 205 L110 228 L170 180 L230 222 L300 190 L360 230 L430 196 L500 236 L570 200 L640 232 L720 194 L800 226 L800 300 L0 300Z',fill:'#7d8aa3'});
+  E.neveAlpi=el('path',{d:'M170 180 L150 196 L190 196Z M300 190 L282 204 L318 204Z M430 196 L414 210 L448 210Z M720 194 L703 208 L738 208Z',fill:'#f2f5fa'});
+  E.collina=el('path',{d:'M-20 330 C60 250 150 205 250 215 C330 222 370 270 430 330Z',fill:'#5f6e4c'});
+  /* stazione in collina */
+  el('rect',{x:233,y:196,width:3,height:22,fill:'#d9dde3'});el('rect',{x:226,y:188,width:17,height:12,fill:'#f4f4f0',stroke:'#9aa3ad'});
+  E.prato=el('rect',{x:0,y:318,width:800,height:102,fill:'#667451'});
+  E.brina=el('rect',{x:0,y:318,width:800,height:102,fill:'#eef3f8',opacity:0});
+  /* scuola */
+  el('rect',{x:560,y:210,width:240,height:115,fill:'#c9b79c'});el('path',{d:'M548 212 L680 170 L812 212Z',fill:'#8a5a48'});
+  for(var r=0;r<2;r++)for(var c=0;c<5;c++)el('rect',{x:578+c*44,y:228+r*46,width:26,height:30,fill:'#3d4f66',class:'fin'});
+  /* barometro sul muro */
+  el('circle',{cx:690,cy:300,r:0,fill:'none'});
+  /* cortile e strumenti */
+  el('rect',{x:120,y:318,width:440,height:16,fill:'#9aa0a6',opacity:.5});
+  /* capannina */
+  [302,338].forEach(function(x){el('rect',{x:x,y:262,width:4,height:60,fill:'#e8ebee'});});
+  el('rect',{x:292,y:224,width:56,height:44,fill:'#f7f7f2',stroke:'#aab2bb'});el('path',{d:'M286 226 L320 212 L354 226Z',fill:'#eceee9',stroke:'#aab2bb'});
+  for(var k=0;k<5;k++)el('line',{x1:296,x2:344,y1:232+k*8,y2:236+k*8,stroke:'#c3c9d0'});
+  /* pluviometro */
+  el('rect',{x:420,y:280,width:4,height:42,fill:'#9ca6b1'});
+  el('rect',{x:408,y:236,width:28,height:46,rx:3,fill:'rgba(220,235,250,.35)',stroke:'#c7d3df'});
+  E.acqua=el('rect',{x:410,width:24,fill:'#5aa9ff',opacity:.85});
+  el('path',{d:'M404 236 L440 236 L432 246 L412 246Z',fill:'#d0d7df'});
+  /* barometro */
+  el('circle',{cx:520,cy:262,r:26,fill:'#f3ecd8',stroke:'#8a6d3b','stroke-width':4});
+  for(var a=0;a<=8;a++){var an=(-135+a*270/8)*Math.PI/180;el('line',{x1:520+Math.sin(an)*18,y1:262-Math.cos(an)*18,x2:520+Math.sin(an)*22,y2:262-Math.cos(an)*22,stroke:'#555'});}
+  E.lancetta=el('line',{x1:520,y1:262,x2:520,y2:242,stroke:'#b0302a','stroke-width':2.5});
+  el('rect',{x:518,y:288,width:4,height:34,fill:'#8a6d3b'});
+  /* nuvole, pioggia, nebbia, buio */
+  E.nubi=el('g',{});
+  [[90,70,1],[260,45,1.3],[430,80,1.1],[610,50,1.4],[760,85,1],[180,120,.9],[520,125,1.2]].forEach(function(n){
+   var g=el('g',{},E.nubi);g.dataset.x=n[0];g.dataset.y=n[1];g.dataset.s=n[2];
+   [[0,0,46,20],[-34,8,30,15],[34,6,34,17],[10,-12,28,16]].forEach(function(p){el('ellipse',{cx:p[0],cy:p[1],rx:p[2],ry:p[3]},g);});});
+  E.pioggia=el('g',{stroke:'#bcd6f2','stroke-width':1.4,opacity:.8});
+  for(var j=0;j<160;j++){gocce.push({x:Math.random()*820,y:Math.random()*420,l:el('line',{},E.pioggia)});}
+  E.nebbia=el('rect',{x:0,y:150,width:800,height:270,fill:'url(#neb)',opacity:0});
+  E.buio=el('rect',{x:0,y:0,width:800,height:420,fill:'#050912',opacity:0,'pointer-events':'none'});
+  /* letture degli strumenti */
+  function etich(x,y){return el('text',{x:x,y:y,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#fff',stroke:'#0a0f1a','stroke-width':3.5,'paint-order':'stroke'});}
+  E.tT=etich(320,206);
+  E.tCol=el('text',{x:235,y:180,'text-anchor':'middle','font-size':15,fill:'#fff',stroke:'#0a0f1a','stroke-width':3,'paint-order':'stroke','font-weight':700});
+  el('text',{x:235,y:164,'text-anchor':'middle','font-size':12,fill:'#e6ecf5',stroke:'#0a0f1a','stroke-width':3,'paint-order':'stroke'}).textContent='collina';
+E.tU=etich(320,190);E.tR=etich(422,226);E.tP=etich(520,224);
+ },
+ draw:function(s){ultimo=s;
+  var notte=Math.max(0,Math.min(1,(.15-s.sole)/.3)),giorno=1-notte,c=s.nubi;
+  var alto=mix([10,16,36],[86,146,214],giorno),basso=mix([22,30,56],[176,206,232],giorno);
+  var crep=Math.max(0,1-Math.abs(s.sole)/.25)*(1-c);basso=mix(basso,[240,160,110],crep*.7);
+  var grigio=mix([24,28,36],[150,158,170],giorno);alto=mix(alto,grigio,c*.85);basso=mix(basso,mix(grigio,[200,205,212],giorno*.6),c*.85);
+  E.c1.setAttribute('stop-color',rgb(alto));E.c2.setAttribute('stop-color',rgb(basso));
+  E.stelle.setAttribute('opacity',notte*(1-c));
+  var u=(s.ora-8)/8.7;E.sole.setAttribute('cx',120+560*u);E.sole.setAttribute('cy',250-150*Math.max(0,s.sole));
+  E.sole.setAttribute('opacity',s.sole>-.05?Math.max(0,1-c*1.1):0);
+  var luce=.35+.65*giorno*(1-.35*c);E.buio.setAttribute('opacity',(1-luce)*.85);
+  E.brina.setAttribute('opacity',s.brina*.75);E.nebbia.setAttribute('opacity',s.nebbia);
+  var col=rgb(mix([235,238,244],[120,126,138],c));
+  E.nubi.setAttribute('fill',col);E.nubi.setAttribute('opacity',Math.min(1,c*1.15));
+  var livello=Math.min(1,s.cum/22)*40;E.acqua.setAttribute('y',280-livello);E.acqua.setAttribute('height',livello);
+  var ang=-135+270*(s.P-970)/80;E.lancetta.setAttribute('x2',520+Math.sin(ang*Math.PI/180)*20);E.lancetta.setAttribute('y2',262-Math.cos(ang*Math.PI/180)*20);
+  var f=function(v){return v.toFixed(1).replace('.',',');};
+  E.tT.textContent=f(s.T)+' °C';E.tU.textContent=Math.round(s.U)+' %';E.tR.textContent=f(s.cum)+' mm';E.tP.textContent=Math.round(s.P)+' hPa';E.tCol.textContent=f(s.Tc)+' °C';
+  svg.querySelectorAll('.fin').forEach(function(w){w.setAttribute('fill',notte>.5&&s.ora>16&&s.ora<19?'#f2d48a':'#3d4f66');});
+ },
+ tick:function(dt){if(!ultimo)return;deriva+=dt*6;
+  E.nubi.querySelectorAll(':scope>g').forEach(function(g,i){var x=((+g.dataset.x+deriva*(.6+i%3*.2))%960)-80;g.setAttribute('transform','translate('+x+','+g.dataset.y+') scale('+g.dataset.s+')');});
+  var r=ultimo.R,n=Math.round(Math.min(1,r/1.4)*gocce.length);
+  gocce.forEach(function(g,i){if(i>=n){g.l.setAttribute('x1',-9);g.l.setAttribute('x2',-9);return;}g.y+=dt*520;g.x-=dt*90;if(g.y>420){g.y-=440;g.x=Math.random()*860;}
+   g.l.setAttribute('x1',g.x);g.l.setAttribute('y1',g.y);g.l.setAttribute('x2',g.x-4);g.l.setAttribute('y2',g.y+14);});}
+};
+})();
+</script>
+</body>
+</html>

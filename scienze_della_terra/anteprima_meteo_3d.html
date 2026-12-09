@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Prof. T">
+<!-- © 2026 Prof. T. Tutti i diritti riservati. ANTEPRIMA, solo ramo meteo-stazione. -->
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anteprima 3D - La stazione meteo</title>
+<link rel="stylesheet" href="../animazioni.css">
+<style>
+:root{--bg:#0a0f1a;--panel:#111a2b;--line:#22304a;--txt:#e6ecf5;--mut:#8fa0b8}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#0a0f1a;color:var(--txt);font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;--area:#b38cff;--disciplina:#9a6fe8}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.eyebrow{color:var(--disciplina);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 10px;color:#fff}
+.stage{position:relative;height:clamp(240px,46vh,440px);background:#080B14;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.lettura{position:absolute;transform:translate(-50%,-100%);font:700 15px Calibri,Carlito,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none;white-space:nowrap}
+.cap{position:absolute;left:10px;bottom:8px;font-size:12px;color:#c9d3e3;pointer-events:none;text-shadow:0 1px 2px #000}
+.barra{display:flex;align-items:center;gap:10px;margin-top:10px}
+.barra input[type=range]{flex:1;min-width:0;accent-color:var(--disciplina)}
+.play{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--disciplina);color:#0a0f1a;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.play svg{width:22px;height:22px;fill:currentColor}
+.tappa{font-size:14px;color:var(--mut);flex:none;width:11.5em;text-align:right;white-space:nowrap}
+.grafici{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:10px}
+.grafici svg{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.nota{color:var(--mut);font-size:14px;margin:10px 2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="eyebrow">Scienze della Terra · anteprima 3D</div>
+ <h1>La stazione meteo</h1>
+ <div class="stage" id="stage"><div class="cap">Valori indicativi di una settimana invernale in pianura</div></div>
+ <div class="barra">
+  <button class="play" id="play" aria-label="Avvia"></button>
+  <input type="range" id="tempo" min="0" max="1000" value="0" aria-label="Tempo">
+  <span class="tappa" id="tappa"></span>
+ </div>
+ <div class="grafici">
+  <svg id="gT"></svg><svg id="gP"></svg><svg id="gR"></svg><svg id="gU"></svg>
+  <div class="chips" id="chipsTerzo" style="margin:4px 0 4px 6px"><button class="chip attivo" data-g="gR" style="--chip:#5aa9ff">Pioggia</button><button class="chip" data-g="gU" style="--chip:#6fd0c8">Umidità</button></div>
+ </div>
+ <p class="nota">Anteprima della disposizione: scena 3D con Three.js r187 e kit luce. Trascina per ruotare. Tocca un grafico per spostarti in quell'ora.</p>
+</div>
+<script src="../lib/three/three_r187.min.js"></script>
+<script src="../lib/kit_luce.js"></script>
+<script src="anteprima_meteo_comune.js"></script>
+<script>
+(function(){
+var R,scene,cam,kit,hemi,stage,E={},L={},ultimo=null,deriva=0,yaw=0,pitch=.22,dist=10.5,TGT=new THREE.Vector3(.5,1.1,0);
+function mat(c,o){o=o||{};return new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:o.r==null?.8:o.r,metalness:0},o.extra||{}));}
+function mesh(g,m,x,y,z,p){var k=new THREE.Mesh(g,m);k.position.set(x,y,z);(p||scene).add(k);return k;}
+function lettura(){var d=document.createElement('div');d.className='lettura';stage.appendChild(d);return d;}
+function posCam(){cam.position.set(TGT.x+dist*Math.sin(yaw)*Math.cos(pitch),TGT.y+dist*Math.sin(pitch),TGT.z+dist*Math.cos(yaw)*Math.cos(pitch));cam.lookAt(TGT);}
+window.SCENA={
+ init:function(st){stage=st;
+  R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));stage.appendChild(R.domElement);
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(42,1,.1,200);
+  kit=KitLuce(R,scene,{ambiente:.25,hemi:.35,key:.9,fill:.15,esposizione:1,mappa:1024});
+  scene.traverse(function(o){if(o.isHemisphereLight)hemi=o;});
+  var c=kit.key.shadow.camera;c.left=-8;c.right=8;c.top=8;c.bottom=-8;c.far=60;
+  scene.fog=new THREE.FogExp2(0x9fb6cc,.01);
+  /* terreno, collina, montagne */
+  E.prato=mat(0x667451,{r:1});var p=mesh(new THREE.PlaneGeometry(80,80),E.prato,0,0,0);p.rotation.x=-Math.PI/2;
+  var cort=mesh(new THREE.PlaneGeometry(7,3.2),mat(0x9a9d9f,{r:.95}),1.2,.01,.2);cort.rotation.x=-Math.PI/2;
+  var gh=new THREE.PlaneGeometry(36,30,72,60);gh.rotateX(-Math.PI/2);var ph=gh.attributes.position;
+  for(var v=0;v<ph.count;v++){var hx=ph.getX(v),hz=ph.getZ(v);ph.setY(v,4.6*Math.exp(-(hx*hx/70+hz*hz/26))-.03);}gh.computeVertexNormals();
+  E.colMat=mat(0x5f6e4c,{r:1});E.collina=mesh(gh,E.colMat,-10,0,-15);
+  E.colTop=new THREE.Vector3(-10,4.9,-15);
+  mesh(new THREE.BoxGeometry(.06,.7,.06),mat(0xdddddd),E.colTop.x,E.colTop.y-.35,E.colTop.z);
+  mesh(new THREE.BoxGeometry(.4,.3,.3),mat(0xf4f4f0,{r:.6}),E.colTop.x,E.colTop.y,E.colTop.z);
+  for(var i=0;i<7;i++){var h=6+(i*7)%5,m=mesh(new THREE.ConeGeometry(5+(i%3),h,5),mat(0x7d8aa3,{r:1}),-28+i*9,h/2-.5,-42-(i%2)*4);
+   mesh(new THREE.ConeGeometry((5+(i%3))*.32,h*.32,5),mat(0xf2f5fa,{r:.9}),m.position.x,h-.5-h*.16,m.position.z+.01);}
+  /* scuola */
+  var mur=mat(0xc9b79c,{r:.9});mesh(new THREE.BoxGeometry(6,2.6,3),mur,5.2,1.3,-2.6);
+  var sh=new THREE.Shape();sh.moveTo(-1.75,0);sh.lineTo(1.75,0);sh.lineTo(0,1.1);sh.lineTo(-1.75,0);
+  var gt=new THREE.ExtrudeGeometry(sh,{depth:6.3,bevelEnabled:false});gt.translate(0,0,-3.15);
+  var tetto=mesh(gt,mat(0x8a5a48,{r:.8}),5.2,2.6,-2.6);tetto.rotation.y=Math.PI/2;
+  E.fin=mat(0x3d4f66,{r:.2,extra:{emissive:0xf2d48a,emissiveIntensity:0}});
+  for(var r=0;r<2;r++)for(var k=0;k<5;k++)mesh(new THREE.BoxGeometry(.6,.7,.05),E.fin,3+k*1.1,.8+r*1.1,-1.08);
+  /* barometro sul muro */
+  var bar=mesh(new THREE.CylinderGeometry(.42,.42,.08,40),mat(0xf3ecd8,{r:.5}),2.75,1.45,-1.04);bar.rotation.x=Math.PI/2;
+  var cor=mesh(new THREE.TorusGeometry(.43,.05,10,40),mat(0x8a6d3b,{r:.4,extra:{metalness:.6}}),2.75,1.45,-1.0);
+  E.lanc=new THREE.Group();E.lanc.position.set(2.75,1.45,-.98);scene.add(E.lanc);mesh(new THREE.BoxGeometry(.03,.34,.02),mat(0xb0302a),0,.15,0,E.lanc);
+  E.barPos=new THREE.Vector3(2.75,2.05,-1);
+  /* capannina */
+  var bianco=mat(0xf7f7f2,{r:.55});
+  [[-.25,-.2],[.25,-.2],[-.25,.2],[.25,.2]].forEach(function(q){mesh(new THREE.BoxGeometry(.06,1.2,.06),bianco,-1+q[0],.6,q[1]);});
+  mesh(new THREE.BoxGeometry(.8,.62,.6),bianco,-1,1.5,0);
+  for(var s=0;s<5;s++)mesh(new THREE.BoxGeometry(.82,.03,.04),mat(0xc3c9d0),-1,1.26+s*.12,.31);
+  var tc=mesh(new THREE.BoxGeometry(.95,.06,.75),bianco,-1,1.86,0);tc.rotation.z=.12;
+  E.capPos=new THREE.Vector3(-1,2.1,0);
+  /* pluviometro */
+  mesh(new THREE.CylinderGeometry(.04,.04,1,10),mat(0x9ca6b1,{r:.4}),.6,.5,.4);
+  mesh(new THREE.CylinderGeometry(.2,.2,.6,32,1,true),new THREE.MeshPhysicalMaterial({color:0xdcebfa,transparent:true,opacity:.28,roughness:.05,side:THREE.DoubleSide,depthWrite:false}),.6,1.3,.4).renderOrder=3;
+  mesh(new THREE.CylinderGeometry(.26,.18,.12,32,1,true),mat(0xd0d7df,{r:.4,extra:{side:THREE.DoubleSide}}),.6,1.64,.4);
+  E.acqua=mesh(new THREE.CylinderGeometry(.18,.18,1,32),mat(0x5aa9ff,{r:.1,extra:{transparent:true,opacity:.85}}),.6,1,.4);
+  E.pluPos=new THREE.Vector3(.6,1.95,.4);
+  /* cielo: sole, stelle, nuvole, pioggia */
+  E.sole=mesh(new THREE.SphereGeometry(1.6,24,12),new THREE.MeshBasicMaterial({color:0xffe9a8,fog:false}),0,10,-50);
+  var sp=[];for(var j=0;j<400;j++){var th=Math.random()*Math.PI*2,ph=Math.random()*.45*Math.PI;sp.push(90*Math.cos(ph)*Math.cos(th),90*Math.sin(ph)+3,90*Math.cos(ph)*Math.sin(th));}
+  var gs=new THREE.BufferGeometry();gs.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+  E.stelle=new THREE.Points(gs,new THREE.PointsMaterial({color:0xffffff,size:1.5,sizeAttenuation:false,transparent:true,fog:false}));scene.add(E.stelle);
+  E.nubiMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:0,depthWrite:false});
+  E.nubi=[];var sg=new THREE.SphereGeometry(1,14,10);
+  for(var n=0;n<14;n++){var g=new THREE.Group();for(var b=0;b<5;b++){var m2=new THREE.Mesh(sg,E.nubiMat);m2.position.set((b-2)*1.4,Math.sin(b*2.1)*.4,Math.cos(b*1.7)*.6);m2.scale.setScalar(1.2+((b*3+n)%4)*.35);g.add(m2);}
+   g.position.set(-30+n*5,8+(n*3)%4,-6-(n*7)%14);g.userData.x0=g.position.x;scene.add(g);E.nubi.push(g);}
+  var NR=1400,pr=new Float32Array(NR*6);for(var q=0;q<NR;q++){var x=(Math.random()-.5)*24,y=Math.random()*12,z=(Math.random()-.5)*16;pr.set([x,y,z,x-.06,y-.45,z],q*6);}
+  var gr=new THREE.BufferGeometry();gr.setAttribute('position',new THREE.BufferAttribute(pr,3));
+  E.pioggia=new THREE.LineSegments(gr,new THREE.LineBasicMaterial({color:0xbcd6f2,transparent:true,opacity:.55}));scene.add(E.pioggia);
+  kit.ombre(scene);E.stelle.castShadow=false;E.nubi.forEach(function(g){g.traverse(function(m){m.castShadow=false;m.receiveShadow=false;});});
+  L.T=lettura();L.U=lettura();L.R=lettura();L.P=lettura();L.C=lettura();
+  /* trascina per ruotare */
+  var cv=R.domElement,px=null,py;
+  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);px=e.clientX;py=e.clientY;});
+  cv.addEventListener('pointermove',function(e){if(px==null)return;yaw-=(e.clientX-px)*.006;pitch=Math.max(.05,Math.min(.9,pitch+(e.clientY-py)*.004));px=e.clientX;py=e.clientY;posCam();SCENA.render();});
+  cv.addEventListener('pointerup',function(){px=null;});
+  function adatta(){var w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h);cam.aspect=w/h;dist=w/h<1.2?15:10.5;yaw=w/h<1.2?-.32:0;cam.updateProjectionMatrix();posCam();}
+  window.addEventListener('resize',function(){adatta();SCENA.render();});adatta();
+ },
+ draw:function(s){ultimo=s;
+  var notte=Math.max(0,Math.min(1,(.15-s.sole)/.3)),giorno=1-notte,c=s.nubi;
+  var cielo=new THREE.Color().setRGB(.04,.06,.14).lerp(new THREE.Color(0x5692d6),giorno);
+  var crep=Math.max(0,1-Math.abs(s.sole)/.25)*(1-c);cielo.lerp(new THREE.Color(0xe8a070),crep*.35);
+  cielo.lerp(new THREE.Color().setRGB(.09,.1,.13).lerp(new THREE.Color(0x9aa2ad),giorno),c*.85);
+  var neb=new THREE.Color(0xdfe5ec).multiplyScalar(.25+.75*giorno);
+  scene.background=cielo.clone().lerp(neb,s.nebbia*.9);scene.fog.color.copy(scene.background);scene.fog.density=.012+s.nebbia*.08+c*.01;
+  var u=(s.ora-8)/8.7,az=-1.2+2.4*u,el=Math.max(-.2,s.sole)*.5;
+  E.sole.position.set(60*Math.sin(az),60*Math.sin(el)+2,-60*Math.cos(az));E.sole.visible=s.sole>-.05&&c<.85;
+  kit.key.position.copy(E.sole.position).normalize().multiplyScalar(20);
+  kit.key.intensity=Math.PI*1.1*Math.max(0,s.sole)*(1-.85*c);
+  hemi.intensity=Math.PI*(.06+.4*giorno*(1-.3*c));scene.environmentIntensity=.05+.25*giorno;
+  E.stelle.material.opacity=notte*(1-c);
+  E.prato.color.set(0x667451).lerp(new THREE.Color(0xeef3f8),s.brina*.6);
+  E.nubiMat.opacity=Math.min(.95,c*1.1);E.nubiMat.color.set(0xffffff).lerp(new THREE.Color(0x7a808a),c);
+  E.pioggia.visible=s.R>0;E.pioggia.material.opacity=Math.min(.7,.2+s.R*.35)*(.35+.65*giorno);
+  var lv=Math.max(.001,Math.min(1,s.cum/22))*.56;E.acqua.scale.y=lv;E.acqua.position.y=1.02+lv/2;
+  E.lanc.rotation.z=-(-135+270*(s.P-970)/80)*Math.PI/180;
+  E.fin.emissiveIntensity=notte>.5&&s.ora>16&&s.ora<19?1:0;
+  var f=function(v){return v.toFixed(1).replace('.',',');};
+  L.T.innerHTML=f(s.T)+' °C<br>'+Math.round(s.U)+' %';L.U.textContent='';L.R.textContent=f(s.cum)+' mm';L.P.textContent=Math.round(s.P)+' hPa';L.C.innerHTML='collina<br>'+f(s.Tc)+' °C';
+  SCENA.render();},
+ render:function(){if(!R)return;R.render(scene,cam);
+  var w=stage.clientWidth,h=stage.clientHeight;
+  [[L.T,E.capPos],[L.R,E.pluPos],[L.P,E.barPos],[L.C,E.colTop.clone().add(new THREE.Vector3(0,.5,0))]].forEach(function(a){var v=a[1].clone().project(cam);a[0].style.left=((v.x+1)/2*w)+'px';a[0].style.top=((1-v.y)/2*h)+'px';});},
+ tick:function(dt){if(!ultimo)return;deriva+=dt;
+  E.nubi.forEach(function(g,i){g.position.x=((g.userData.x0+30+deriva*(.5+i%3*.2))%70)-30;});
+  if(E.pioggia.visible){var a=E.pioggia.geometry.attributes.position,arr=a.array;for(var q=0;q<arr.length;q+=6){arr[q+1]-=dt*9;arr[q+4]-=dt*9;if(arr[q+4]<0){arr[q+1]+=12;arr[q+4]+=12;}}a.needsUpdate=true;}
+  SCENA.render();}
+};
+})();
+</script>
+</body>
+</html>
