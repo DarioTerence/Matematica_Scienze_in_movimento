@@ -115,6 +115,12 @@ a{color:#9cc5ff}
 /* quiz e schede in preparazione */
 .prep{max-width:720px;margin:16px auto}
 
+/* ===== scheda 04: il barometro di Torricelli ===== */
+.stage.tor{background:radial-gradient(ellipse at 40% 30%,#16213a,#0b1120 70%);touch-action:auto}
+.stage.tor svg{display:block;width:100%;height:100%}
+#tq{border-color:#f3d47e}
+#tq .rfb{color:#e6ecf5}
+
 /* ===== modalità console ===== */
 .cpan{display:none}
 .intero{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);display:block!important;gap:0;margin:0}
@@ -201,6 +207,32 @@ a{color:#9cc5ff}
  #b3d.intero #selScheda>.freccia:first-child{border-radius:12px 4px 4px 12px!important}
  #b3d.intero #selScheda>.freccia:last-child{border-radius:4px 12px 12px 4px!important}
 }
+/* console della scheda 04: in verticale pannello in basso con la richiesta e la barra; in orizzontale richiesta a sinistra, comandi a destra */
+#b4.intero{--h:290px}
+#b4.intero .rin label{display:none}
+#b4.intero .rin input{flex:1}
+#b4.intero .stage{bottom:calc(var(--h) + 24px + var(--sb))}
+#b4.intero .cpan.sx,#b4.intero .cpan.dx{display:none}
+#b4.intero .cpan.basso{left:calc(12px + var(--sl));right:calc(12px + var(--sr));bottom:calc(12px + var(--sb));height:var(--h)}
+#b4.intero .info{display:flex;flex-direction:column;left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(92px + var(--sb));max-height:190px}
+#b4.intero #tq>.dq,#b4.intero #tq>.rfb{min-height:0;overflow:auto;flex:0 1 auto;font-size:15px}
+#b4.intero #tq>.azioni{order:5;margin-top:auto;flex:none}
+#b4.intero #tq .rin{margin:0 0 4px}
+#b4.intero .barra{left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(20px + var(--sb));height:66px}
+#b4.intero .opzioni{top:calc(12px + var(--st));left:calc(12px + var(--sl));width:130px}
+#b4.intero .opzioni[open]{width:auto;right:calc(64px + var(--sr))}
+#b4.intero #b4Intero{right:calc(12px + var(--sr))!important;top:calc(12px + var(--st))!important}
+@media(orientation:landscape){
+ #b4.intero .cpan.sx{display:block;left:calc(12px + var(--sl));top:calc(12px + var(--st));bottom:calc(12px + var(--sb));width:240px}
+ #b4.intero .cpan.dx{display:block;right:calc(12px + var(--sr));top:calc(12px + var(--st));bottom:calc(12px + var(--sb));width:140px}
+ #b4.intero .cpan.basso{left:calc(264px + var(--sl));right:calc(164px + var(--sr));height:90px}
+ #b4.intero .stage{left:calc(264px + var(--sl));right:calc(164px + var(--sr));top:calc(12px + var(--st));bottom:calc(114px + var(--sb));overflow:visible}
+ #b4.intero .info{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(24px + var(--st));bottom:calc(24px + var(--sb));max-height:none}
+ #b4.intero .barra{left:calc(280px + var(--sl));right:calc(180px + var(--sr));bottom:calc(24px + var(--sb))}
+ #b4.intero #b4Intero{right:-100px!important;top:12px!important}
+ #b4.intero .opzioni{top:auto;bottom:calc(24px + var(--sb));left:auto;right:calc(24px + var(--sr));width:116px}
+ #b4.intero .opzioni[open]{width:220px}
+}
 </style>
 <link rel="stylesheet" href="../animazioni.css">
 </head>
@@ -272,11 +304,44 @@ a{color:#9cc5ff}
   </div>
  </aside>
 </div>
-<div class="layout sotto">
-  <div class="prof"><img id="imgP" alt="Prof. T vestito da meteorologo" src="../immagini/prof_t/prof_t_meteo_saluto.webp"><div class="bubble" id="bub" aria-live="polite"></div></div>
-  <div class="anchor">Un grafico nel tempo si costruisce con le letture: ogni punto dice quanto vale una grandezza in un istante. Non è un disegno del paesaggio.</div>
+</section>
+
+<section id="p-4" class="hide">
+<div class="layout" id="b4" data-intero>
+ <div class="cpan sx"></div><div class="cpan dx"></div><div class="cpan basso"></div>
+ <div>
+  <div class="stage tor" id="st4">
+   <svg id="tor" viewBox="0 0 640 520" aria-label="Il tubo di Torricelli: una colonna di mercurio sostenuta dalla pressione dell'aria"></svg>
+   <button class="comando-scena" id="b4Intero" style="right:8px;top:8px;z-index:3"></button>
+  </div>
+  <div class="barra" id="barra4">
+   <button class="play" id="play4" aria-label="Fai l'esperimento"></button>
+   <input type="range" id="pr4" min="740" max="1050" step="1" value="1013" aria-label="Pressione dell'aria">
+   <span class="tappa" id="lab4">1013 hPa</span>
+  </div>
+  <p class="hint solo-pagina">Premi ▶ per rifare l'esperimento di Torricelli. Con il cursore cambi la pressione dell'aria; con la lente leggi l'altezza della colonna al millimetro.</p>
+  <details class="opzioni" id="opz4">
+   <summary><b>Opzioni</b></summary>
+   <button class="levetta" role="switch" id="oSett" aria-checked="false">La settimana della stazione</button>
+  </details>
+ </div>
+ <aside>
+  <div class="card info" id="tq" aria-live="polite">
+   <div class="dom"><span class="n" id="tqN"></span></div>
+   <p class="dq" id="tqQ"></p>
+   <div class="rin" id="tqIn"><label for="tqVal" id="tqLab">Altezza</label><input id="tqVal" type="text" inputmode="decimal" autocomplete="off"><span>mm</span></div>
+   <div id="tqPadBox"></div>
+   <div class="azioni"><button class="azione primaria" id="tqOk">Conferma</button></div>
+   <p class="rfb" id="tqFb"></p>
+  </div>
+ </aside>
 </div>
 </section>
+
+<div class="layout sotto">
+  <div class="prof"><img id="imgP" alt="Prof. T vestito da meteorologo" src="../immagini/prof_t/prof_t_meteo_saluto.webp"><div class="bubble" id="bub" aria-live="polite"></div></div>
+  <div class="anchor" id="anc">Un grafico nel tempo si costruisce con le letture: ogni punto dice quanto vale una grandezza in un istante. Non è un disegno del paesaggio.</div>
+</div>
 
 <section id="p-prep" class="hide">
  <div class="card prep"><h2 id="prepT"></h2><p>Questa scheda è in preparazione.</p></div>
@@ -700,12 +765,15 @@ var CONSOLE=' Prova anche la modalità console, in alto a destra nella scena.';
 /* ================= schede ================= */
 var NOMI_S={1:'Il registro',2:'Trova il momento',3:'Prevedi',4:'Il barometro di Torricelli',5:'Allenati'};
 var INTRO1='Sei l\u2019osservatore della stazione meteo. Premi \u25b6: alle 9, alle 15 e alle 21 il tempo si ferma e tocca a te leggere gli strumenti e scriverli nel registro.'+CONSOLE;
-var SUB={1:'Una settimana d’inverno nel cortile di una scuola. Alle 9, alle 15 e alle 21 la stazione si ferma: leggi gli strumenti e scrivi i valori nel registro. Alle 9 c’è anche la lettura del giorno: minima, massima e pioggia.',2:'Leggi i grafici della settimana come un meteorologo: tocca il momento giusto e conferma.',3:'Un’altra settimana, ogni volta diversa. Giovedì a mezzogiorno leggi gli indizi, prevedi la pressione e la pioggia delle 24 ore successive, poi confronta con quello che succede davvero.',4:'',5:''};
+var SUB={1:'Una settimana d’inverno nel cortile di una scuola. Alle 9, alle 15 e alle 21 la stazione si ferma: leggi gli strumenti e scrivi i valori nel registro. Alle 9 c’è anche la lettura del giorno: minima, massima e pioggia.',2:'Leggi i grafici della settimana come un meteorologo: tocca il momento giusto e conferma.',3:'Un’altra settimana, ogni volta diversa. Giovedì a mezzogiorno leggi gli indizi, prevedi la pressione e la pioggia delle 24 ore successive, poi confronta con quello che succede davvero.',4:'Rifai l’esperimento del 1644: un tubo di mercurio capovolto misura la pressione dell’aria. Cambia la pressione e leggi la colonna.',5:''};
 var scheda=1,AUTO=false,INV=false;
 function apri(p){scheda=p;
  document.querySelectorAll('.scheda').forEach(function(x){var on=+x.dataset.p===p;x.classList.toggle('attiva',on);x.setAttribute('aria-selected',on);});
  centraScheda(document.querySelector('.schede'));$('sub').textContent=SUB[p];
- var con=p<=3;$('p-1').classList.toggle('hide',!con);$('p-prep').classList.toggle('hide',con);$('prepT').textContent=NOMI_S[p];
+ var con=p<=3;$('p-1').classList.toggle('hide',!con);$('p-4').classList.toggle('hide',p!==4);$('p-prep').classList.toggle('hide',p<=4);
+ if(p===4){A.play=false;if(T4.fase==='pronto'){disegna4();icona4();$('tqN').textContent='';$('tqQ').textContent='Premi ▶ e rifai l’esperimento di Torricelli.';$('tqIn').classList.add('hide');$('tqPadBox').classList.add('hide');}
+  dici(T4.fatto?'Cambia la pressione con il cursore e guarda la colonna di mercurio.':'Firenze, 1644. Evangelista Torricelli riempie di mercurio un tubo di vetro lungo circa 115 cm, lo chiude con un dito e lo capovolge in una bacinella piena di mercurio. Che cosa succederà quando toglie il dito? Premi ▶.','baro');}
+ $('anc').textContent=p===4?'La colonna di mercurio non è tenuta su dal vuoto: è l’aria che preme sulla bacinella a spingerla in alto. Più pressione, colonna più alta.':'Un grafico nel tempo si costruisce con le letture: ogni punto dice quanto vale una grandezza in un istante. Non è un disegno del paesaggio.';$('prepT').textContent=NOMI_S[p];
  if(p!==1&&RG.f){autoCompila(RG.f);chiudi();}
  if(p!==3&&SETT!=='base'){usa(BASE);SETT='base';if(PV.fase<3)PV.fase=0;}
  document.querySelectorAll('.solo-s1').forEach(function(x){x.classList.toggle('hide',p!==1);});document.querySelectorAll('.solo-s2').forEach(function(x){x.classList.toggle('hide',p!==2);});document.querySelectorAll('.solo-s3').forEach(function(x){x.classList.toggle('hide',p!==3);});
@@ -714,7 +782,7 @@ function apri(p){scheda=p;
  if(con){$('selScheda').querySelector('span').textContent=NOMI_S[p];if(p===2){A.play=false;sfida(SF.i);}else if(p===3){$('sfEsc').classList.add('hide');prev(0);}else{if(!REGG.some(function(g){return g.min.esito;}))dici(INTRO1,'hi');}
   setTimeout(function(){creaGrafici();if(scena)scena.resize();aggiorna();},30);}}
 document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){apri(+t.dataset.p);});});
-$('selScheda').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(!b)return;apri(((scheda-1+ +b.dataset.d)+5)%5+1);});
+$('selScheda').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(!b)return;apri(((scheda-1+ +b.dataset.d)+3)%3+1);   /* in console si passa tra le schede della stessa scena */});
 $('bReset').onclick=function(){if(scena)scena.reset();};
 $('bPiu').onclick=function(){if(scena)scena.zoom(.8);};
 $('bMeno').onclick=function(){if(scena)scena.zoom(1.25);};
@@ -729,6 +797,104 @@ $('bNuovo').onclick=function(){REGO.forEach(function(e){e.ris=null;e.esito=null;
  dici('Registro pulito. Premi ▶ e ricomincia da lunedì.','hi');};
 schermoIntero($('b3d'),$('bIntero'),function(){setTimeout(function(){if(scena)scena.resize();creaGrafici();aggiorna();},40);});
 window.addEventListener('resize',function(){creaGrafici();aggiorna();});
+
+/* ================= scheda 04: il barometro di Torricelli ================= */
+/* tubo di vetro lungo circa 115 cm (due braccia fiorentine) capovolto in una bacinella di mercurio;
+   la colonna è alta h = 760 · p / 1013,25 mm; scala del disegno K px per mm */
+var T_CAPOVOLGI=2.2,T_SCENDE=1.8,V_COLONNA=120;   /* s per capovolgere, s per la discesa, mm/s della colonna quando cambia la pressione */
+var K=.33,SUP=455,TX=225,LT=1150,IMM=60;        /* superficie del mercurio nella bacinella (y), centro del tubo (x), lunghezza e parte immersa (mm) */
+var T4={fase:'pronto',t:0,p:1013,h:1090,sett:false,hs:0,fatto:false};
+function hMm(p){return 760*p/1013.25;}
+var NS='http://www.w3.org/2000/svg';
+function disegna4(){var p=T4.p,h=T4.h,o='',yTop=SUP-h*K,cy=SUP+IMM*K-LT*K/2,a=0,dy=0,dx=0;
+ if(T4.fase==='pronto'){a=180;dy=-40;}
+ if(T4.fase==='capovolgi'){var u=Math.min(1,T4.t/T_CAPOVOLGI),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;a=180*(1-e);dy=-40*(1-e);}
+ /* bacinella e mercurio */
+ o+='<defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#8d96a3"/><stop offset=".45" stop-color="#e9eef4"/><stop offset="1" stop-color="#7c8592"/></linearGradient>'
+  +'<linearGradient id="vt" x1="0" x2="1"><stop offset="0" stop-color="#bcd6f0" stop-opacity=".35"/><stop offset=".5" stop-color="#bcd6f0" stop-opacity=".08"/><stop offset="1" stop-color="#bcd6f0" stop-opacity=".3"/></linearGradient></defs>';
+ o+='<rect x="0" y="492" width="640" height="28" fill="#2a2016"/><rect x="0" y="490" width="640" height="4" fill="#4a3a2a"/>';
+ o+='<path d="M115 440 L125 490 L325 490 L335 440" fill="none" stroke="#bcd6f0" stroke-opacity=".55" stroke-width="3"/>';
+ o+='<path d="M119 '+SUP+' L126 488 L324 488 L331 '+SUP+' Z" fill="url(#hg)"/>';
+ /* frecce della pressione dell'aria */
+ var la=18+(p-740)/310*46,col='#9fd0ff';
+ [150,185,265,300].forEach(function(x){o+='<line x1="'+x+'" y1="'+(SUP-6-la)+'" x2="'+x+'" y2="'+(SUP-10)+'" stroke="'+col+'" stroke-width="3"/><path d="M'+(x-6)+' '+(SUP-14)+' L'+x+' '+(SUP-4)+' L'+(x+6)+' '+(SUP-14)+'Z" fill="'+col+'"/>';});
+ o+='<text x="105" y="'+(SUP-34-la/2)+'" text-anchor="end" font-size="15" fill="'+col+'">pressione</text><text x="105" y="'+(SUP-16-la/2)+'" text-anchor="end" font-size="15" fill="'+col+'">dell’aria</text>';
+ /* tubo (coordinate locali: estremo aperto in basso a +LT/2) */
+ var L2=LT*K/2,liv=T4.fase==='fatto'||T4.fase==='scende'?h:LT-IMM;   /* altezza del mercurio sopra la superficie */
+ var yIn=L2-(IMM+liv)*K;   /* sommità del mercurio nel tubo, in locale */
+ o+='<g transform="translate('+(TX+dx)+' '+(cy+dy)+') rotate('+a+')">';
+ o+='<rect x="-11" y="'+Math.max(-L2+4,yIn)+'" width="22" height="'+(L2-Math.max(-L2+4,yIn))+'" fill="url(#hg)"/>';
+ if(yIn>-L2+10)o+='<path d="M-11 '+(yIn+3)+' Q0 '+(yIn-4)+' 11 '+(yIn+3)+' Z" fill="#e9eef4"/>';
+ o+='<path d="M-15 '+L2+' L-15 '+(-L2+12)+' Q-15 '+(-L2)+' 0 '+(-L2)+' Q15 '+(-L2)+' 15 '+(-L2+12)+' L15 '+L2+'" fill="url(#vt)" stroke="#d8e8f8" stroke-opacity=".75" stroke-width="2.5"/>';
+ if(T4.fase==='pronto'||T4.fase==='capovolgi')o+='<ellipse cx="0" cy="'+(L2+7)+'" rx="15" ry="9" fill="#e2b293" stroke="#b9876b"/>';
+ o+='</g>';
+ if(T4.fase==='fatto'||T4.fase==='scende'){
+  var vu=yTop-(SUP+IMM*K-LT*K)-4;if(vu>26)o+='<text x="'+(TX-22)+'" y="'+(SUP+IMM*K-LT*K+vu/2+8)+'" font-size="15" fill="#c9b8f2" font-style="italic" text-anchor="end">vuoto</text>';
+  o+='<text x="'+(TX-22)+'" y="'+(yTop+(SUP-yTop)/2)+'" font-size="15" fill="#e9eef4" text-anchor="end">mercurio</text>';}
+ /* righello da 0 (superficie) a 1000 mm */
+ if(T4.fase!=='pronto'&&T4.fase!=='capovolgi'){
+  o+='<rect x="252" y="'+(SUP-1010*K)+'" width="22" height="'+(1010*K+2)+'" fill="#f1e6c8" rx="2"/>';
+  for(var m=0;m<=1000;m+=10){var yy=SUP-m*K,lg=m%100===0?14:(m%50===0?10:5);o+='<line x1="252" x2="'+(252+lg)+'" y1="'+yy+'" y2="'+yy+'" stroke="#3a2e1c" stroke-width="'+(m%100===0?1.4:.6)+'"/>';
+   if(m%100===0)o+='<text x="280" y="'+(yy+4)+'" font-size="12" fill="#8fa0b8">'+m+'</text>';}
+  o+='<text x="252" y="'+(SUP-1010*K-8)+'" font-size="12" fill="#8fa0b8">mm</text>';
+  /* lente: righello ingrandito intorno alla cima della colonna */
+  var LX=400,LY=130,LW=200,LH=200,Z=8,cx0=LX+LW/2,cyl=LY+LH/2;
+  o+='<line x1="'+(TX+16)+'" y1="'+yTop+'" x2="'+LX+'" y2="'+cyl+'" stroke="#f3d47e" stroke-opacity=".6" stroke-dasharray="4 4"/>';
+  o+='<clipPath id="lc"><rect x="'+LX+'" y="'+LY+'" width="'+LW+'" height="'+LH+'" rx="14"/></clipPath><g clip-path="url(#lc)"><rect x="'+LX+'" y="'+LY+'" width="'+LW+'" height="'+LH+'" fill="#0d1626"/>';
+  o+='<rect x="'+(LX+30)+'" y="'+cyl+'" width="60" height="'+LH+'" fill="url(#hg)"/><path d="M'+(LX+30)+' '+(cyl+10)+' Q'+(LX+60)+' '+(cyl-14)+' '+(LX+90)+' '+(cyl+10)+' Z" fill="#e9eef4"/>';
+  o+='<rect x="'+(LX+30)+'" y="'+LY+'" width="60" height="'+(cyl-LY)+'" fill="url(#vt)"/>';
+  o+='<rect x="'+(LX+100)+'" y="'+LY+'" width="40" height="'+LH+'" fill="#f1e6c8"/>';
+  for(var mm=Math.floor(h-14);mm<=Math.ceil(h+14);mm++){var y2=cyl-(mm-h)*Z,l2=mm%10===0?22:(mm%5===0?15:8);
+   o+='<line x1="'+(LX+100)+'" x2="'+(LX+100+l2)+'" y1="'+y2+'" y2="'+y2+'" stroke="#3a2e1c" stroke-width="'+(mm%10===0?1.6:.8)+'"/>';
+   if(mm%5===0)o+='<text x="'+(LX+146)+'" y="'+(y2+5)+'" font-size="15" fill="#e6ecf5">'+mm+'</text>';}
+  o+='</g><rect x="'+LX+'" y="'+LY+'" width="'+LW+'" height="'+LH+'" rx="14" fill="none" stroke="#f3d47e" stroke-width="2.5"/>';
+  o+='<text x="'+cx0+'" y="'+(LY-10)+'" text-anchor="middle" font-size="14" fill="#f3d47e">lente sul righello</text>';
+  /* lettura */
+  o+='<text x="'+cx0+'" y="'+(LY+LH+40)+'" text-anchor="middle" font-size="26" font-weight="700" fill="#b38cff">'+Math.round(p)+' hPa</text>';
+  o+='<text x="'+cx0+'" y="'+(LY+LH+66)+'" text-anchor="middle" font-size="15" fill="#8fa0b8">pressione dell’aria</text>';}
+ $('tor').innerHTML=o;}
+function tick4(dt){var cambia=false;
+ if(T4.fase==='capovolgi'){T4.t+=dt;if(T4.t>=T_CAPOVOLGI){T4.fase='scende';T4.t=0;T4.h=LT-IMM;}cambia=true;}
+ else if(T4.fase==='scende'){T4.t+=dt;var u=Math.min(1,T4.t/T_SCENDE),e=1-Math.pow(1-u,3);T4.h=(LT-IMM)+(hMm(T4.p)-(LT-IMM))*e;cambia=true;
+  if(u>=1){T4.fase='fatto';fineEsperimento();}}
+ else if(T4.fase==='fatto'){
+  if(T4.sett){T4.hs=(T4.hs+dt*24/T_GIORNO)%ORE;T4.p=stato(T4.hs).P;$('pr4').value=Math.round(T4.p);etichetta4();cambia=true;}
+  var hT=hMm(T4.p),d=hT-T4.h;if(Math.abs(d)>.01){T4.h+=Math.sign(d)*Math.min(Math.abs(d),V_COLONNA*dt);cambia=true;}}
+ if(cambia)disegna4();}
+function etichetta4(){var t=Math.round(T4.p)+' hPa';if(T4.sett){var s=stato(T4.hs);t=BREVI[s.d]+' ore '+Math.floor(s.ora)+' · '+t;}$('lab4').textContent=t;}
+function esperimento(){T4.fase='capovolgi';T4.t=0;T4.sett=false;$('oSett').setAttribute('aria-checked','false');T4.p=1013;$('pr4').value=1013;etichetta4();icona4();
+ dici('Il tubo pieno di mercurio, chiuso con il dito, si capovolge nella bacinella. Ora il dito si toglie...','baro');}
+function fineEsperimento(){icona4();T4.fatto=true;
+ dici('Il mercurio scende, ma non tutto: si ferma a circa 76 cm sopra la bacinella e sopra resta il vuoto. A sostenere la colonna è il peso dell’aria che preme sul mercurio della bacinella. Torricelli lo racconta in una lettera all’amico Michelangelo Ricci, l’11 giugno 1644. Ora cambia la pressione con il cursore.','ok');
+ if(TQ.i===-1)domanda4(0);}
+function icona4(){$('play4').innerHTML=T4.fase==='fatto'?RIVEDI:PLAY;$('play4').setAttribute('aria-label',T4.fase==='fatto'?'Rifai l’esperimento':'Fai l’esperimento');}
+$('play4').onclick=function(){if(T4.fase==='capovolgi'||T4.fase==='scende')return;esperimento();};
+$('pr4').addEventListener('input',function(){if(T4.fase!=='fatto'){this.value=1013;return;}T4.sett=false;$('oSett').setAttribute('aria-checked','false');T4.p=+this.value;etichetta4();});
+levetta('oSett',function(on){if(T4.fase!=='fatto'){$('oSett').setAttribute('aria-checked','false');dici('Prima fai l’esperimento con ▶.','idle');return;}
+ T4.sett=on;if(on){T4.hs=0;dici('La pressione della settimana della stazione, ora per ora: guarda la colonna scendere fino a venerdì e risalire con il foehn.','idle');}etichetta4();});
+/* tre richieste da leggere sulla lente */
+var TQ={i:-1,errori:0,risolta:false};
+var DOM4=[
+ {q:'Venerdì pomeriggio la stazione segna 1001 hPa. Porta lì il cursore e leggi con la lente: quanto è alta la colonna di mercurio?',lab:'Altezza',p:1001,ris:function(){return hMm(1001);},tol:1.3,
+  bravo:'Circa 751 mm. Si può anche calcolare: 760 · 1001 / 1013,25 ≈ 751 mm. Pressione e altezza della colonna sono direttamente proporzionali.'},
+ {q:'Lunedì la pressione era 1030 hPa. Di quanti millimetri si è abbassata la colonna da lunedì a venerdì? Puoi spostare il cursore per leggere tutte e due le altezze.',lab:'Si abbassa di',ris:function(){return hMm(1030)-hMm(1001);},tol:1.6,
+  bravo:'772 − 751 = 21 mm circa. Ogni hPa in meno abbassa la colonna di circa tre quarti di millimetro: per questo i barometri a mercurio hanno la scala in millimetri.'},
+ {q:'In cima a una montagna alta circa 2500 m la pressione è di circa 750 hPa. Porta lì il cursore: quanto è alta la colonna?',lab:'Altezza',p:750,ris:function(){return hMm(750);},tol:2.2,
+  bravo:'Circa 563 mm. Salendo resta meno aria sopra di noi: la pressione diminuisce e la colonna si abbassa. Con l’acqua al posto del mercurio, che pesa 13,6 volte di più, la colonna in pianura sarebbe alta più di 10 metri.'}];
+function domanda4(i){TQ.i=i;TQ.errori=0;TQ.risolta=false;var d=DOM4[i];$('tqN').textContent='Richiesta '+(i+1)+' di '+DOM4.length;$('tqQ').textContent=d.q;$('tqLab').textContent=d.lab;
+ $('tqVal').value='';$('tqFb').textContent='';$('tqOk').textContent='Conferma';$('tqIn').classList.remove('hide');$('tqPadBox').classList.remove('hide');}
+function conferma4(){if(TQ.i<0){$('tqFb').textContent='Prima premi ▶ e fai l’esperimento.';return;}
+ if(TQ.risolta){domanda4((TQ.i+1)%DOM4.length);return;}
+ var d=DOM4[TQ.i],t=$('tqVal').value.replace(',','.').trim(),v=parseFloat(t),g=d.ris();
+ if(t===''||isNaN(v)){$('tqFb').textContent='Scrivi un numero in millimetri.';return;}
+ if(Math.abs(v-g)<=d.tol){TQ.risolta=true;$('tqFb').textContent=d.bravo;$('tqOk').textContent=TQ.i===DOM4.length-1?'Ricomincia':'Avanti';$('tqIn').classList.add('hide');$('tqPadBox').classList.add('hide');
+  dici(TQ.i===DOM4.length-1?'Ora sai leggere un barometro come Torricelli. Prova anche la settimana della stazione nelle Opzioni.':'Giusto!','ok');return;}
+ TQ.errori++;var lontano=d.p&&Math.abs(T4.p-d.p)>.5;
+ $('tqFb').textContent=lontano?'Il cursore è a '+Math.round(T4.p)+' hPa: portalo a '+d.p+' hPa e rileggi con la lente.':(TQ.errori>=2?'Guarda nella lente la tacca alla cima del mercurio: ogni tacca piccola è un millimetro.':'Non ancora. Rileggi con calma la lente.');
+ if(TQ.i===1&&TQ.errori>=2)$('tqFb').textContent='Leggi l’altezza a 1030 hPa e quella a 1001 hPa, poi fai la sottrazione.';}
+$('tqOk').onclick=conferma4;$('tqVal').addEventListener('keydown',function(e){if(e.key==='Enter')conferma4();});
+if(typeof TOUCH!=='undefined'&&TOUCH){tastierinaCampo($('tqVal'));$('tqPadBox').innerHTML=tastierinaHTML({virgola:true,meno:false,verifica:false,id:'tqPad'});tastierinaCollega($('tqPad'),$('tqVal'),{max:5});}
+schermoIntero($('b4'),$('b4Intero'),function(){setTimeout(disegna4,40);});
 
 /* ================= scena 3D ================= */
 function Scena(st){
@@ -1068,8 +1234,8 @@ document.addEventListener('visibilitychange',function(){visibile=!document.hidde
 (function ciclo(t){
  var dt=Math.max(0,Math.min(.1,(t-t0)/1000));t0=t;
  if(visibile){
-  avanza(dt);
-  if(scena)scena.tick(dt);}
+  if(scheda===4)tick4(dt);
+  else{avanza(dt);if(scena)scena.tick(dt);}}
  requestAnimationFrame(ciclo);})(t0);
 
 dici(INTRO1,'hi');
