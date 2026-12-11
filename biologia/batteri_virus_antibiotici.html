@@ -250,8 +250,8 @@ var PT='../immagini/prof_t/prof_t_biologo_';
 
 /* ================= dati ================= */
 var PARTI={
- z_cip:{n:"Cellula di cipolla",c:"#8fcf7a",m:"circa 250 µm",d:"Una cellula dell'epidermide della cipolla, la pellicina sottile tra uno strato e l'altro, che spesso è la prima cellula osservata al microscopio a scuola. È lunga circa 250 µm, cioè un quarto di millimetro, quanto più di trenta globuli rossi in fila. Le dimensioni delle cellule cambiano molto, nelle piante come negli animali. Ci sono cellule vegetali piccole e cellule animali enormi, come i neuroni motori, il cui prolungamento va dalla base della colonna vertebrale fino alle dita dei piedi e supera il metro."},
- z_rbc:{n:"Globulo rosso",c:"#c8323a",m:"circa 7 µm",d:"Una cellula del nostro sangue, a forma di disco più sottile al centro. Il diametro è di circa 7 µm (micrometri, cioè millesimi di millimetro). È una delle cellule più piccole del corpo umano, accanto alla cellula di cipolla sembra minuscola, ma qui è ancora un gigante."},
+ z_cip:{n:"Cellula vegetale",c:"#86c95e",m:"circa 50 µm",d:"Una cellula di una foglia, chiusa dalla sua parete verde. Le lamelle che sporgono dagli spigoli sono la parete che continua verso le cellule vicine, i cerchietti sono i plasmodesmi, i canali che le mettono in comunicazione. Le cellule delle piante misurano in genere da 10 a 100 µm, questa circa 50 µm, quanto sette globuli rossi in fila. Le dimensioni cambiano molto, nelle piante come negli animali. Ci sono cellule vegetali piccole e cellule animali enormi, come i neuroni motori, il cui prolungamento va dalla base della colonna vertebrale fino alle dita dei piedi e supera il metro."},
+ z_rbc:{n:"Globulo rosso",c:"#c8323a",m:"circa 7 µm",d:"Una cellula del nostro sangue, a forma di disco più sottile al centro. Il diametro è di circa 7 µm (micrometri, cioè millesimi di millimetro). È una delle cellule più piccole del corpo umano, accanto alla cellula vegetale sembra piccola, ma qui è ancora un gigante."},
  z_batt:{n:"Batterio",c:"#d9b37a",m:"circa 2 µm",d:"Un batterio a bastoncello come Escherichia coli, che vive nel nostro intestino. È lungo circa 2 µm e largo meno di 1 µm. Sul diametro di un globulo rosso, in fila, ne entrano tre o quattro."},
  z_fago:{n:"Batteriofago",c:"#5aa6d6",m:"circa 0,2 µm",d:"Un virus che attacca i batteri. È lungo circa 200 nm (nanometri, cioè milionesimi di millimetro), pari a 0,2 µm. È circa dieci volte più corto del batterio che infetta."},
  z_flu:{n:"Virus dell'influenza",c:"#5fae6e",m:"circa 0,1 µm",d:"Una piccola sfera di circa 100 nm di diametro, cioè 0,1 µm. Sulla lunghezza di un batterio se ne allineano una ventina, sul diametro di un globulo rosso circa settanta."},
@@ -276,8 +276,8 @@ var PARTI={
  f_fibre:{n:"Fibre della coda",c:"#d2a466",d:"Sei zampe lunghe e piegate. Riconoscono la superficie del batterio giusto e lo afferrano, prima che la piastra si appoggi."}};
 var SCHEDE=[
  {nome:"Le dimensioni",img:"microscopio",ctrl:1,cap:"Oggetti in scala tra loro",
-  sub:"Dalla cellula di cipolla al virus, alla stessa scala. Scendi nel piccolo con il cursore o con Riproduci.",
-  fum:"Premi Riproduci per un viaggio dalla cellula di cipolla fino al virus, oppure tocca un oggetto dall'elenco. Prova anche la modalità console, in alto a destra nella scena.",
+  sub:"Dalla cellula vegetale al virus, alla stessa scala. Scendi nel piccolo con il cursore o con Riproduci.",
+  fum:"Premi Riproduci per un viaggio dalla cellula vegetale fino al virus, oppure tocca un oggetto dall'elenco. Prova anche la modalità console, in alto a destra nella scena.",
   anc:"Una cellula misura da pochi micrometri (µm, millesimo di millimetro) a qualche decimo di millimetro, un batterio qualche micrometro, un virus da qualche decina a qualche centinaio di nanometri (nm, milionesimo di millimetro). I batteri si vedono al microscopio ottico, quasi tutti i virus solo al microscopio elettronico.",
   hint:"Trascina per ruotare, pizzica o usa la rotella per ingrandire, oppure muovi il cursore dell'ingrandimento. La barra in basso a destra indica la scala.",
   t:"Scegli un oggetto",d:"Tocca un oggetto o sceglilo dall'elenco. La vista si avvicina e qui compaiono le sue misure.",
@@ -334,7 +334,7 @@ var FASI4=[
 var NOBERS={
  virus:{n:"Nessun bersaglio",d:"Le molecole di antibiotico passano accanto al virus senza trovare niente da colpire. Il virus non ha parete né ribosomi propri. Per questo l'antibiotico non serve contro l'influenza o il raffreddore, che sono causati da virus."},
  cell:{n:"Nessun bersaglio",d:"Le nostre cellule non hanno la parete e i loro ribosomi sono diversi da quelli dei batteri, così l'antibiotico non le danneggia. Può però colpire anche i batteri utili del nostro intestino."}};
-var DUR=[16,0,0,26,16,0];   /* secondi di Riproduci per le schede con il tempo (01 viaggio, 04 ciclo, 05 antibiotico) */
+var DUR=[14,0,0,26,16,0];   /* secondi di Riproduci per le schede con il tempo (01 viaggio, 04 ciclo, 05 antibiotico) */
 var S={sc:0,sel:null,tab:'0',play:false,z:0,zt:null,t:[0,0,0,0,0,0],caso:'batt',v4:'fago',fk:null};
 
 /* ================= schede e pannello ================= */
@@ -573,16 +573,22 @@ function Scena(el){
  /* ================= scheda 01, le dimensioni (unità = 1 µm) ================= */
  vb=0;var g0=G[0];
  (function(){
-  var vetro=new THREE.Mesh(new THREE.BoxGeometry(340,.14,140),M(0xe6f0f6,{op:.4,r:.08,cc:1,dw:false}));vetro.position.set(-110,-.07,0);vetro.renderOrder=-2;g0.add(vetro);
-  /* cellula dell'epidermide di cipolla, lunga 250 */
-  var gc=new THREE.Group(),cx=-150;
-  gc.add(new THREE.Mesh(boxTondo(250,34,58,9),M(0xcfe8c4,{op:.42,r:.25,cc:.8,sh:.3,dw:false})));
-  gc.children[0].renderOrder=3;
-  var va=new THREE.Mesh(boxTondo(236,26,48,7),M(0xb9dcf2,{op:.3,r:.2,cc:.5,dw:false}));va.renderOrder=2;gc.add(va);
-  var nu=new THREE.Mesh(new THREE.SphereGeometry(9,40,28),M(0x7d5bbf,{r:.4,cc:.5}));nu.scale.set(1.2,.85,1);nu.position.set(40,2,20);gc.add(nu);
-  var nl=new THREE.Mesh(new THREE.SphereGeometry(3,20,14),M(0x4b2f86,{r:.4}));nl.position.set(42,3,27.5);gc.add(nl);
-  var rr0=mulberry(61);for(var q=0;q<70;q++){var gr=new THREE.Mesh(new THREE.SphereGeometry(.8+rr0()*1.2,8,6),M(0xd8cf9a,{r:.5}));gr.position.set((rr0()-.5)*230,(rr0()-.5)*28,(rr0()<.5?-1:1)*(25+rr0()*2));gc.add(gr);}
-  gc.position.set(cx,17.2,0);g0.add(reg('z_cip',gc));g0.add(ombra(300,90,cx,.004,0));
+  var vetro=new THREE.Mesh(new THREE.BoxGeometry(190,.14,110),M(0xe6f0f6,{op:.4,r:.08,cc:1,dw:false}));vetro.position.set(-40,-.07,0);vetro.renderOrder=-2;g0.add(vetro);
+  /* cellula vegetale di una foglia, lunga 50: chiusa, con la parete verde, i prolungamenti della parete verso le cellule vicine e i plasmodesmi */
+  var gc=new THREE.Group(),cx=-60,Lc=50,Hc=26,Pc=38;
+  var mPa=M(0x86c95e,{r:.48,cc:.35,sh:.45,shc:0xd8f5b8}),mPa2=M(0x74b84f,{r:.5,cc:.25,sh:.3,shc:0xd8f5b8});
+  gc.add(new THREE.Mesh(boxTondo(Lc,Hc,Pc,2.2),mPa));
+  /* prolungamenti della parete: lamelle sugli spigoli verticali, che continuano sopra e sotto */
+  [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(q){var f=new THREE.Mesh(boxTondo(11,Hc+7,2.4,.9),mPa2);var ax=q[0]*Lc/2,az=q[1]*Pc/2,an=Math.atan2(q[1]*Pc,q[0]*Lc);
+   f.position.set(ax+Math.cos(an)*4.4,3.6,az+Math.sin(an)*4.4);f.rotation.y=-an;gc.add(f);});
+  [[0,1],[0,-1]].forEach(function(q,k){var f=new THREE.Mesh(boxTondo(2.4,Hc+5,9,.9),mPa2);f.position.set((k?-1:1)*8,2.6,q[1]*(Pc/2+3.8));gc.add(f);});
+  /* plasmodesmi: anelli scuri con il centro chiaro sulle facce */
+  var mPd=M(0x3f7f2a,{r:.6}),mPc=M(0xc9eaa8,{r:.6}),gR=new THREE.RingGeometry(.75,1.25,20),gD=new THREE.CircleGeometry(.75,20),rr0=mulberry(61);
+  function poro(x,y,z,nx,ny,nz){var o=new THREE.Group();o.add(new THREE.Mesh(gR,mPd));o.add(new THREE.Mesh(gD,mPc));o.position.set(x,y,z);o.lookAt(x+nx,y+ny,z+nz);o.scale.set(1,1.35,1);gc.add(o);}
+  for(var q=0;q<10;q++){poro(-Lc/2+6+rr0()*(Lc-12),-Hc/2+5+rr0()*(Hc-10),Pc/2+.06,0,0,1);poro(-Lc/2+6+rr0()*(Lc-12),-Hc/2+5+rr0()*(Hc-10),-Pc/2-.06,0,0,-1);}
+  for(q=0;q<7;q++){poro(Lc/2+.06,-Hc/2+5+rr0()*(Hc-10),-Pc/2+6+rr0()*(Pc-12),1,0,0);poro(-Lc/2-.06,-Hc/2+5+rr0()*(Hc-10),-Pc/2+6+rr0()*(Pc-12),-1,0,0);}
+  for(q=0;q<12;q++){poro(-Lc/2+5+rr0()*(Lc-10),Hc/2+.06,-Pc/2+5+rr0()*(Pc-10),0,1,0);}
+  gc.position.set(cx,Hc/2,0);g0.add(reg('z_cip',gc));g0.add(ombra(85,70,cx,.004,0));
   /* globulo rosso, disco biconcavo di diametro 7,5 */
   var pr=[],n=40,i,Rg=3.75,h=function(r){return Math.sqrt(Math.max(0,1-r*r))*(.05+1.1*r*r-.7*r*r*r*r);};
   for(i=0;i<=n;i++){var r=Math.sin(PI/2*i/n);pr.push(new THREE.Vector2(Math.max(1e-4,r*Rg),-h(r)*Rg));}
@@ -597,9 +603,9 @@ function Scena(el){
   var F=fago({});F.g.scale.setScalar(.05);F.g.position.set(6.55,.122,0);F.g.rotation.y=.4;g0.add(reg('z_fago',F.g));g0.add(ombra(.24,.24,6.55,.003,0));
   var fl=flu({seme:3});fl.scale.setScalar(.05);fl.position.set(6.85,.062,.08);g0.add(reg('z_flu',fl));g0.add(ombra(.14,.14,6.85,.003,.08));
  })();
- var ETI=[{id:'z_cip',p:new THREE.Vector3(-150,36,0),s:250},{id:'z_rbc',p:new THREE.Vector3(0,2.3,0),s:7.5},{id:'z_batt',p:new THREE.Vector3(5.3,-.02,0),s:2,sotto:1},{id:'z_fago',p:new THREE.Vector3(6.55,.26,0),s:.2},{id:'z_flu',p:new THREE.Vector3(6.85,.135,.08),s:.1}];
+ var ETI=[{id:'z_cip',p:new THREE.Vector3(-60,31,0),s:50},{id:'z_rbc',p:new THREE.Vector3(0,2.3,0),s:7.5},{id:'z_batt',p:new THREE.Vector3(5.3,-.02,0),s:2,sotto:1},{id:'z_fago',p:new THREE.Vector3(6.55,.26,0),s:.2},{id:'z_flu',p:new THREE.Vector3(6.85,.135,.08),s:.1}];
  ETI.forEach(function(e){var d=document.createElement('div');d.className='etich';if(e.sotto)d.style.marginTop='30px';var P=PARTI[e.id];d.innerHTML=P.n+' <small>'+P.m+'</small>';$('etichette').appendChild(d);e.el=d;});
- var KZ=[{z:0,r:390,x:-128,y:16},{z:.25,r:21,x:2.6,y:1},{z:.52,r:5.5,x:5.3,y:.42},{z:.78,r:1,x:6.6,y:.11},{z:1,r:.5,x:6.85,y:.065}];
+ var KZ=[{z:0,r:140,x:-38,y:11},{z:.25,r:21,x:2.6,y:1},{z:.52,r:5.5,x:5.3,y:.42},{z:.78,r:1,x:6.6,y:.11},{z:1,r:.5,x:6.85,y:.065}];
  var zoomZ=0;
  function posaZoom(z){for(var i=0;i<KZ.length-1;i++)if(z<=KZ[i+1].z||i===KZ.length-2){var a=KZ[i],b=KZ[i+1],s=ease((z-a.z)/(b.z-a.z));
    return {r:Math.exp(Math.log(a.r)+(Math.log(b.r)-Math.log(a.r))*s),x:a.x+(b.x-a.x)*s,y:a.y+(b.y-a.y)*s};}}
@@ -873,7 +879,7 @@ function Scena(el){
  fluV.rotation.y=-.55;
 
  /* ---------- viste, camera e selezione ---------- */
- var VISTE=[{th:-.32,ph:1.14,rad:21,T:[2.6,1,0],r0:.3,r1:30},{th:-.3,ph:1.08,rad:12.5,T:[.4,0,0],r0:4,r1:26},{th:.25,ph:1.22,rad:11.5,T:[0,.1,0],r0:4,r1:26},
+ var VISTE=[{th:.35,ph:1.14,rad:21,T:[2.6,1,0],r0:.3,r1:30},{th:-.3,ph:1.08,rad:12.5,T:[.4,0,0],r0:4,r1:26},{th:.25,ph:1.22,rad:11.5,T:[0,.1,0],r0:4,r1:26},
   {th:-.25,ph:1.12,rad:11,T:[0,.7,0],r0:5,r1:26},{th:-.3,ph:1.18,rad:10.5,T:[0,0,0],r0:4,r1:24},{th:.0,ph:.72,rad:10.5,T:[0,0,0],r0:4,r1:22}];
  var vi=0,V=VISTE[0],th=V.th,ph=V.ph,rad=V.rad,TG=new THREE.Vector3(),fit=1,dirty=true,auto=false,simOn=false;
  function sporco(){dirty=true;}
@@ -894,7 +900,7 @@ function Scena(el){
  /* ---------- puntatore ---------- */
  var cv=R.domElement,ptr=new Map(),pd=0,mosso=0,t0=0;
  var dist=function(){var a=Array.from(ptr.values());return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);};
- function zoomPer(f){if(vi===0){S.play=false;S.zt=null;aggPlay();S.z=clamp(S.z-Math.log(f)/6.66,0,1);mostraTempo();}else{rad=clamp(rad*f,V.r0,V.r1);dirty=true;}}
+ function zoomPer(f){if(vi===0){S.play=false;S.zt=null;aggPlay();S.z=clamp(S.z-Math.log(f)/5.7,0,1);mostraTempo();}else{rad=clamp(rad*f,V.r0,V.r1);dirty=true;}}
  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);mosso=0;t0=performance.now();});
  cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY];
   if(ptr.size===1){var dx=n[0]-o[0],dy=n[1]-o[1];mosso+=Math.abs(dx)+Math.abs(dy);th-=dx*.008;ph=clamp(ph-dy*.008,.15,PI-.15);}
@@ -1000,8 +1006,8 @@ impostaScheda(0);
 var IMG={hi:PT+'saluto.webp',idle:PT+'microscopio.webp',ok:PT+'occhiolino_indica.webp',ko:PT+'braccia_conserte.webp'};
 precarica(IMG);
 var DOMANDE=[
- {q:"Quanto è lunga, circa, una cellula della pellicina della cipolla?",o:["250 µm, un quarto di millimetro","2,5 cm","2,5 nm"],d:["","2,5 cm si vedrebbero benissimo a occhio nudo.","2,5 nm è meno di un virus."]},
- {q:"Le cellule delle piante sono sempre più grandi di quelle degli animali?",o:["No, le dimensioni variano molto in entrambi","Sì, sempre","No, sono sempre più piccole"],d:["","Ci sono cellule vegetali piccole e cellule animali enormi, come i neuroni lunghi più di un metro.","Molte cellule vegetali, come quelle della cipolla, sono più grandi di molte cellule animali."]},
+ {q:"Quanto misura, in genere, una cellula vegetale?",o:["Da 10 a 100 µm","Da 1 a 10 cm","Da 10 a 100 nm"],d:["","Una cellula di qualche centimetro si vedrebbe benissimo a occhio nudo.","Da 10 a 100 nm sono le misure dei virus."]},
+ {q:"Le cellule delle piante sono sempre più grandi di quelle degli animali?",o:["No, le dimensioni variano molto in entrambi","Sì, sempre","No, sono sempre più piccole"],d:["","Ci sono cellule vegetali piccole e cellule animali enormi, come i neuroni lunghi più di un metro.","Molte cellule vegetali sono più grandi di molte cellule animali, ma non sempre."]},
  {q:"Come escono i nuovi virus dell'influenza dalla cellula?",o:["Spuntano dalla membrana come gemme e si staccano","Fanno scoppiare subito la cellula","Escono dal nucleo attraverso un tubo"],d:["","Così fa il batteriofago con il batterio. L'influenza esce per gemmazione, anche se poi la cellula muore.","Il nucleo è dove si copia l'RNA, ma i virus nascono sotto la membrana."]},
  {q:"Quale di questi è il più piccolo?",o:["Un virus dell'influenza","Un batterio","Un globulo rosso"],d:["","Un batterio è circa venti volte più lungo di un virus dell'influenza.","Il globulo rosso è il più grande dei tre, circa 7 µm."]},
  {q:"Quanto è lungo, circa, un batterio come Escherichia coli?",o:["2 µm, cioè 2 millesimi di millimetro","2 mm","2 nm"],d:["","Un oggetto di 2 mm si vedrebbe a occhio nudo, come un granello di sabbia.","2 nm è molto meno di qualsiasi virus."]},
@@ -1042,7 +1048,7 @@ function fine(){
 });
 </script>
 <p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Le dimensioni di cellule, batteri e virus a confronto, la struttura del batterio e di due virus in 3D, come si moltiplicano il batteriofago in un batterio e il virus dell'influenza in una nostra cellula, come agisce la penicillina e perché non serve contro i virus, e come l'antibiotico seleziona i batteri resistenti. Con un quiz.</p>
-<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Cellule dell'epidermide della cipolla, lunghe circa 250 µm (da 250 a 400 µm). <a href="https://waynesword.net/lmexer1.htm" target="_blank" rel="noopener">Wayne's Word, W. P. Armstrong, Physical Properties and Structure of Cells</a></li><li>Il prolungamento di un neurone motorio va dalla base della colonna vertebrale alle dita dei piedi e supera il metro. <a href="https://en.wikipedia.org/wiki/Neuron" target="_blank" rel="noopener">Wikipedia, Neuron</a></li><li>Globulo rosso, diametro di circa 7 µm (da 6,2 a 8,2 µm). <a href="https://en.wikipedia.org/wiki/Red_blood_cell" target="_blank" rel="noopener">Wikipedia, Red blood cell</a></li><li>Escherichia coli, lungo circa 2 µm e largo meno di 1 µm (da 0,25 a 1 µm); in condizioni favorevoli si divide in circa 20 minuti. <a href="https://en.wikipedia.org/wiki/Escherichia_coli" target="_blank" rel="noopener">Wikipedia, Escherichia coli</a></li><li>Batteriofago T4, lungo circa 200 nm e largo circa 90 nm; da un batterio escono circa cento nuovi virus (da 100 a 150) in circa mezz'ora. <a href="https://en.wikipedia.org/wiki/Escherichia_virus_T4" target="_blank" rel="noopener">Wikipedia, Escherichia virus T4</a></li><li>Virus dell'influenza, diametro di circa 100 nm (da 80 a 120 nm), emoagglutinina e neuraminidasi nell'involucro (le lettere H e N dei nomi come H1N1), genoma di RNA in otto pezzi. <a href="https://en.wikipedia.org/wiki/Influenza_A_virus" target="_blank" rel="noopener">Wikipedia, Influenza A virus</a></li><li>Ciclo del virus dell'influenza, aggancio con l'emoagglutinina, ingresso in una vescicola, copie dell'RNA nel nucleo, uscita per gemmazione dalla membrana, distacco grazie alla neuraminidasi, morte della cellula infettata. <a href="https://en.wikipedia.org/wiki/Influenza" target="_blank" rel="noopener">Wikipedia, Influenza</a></li><li>Penicillina scoperta nel 1928 da Alexander Fleming; blocca gli enzimi che collegano le maglie del peptidoglicano della parete, e il batterio va incontro a lisi. <a href="https://en.wikipedia.org/wiki/Penicillin" target="_blank" rel="noopener">Wikipedia, Penicillin</a></li><li>Resistenza agli antibiotici per selezione e per passaggio di plasmidi tra batteri; nel 2019 circa 1,27 milioni di morti causate direttamente da batteri resistenti. <a href="https://en.wikipedia.org/wiki/Antimicrobial_resistance" target="_blank" rel="noopener">Wikipedia, Antimicrobial resistance</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Cellule vegetali di solito tra 10 e 100 µm; nel modello una cellula di foglia di circa 50 µm. <a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108685" target="_blank" rel="noopener">BioNumbers, Harvard, Typical cell diameter (plants)</a></li><li>Plasmodesmi, piccoli pori della parete che collegano le cellule vicine. <a href="https://en.wikipedia.org/wiki/Plant_cell" target="_blank" rel="noopener">Wikipedia, Plant cell</a></li><li>Il prolungamento di un neurone motorio va dalla base della colonna vertebrale alle dita dei piedi e supera il metro. <a href="https://en.wikipedia.org/wiki/Neuron" target="_blank" rel="noopener">Wikipedia, Neuron</a></li><li>Globulo rosso, diametro di circa 7 µm (da 6,2 a 8,2 µm). <a href="https://en.wikipedia.org/wiki/Red_blood_cell" target="_blank" rel="noopener">Wikipedia, Red blood cell</a></li><li>Escherichia coli, lungo circa 2 µm e largo meno di 1 µm (da 0,25 a 1 µm); in condizioni favorevoli si divide in circa 20 minuti. <a href="https://en.wikipedia.org/wiki/Escherichia_coli" target="_blank" rel="noopener">Wikipedia, Escherichia coli</a></li><li>Batteriofago T4, lungo circa 200 nm e largo circa 90 nm; da un batterio escono circa cento nuovi virus (da 100 a 150) in circa mezz'ora. <a href="https://en.wikipedia.org/wiki/Escherichia_virus_T4" target="_blank" rel="noopener">Wikipedia, Escherichia virus T4</a></li><li>Virus dell'influenza, diametro di circa 100 nm (da 80 a 120 nm), emoagglutinina e neuraminidasi nell'involucro (le lettere H e N dei nomi come H1N1), genoma di RNA in otto pezzi. <a href="https://en.wikipedia.org/wiki/Influenza_A_virus" target="_blank" rel="noopener">Wikipedia, Influenza A virus</a></li><li>Ciclo del virus dell'influenza, aggancio con l'emoagglutinina, ingresso in una vescicola, copie dell'RNA nel nucleo, uscita per gemmazione dalla membrana, distacco grazie alla neuraminidasi, morte della cellula infettata. <a href="https://en.wikipedia.org/wiki/Influenza" target="_blank" rel="noopener">Wikipedia, Influenza</a></li><li>Penicillina scoperta nel 1928 da Alexander Fleming; blocca gli enzimi che collegano le maglie del peptidoglicano della parete, e il batterio va incontro a lisi. <a href="https://en.wikipedia.org/wiki/Penicillin" target="_blank" rel="noopener">Wikipedia, Penicillin</a></li><li>Resistenza agli antibiotici per selezione e per passaggio di plasmidi tra batteri; nel 2019 circa 1,27 milioni di morti causate direttamente da batteri resistenti. <a href="https://en.wikipedia.org/wiki/Antimicrobial_resistance" target="_blank" rel="noopener">Wikipedia, Antimicrobial resistance</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Biologia</a>
 <script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
