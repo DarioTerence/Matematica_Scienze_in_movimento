@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Prof. T">
+<!-- © 2026 Prof. T. Tutti i diritti riservati. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batteri, virus e antibiotici - Scienza in Movimento</title>
+<meta name="description" content="Batteri e virus in 3D alla stessa scala, il batteriofago che si moltiplica, come agisce la penicillina e come nasce la resistenza agli antibiotici. Con un quiz.">
+<link rel="canonical" href="https://scienzainmovimento.it/biologia/batteri_virus_antibiotici.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scienza in Movimento">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Batteri, virus e antibiotici - Scienza in Movimento">
+<meta property="og:description" content="Batteri e virus in 3D alla stessa scala, il batteriofago che si moltiplica, come agisce la penicillina e come nasce la resistenza agli antibiotici. Con un quiz.">
+<meta property="og:url" content="https://scienzainmovimento.it/biologia/batteri_virus_antibiotici.html">
+<meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prof. T - La Matematica e le Scienze in Movimento">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+/* ---- base della pagina (uguale in tutte le animazioni) ---- */
+:root{--bg:#0a0f1a;--panel:#111a2b;--line:#22304a;--txt:#e6ecf5;--mut:#8fa0b8;--warn:#FF8A80}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(106,165,255,.14),transparent 60%),linear-gradient(rgba(143,160,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,160,184,.05) 1px,transparent 1px),#0a0f1a;background-size:auto,36px 36px,36px 36px;color:var(--txt);font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
+.eyebrow{color:var(--disciplina);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px;color:#fff}
+.sub{color:var(--mut);margin:0 0 4px}
+button{font-family:inherit}
+.hide{display:none!important}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+.layout>*{min-width:0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+.stage{position:relative;height:clamp(320px,60vh,600px);background:radial-gradient(ellipse at 50% 35%,#ffffff 0%,#f6f4ef 60%,#ebe8e1 100%);border:1px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.cap{position:absolute;left:10px;bottom:8px;font-size:12px;color:#5c6572;pointer-events:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.card h2{font:700 20px/1.2 Cambria,Georgia,serif;margin:0 0 6px;color:var(--disciplina)}
+.card p{margin:0 0 8px;line-height:1.45}
+.sect{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:4px 0 6px}
+.hint{color:var(--mut);font-size:14px;margin:8px 2px 0}
+.anchor{background:rgba(255,180,84,.12);border-left:4px solid #ffb454;padding:10px 12px;border-radius:0 8px 8px 0;margin-bottom:12px;line-height:1.45}
+.fail{padding:24px;color:#26282B}
+.quiz{max-width:820px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;margin-bottom:8px}
+.qwrap{display:grid;grid-template-columns:1fr 130px;gap:14px;align-items:end}
+.qwrap img{width:130px;height:auto}
+@media(max-width:560px){.qwrap{grid-template-columns:1fr}.qwrap img{display:none}}
+.qq{font-size:19px;font-weight:700;margin:4px 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{border:1px solid var(--line);background:#0d1626;color:var(--txt);border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer;text-align:left}
+.opt.ok{background:rgba(142,224,166,.2);border-color:#8ee0a6}
+.opt.ko{background:rgba(255,138,128,.16);border-color:var(--warn)}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;line-height:1.45}
+/* ---- stili propri dell'animazione ---- */
+.proft{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:end;margin-bottom:12px}
+.proft img{height:170px;width:auto}
+.fumetto{background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 12px 2px;padding:9px 12px;line-height:1.4;font-size:15px}
+@media(max-width:760px){.proft img{height:130px}}
+.card .chips{margin:0 0 8px}
+.card .chips:last-child{margin-bottom:0}
+.opzioni{margin-top:0}
+#opz{margin-top:8px}
+/* etichette degli oggetti e barra della scala (scheda 01) */
+.etich{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transform:translate(-50%,-100%);font:700 13px/1.2 Calibri,Carlito,sans-serif;color:#26313f;background:rgba(255,255,255,.86);border:1px solid #c9d2de;border-radius:8px;padding:3px 7px;white-space:nowrap;transition:opacity .2s}
+.etich small{font-weight:400;color:#56657a}
+#scala{position:absolute;right:14px;bottom:12px;z-index:2;pointer-events:none;text-align:center;font:700 13px Calibri,Carlito,sans-serif;color:#26313f}
+#scala i{display:block;height:6px;border:2px solid #26313f;border-top:0;margin-bottom:2px}
+#graf{display:block;width:100%;height:auto;margin-top:8px;background:#0d1626;border:1px solid var(--line);border-radius:8px}
+.conta{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:6px}
+.conta b{font-size:16px}
+.pallino{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:0}
+#bAnti .pillola{display:none}
+#b3d[data-t="2"]:not(.intero) .passo{display:none}
+/* modalità console, stesso schema delle altre pagine 3D (croce, colonne sinistra e destra, tasti della vista a destra) */
+.csel,.cpan,.cdesc{display:none}
+.aA,.aB{display:block}
+.freccia{width:44px;height:44px;border:0;border-radius:12px;background:#1a2333;color:#e6ecf5;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.freccia svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cnome{flex:1;text-align:center;font-size:16px;font-weight:700;color:#b4ecc4;line-height:1.2}
+#sNome{color:#e6ecf5}
+.barra{margin:0}
+#b3d .solo-intero{display:none}
+#b3d.intero{display:block!important;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--pan:#232b3b;--bordo:#2a3850}
+#b3d.intero>div:first-child,#b3d.intero aside,#b3d.intero .aA,#b3d.intero .aB,#b3d.intero .azioni{display:contents}
+#b3d.intero .solo-intero{display:flex}
+#b3d.intero .hide{display:none!important}
+#b3d.intero .stage{position:absolute!important;inset:0;height:auto!important;border:0;border-radius:0;overflow:visible}
+#b3d.intero .cap,#b3d.intero .card:not(#ctrlR),#b3d.intero #pannello,#b3d.intero #graf,#b3d.intero .conta{display:none}
+#b3d.intero #ctrlR{display:contents;background:none;border:0;padding:0}
+#b3d.intero #ctrlR.hide{display:none!important}
+#b3d.intero .cpan{display:block;position:absolute;z-index:2;background:var(--pan);border:1px solid var(--bordo);border-radius:16px}
+#b3d.intero .csel{display:flex;align-items:center;justify-content:space-between;gap:6px;position:absolute;z-index:4}
+#b3d.intero #sSel{background:var(--pan);border:1px solid var(--bordo);border-radius:14px;padding:4px}
+#b3d.intero .cdesc{display:block;position:absolute;z-index:4;margin:0;color:#c8d3e3;font-size:13px;line-height:1.35;overflow:auto}
+#b3d.intero .cdesc b{color:#b4ecc4}
+#b3d.intero #bPlay,#b3d.intero #bAnti{position:absolute;z-index:4;width:60px;height:60px;border-radius:50%;padding:0!important;text-align:center;margin:0;font-size:12px;line-height:1.1;white-space:normal;box-shadow:0 0 0 4px rgba(111,208,140,.22),inset 0 -4px 0 rgba(0,0,0,.25);flex:none;display:flex;align-items:center;justify-content:center}
+#b3d.intero #bAnti{background:#f2c94c;color:#0a0f1a;border:0;box-shadow:0 0 0 4px rgba(242,201,76,.25),inset 0 -4px 0 rgba(0,0,0,.25)}
+#b3d.intero #bAnti .pillola{display:block;width:30px;height:30px}
+#b3d.intero #bAnti .testo{display:none}
+#b3d.intero #bRic{position:absolute;z-index:4;width:46px;height:46px;border-radius:50%;padding:0!important;margin:0;font-size:0;background:#1a2333;color:#e6ecf5;border:1px solid var(--bordo);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+#b3d.intero #bRic::before{content:"\21BB";font-size:22px}
+#b3d.intero #bPlay:active,#b3d.intero #bAnti:active,#b3d.intero #bRic:active{transform:scale(.94)}
+#b3d.intero .passo{position:absolute;z-index:4;margin:0;font-size:13px;color:#c8d3e3}
+#b3d.intero .barra{position:absolute;z-index:4}
+#b3d.intero .barra input{width:100%;margin:0;accent-color:var(--disciplina)}
+#b3d.intero .opzioni{position:absolute;z-index:5;margin:0;background:var(--pan);border-color:var(--bordo)}
+#b3d.intero .opzioni summary{padding:10px 14px;gap:8px}
+#b3d.intero .opzioni[open] summary::after{content:"\2715"}
+#b3d.intero .comando-console{top:calc(12px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#b3d.intero #bReset{top:calc(54px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#b3d.intero #bPiu{top:calc(96px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#b3d.intero #bMeno{top:calc(138px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#b3d.intero #scala{bottom:10px;right:12px}
+@media(orientation:portrait){
+ #b3d.intero .cpan.sx,#b3d.intero .cpan.dx{display:none}
+ #b3d.intero #sSel{top:calc(12px + var(--st));left:calc(12px + var(--sl));right:calc(60px + var(--sr))}
+ #b3d.intero .opzioni{left:calc(12px + var(--sl));top:calc(70px + var(--st));width:150px}
+ #b3d.intero .opzioni[open]{width:auto;right:calc(60px + var(--sr))}
+ #b3d.intero .cpan.basso{left:calc(12px + var(--sl));right:calc(12px + var(--sr));bottom:calc(12px + var(--sb));height:176px}
+ #b3d.intero #pSel{left:calc(20px + var(--sl));right:calc(20px + var(--sr));bottom:calc(124px + var(--sb))}
+ #b3d.intero .cdesc{left:calc(26px + var(--sl));right:calc(26px + var(--sr));bottom:calc(22px + var(--sb));max-height:92px}
+ #b3d.intero .stage{bottom:calc(188px + var(--sb))}
+ #b3d:not([data-t="0"]).intero .cpan.basso{height:250px}
+ #b3d:not([data-t="0"]).intero #pSel{bottom:calc(198px + var(--sb))}
+ #b3d:not([data-t="0"]).intero .cdesc{bottom:calc(98px + var(--sb));max-height:90px}
+ #b3d:not([data-t="0"]).intero .stage{bottom:calc(262px + var(--sb))}
+ #b3d.intero #bPlay{left:calc(24px + var(--sl));bottom:calc(20px + var(--sb))}
+ #b3d.intero .passo{left:calc(96px + var(--sl));bottom:calc(56px + var(--sb))}
+ #b3d.intero .barra{left:calc(96px + var(--sl));right:calc(26px + var(--sr));bottom:calc(22px + var(--sb))}
+ #b3d.intero #bAnti{left:calc(96px + var(--sl));bottom:calc(20px + var(--sb))}
+ #b3d.intero #bRic{left:calc(168px + var(--sl));bottom:calc(27px + var(--sb))}
+ #b3d[data-t="2"].intero .passo{left:calc(228px + var(--sl));right:calc(20px + var(--sr));bottom:calc(30px + var(--sb))}}
+@media(orientation:landscape){
+ /* la scena sta tra le due colonne; i tasti della vista, misurati dal bordo destro della scena, vanno nella colonna destra */
+ #b3d.intero .stage{left:calc(236px + var(--sl));right:calc(164px + var(--sr))}
+ #b3d.intero .cpan.sx{left:calc(12px + var(--sl));top:calc(12px + var(--st))!important;bottom:calc(12px + var(--sb));width:220px}
+ #b3d.intero .cpan.dx{right:calc(12px + var(--sr));top:calc(12px + var(--st))!important;bottom:calc(12px + var(--sb));width:148px}
+ #b3d.intero .cpan.basso{display:none}
+ #b3d.intero #sSel{left:calc(22px + var(--sl));width:200px;top:calc(22px + var(--st))}
+ #b3d.intero #sSel .cnome{font-size:14px}
+ #b3d.intero #sSel>.freccia{width:40px!important;height:44px!important;flex:none!important}
+ #b3d.intero #sSel>span{flex:1!important;min-height:44px;border-left:0!important;border-right:0!important;display:flex;align-items:center;justify-content:center}
+ #b3d.intero #sSel>.freccia:first-child{border-radius:12px 4px 4px 12px!important}
+ #b3d.intero #sSel>.freccia:last-child{border-radius:4px 12px 12px 4px!important}
+ #b3d.intero #pSel{flex-direction:column;left:calc(24px + var(--sl));width:196px;top:calc(86px + var(--st))}
+ #b3d.intero #pSel .freccia svg{transform:rotate(90deg)}
+ #b3d.intero #pSel .cnome{flex:none;width:100%;font-size:15px}
+ #b3d.intero .cdesc{left:calc(26px + var(--sl));width:192px;top:calc(228px + var(--st));bottom:calc(22px + var(--sb))}
+ #b3d.intero .comando-console{right:-96px!important;top:calc(22px + var(--st))!important}
+ #b3d.intero #bReset{right:-138px!important;top:calc(22px + var(--st))!important}
+ #b3d.intero #bPiu{right:-96px!important;top:calc(64px + var(--st))!important}
+ #b3d.intero #bMeno{right:-138px!important;top:calc(64px + var(--st))!important}
+ #b3d.intero .opzioni{right:calc(20px + var(--sr));top:calc(112px + var(--st));width:132px}
+ #b3d.intero .opzioni[open]{width:260px}
+ #b3d:not([data-t="0"]).intero .cpan.basso{display:block;left:calc(244px + var(--sl));right:calc(172px + var(--sr));bottom:calc(12px + var(--sb));height:92px}
+ #b3d:not([data-t="0"]).intero .stage{bottom:calc(104px + var(--sb))}
+ #b3d.intero #bPlay{left:calc(256px + var(--sl));bottom:calc(24px + var(--sb))}
+ #b3d.intero .passo{left:calc(334px + var(--sl));bottom:calc(58px + var(--sb))}
+ #b3d.intero .barra{left:calc(334px + var(--sl));right:calc(190px + var(--sr));bottom:calc(24px + var(--sb))}
+ #b3d.intero #bAnti{left:calc(330px + var(--sl));bottom:calc(24px + var(--sb))}
+ #b3d.intero #bRic{left:calc(402px + var(--sl));bottom:calc(31px + var(--sb))}
+ #b3d[data-t="2"].intero .passo{left:calc(462px + var(--sl));right:calc(184px + var(--sr));bottom:calc(40px + var(--sb))}}
+</style>
+<link rel="stylesheet" href="../animazioni.css">
+</head>
+<body style="--area:#6fd08c;--disciplina:#8ee0a6">
+<div class="wrap">
+<div class="eyebrow">Biologia</div>
+<h1>Batteri, virus e antibiotici</h1>
+<p class="sub" id="sub"></p>
+
+<nav class="schede" role="tablist" aria-label="Schede">
+ <button class="scheda" role="tab" aria-selected="true" data-p="0"><span class="num">01</span>Le dimensioni</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="1"><span class="num">02</span>Il batterio</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="2"><span class="num">03</span>Il virus</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="3"><span class="num">04</span>Un virus all'opera</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="4"><span class="num">05</span>Gli antibiotici</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="5"><span class="num">06</span>La resistenza</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="quiz"><span class="num">07</span>Allenati</button>
+</nav>
+
+<section id="p-3d">
+ <div class="layout" id="b3d" data-intero data-t="1">
+  <div class="cpan sx" aria-hidden="true"></div><div class="cpan dx" aria-hidden="true"></div><div class="cpan basso" aria-hidden="true"></div>
+  <div class="csel" id="sSel"><button class="freccia" data-d="-1" aria-label="Scheda precedente" title="Scheda precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="cnome" id="sNome"></span><button class="freccia" data-d="1" aria-label="Scheda successiva" title="Scheda successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="csel" id="pSel"><button class="freccia" data-d="-1" aria-label="Voce precedente" title="Voce precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="cnome" id="pNome"></span><button class="freccia" data-d="1" aria-label="Voce successiva" title="Voce successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <p class="cdesc" id="pDesc"></p>
+  <div>
+   <div class="stage" id="stage"><div id="carico" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5b6b82;font:15px Calibri,Carlito,sans-serif;pointer-events:none">Preparo il modello 3D&hellip;</div>
+    <div id="etichette"></div>
+    <div id="scala" class="hide"><i id="scalaBarra"></i><span id="scalaTesto"></span></div>
+    <div class="cap" id="cap"></div>
+    <button class="comando-scena" id="bIntero" style="right:8px;top:8px;z-index:3"></button>
+    <button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
+    <button class="comando-scena" id="bPiu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
+    <button class="comando-scena" id="bMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
+   </div>
+   <details class="opzioni" id="opz">
+    <summary><b>Opzioni</b></summary>
+    <button class="levetta" role="switch" id="oRot" aria-checked="false">Rotazione automatica</button>
+    <button class="levetta" role="switch" id="oFla" aria-checked="true">Flagello in movimento</button>
+    <button class="levetta" role="switch" id="oPla" aria-checked="false">Scambio di plasmidi</button>
+   </details>
+   <p class="hint solo-pagina" id="hint3d"></p>
+  </div>
+  <aside>
+   <div class="aA">
+   <div class="card" aria-live="polite"><h2 id="infoT"></h2><p id="infoD"></p></div>
+   </div>
+   <div class="aB">
+   <div class="card" id="ctrlR"><div class="azioni" style="margin-bottom:8px"><button class="azione primaria" id="bPlay" style="flex:none;padding:8px 22px">Riproduci</button><button class="azione" id="bAnti" style="flex:none"><svg class="pillola" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)" fill="#fff8e0" stroke="#0a0f1a" stroke-width="1.6"/><path d="M12 6.2l3.4 4.9-5.2 3.6" fill="none" stroke="#0a0f1a" stroke-width="1.6"/></svg><span class="testo">Antibiotico</span></button><button class="azione link" id="bRic" style="flex:none">&#8635; Ricomincia</button></div><div class="passo"><span id="gLab"></span></div><div class="barra" id="barra"><input type="range" id="rg" min="0" max="1" step="0.001" value="0" style="width:100%;accent-color:#8ee0a6" aria-label="Tempo"></div><div class="conta" id="conta"></div><svg id="graf" viewBox="0 0 300 96" aria-label="Grafico della colonia"></svg></div>
+   <div class="card" id="pannello"></div>
+   <div class="proft solo-pagina"><img id="ptImg" src="../immagini/prof_t/prof_t_biologo_microscopio.webp" alt="Prof. T biologo"><div class="fumetto" id="fumetto"></div></div>
+   <div class="anchor solo-pagina" id="ancora"></div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<section id="p-quiz" class="hide">
+ <div class="card quiz" id="quiz"></div>
+</section>
+</div>
+
+<script defer src="../lib/three/three_r187.min.js"></script>
+<script defer src="../lib/kit_luce.js"></script>
+<script defer src="../animazioni.js"></script>
+<script>
+/* gli script con defer partono dopo che la pagina è disegnata; questo parte subito dopo di loro */
+document.addEventListener('DOMContentLoaded',function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var PT='../immagini/prof_t/prof_t_biologo_';
+
+/* ================= dati ================= */
+var PARTI={
+ z_rbc:{n:"Globulo rosso",c:"#c8323a",m:"circa 7 µm",d:"Una cellula del nostro sangue, a forma di disco più sottile al centro. Il diametro è di circa 7 µm (micrometri, cioè millesimi di millimetro). È una delle cellule più piccole del corpo umano, eppure qui è il gigante."},
+ z_batt:{n:"Batterio",c:"#d9b37a",m:"circa 2 µm",d:"Un batterio a bastoncello come Escherichia coli, che vive nel nostro intestino. È lungo circa 2 µm e largo meno di 1 µm. Sul diametro di un globulo rosso, in fila, ne entrano tre o quattro."},
+ z_fago:{n:"Batteriofago",c:"#5aa6d6",m:"circa 0,2 µm",d:"Un virus che attacca i batteri. È lungo circa 200 nm (nanometri, cioè milionesimi di millimetro), pari a 0,2 µm. È circa dieci volte più corto del batterio che infetta."},
+ z_flu:{n:"Virus dell'influenza",c:"#5fae6e",m:"circa 0,1 µm",d:"Una piccola sfera di circa 100 nm di diametro, cioè 0,1 µm. Sulla lunghezza di un batterio se ne allineano una ventina, sul diametro di un globulo rosso circa settanta."},
+ b_capsula:{n:"Capsula",c:"#9fd3b8",d:"Uno strato gelatinoso esterno, presente in molti batteri ma non in tutti. Protegge dalla disidratazione e rende più difficile alle nostre difese immunitarie catturare il batterio."},
+ b_parete:{n:"Parete cellulare",c:"#d9b37a",d:"Un involucro rigido fatto di peptidoglicano, una rete di zuccheri legati da brevi catene di amminoacidi. Dà forma al batterio e gli impedisce di scoppiare quando entra acqua. Le nostre cellule non ce l'hanno, per questo è il bersaglio di antibiotici come la penicillina."},
+ b_membrana:{n:"Membrana cellulare",c:"#e98a6e",d:"Sotto la parete, un doppio strato di lipidi con proteine. Controlla che cosa entra ed esce. Il batterio non ha mitocondri, e la respirazione cellulare avviene proprio sulla membrana."},
+ b_citoplasma:{n:"Citoplasma",c:"#e9d9b0",d:"Il liquido denso che riempie il batterio, con acqua, sali, zuccheri ed enzimi. Qui avvengono quasi tutte le reazioni chimiche della cellula."},
+ b_nucleoide:{n:"Nucleoide (DNA)",c:"#3d6fd8",d:"Il DNA del batterio è un solo cromosoma chiuso ad anello, lunghissimo e ripiegato su sé stesso. Non è racchiuso in un nucleo, e la zona che occupa si chiama nucleoide. Per questo il batterio è una cellula procariote."},
+ b_plasmidi:{n:"Plasmidi",c:"#d6457a",d:"Piccoli anelli di DNA separati dal cromosoma. Portano pochi geni, a volte molto utili al batterio, come quelli che lo rendono resistente a un antibiotico. Un batterio può passarne una copia a un altro."},
+ b_ribosomi:{n:"Ribosomi",c:"#8a4fa0",d:"Migliaia di granuli che costruiscono le proteine. Sono più piccoli e diversi dai nostri, per questo alcuni antibiotici li bloccano senza danneggiare le nostre cellule."},
+ b_flagello:{n:"Flagello",c:"#7c6a55",d:"Un lungo filamento a elica. Alla base un minuscolo motore lo fa girare, e il flagello spinge il batterio nel liquido come l'elica di una barca."},
+ b_pili:{n:"Pili",c:"#a89474",d:"Filamenti corti e sottili sulla superficie. Servono ad attaccarsi alle superfici e alle cellule. Un pilo speciale permette di passare un plasmide da un batterio all'altro."},
+ v_inv:{n:"Involucro",c:"#f2b08a",d:"Una membrana di lipidi che il virus si porta via dalla cellula da cui è uscito. È delicata, per questo acqua e sapone la rompono e rendono il virus innocuo."},
+ v_ha:{n:"Emoagglutinina",c:"#5fae6e",d:"Una delle due proteine che spuntano dall'involucro come spine. Si aggancia alla cellula da infettare, come una chiave nella sua serratura."},
+ v_na:{n:"Neuraminidasi",c:"#e8892a",d:"L'altra proteina a spina, a forma di fungo. Aiuta i nuovi virus a staccarsi dalla cellula infettata. Le lettere H e N nei nomi dei virus influenzali, come H1N1, vengono da queste due proteine."},
+ v_mat:{n:"Strato di proteine",c:"#a889d4",d:"Uno strato di proteine sotto l'involucro, che dà forma al virus e tiene insieme le sue parti."},
+ v_rna:{n:"Genoma (RNA)",c:"#3d6fd8",d:"Il materiale genetico, fatto di RNA e diviso in otto pezzi, ognuno avvolto da proteine. Contiene le istruzioni per costruire nuovi virus, ma da solo non sa eseguirle."},
+ f_testa:{n:"Testa (capside)",c:"#5aa6d6",d:"Un involucro di proteine con molte facce, come un dado allungato. Racchiude il DNA e non ha membrana."},
+ f_dna:{n:"DNA del virus",c:"#3d6fd8",d:"Un lungo filamento di DNA ripiegato fitto dentro la testa. È questo che il virus inietta nel batterio."},
+ f_coda:{n:"Coda",c:"#c98b4a",d:"Un tubo cavo avvolto da una guaina che si può contrarre. Contraendosi spinge il tubo interno attraverso la parete del batterio, come una siringa."},
+ f_piastra:{n:"Piastra basale",c:"#a0704a",d:"La base della coda, a sei punte, che si appoggia sul batterio."},
+ f_fibre:{n:"Fibre della coda",c:"#d2a466",d:"Sei zampe lunghe e piegate. Riconoscono la superficie del batterio giusto e lo afferrano, prima che la piastra si appoggi."},
+ r_sens:{n:"Batteri sensibili",c:"#3f8fd0",d:"La maggior parte della colonia. In condizioni ideali un batterio come Escherichia coli si divide in circa 20 minuti. L'antibiotico uccide i batteri sensibili."},
+ r_res:{n:"Batteri resistenti",c:"#c2185b",d:"Batteri che per una mutazione casuale del DNA, o grazie a un plasmide ricevuto da un altro batterio, hanno un gene che li protegge, per esempio producendo un enzima che distrugge l'antibiotico. Nel 2019 i batteri resistenti hanno causato direttamente circa 1,27 milioni di morti nel mondo."},
+ r_anti:{n:"Antibiotico",c:"#f2c94c",d:"Quando premi Antibiotico la piastra si colora di giallo per qualche secondo. Muoiono i sensibili, i resistenti no. Per questo gli antibiotici si prendono solo quando li prescrive il medico, nei modi e per i giorni indicati."}};
+var SCHEDE=[
+ {nome:"Le dimensioni",img:"microscopio",ctrl:1,cap:"Oggetti in scala tra loro",
+  sub:"Dal globulo rosso al virus, alla stessa scala. Scendi nel piccolo con il cursore o con Riproduci.",
+  fum:"Premi Riproduci per un viaggio dal globulo rosso fino al virus, oppure tocca un oggetto dall'elenco. Prova anche la modalità console, in alto a destra nella scena.",
+  anc:"Un batterio misura qualche micrometro (µm, millesimo di millimetro), un virus da qualche decina a qualche centinaio di nanometri (nm, milionesimo di millimetro). I batteri si vedono al microscopio ottico, quasi tutti i virus solo al microscopio elettronico.",
+  hint:"Trascina per ruotare, pizzica o usa la rotella per ingrandire, oppure muovi il cursore dell'ingrandimento. La barra in basso a destra indica la scala.",
+  t:"Scegli un oggetto",d:"Tocca un oggetto o sceglilo dall'elenco. La vista si avvicina e qui compaiono le sue misure.",
+  gruppi:[{t:"Dal più grande al più piccolo",ids:["z_rbc","z_batt","z_fago","z_flu"]}]},
+ {nome:"Il batterio",img:"vetrino_pensieroso",ctrl:0,cap:"Modello stilizzato, aperto per vedere l'interno",
+  sub:"Un batterio a bastoncello, aperto per vedere l'interno.",
+  fum:"Tocca una parte o sceglila dall'elenco. Nelle Opzioni puoi fermare il flagello. Prova anche la modalità console, in alto a destra nella scena.",
+  anc:"Il batterio è una cellula procariote. Non ha nucleo, il suo DNA è libero nel citoplasma, e non ha organuli racchiusi da membrane.",
+  hint:"Trascina per ruotare, pizzica o usa la rotella per avvicinarti, tocca una parte per leggerne la descrizione.",
+  t:"Tocca una parte",d:"Scegli una parte dall'elenco o toccala nel modello. Il resto si attenua e qui compaiono nome e descrizione.",
+  gruppi:[{t:"Involucri",ids:["b_capsula","b_parete","b_membrana"]},{t:"Interno",ids:["b_citoplasma","b_nucleoide","b_plasmidi","b_ribosomi"]},{t:"Movimento e contatto",ids:["b_flagello","b_pili"]}]},
+ {nome:"Il virus",img:"dna",ctrl:0,cap:"I due virus in scala tra loro",
+  sub:"Due virus a confronto, alla stessa scala. Il virus dell'influenza è aperto per vedere l'interno.",
+  fum:"Tocca una parte o sceglila dall'elenco. Nessuno dei due ha citoplasma, ribosomi o membrana cellulare. Prova anche la modalità console, in alto a destra nella scena.",
+  anc:"Un virus non è una cellula. È un pacchetto di materiale genetico avvolto da proteine, e si moltiplica solo dentro una cellula che lo ospita.",
+  hint:"Trascina per ruotare, pizzica o usa la rotella per avvicinarti, tocca una parte per leggerne la descrizione.",
+  t:"Tocca una parte",d:"Scegli una parte dall'elenco o toccala nel modello. A sinistra il virus dell'influenza, a destra un batteriofago.",
+  gruppi:[{t:"Virus dell'influenza",ids:["v_inv","v_ha","v_na","v_mat","v_rna"]},{t:"Batteriofago",ids:["f_testa","f_dna","f_coda","f_piastra","f_fibre"]}]},
+ {nome:"Un virus all'opera",img:"cellula",ctrl:1,cap:"Modello non in scala",
+  sub:"Tre batteriofagi attaccano un batterio. Guarda come il virus usa la cellula per moltiplicarsi.",
+  fum:"Premi Riproduci e guarda che cosa succede al batterio, oppure scegli una fase. Prova anche la modalità console, in alto a destra nella scena.",
+  anc:"Il virus non si moltiplica da solo. Inietta le sue istruzioni e costringe la cellula a costruire nuovi virus, che alla fine la distruggono uscendo.",
+  hint:"Premi Riproduci o muovi il cursore del tempo. Scegli una fase per saltare a quel momento. Trascina per girare la vista."},
+ {nome:"Gli antibiotici",img:"provetta_trionfo",ctrl:1,cap:"Modello non in scala",
+  sub:"Che cosa fa un antibiotico come la penicillina, e perché non serve contro i virus.",
+  fum:"Scegli il bersaglio e guarda che cosa succede. Prova con il batterio, poi con il virus e con una nostra cellula. Prova anche la modalità console, in alto a destra nella scena.",
+  anc:"Gli antibiotici colpiscono strutture che hanno solo i batteri, come la parete o i loro ribosomi. Contro i virus non servono, perché i virus non hanno nessuna di queste strutture.",
+  hint:"Scegli un bersaglio, poi premi Riproduci o muovi il cursore del tempo. Trascina per girare la vista."},
+ {nome:"La resistenza",img:"occhiolino_indica",ctrl:2,cap:"Piastra di coltura, modello",
+  sub:"Una colonia di batteri su una piastra. Pochi, per caso, resistono all'antibiotico.",
+  fum:"Premi Riproduci e lascia crescere la colonia, poi premi Antibiotico. Guarda chi sopravvive, aspetta che la colonia ricresca e ripeti. Prova anche la modalità console, in alto a destra nella scena.",
+  anc:"L'antibiotico non crea la resistenza, la seleziona. Muoiono i batteri sensibili, sopravvivono i resistenti, che si moltiplicano e diventano la maggioranza.",
+  hint:"Trascina per girare la piastra. Tocca un batterio, o scegli un tipo dall'elenco, per leggerne la descrizione. Nelle Opzioni puoi attivare lo scambio di plasmidi.",
+  t:"La colonia",d:"In blu i batteri sensibili, in magenta i resistenti. Il grafico mostra come cambiano nel tempo.",
+  gruppi:[{t:"Nella piastra",ids:["r_sens","r_res","r_anti"]}]}];
+var FASI3=[
+ {id:"aggancio",n:"Aggancio",c:"#d2a466",a0:0,a1:.16,d:"I batteriofagi si posano sul batterio. Le fibre della coda riconoscono la parete e la piastra basale si appoggia."},
+ {id:"iniezione",n:"Iniezione",c:"#c98b4a",a0:.16,a1:.3,d:"La guaina della coda si contrae e il tubo interno buca la parete. Il DNA del virus, in verde, entra nel batterio. La testa resta fuori, vuota."},
+ {id:"copie",n:"Copie del DNA",c:"#19a38a",a0:.3,a1:.52,d:"Il DNA del virus prende il comando. Il DNA del batterio, in blu, viene smontato, e la cellula produce tante copie del DNA del virus."},
+ {id:"assemblaggio",n:"Assemblaggio",c:"#5aa6d6",a0:.52,a1:.76,d:"Con i suoi ribosomi e le sue risorse il batterio costruisce teste e code. Ogni testa si riempie di DNA e si unisce a una coda."},
+ {id:"lisi",n:"Lisi",c:"#e98a6e",a0:.76,a1:1.01,d:"Il batterio si rompe e libera i nuovi virus, pronti ad attaccare altri batteri. Per il batteriofago T4 da un batterio ne escono circa cento, in circa mezz'ora."}];
+var CASI=[{id:"batt",n:"Batterio",c:"#d9b37a"},{id:"virus",n:"Virus",c:"#5fae6e"},{id:"cell",n:"Cellula umana",c:"#f0a29d"}];
+var FASI4=[
+ {n:"Arriva la penicillina",a0:0,a1:.24,d:"Le molecole di penicillina, in giallo, raggiungono il batterio. Il batterio sta crescendo e costruisce di continuo nuova parete. La penicillina fu scoperta nel 1928 da Alexander Fleming."},
+ {n:"Parete indebolita",a0:.24,a1:.46,d:"La penicillina blocca gli enzimi che collegano tra loro le maglie della parete. La parete nuova resta incompleta e si apre in punti deboli."},
+ {n:"Entra acqua",a0:.46,a1:.72,d:"Nei punti deboli la membrana non è più sostenuta. Entra acqua e il batterio si gonfia."},
+ {n:"Lisi",a0:.72,a1:1.01,d:"Il batterio scoppia e muore. Altri antibiotici funzionano in un altro modo, bloccando i ribosomi del batterio, che è così costretto a smettere di crescere."}];
+var NOBERS={
+ virus:{n:"Nessun bersaglio",d:"Le molecole di antibiotico passano accanto al virus senza trovare niente da colpire. Il virus non ha parete né ribosomi propri. Per questo l'antibiotico non serve contro l'influenza o il raffreddore, che sono causati da virus."},
+ cell:{n:"Nessun bersaglio",d:"Le nostre cellule non hanno la parete e i loro ribosomi sono diversi da quelli dei batteri, così l'antibiotico non le danneggia. Può però colpire anche i batteri utili del nostro intestino."}};
+var DUR=[12,0,0,26,16,0];   /* secondi di Riproduci per le schede con il tempo (01 viaggio, 04 ciclo, 05 antibiotico) */
+var S={sc:0,sel:null,tab:'0',play:false,z:0,zt:null,t:[0,0,0,0,0,0],caso:'batt',fk:null};
+
+/* ================= schede e pannello ================= */
+function vaiScheda(p){
+ p=String(p);S.tab=p;
+ document.querySelectorAll('.scheda').forEach(function(x){x.setAttribute('aria-selected',x.dataset.p===p);});
+ $('p-3d').classList.toggle('hide',p==='quiz');$('p-quiz').classList.toggle('hide',p!=='quiz');
+ centraScheda(document.querySelector('.schede'));
+ if(p==='quiz'){S.play=false;aggPlay();if(!Q.round)avviaQuiz();return;}
+ impostaScheda(+p);
+ setTimeout(function(){if(scena)scena.resize();},0);}
+document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){vaiScheda(t.dataset.p);});});
+$('sSel').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;vaiScheda((S.sc+(+b.dataset.d)+6)%6);});
+
+function chip(id,n,c,att,attr){return '<button class="chip'+(att?' attivo':'')+'" data-'+attr+'="'+id+'" style="--chip:'+c+'">'+n+'</button>';}
+function pannello(){
+ var h='',sc=S.sc,G=SCHEDE[sc].gruppi;
+ if(G){G.forEach(function(g){h+='<div class="sect">'+g.t+'</div><div class="chips">'+g.ids.map(function(id){var p=PARTI[id];return chip(id,p.n,p.c,id===S.sel,'k');}).join('')+'</div>';});}
+ else if(sc===3){h='<div class="sect">Le fasi</div><div class="chips">'+FASI3.map(function(f){return chip(f.id,f.n,f.c,f.id===S.fk,'f');}).join('')+'</div>';}
+ else if(sc===4){h='<div class="sect">Il bersaglio</div><div class="chips">'+CASI.map(function(c){return chip(c.id,c.n,c.c,c.id===S.caso,'c');}).join('')+'</div>';}
+ $('pannello').innerHTML=h;}
+$('pannello').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k)scegli(S.sel===b.dataset.k?null:b.dataset.k);
+ else if(b.dataset.f)vaiFase(b.dataset.f);
+ else if(b.dataset.c)scegliCaso(b.dataset.c);});
+function aggiornaInfo(t,d,vuoto){
+ $('infoT').textContent=t;$('infoD').textContent=d;$('infoD').className=vuoto?'hint':'';$('infoD').style.margin=vuoto?'0':'';}
+var ZOOMOF={z_rbc:0,z_batt:.36,z_fago:.72,z_flu:1};
+function scegli(id){
+ S.sel=id;var p=id&&PARTI[id];
+ if(p)aggiornaInfo(p.n,p.d,false);else infoBase();
+ pannello();if(scena)scena.evidenzia(id?[id]:[]);
+ if(S.sc===0&&id){S.play=false;S.zt=ZOOMOF[id];aggPlay();}}
+function infoBase(){
+ var T=SCHEDE[S.sc];
+ if(S.sc===3||S.sc===4){infoTempo(true);return;}
+ if(S.sc===5){aggiornaInfo(T.t,T.d,false);return;}
+ aggiornaInfo(T.t,T.d,true);}
+function faseDi(L,a){for(var i=0;i<L.length;i++)if(a>=L[i].a0&&a<L[i].a1)return L[i];return L[L.length-1];}
+function infoTempo(forza){
+ var t=S.t[S.sc],f;
+ if(S.sc===3){f=faseDi(FASI3,t);
+  if(forza||f.id!==S.fk){S.fk=f.id;pannello();aggiornaInfo(f.n,f.d,false);$('gLab').textContent='Fase '+(FASI3.indexOf(f)+1)+' di 5, '+f.n.toLowerCase();}}
+ else if(S.sc===4){
+  if(S.caso==='batt'){f=faseDi(FASI4,t);if(forza||f.n!==S.fk){S.fk=f.n;aggiornaInfo(f.n,f.d,false);$('gLab').textContent=f.n;}}
+  else if(forza){var nb=NOBERS[S.caso];S.fk=null;aggiornaInfo(nb.n,nb.d,false);$('gLab').textContent=nb.n;}}}
+function vaiFase(id){var f=FASI3.filter(function(x){return x.id===id;})[0];S.play=false;aggPlay();S.t[3]=f.a0+.001;mostraTempo();infoTempo(true);}
+function scegliCaso(c){S.caso=c;S.t[4]=0;S.fk=null;pannello();if(scena)scena.caso(c);S.play=!reduce;aggPlay();mostraTempo();infoTempo(true);}
+function aggPlay(){$('bPlay').textContent=S.play?'Pausa':'Riproduci';}
+function impostaScheda(sc){
+ var T=SCHEDE[sc];S.sc=sc;S.sel=null;S.play=false;S.fk=null;S.zt=null;
+ var B=$('b3d');B.dataset.t=T.ctrl;B.dataset.sc=sc;
+ $('sub').textContent=T.sub;$('fumetto').textContent=T.fum;$('ancora').textContent=T.anc;$('hint3d').textContent=T.hint;
+ $('ptImg').src=PT+T.img+'.webp';$('cap').textContent=T.cap;
+ $('sNome').textContent=('0'+(sc+1))+' '+T.nome;
+ $('ctrlR').classList.toggle('hide',!T.ctrl);
+ $('barra').classList.toggle('hide',T.ctrl!==1);
+ $('bAnti').classList.toggle('hide',sc!==5);$('bRic').classList.toggle('hide',sc!==5);
+ $('conta').classList.toggle('hide',sc!==5);$('graf').classList.toggle('hide',sc!==5);
+ $('oFla').classList.toggle('hide',sc!==1);$('oPla').classList.toggle('hide',sc!==5);
+ $('scala').classList.toggle('hide',sc!==0);
+ $('rg').setAttribute('aria-label',sc===0?'Ingrandimento':'Tempo');
+ pannello();
+ if(scena){scena.vista(sc);scena.evidenzia([]);}
+ infoBase();
+ if(sc===3||sc===4){S.t[sc]=0;S.play=!reduce;if(scena&&sc===4)scena.caso(S.caso);infoTempo(true);}
+ if(sc===0)$('gLab').textContent='Ingrandimento';
+ if(sc===5)aggConta(true);
+ mostraTempo();aggPlay();}
+
+/* ---- comandi del tempo ---- */
+function mostraTempo(){
+ var sc=S.sc;
+ if(sc===0){$('rg').value=S.z;if(scena)scena.zoom(S.z);}
+ else if(sc===3||sc===4){$('rg').value=S.t[sc];if(scena)scena.tempo(sc,S.t[sc]);}}
+$('bPlay').onclick=function(){
+ var sc=S.sc;S.play=!S.play;
+ if(S.play){if(sc===0){S.zt=null;if(S.z>=.999)S.z=0;}else if((sc===3||sc===4)&&S.t[sc]>=.999)S.t[sc]=0;}
+ aggPlay();};
+$('rg').addEventListener('input',function(){
+ S.play=false;aggPlay();
+ if(S.sc===0){S.zt=null;S.z=+this.value;}else S.t[S.sc]=+this.value;
+ mostraTempo();infoTempo(false);});
+$('bAnti').onclick=function(){if(!scena)return;scena.sim.anti();if(!S.play){S.play=true;aggPlay();}};
+$('bRic').onclick=function(){if(!scena)return;scena.sim.reset();S.play=false;aggPlay();aggConta(true);};
+$('oPla').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);if(scena)scena.sim.plasmidi(on);};
+$('oFla').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);if(scena)scena.flagello(on);};
+
+/* contatori e grafico della colonia */
+var tGraf=0;
+function aggConta(forza){
+ if(!scena)return;var st=scena.sim.stato(),n=st.s+st.r,pr=n?Math.round(st.r/n*100):0;
+ $('conta').innerHTML='<span><i class="pallino" style="background:#3f8fd0"></i>Sensibili <b>'+st.s+'</b></span><span><i class="pallino" style="background:#c2185b"></i>Resistenti <b>'+st.r+'</b></span><span>Antibiotico usato <b>'+st.dosi+'</b> '+(st.dosi===1?'volta':'volte')+'</span>';
+ $('gLab').textContent='Sensibili '+st.s+', resistenti '+st.r+(n?' ('+pr+'%)':'');
+ var H=st.storia,W=300,h=96,dx=W/240,s='';
+ s+='<line x1="0" y1="'+(h-14)+'" x2="'+W+'" y2="'+(h-14)+'" stroke="#22304a"/>';
+ for(var i=0;i<H.length;i++)if(H[i].a)s+='<rect x="'+(i*dx).toFixed(1)+'" y="4" width="'+(dx+.6).toFixed(1)+'" height="'+(h-18)+'" fill="rgba(242,201,76,.22)"/>';
+ function linea(k,col){var p=[];for(var i=0;i<H.length;i++)p.push((i*dx).toFixed(1)+','+(h-14-(h-22)*H[i][k]).toFixed(1));return p.length>1?'<polyline points="'+p.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/>':'';}
+ s+=linea('n','#8fa0b8')+linea('f','#e0457f');
+ s+='<text x="4" y="'+(h-3)+'" fill="#8fa0b8" font-size="9">grigio quanti sono, magenta resistenti in %, giallo antibiotico</text>';
+ $('graf').innerHTML=s;}
+
+/* ================= scena 3D ================= */
+function Scena(el){
+ if(typeof THREE==='undefined'){el.insertAdjacentHTML('beforeend','<div class="fail">Il modello 3D non si è caricato. Ricarica la pagina.</div>');return null;}
+ var R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){el.insertAdjacentHTML('beforeend','<div class="fail">Questo browser non supporta il 3D (WebGL).</div>');return null;}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));el.insertBefore(R.domElement,el.firstChild);
+ var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.05,300);
+ KitLuce(R,scene,{ambiente:.42,hemi:.32,key:.85,fill:.32,esposizione:1,ombre:false});
+ var PI=Math.PI,clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+ var ease=function(u){u=clamp(u,0,1);return u*u*(3-2*u);};
+ var easeOut=function(u){u=clamp(u,0,1);return 1-Math.pow(1-u,3);};
+ var seg=function(t,a,b){return clamp((t-a)/(b-a),0,1);};
+ function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+ var rnd=mulberry(11);
+ var G=[0,1,2,3,4,5].map(function(){var g=new THREE.Group();g.visible=false;scene.add(g);return g;});
+
+ /* ---------- materiali, registro delle parti, texture dipinte ---------- */
+ function M(c,o){o=o||{};var op=o.op==null?1:o.op;
+  var m=new THREE.MeshPhysicalMaterial({color:c,roughness:o.r==null?.5:o.r,metalness:0,clearcoat:o.cc==null?.3:o.cc,clearcoatRoughness:.35,
+   sheen:o.sh||0,sheenRoughness:.6,sheenColor:new THREE.Color(o.shc==null?0xffffff:o.shc),transparent:op<1||!!o.tr,opacity:op,
+   depthWrite:o.dw!=null?o.dw:op>=1,side:o.ds?THREE.DoubleSide:THREE.FrontSide,flatShading:!!o.flat,map:o.map||null,emissive:new THREE.Color(o.em||0)});
+  if(o.am){m.alphaMap=o.am;m.alphaTest=.5;}
+  m.userData.b={op:op,tr:m.transparent,dw:m.depthWrite,em:m.emissive.clone()};return m;}
+ var PM={},VIDS=[[],[],[],[],[],[]],vb=0;
+ function reg(id,obj){
+  if(VIDS[vb].indexOf(id)<0)VIDS[vb].push(id);var a=PM[id]||(PM[id]=[]);
+  obj.traverse(function(o){if(o.isMesh||o.isLine){o.userData.id=id;(Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){if(a.indexOf(m)<0)a.push(m);});}});
+  return obj;}
+ function cnv(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+ function tex(c,rx,ry){var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);t.anisotropy=4;return t;}
+ /* maglia del peptidoglicano: catene di zuccheri (orizzontali) collegate da ponti di amminoacidi */
+ var LAT=(function(){var c=cnv(256,256),x=c.getContext('2d'),i,j;x.fillStyle='#e2c08a';x.fillRect(0,0,256,256);
+  x.strokeStyle='#b5843f';x.lineWidth=7;for(j=0;j<8;j++){x.beginPath();x.moveTo(0,j*32+16);x.lineTo(256,j*32+16);x.stroke();}
+  x.strokeStyle='#c99a55';x.lineWidth=4;for(j=0;j<8;j++)for(i=0;i<8;i++){var ox=(j%2)*16;x.beginPath();x.moveTo(i*32+ox+8,j*32+16);x.lineTo(i*32+ox+8,j*32+48);x.stroke();}
+  x.fillStyle='#a87634';for(j=0;j<8;j++)for(i=0;i<16;i++){x.beginPath();x.arc(i*16+8,j*32+16,3.2,0,7);x.fill();}
+  return c;})();
+ function maglia(rx,ry){return tex(LAT,rx,ry);}
+ /* ombra di contatto morbida sotto gli oggetti */
+ var OMB=(function(){var c=cnv(128,128),x=c.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(40,40,50,.42)');g.addColorStop(1,'rgba(40,40,50,0)');x.fillStyle=g;x.fillRect(0,0,128,128);var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
+ function ombra(w,d,x,y,z){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:OMB,transparent:true,depthWrite:false}));m.rotation.x=-PI/2;m.position.set(x,y,z);m.renderOrder=-1;return m;}
+
+ /* ---------- forme comuni ---------- */
+ /* profilo di un bastoncello (cilindro con due semisfere), dal polo in basso a quello in alto; L=0 dà una sfera */
+ function profCaps(L,r,n){var p=[],i,a;n=n||16;
+  for(i=0;i<=n;i++){a=-PI/2+PI/2*i/n;p.push(new THREE.Vector2(Math.max(1e-4,r*Math.cos(a)),-L/2+r*Math.sin(a)));}
+  var m=cylN(L,r,n);if(L>0)for(i=0;i<=m;i++)p.push(new THREE.Vector2(r,-L/2+L*i/m));
+  for(i=1;i<=n;i++){a=PI/2*i/n;p.push(new THREE.Vector2(Math.max(1e-4,r*Math.cos(a)),L/2+r*Math.sin(a)));}
+  return p;}
+ function cylN(L,r,n){return Math.max(4,Math.round(L/(PI*r/2/(n||16))));}
+ /* guscio spesso da ro a ri; con cut toglie lo spicchio x>0, z>0 e chiude le due facce del taglio */
+ function guscio(L,ro,ri,mat,cut){
+  var g=new THREE.Group(),ps=cut?PI/2:0,pl=cut?PI*1.5:PI*2,sg=cut?60:80,po=profCaps(L,ro),pi=profCaps(L,ri);
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(po,sg,ps,pl),mat));
+  if(cut){g.add(new THREE.Mesh(new THREE.LatheGeometry(pi,sg,ps,pl),mat));
+   [ps,ps+pl].forEach(function(f){var fm=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(po.concat(pi.slice().reverse()))),mat);fm.rotation.y=f-PI/2;g.add(fm);});}
+  return g;}
+ function nelTaglio(x,z,m){m=m||0;return x>-m&&z>-m;}
+ /* pezzi di un guscio, per far scoppiare un batterio */
+ function pezzi(L,r,mat,nP,nB,parent,rr){var prof=profCaps(L,r),n=prof.length,out=[];
+  for(var b=0;b<nB;b++){var i0=Math.floor(b*(n-1)/nB),i1=Math.floor((b+1)*(n-1)/nB),sub=prof.slice(i0,i1+1);
+   for(var k=0;k<nP;k++){var geo=new THREE.LatheGeometry(sub,6,k*2*PI/nP+(b%2)*.3,2*PI/nP);geo.computeBoundingSphere();
+    var c=geo.boundingSphere.center.clone();geo.translate(-c.x,-c.y,-c.z);
+    var m=new THREE.Mesh(geo,mat);m.position.copy(c);var d=c.clone();d.y*=.6;if(d.length()<1e-3)d.set(0,1,0);d.normalize();
+    m.userData={c:c,dir:d,ax:new THREE.Vector3(rr()-.5,rr()-.5,rr()-.5).normalize(),v:.7+rr()*.6};parent.add(m);out.push(m);}}
+  return out;}
+ function vola(P,u,dist,rot){P.forEach(function(m){var d=m.userData,k=easeOut(u)*dist*d.v;m.position.copy(d.c).addScaledVector(d.dir,k);m.quaternion.setFromAxisAngle(d.ax,u*rot*d.v);});}
+ function anelloCurva(r,tw,a){a=a||.025;var p=[];for(var i=0;i<28;i++){var t=i/28*PI*2;p.push(new THREE.Vector3(Math.cos(t)*(r+a*Math.sin(3*t)),a*1.2*Math.sin(2*t+tw),Math.sin(t)*(r+a*Math.cos(3*t))));}return new THREE.CatmullRomCurve3(p,true);}
+ function opacita(obj,f){obj.traverse(function(o){if(!o.material)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){var b=m.userData.b||(m.userData.b={op:m.opacity,tr:m.transparent,dw:m.depthWrite});
+  m.opacity=b.op*f;var tr=b.tr||f<.999;if(tr!==m.transparent){m.transparent=tr;m.needsUpdate=true;}m.depthWrite=f<.999?false:b.dw;});});}
+ var Q4=new THREE.Quaternion(),V0=new THREE.Vector3(),V1=new THREE.Vector3(),SC=new THREE.Vector3(),MX=new THREE.Matrix4(),UP=new THREE.Vector3(0,1,0);
+
+ /* virus dell'influenza, raggio 1 (50 nm) */
+ function flu(o){o=o||{};var g=new THREE.Group(),rr=mulberry(o.seme||5),rg=o.reg?reg:function(i,x){return x;};
+  var mInv=M(0xf2b08a,{ds:true,r:.42,cc:.5,sh:.5,shc:0xffe0c8}),mMat=M(0xa889d4,{ds:true,r:.5}),mHA=M(0x5fae6e,{r:.38,cc:.6}),mNA=M(0xe8892a,{r:.38,cc:.6}),mRNA=M(0x3d6fd8,{r:.32,cc:.7});
+  g.add(rg('v_inv',guscio(0,1,.94,mInv,o.cut)));
+  g.add(rg('v_mat',guscio(0,.93,.88,mMat,o.cut)));
+  var gHA=new THREE.CylinderGeometry(.055,.032,.24,7);gHA.translate(0,.12,0);
+  var gNS=new THREE.CylinderGeometry(.014,.014,.15,5);gNS.translate(0,.075,0);
+  var gNH=new THREE.BoxGeometry(.1,.055,.1);gNH.translate(0,.17,0);
+  var P=[],N=230,i;for(i=0;i<N;i++){var y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;var v=new THREE.Vector3(r*Math.cos(a),y,r*Math.sin(a));if(o.cut&&nelTaglio(v.x,v.z,.12))continue;P.push(v);}
+  var nNA=0,nHA=0,isNA=P.map(function(){var b=rr()<.18;b?nNA++:nHA++;return b;});
+  var iHA=new THREE.InstancedMesh(gHA,mHA,nHA),iNS=new THREE.InstancedMesh(gNS,mNA,nNA),iNH=new THREE.InstancedMesh(gNH,mNA,nNA),ka=0,kn=0;
+  P.forEach(function(v,k){Q4.setFromUnitVectors(UP,v);V0.copy(v).multiplyScalar(.985);MX.compose(V0,Q4,SC.set(1,.85+rr()*.3,1));if(isNA[k])(iNS.setMatrixAt(kn,MX),iNH.setMatrixAt(kn++,MX));else iHA.setMatrixAt(ka++,MX);});
+  g.add(rg('v_ha',iHA));var gna=new THREE.Group();gna.add(iNS);gna.add(iNH);g.add(rg('v_na',gna));
+  /* otto pezzi di RNA avvolti da proteine, a fascio */
+  var gr=new THREE.Group(),pos=[[0,0]];for(i=0;i<7;i++)pos.push([.17*Math.cos(i*PI*2/7),.17*Math.sin(i*PI*2/7)]);
+  pos.forEach(function(q,k){var len=.5+rr()*.35,p=[];for(var j=0;j<=60;j++){var t=j/60,an=t*PI*2*5+k;p.push(new THREE.Vector3(q[0]+.04*Math.cos(an),-len/2+len*t,q[1]+.04*Math.sin(an)));}
+   gr.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),120,.026,6),mRNA));});
+  gr.position.set(o.cut?-.22:0,0,o.cut?-.22:0);gr.rotation.set(.3,0,-.25);g.add(rg('v_rna',gr));
+  return g;}
+
+ /* batteriofago, alto circa 4 (200 nm); restituisce anche le parti che si muovono */
+ function fago(o){o=o||{};var g=new THREE.Group(),rg=o.reg?reg:function(i,x){return x;};
+  var mT=M(0x8cc4e6,{op:.5,r:.2,cc:.9,flat:true}),mE=new THREE.LineBasicMaterial({color:0x2c5d80,transparent:true,opacity:.85}),mD=M(0x3d6fd8,{r:.32,cc:.7}),
+   mC=M(0xc98b4a,{r:.42,cc:.45}),mTu=M(0x8d6a4a,{r:.5}),mP=M(0xa0704a,{r:.42,cc:.35}),mF=M(0xd2a466,{r:.42,cc:.35});
+  mE.userData.b={op:.85,tr:true,dw:true};
+  var top=new THREE.Group();g.add(top);
+  var hg=new THREE.IcosahedronGeometry(.85,0);hg.scale(1,1.3,1);
+  var hd=new THREE.Group(),head=new THREE.Mesh(hg,mT);head.renderOrder=4;hd.add(head);hd.add(new THREE.LineSegments(new THREE.EdgesGeometry(hg),mE));hd.position.y=.85;top.add(rg('f_testa',hd));
+  var p=[],i;for(i=0;i<=420;i++){var t=i/420,y=.85*Math.sin(t*PI*6),lim=.62*Math.sqrt(Math.max(0,1-Math.pow(y/1.05,2))),r=lim*(.35+.65*(.5+.5*Math.cos(t*PI*2*3.3)));var an=t*PI*2*15;p.push(new THREE.Vector3(r*Math.cos(an),y,r*Math.sin(an)));}
+  var dna=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),900,.03,5),mD);dna.position.y=.85;top.add(rg('f_dna',dna));
+  var coda=new THREE.Group();var col=new THREE.Mesh(new THREE.CylinderGeometry(.44,.44,.08,24),mC);col.position.y=-.3;coda.add(col);
+  var piv=new THREE.Group();piv.position.y=-.34;var pr=[];for(i=0;i<=36;i++){pr.push(new THREE.Vector2(i%2?.27:.235,-1.46+1.46*i/36));}
+  piv.add(new THREE.Mesh(new THREE.LatheGeometry(pr,24),mC));coda.add(piv);top.add(rg('f_coda',coda));
+  var tube=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,1.58,12),mTu);tube.position.y=-1.13;g.add(rg('f_coda',tube));
+  var pl=new THREE.Group(),pm=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.12,6),mP);pl.add(pm);
+  for(i=0;i<6;i++){var sp=new THREE.Mesh(new THREE.ConeGeometry(.05,.16,6),mP);sp.rotation.x=PI;sp.position.set(.36*Math.cos(i*PI/3+PI/6),-.12,.36*Math.sin(i*PI/3+PI/6));pl.add(sp);}
+  pl.position.y=-1.86;g.add(rg('f_piastra',pl));
+  var fb=new THREE.Group();for(i=0;i<6;i++){var a=i*PI/3,ca=Math.cos(a),sa=Math.sin(a);
+   var cv=new THREE.CatmullRomCurve3([new THREE.Vector3(.45*ca,-1.84,.45*sa),new THREE.Vector3(.9*ca,-1.62,.9*sa),new THREE.Vector3(1.3*ca,-1.45,1.3*sa),new THREE.Vector3(1.62*ca,-1.9,1.62*sa),new THREE.Vector3(1.9*ca,-2.4,1.9*sa)],false,'catmullrom',.15);
+   fb.add(new THREE.Mesh(new THREE.TubeGeometry(cv,40,.032,5),mF));}
+  g.add(rg('f_fibre',fb));
+  return {g:g,top:top,piv:piv,tube:tube,dna:dna};}
+ /* contrazione della coda, c da 0 a 1 */
+ function contrai(F,c){F.piv.scale.set(1+.3*c,1-.45*c,1+.3*c);F.top.position.y=-.657*c;F.tube.position.y=-1.13-.2*c;}
+
+ /* ================= scheda 01, le dimensioni (unità = 1 µm) ================= */
+ vb=0;var g0=G[0];
+ (function(){
+  var vetro=new THREE.Mesh(new THREE.BoxGeometry(30,.14,16),M(0xe6f0f6,{op:.4,r:.08,cc:1,dw:false}));vetro.position.set(3,-.07,0);vetro.renderOrder=-2;g0.add(vetro);
+  /* globulo rosso, disco biconcavo di diametro 7,5 */
+  var pr=[],n=40,i,Rg=3.75,h=function(r){return Math.sqrt(Math.max(0,1-r*r))*(.05+1.1*r*r-.7*r*r*r*r);};
+  for(i=0;i<=n;i++){var r=Math.sin(PI/2*i/n);pr.push(new THREE.Vector2(Math.max(1e-4,r*Rg),-h(r)*Rg));}
+  for(i=n-1;i>=0;i--){r=Math.sin(PI/2*i/n);pr.push(new THREE.Vector2(Math.max(1e-4,r*Rg),h(r)*Rg));}
+  var rbc=new THREE.Mesh(new THREE.LatheGeometry(pr,96),M(0xc4313b,{r:.38,cc:.6,sh:.6,shc:0xff9a9a}));rbc.position.set(0,1.06,0);
+  g0.add(reg('z_rbc',rbc));g0.add(ombra(9,9,0,.005,0));
+  /* batterio, lungo 2 */
+  var gb=new THREE.Group(),cap=new THREE.Mesh(new THREE.CapsuleGeometry(.4,1.2,10,24),M(0xd9b37a,{map:maglia(4,2),r:.55,cc:.3}));cap.rotation.z=PI/2;gb.add(cap);
+  var p=[];for(i=0;i<=120;i++){var t=i/120;p.push(new THREE.Vector3(1+t*1.9,.09*Math.min(1,t*4)*Math.cos(t*16),.09*Math.min(1,t*4)*Math.sin(t*16)));}
+  gb.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),160,.016,5),M(0x7c6a55,{r:.45})));
+  gb.position.set(5.3,.42,0);gb.rotation.y=2.2;g0.add(reg('z_batt',gb));g0.add(ombra(2.6,1.3,5.3,.004,0));
+  var F=fago({});F.g.scale.setScalar(.05);F.g.position.set(6.55,.122,0);F.g.rotation.y=.4;g0.add(reg('z_fago',F.g));g0.add(ombra(.24,.24,6.55,.003,0));
+  var fl=flu({seme:3});fl.scale.setScalar(.05);fl.position.set(6.85,.062,.08);g0.add(reg('z_flu',fl));g0.add(ombra(.14,.14,6.85,.003,.08));
+ })();
+ var ETI=[{id:'z_rbc',p:new THREE.Vector3(0,2.3,0),s:7.5},{id:'z_batt',p:new THREE.Vector3(5.3,-.02,0),s:2,sotto:1},{id:'z_fago',p:new THREE.Vector3(6.55,.26,0),s:.2},{id:'z_flu',p:new THREE.Vector3(6.85,.135,.08),s:.1}];
+ ETI.forEach(function(e){var d=document.createElement('div');d.className='etich';if(e.sotto)d.style.marginTop='30px';var P=PARTI[e.id];d.innerHTML=P.n+' <small>'+P.m+'</small>';$('etichette').appendChild(d);e.el=d;});
+ var KZ=[{z:0,r:21,x:2.6,y:1},{z:.36,r:5.5,x:5.3,y:.42},{z:.72,r:1,x:6.6,y:.11},{z:1,r:.5,x:6.85,y:.065}];
+ var zoomZ=0;
+ function posaZoom(z){for(var i=0;i<KZ.length-1;i++)if(z<=KZ[i+1].z||i===KZ.length-2){var a=KZ[i],b=KZ[i+1],s=ease((z-a.z)/(b.z-a.z));
+   return {r:Math.exp(Math.log(a.r)+(Math.log(b.r)-Math.log(a.r))*s),x:a.x+(b.x-a.x)*s,y:a.y+(b.y-a.y)*s};}}
+
+ /* ================= scheda 02, il batterio ================= */
+ vb=1;var g1=G[1],fla=null,flaOn=true;
+ (function(){
+  var gb=new THREE.Group();gb.rotation.z=PI/2;gb.position.x=-2.3;g1.add(gb);var L=3.6,i,rr=mulberry(21);
+  var mCap=M(0xbfe8d4,{op:.26,ds:true,r:.25,cc:.7,sh:.3}),mPar=M(0xe2c08a,{ds:true,map:maglia(10,3),r:.55,cc:.25}),mMem=M(0xe98a6e,{ds:true,r:.42,cc:.45,sh:.4,shc:0xffd0c0}),mCit=M(0xf3e7cb,{ds:true,r:.7,cc:.1,sh:.35,shc:0xfff4dc});
+  var cp=guscio(L,1.12,1.0,mCap,true);cp.traverse(function(o){o.renderOrder=5;});gb.add(reg('b_capsula',cp));
+  gb.add(reg('b_parete',guscio(L,.985,.92,mPar,true)));
+  gb.add(reg('b_membrana',guscio(L,.905,.87,mMem,true)));
+  gb.add(reg('b_citoplasma',new THREE.Mesh(new THREE.LatheGeometry(profCaps(L,.862),60,PI/2,PI*1.5),mCit)));
+  /* cromosoma ad anello, ripiegato */
+  var p=[],N=90;for(i=0;i<N;i++){var s=i/N,y=1.5*Math.sin(2*PI*s)+.22*Math.sin(2*PI*s*7),a=PI/2+.4+(PI*1.5-.8)*(.5+.5*Math.sin(2*PI*s*4+1.3*Math.sin(2*PI*s*3))),r=.16+.42*(.5+.5*Math.sin(2*PI*s*9+2));p.push(new THREE.Vector3(r*Math.sin(a),y,r*Math.cos(a)));}
+  gb.add(reg('b_nucleoide',new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,true,'centripetal'),900,.024,6,true),M(0x3d6fd8,{r:.32,cc:.7}))));
+  var gp=new THREE.Group(),mPl=M(0xd6457a,{r:.32,cc:.7});[[PI*1.05,-1.05,.6],[PI*1.4,.55,.62],[PI*1.8,1.35,.55]].forEach(function(q,k){var m=new THREE.Mesh(new THREE.TubeGeometry(anelloCurva(.12,k),60,.018,6,true),mPl);m.position.set(q[2]*Math.sin(q[0]),q[1],q[2]*Math.cos(q[0]));m.rotation.set(k,k*2,k*.5);gp.add(m);});
+  gb.add(reg('b_plasmidi',gp));
+  var nR=420,iR=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.03,1),M(0x8a4fa0,{r:.45,cc:.3}),nR),k=0;
+  while(k<nR){var yy=(rr()*2-1)*2.5,lim=Math.abs(yy)>1.8?Math.sqrt(Math.max(0,.64-Math.pow(Math.abs(yy)-1.8,2))):.8,rad=Math.sqrt(rr())*lim,an=rr()*PI*2;var x=rad*Math.sin(an),z=rad*Math.cos(an);if(nelTaglio(x,z,.03)||lim<.1)continue;MX.compose(V0.set(x,yy,z),Q4.identity(),SC.set(1,1,1));iR.setMatrixAt(k++,MX);}
+  gb.add(reg('b_ribosomi',iR));
+  /* flagello a elica dal polo, con il motore alla base */
+  fla=new THREE.Group();fla.position.y=-(L/2+.97);var mF=M(0x7c6a55,{r:.42,cc:.4});p=[];
+  for(i=0;i<=240;i++){var t=i/240,len=5.4,am=.26*Math.min(1,t*5);p.push(new THREE.Vector3(am*Math.cos(t*len/1.35*2*PI),-t*len,am*Math.sin(t*len/1.35*2*PI)));}
+  fla.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),360,.04,7),mF));
+  [.05,.13].forEach(function(y){var d=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.035,20),mF);d.position.y=y;fla.add(d);});
+  gb.add(reg('b_flagello',fla));
+  var gP=new THREE.CylinderGeometry(.013,.013,1,5);gP.translate(0,.5,0);var nP=54,iP=new THREE.InstancedMesh(gP,M(0xa89474,{r:.5}),nP);k=0;
+  while(k<nP){var y2=(rr()*2-1)*1.75,a2=rr()*PI*2,dx=Math.sin(a2),dz=Math.cos(a2);if(nelTaglio(dx,dz,.25))continue;V1.set(dx+(rr()-.5)*.5,(rr()-.5)*.5,dz+(rr()-.5)*.5).normalize();Q4.setFromUnitVectors(UP,V1);MX.compose(V0.set(.95*dx,y2,.95*dz),Q4,SC.set(1,.5+rr()*.35,1));iP.setMatrixAt(k++,MX);}
+  gb.add(reg('b_pili',iP));
+  g1.add(ombra(11,4,-1.2,-1.9,0));
+ })();
+
+ /* ================= scheda 03, i virus (unità = 50 nm) ================= */
+ vb=2;var g2=G[2];
+ var fluV=flu({cut:true,reg:true,seme:9});fluV.position.set(-2.3,.1,0);g2.add(fluV);
+ var fagV=fago({reg:true});fagV.g.position.set(2.1,.3,0);fagV.g.rotation.y=.35;g2.add(fagV.g);
+ g2.add(ombra(3.2,3.2,-2.3,-2.1,0));g2.add(ombra(4.6,4.6,2.1,-2.1,0));
+
+ /* ================= scheda 04, il ciclo del batteriofago ================= */
+ vb=3;var g3=G[3],C3={};
+ (function(){
+  var rr=mulberry(31),L=4.4,Rb=1.15,i,k;
+  var gl=new THREE.Group();gl.rotation.z=PI/2;g3.add(gl);C3.gl=gl;
+  var mW=M(0xe2c08a,{op:.4,ds:true,map:maglia(3,1),r:.55,cc:.25,dw:false});C3.mW=mW;
+  C3.pz=pezzi(L,Rb,mW,14,6,gl,rr);C3.pz.forEach(function(m){m.renderOrder=6;});
+  var mNu=M(0x3d6fd8,{r:.32,cc:.6,tr:true});C3.mNu=mNu;var p=[];
+  for(i=0;i<80;i++){var s=i/80,y=1.8*Math.sin(2*PI*s)+.25*Math.sin(2*PI*s*7),a=2*PI*s*3.7+Math.sin(2*PI*s*5),r=.12+.45*(.5+.5*Math.sin(2*PI*s*9));p.push(new THREE.Vector3(r*Math.sin(a),y,r*Math.cos(a)));}
+  C3.nu=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,true,'centripetal'),700,.028,6,true),mNu);gl.add(C3.nu);
+  var nR=240;C3.rib=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.035,1),M(0x8a4fa0,{r:.45,tr:true}),nR);C3.rb=[];
+  for(k=0;k<nR;k++){var yy=(rr()*2-1)*2.5,lim=Math.abs(yy)>2.2?Math.sqrt(Math.max(0,1.0-Math.pow(Math.abs(yy)-2.2,2))):1,rad=Math.sqrt(rr())*lim*.95,an=rr()*PI*2;C3.rb.push(new THREE.Vector3(rad*Math.sin(an),yy,rad*Math.cos(an)));}
+  gl.add(C3.rib);
+  /* i tre virus che attaccano (in coordinate del mondo: il batterio è disteso lungo x) */
+  C3.att=[[-1.4,.15,.15],[.25,-.2,-.1],[1.75,.12,.08]].map(function(q){var F=fago({});F.g.scale.setScalar(.34);var sy=Math.sqrt(Rb*Rb-q[1]*q[1]);
+   F.s={x:q[0],z:q[1],y:sy+.6,tilt:Math.asin(q[1]/Rb)};F.g.rotation.x=F.s.tilt;g3.add(F.g);return F;});
+  /* DNA iniettato, che entra disegnandosi */
+  var mV=M(0x19a38a,{r:.32,cc:.7,tr:true});C3.mV=mV;
+  C3.inj=C3.att.map(function(F,j){var q=[];for(var i=0;i<=24;i++){var t=i/24;q.push(new THREE.Vector3(F.s.x+.5*Math.sin(t*7+j)*t,(F.s.y-.6-.1)*(1-t)+(-.1+.3*Math.sin(t*5+j))*t,F.s.z*(1-t)+.35*Math.cos(t*6+j)*t));}
+   var gg=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q),160,.03,6);var m=new THREE.Mesh(gg,mV);m.userData.n=gg.index.count;g3.add(m);return m;});
+  /* copie del DNA e nuovi virus dentro il batterio */
+  var mT=M(0x8cc4e6,{op:.7,r:.2,cc:.9,flat:true}),mCo=M(0xc98b4a,{r:.42}),mCopia=M(0x19a38a,{r:.32,cc:.7});
+  var hg=new THREE.IcosahedronGeometry(.17,0);hg.scale(1,1.3,1);var tg=new THREE.CylinderGeometry(.045,.045,.36,8),pg=new THREE.CylinderGeometry(.1,.1,.035,6),cg=new THREE.TubeGeometry(anelloCurva(.09,0,.02),40,.018,5,true);
+  C3.nv=[];var tent=0;while(C3.nv.length<24&&tent<4000){tent++;var x=(rr()*2-1)*2.3,rad2=Math.sqrt(rr())*.62,an2=rr()*PI*2,P=new THREE.Vector3(x,rad2*Math.cos(an2),rad2*Math.sin(an2));
+   if(C3.nv.some(function(o){return o.p.distanceTo(P)<.42;}))continue;
+   var gr=new THREE.Group(),h=new THREE.Mesh(hg,mT),tl=new THREE.Group(),tm=new THREE.Mesh(tg,mCo),pm=new THREE.Mesh(pg,mCo);h.position.y=.2;tm.position.y=-.18;pm.position.y=-.37;tl.add(tm);tl.add(pm);gr.add(h);gr.add(tl);
+   var co=new THREE.Mesh(cg,mCopia);co.position.y=.2;gr.add(co);gr.position.copy(P);gr.quaternion.setFromEuler(new THREE.Euler(rr()*6,rr()*6,rr()*6));
+   var out=new THREE.Vector3(P.x*.35,P.y,P.z);if(out.length()<.05)out.set(0,1,0);out.normalize();
+   g3.add(gr);C3.nv.push({g:gr,h:h,tl:tl,co:co,p:P,out:out,k:C3.nv.length,ax:new THREE.Vector3(rr()-.5,rr()-.5,rr()-.5).normalize()});}
+  g3.add(ombra(8,3.6,0,-1.7,0));
+ })();
+ function tempo3(t){
+  var i,u;
+  /* aggancio, iniezione */
+  C3.att.forEach(function(F,j){var ua=easeOut(seg(t,.02+j*.03,.13+j*.01)),c=ease(seg(t,.17+j*.015,.26));
+   F.g.position.set(F.s.x,F.s.y+(1-ua)*3.2,F.s.z);contrai(F,c);F.dna.scale.setScalar(1-.85*ease(seg(t,.2,.29)));F.dna.visible=t<.29;
+   var ul=seg(t,.78,1);F.g.position.y+=easeOut(ul)*1.6;F.g.position.x+=(F.s.x)*.25*easeOut(ul);opacita(F.g,1-ease(seg(t,.8,.97)));});
+  C3.inj.forEach(function(m,j){var ui=seg(t,.19+j*.015,.29);m.geometry.setDrawRange(0,Math.floor(m.userData.n*ui/3)*3);m.visible=ui>0&&t<.56;});
+  C3.mV.opacity=1-ease(seg(t,.46,.55));
+  /* il DNA del batterio viene smontato */
+  var un=ease(seg(t,.3,.48));C3.mNu.opacity=1-un;C3.nu.visible=un<.99;C3.nu.scale.setScalar(1-.3*un);
+  /* copie, teste e code */
+  C3.nv.forEach(function(o){var k=o.k/24,uc=easeOut(seg(t,.32+k*.16,.38+k*.16)),uh=easeOut(seg(t,.53+k*.12,.58+k*.12)),ut=easeOut(seg(t,.62+k*.1,.67+k*.1));
+   o.co.visible=uc>0;o.co.scale.setScalar(Math.max(.001,uc*(1-.75*uh)));o.co.rotation.y=t*20+o.k;
+   o.h.visible=uh>0;o.h.scale.setScalar(Math.max(.001,uh));o.tl.visible=ut>0;o.tl.position.y=(1-ut)*-.5;o.tl.scale.set(1,Math.max(.001,ut),1);
+   var ul=seg(t,.78,1);o.g.position.copy(o.p).addScaledVector(o.out,easeOut(ul)*2.4);o.g.quaternion.setFromAxisAngle(o.ax,o.k+ul*2.5);});
+  /* lisi */
+  u=seg(t,.78,1);vola(C3.pz,u,1.7,2.5);C3.mW.opacity=.4*(1-ease(seg(t,.8,.95)));
+  for(i=0;i<C3.rb.length;i++){var b=C3.rb[i];V0.copy(b);if(u>0){V1.set(b.x,b.y*.3,b.z);if(V1.length()<.01)V1.set(1,0,0);V1.normalize();V0.addScaledVector(V1,easeOut(u)*1.7*(.6+(i%7)/10));}MX.compose(V0,Q4.identity(),SC.set(1,1,1));C3.rib.setMatrixAt(i,MX);}
+  C3.rib.instanceMatrix.needsUpdate=true;C3.rib.material.opacity=1-ease(seg(t,.86,1));C3.rib.material.transparent=true;
+ }
+
+ /* ================= scheda 05, gli antibiotici ================= */
+ vb=4;var g4=G[4],C4={caso:'batt'};
+ (function(){
+  var rr=mulberry(41),L=3.2,Rb=1.0,i;
+  var gb=new THREE.Group(),gl=new THREE.Group();gl.rotation.z=PI/2;gb.add(gl);g4.add(gb);C4.gb=gb;C4.gl=gl;
+  /* fori della parete: tela bianca con cerchi neri, usata come maschera di trasparenza */
+  C4.fc=cnv(512,512);C4.ft=new THREE.CanvasTexture(C4.fc);
+  C4.wall=new THREE.Mesh(new THREE.LatheGeometry(profCaps(L,Rb),80),M(0xe2c08a,{ds:true,map:maglia(10,3),r:.55,cc:.25,am:C4.ft}));gl.add(C4.wall);
+  C4.mem=new THREE.Mesh(new THREE.LatheGeometry(profCaps(L,.94),80),M(0xe98a6e,{r:.4,cc:.5,sh:.4,shc:0xffd0c0}));gl.add(C4.mem);
+  var mWp=M(0xe2c08a,{ds:true,map:maglia(2,1),r:.55,tr:true}),mMp=M(0xe98a6e,{ds:true,r:.4,tr:true});C4.mWp=mWp;C4.mMp=mMp;
+  C4.pw=pezzi(L,Rb,mWp,14,6,gl,rr);C4.pm=pezzi(L,.94,mMp,12,5,gl,rr);
+  /* contenuto che esce: ribosomi e frammenti di DNA */
+  C4.rib=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.04,1),M(0x8a4fa0,{r:.45,tr:true}),220);C4.rb=[];
+  for(i=0;i<220;i++){var yy=(rr()*2-1)*2.2,rad=Math.sqrt(rr())*.85,an=rr()*PI*2;C4.rb.push(new THREE.Vector3(rad*Math.sin(an),yy,rad*Math.cos(an)));}
+  gl.add(C4.rib);
+  /* bersagli: un punto della parete per ogni molecola (u lungo il giro, v lungo il profilo) */
+  var prof=profCaps(L,Rb),np=prof.length,j0=17,j1=17+cylN(L,Rb);
+  C4.n=96;C4.mol=[];
+  for(i=0;i<C4.n;i++){var u=rr(),v=(j0+rr()*(j1-j0))/(np-1),yv=-L/2+L*(v*(np-1)-j0)/(j1-j0),ph=u*2*PI;
+   var loc=new THREE.Vector3(1.03*Math.sin(ph),yv,1.03*Math.cos(ph)),w=new THREE.Vector3(-loc.y,loc.x,loc.z);var out=new THREE.Vector3(0,w.y,w.z).normalize();
+   var st=w.clone().addScaledVector(out,2.6+rr()*2.4);st.x+=(rr()-.5)*3;
+   C4.mol.push({u:u,v:v,w:w,out:out,st:st,s:rr()*.13,q:new THREE.Quaternion().setFromEuler(new THREE.Euler(rr()*6,rr()*6,rr()*6)),h:.4+rr()*.6,
+    A:null,B:null,ph:rr()});}
+  /* molecole di passaggio per virus e cellula umana: rette che non toccano l'oggetto */
+  C4.mol.forEach(function(m){var d=new THREE.Vector3(rr()-.5,rr()-.5,rr()-.5).normalize(),pp=new THREE.Vector3(rr()-.5,rr()-.5,rr()-.5);pp.addScaledVector(d,-pp.dot(d));if(pp.length()<.01)pp.set(1,0,0);pp.normalize();
+   m.pp=pp;m.d=d;m.r=rr();});
+  C4.im=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.055,.13,4,10),M(0xf2b134,{r:.3,cc:.8,em:0x4a3200}),C4.n);g4.add(C4.im);
+  C4.acq=new THREE.InstancedMesh(new THREE.SphereGeometry(.06,10,8),M(0x5bc8f0,{r:.15,cc:1,op:.85}),48);g4.add(C4.acq);
+  /* virus e cellula umana */
+  C4.vir=flu({seme:13});C4.vir.scale.setScalar(1.45);g4.add(C4.vir);
+  var cel=new THREE.Group();C4.cel=cel;g4.add(cel);
+  var mb=new THREE.Mesh(new THREE.SphereGeometry(2.3,64,48),M(0xf4c6b2,{op:.38,ds:true,r:.3,cc:.6,sh:.4,dw:false}));mb.renderOrder=5;cel.add(mb);
+  var nc=new THREE.Mesh(new THREE.SphereGeometry(.85,48,32),M(0x7d5bbf,{r:.4,cc:.5}));nc.position.set(-.3,.15,-.2);cel.add(nc);
+  for(i=0;i<6;i++){var mi=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.32,6,12),M(0xe8892a,{r:.4,cc:.4}));var a=i*1.05;mi.position.set(1.3*Math.cos(a),.5*Math.sin(a*2),1.3*Math.sin(a));mi.rotation.set(a,a*2,0);cel.add(mi);}
+  for(i=0;i<40;i++){var sp=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),M(0x8a4fa0));var d2=new THREE.Vector3(rr()-.5,rr()-.5,rr()-.5).normalize().multiplyScalar(1.1+rr()*.9);sp.position.copy(d2);cel.add(sp);}
+  g4.add(ombra(7,4,0,-2.4,0));
+ })();
+ function fori(t){var c=C4.fc,x=c.getContext('2d'),W=c.width,H=c.height;x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';
+  var sw=seg(t,.46,.72);
+  C4.mol.forEach(function(m){var r=(ease(seg(t,.24+m.s,.44+m.s))*20+sw*12)*m.h;if(r<.5)return;var cx=m.u*W,cy=(1-m.v)*H;x.beginPath();x.ellipse(cx,cy,r,r,0,0,7);x.fill();if(cx<r){x.beginPath();x.ellipse(cx+W,cy,r,r,0,0,7);x.fill();}if(cx>W-r){x.beginPath();x.ellipse(cx-W,cy,r,r,0,0,7);x.fill();}});
+  C4.ft.needsUpdate=true;}
+ var ultimiFori=-1;
+ function tempo4(t){
+  var cs=C4.caso,i,m,u;C4.gb.visible=cs==='batt';C4.vir.visible=cs==='virus';C4.cel.visible=cs==='cell';
+  if(cs==='batt'){
+   var sw=ease(seg(t,.46,.72)),sc=1+.17*sw;C4.gb.scale.set(1,sc,sc);
+   var ub=seg(t,.72,1),scop=ub>0;C4.wall.visible=C4.mem.visible=!scop;C4.pw.forEach(function(p){p.visible=scop;});C4.pm.forEach(function(p){p.visible=scop;});C4.rib.visible=scop;
+   if(!scop){var q=Math.round(t*400);if(q!==ultimiFori){ultimiFori=q;fori(t);}}
+   vola(C4.pw,ub,1.4,2);vola(C4.pm,ub,.9,1.4);var fo=1-ease(seg(t,.8,.97));C4.mWp.opacity=fo;C4.mMp.opacity=fo;
+   for(i=0;i<C4.rb.length;i++){var b=C4.rb[i];V1.set(b.x,b.y*.3,b.z);if(V1.length()<.01)V1.set(1,0,0);V1.normalize();V0.copy(b).addScaledVector(V1,easeOut(ub)*1.8*(.5+(i%9)/12));MX.compose(V0,Q4.identity(),SC.set(1,1,1));C4.rib.setMatrixAt(i,MX);}
+   C4.rib.instanceMatrix.needsUpdate=true;C4.rib.material.opacity=fo;
+   for(i=0;i<C4.n;i++){m=C4.mol[i];u=easeOut(seg(t,m.s,m.s+.13));V0.copy(m.st).lerp(m.w,u);V0.y=V0.y*(u<1?1:1);
+    if(u>=1){V0.y=m.w.y*sc;V0.z=m.w.z*sc;}
+    if(ub>0)V0.addScaledVector(m.out,easeOut(ub)*1.8);MX.compose(V0,m.q,SC.setScalar(ub>0?1-ease(seg(t,.86,1))*.99:1));C4.im.setMatrixAt(i,MX);}
+   var ua=t>.46&&t<.74;C4.acq.visible=ua;
+   if(ua)for(i=0;i<48;i++){m=C4.mol[i*2%C4.n];var ph=(t*7+i/48)%1;V0.copy(m.w).addScaledVector(m.out,1.6*(1-ph)-.25);V0.y*=sc;V0.z*=sc;MX.compose(V0,Q4.identity(),SC.setScalar(ph<.85?1:Math.max(.01,(1-ph)*6.6)));C4.acq.setMatrixAt(i,MX);}
+   C4.acq.instanceMatrix.needsUpdate=true;
+  }else{
+   C4.acq.visible=false;var rmin=cs==='virus'?2.2:2.75;
+   for(i=0;i<C4.n;i++){m=C4.mol[i];var f=(t*1.6+m.ph)%1;V0.copy(m.pp).multiplyScalar(rmin+m.r*1.6).addScaledVector(m.d,(f-.5)*12);
+    Q4.copy(m.q);MX.compose(V0,Q4,SC.setScalar(Math.min(1,Math.min(f,1-f)*8)));C4.im.setMatrixAt(i,MX);}}
+  C4.im.instanceMatrix.needsUpdate=true;}
+
+ /* ================= scheda 06, la resistenza ================= */
+ vb=5;var g5=G[5],C5={};
+ (function(){
+  var mVe=M(0xdcecf7,{op:.22,ds:true,r:.04,cc:1,dw:false});
+  var pr=[new THREE.Vector2(0,-.06),new THREE.Vector2(3.5,-.06),new THREE.Vector2(3.56,0),new THREE.Vector2(3.56,.62),new THREE.Vector2(3.5,.62),new THREE.Vector2(3.5,0),new THREE.Vector2(0,0)];
+  var dish=new THREE.Mesh(new THREE.LatheGeometry(pr,96),mVe);dish.renderOrder=6;g5.add(dish);
+  var ag=new THREE.Mesh(new THREE.CylinderGeometry(3.48,3.48,.22,96),M(0xe9d39a,{r:.25,cc:.7,sh:.2}));ag.position.y=.11;g5.add(ag);
+  C5.mA=new THREE.MeshBasicMaterial({color:0xf2c94c,transparent:true,opacity:0,depthWrite:false});C5.mA.userData.b={op:0,tr:true,dw:false,em:null};
+  var ov=new THREE.Mesh(new THREE.CircleGeometry(3.48,96),C5.mA);ov.rotation.x=-PI/2;ov.position.y=.226;g5.add(reg('r_anti',ov));
+  var bg=new THREE.CapsuleGeometry(.065,.17,4,10);bg.rotateZ(PI/2);
+  C5.CAP=560;
+  C5.iS=new THREE.InstancedMesh(bg,M(0x3f8fd0,{r:.35,cc:.6}),C5.CAP);C5.iR=new THREE.InstancedMesh(bg,M(0xc2185b,{r:.35,cc:.6}),C5.CAP);C5.iD=new THREE.InstancedMesh(bg,M(0x9aa3ad,{r:.6,op:.75}),C5.CAP);
+  [C5.iS,C5.iR,C5.iD].forEach(function(m){m.count=0;m.frustumCulled=false;g5.add(m);});
+  g5.add(reg('r_sens',C5.iS));g5.add(reg('r_res',C5.iR));
+  C5.lg=new THREE.BufferGeometry();C5.lp=new Float32Array(30*6);C5.lg.setAttribute('position',new THREE.BufferAttribute(C5.lp,3));
+  C5.ln=new THREE.LineSegments(C5.lg,new THREE.LineBasicMaterial({color:0xd6457a}));C5.ln.frustumCulled=false;g5.add(C5.ln);
+  g5.add(ombra(9,9,0,-.08,0));
+ })();
+ var SIM=(function(){
+  var B=[],morti=[],lin=[],A=0,DUR_A=6,dosi=0,pla=false,storia=[],tc=0,rr=mulberry(51),RMAX=3.3;
+  function nuovo(x,z,res){return {x:x,z:z,a:rr()*PI,age:rr()*2,T:2.2+rr()*1.1,res:res};}
+  function reset(){B=[];morti=[];lin=[];A=0;dosi=0;storia=[];tc=0;rr=mulberry(51);
+   for(var i=0;i<46;i++){var r=Math.sqrt(rr())*3,a=rr()*PI*2;B.push(nuovo(r*Math.cos(a),r*Math.sin(a),false));}
+   B[7].res=true;disegna();}
+  function step(dt){
+   var i,b,n0=B.length;
+   if(A>0)A=Math.max(0,A-dt);
+   for(i=B.length-1;i>=0;i--){b=B[i];
+    if(A>0&&rr()<dt*(b.res?.015:1.7)){B.splice(i,1);morti.push({x:b.x,z:b.z,a:b.a,v:1});continue;}
+    b.age+=dt;
+    if(b.age>b.T&&B.length<C5.CAP&&!(A>0&&!b.res)){b.age=0;b.T=2.2+rr()*1.1;
+     var dx=Math.cos(b.a)*.11,dz=Math.sin(b.a)*.11,f=nuovo(b.x+dx,b.z+dz,b.res||rr()<.004);f.age=0;f.a=b.a+(rr()-.5)*.9;b.x-=dx;b.z-=dz;b.a+=(rr()-.5)*.5;
+     B.push(f);}}
+   /* i batteri si spingono un poco, per non sovrapporsi, e restano nella piastra */
+   for(i=0;i<B.length;i++){b=B[i];b.x+=(rr()-.5)*dt*.12;b.z+=(rr()-.5)*dt*.12;var r=Math.hypot(b.x,b.z);if(r>RMAX){b.x*=RMAX/r;b.z*=RMAX/r;}}
+   if(B.length>40&&B.length<C5.CAP){for(var k=0;k<120;k++){var p=B[(rr()*B.length)|0],q=B[(rr()*B.length)|0];if(p===q)continue;var ddx=q.x-p.x,ddz=q.z-p.z,d=Math.hypot(ddx,ddz);if(d<.2&&d>1e-4){var s=(.2-d)*.5/d;p.x-=ddx*s;p.z-=ddz*s;q.x+=ddx*s;q.z+=ddz*s;}}}
+   for(i=morti.length-1;i>=0;i--){morti[i].v-=dt*.6;if(morti[i].v<=0)morti.splice(i,1);}
+   /* scambio di plasmidi: un resistente passa il gene a un vicino sensibile */
+   if(pla)for(i=0;i<B.length;i++){b=B[i];if(!b.res||rr()>dt*.22)continue;var best=null,bd=.42;
+    for(var j=0;j<B.length;j++){var o=B[j];if(o.res)continue;var dd=Math.hypot(o.x-b.x,o.z-b.z);if(dd<bd){bd=dd;best=o;}}
+    if(best){best.res=true;if(lin.length<30)lin.push({a:b,b:best,v:1});}}
+   for(i=lin.length-1;i>=0;i--){lin[i].v-=dt*1.4;if(lin[i].v<=0)lin.splice(i,1);}
+   tc+=dt;if(tc>=.25){tc=0;var nr=0;B.forEach(function(x){if(x.res)nr++;});storia.push({n:B.length/C5.CAP,f:B.length?nr/B.length:0,a:A>0});if(storia.length>240)storia.shift();}
+   disegna();}
+  function disegna(){
+   var s=0,r=0,i,b,Y=.29;
+   for(i=0;i<B.length;i++){b=B[i];var gr=.82+.3*Math.min(1,b.age/b.T);Q4.setFromAxisAngle(UP,-b.a);MX.compose(V0.set(b.x,Y,b.z),Q4,SC.set(gr,1,1));if(b.res)C5.iR.setMatrixAt(r++,MX);else C5.iS.setMatrixAt(s++,MX);}
+   C5.iS.count=s;C5.iR.count=r;
+   for(i=0;i<morti.length;i++){b=morti[i];Q4.setFromAxisAngle(UP,-b.a);MX.compose(V0.set(b.x,Y-.02,b.z),Q4,SC.set(.4+.6*b.v,.5+.5*b.v,.5+.5*b.v));C5.iD.setMatrixAt(i,MX);}
+   C5.iD.count=morti.length;
+   [C5.iS,C5.iR,C5.iD].forEach(function(m){m.instanceMatrix.needsUpdate=true;});
+   for(i=0;i<30;i++){var L=lin[i],o=i*6;if(L){C5.lp[o]=L.a.x;C5.lp[o+1]=Y+.06;C5.lp[o+2]=L.a.z;C5.lp[o+3]=L.b.x;C5.lp[o+4]=Y+.06;C5.lp[o+5]=L.b.z;}else for(var k=0;k<6;k++)C5.lp[o+k]=0;}
+   C5.lg.attributes.position.needsUpdate=true;C5.lg.setDrawRange(0,lin.length*2);
+   C5.mA.opacity=A>0?.42*Math.min(1,A/1.2,(DUR_A-A)*3):0;}
+  reset();
+  return {reset:function(){reset();sporco();},step:step,
+   anti:function(){A=DUR_A;dosi++;sporco();},plasmidi:function(on){pla=on;},
+   attivo:function(){return A>0||morti.length>0;},
+   stato:function(){var r=0;B.forEach(function(x){if(x.res)r++;});return {s:B.length-r,r:r,dosi:dosi,storia:storia};}};
+ })();
+
+ fluV.rotation.y=-.55;
+
+ /* ---------- viste, camera e selezione ---------- */
+ var VISTE=[{th:-.32,ph:1.14,rad:21,T:[2.6,1,0],r0:.3,r1:30},{th:-.3,ph:1.08,rad:12.5,T:[.4,0,0],r0:4,r1:26},{th:.25,ph:1.22,rad:11.5,T:[0,.1,0],r0:4,r1:26},
+  {th:-.25,ph:1.12,rad:11,T:[0,.7,0],r0:5,r1:26},{th:-.3,ph:1.18,rad:10.5,T:[0,0,0],r0:4,r1:24},{th:.0,ph:.72,rad:10.5,T:[0,0,0],r0:4,r1:22}];
+ var vi=0,V=VISTE[0],th=V.th,ph=V.ph,rad=V.rad,TG=new THREE.Vector3(),fit=1,dirty=true,auto=false,simOn=false;
+ function sporco(){dirty=true;}
+ function evidenzia(ids){
+  if(vi===0)ids=[];
+  VIDS[vi].forEach(function(k){var on=!ids.length||ids.indexOf(k)>=0,sel=ids.indexOf(k)>=0;
+   (PM[k]||[]).forEach(function(mt){var b=mt.userData.b;if(!b)return;
+    if(on){mt.opacity=b.op;mt.transparent=b.tr;mt.depthWrite=b.dw;}else{mt.opacity=b.op*.12;mt.transparent=true;mt.depthWrite=false;}
+    if(mt.emissive&&b.em){mt.emissive.copy(b.em);if(sel)mt.emissive.add(SCOL.copy(mt.color).multiplyScalar(.38));}
+    mt.needsUpdate=true;});});
+  dirty=true;}
+ var SCOL=new THREE.Color();
+ function vista(n){vi=n;G.forEach(function(g,i){g.visible=i===n;});V=VISTE[n];th=V.th;ph=V.ph;rad=V.rad;TG.fromArray(V.T);
+  cam.near=n===0?.01:.05;cam.updateProjectionMatrix();
+  for(var i=0;i<ETI.length;i++)ETI[i].el.style.display=n===0?'':'none';
+  if(n===0)zoom(zoomZ);dirty=true;}
+
+ /* ---------- puntatore ---------- */
+ var cv=R.domElement,ptr=new Map(),pd=0,mosso=0,t0=0;
+ var dist=function(){var a=Array.from(ptr.values());return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);};
+ function zoomPer(f){if(vi===0){S.play=false;S.zt=null;aggPlay();S.z=clamp(S.z-Math.log(f)/3.74,0,1);mostraTempo();}else{rad=clamp(rad*f,V.r0,V.r1);dirty=true;}}
+ cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);mosso=0;t0=performance.now();});
+ cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY];
+  if(ptr.size===1){var dx=n[0]-o[0],dy=n[1]-o[1];mosso+=Math.abs(dx)+Math.abs(dy);th-=dx*.008;ph=clamp(ph-dy*.008,.15,PI-.15);}
+  ptr.set(e.pointerId,n);
+  if(ptr.size===2){var d=dist();if(pd)zoomPer(pd/d);pd=d;mosso+=10;}
+  dirty=true;});
+ var su=function(e){var era=ptr.size;ptr.delete(e.pointerId);pd=0;if(e.type==='pointerup'&&era===1&&mosso<6&&performance.now()-t0<500)tocco(e);};
+ cv.addEventListener('pointerup',su);cv.addEventListener('pointercancel',su);
+ cv.addEventListener('wheel',function(e){e.preventDefault();zoomPer(1+e.deltaY*.001);},{passive:false});
+ var ray=new THREE.Raycaster(),v2=new THREE.Vector2(),SFONDO={b_capsula:1,b_citoplasma:1};
+ function tocco(e){if(vi===3||vi===4)return;var r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(v2,cam);
+  var h=ray.intersectObjects(G[vi].children,true).filter(function(x){return x.object.userData.id&&x.object.visible;});
+  var p=h.filter(function(x){return !SFONDO[x.object.userData.id];})[0]||h[0];
+  scegli(p?(S.sel===p.object.userData.id?null:p.object.userData.id):null);}
+ function resize(){var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit=Math.max(1,1.4/cam.aspect);dirty=true;}
+ if(window.ResizeObserver)new ResizeObserver(resize).observe(el);else window.addEventListener('resize',resize);
+
+ /* ---------- scheda 01, ingrandimento, etichette e barra della scala ---------- */
+ function zoom(z){zoomZ=z;var P=posaZoom(z);rad=P.r;TG.set(P.x,P.y,0);dirty=true;}
+ var SCALE=[.01,.02,.05,.1,.2,.5,1,2,5,10],PV=new THREE.Vector3();
+ function etichette(){
+  var w=el.clientWidth,h=el.clientHeight,d=rad*fit,wpp=2*d*Math.tan(cam.fov*PI/360)/h,L=SCALE[0];
+  for(var i=0;i<SCALE.length;i++)if(SCALE[i]/wpp<=150)L=SCALE[i];
+  $('scalaBarra').style.width=Math.round(L/wpp)+'px';
+  var tx=L>=1?String(L).replace('.',',')+' µm':Math.round(L*1000)+' nm';$('scalaTesto').textContent=tx;
+  ETI.forEach(function(e){PV.copy(e.p).project(cam);var px=e.s/wpp,vis=px>18&&PV.z<1&&Math.abs(PV.x)<1.05&&Math.abs(PV.y)<1.05;
+   e.el.style.opacity=vis?1:0;if(vis)e.el.style.transform='translate(-50%,-100%) translate('+((PV.x+1)/2*w).toFixed(1)+'px,'+((1-PV.y)/2*h).toFixed(1)+'px)';});}
+
+ var last=performance.now(),flaT=0;
+ (function(){var nasc=[];scene.traverse(function(o){if(!o.visible){nasc.push(o);o.visible=true;}});
+  var pr=null;try{pr=R.compileAsync(scene,cam);}catch(e){}
+  nasc.forEach(function(o){o.visible=false;});
+  var partito=false;function parti(){if(partito)return;partito=true;last=performance.now();loop(last);}
+  if(pr&&pr.then)pr.then(parti,parti);else parti();
+  setTimeout(parti,8000);})();
+ function loop(now){requestAnimationFrame(loop);
+  var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+  if(auto&&!reduce){th+=dt*.22;dirty=true;}
+  if(vi===1&&flaOn&&!reduce){fla.rotation.y+=dt*9;dirty=true;}
+  if(vi===5&&simOn){SIM.step(dt);dirty=true;}
+  if(vi===5&&!simOn&&SIM.attivo()){SIM.step(0);}
+  if(!dirty||el.offsetParent===null)return;dirty=false;
+  var dd=rad*fit;cam.position.set(TG.x+dd*Math.sin(ph)*Math.sin(th),TG.y+dd*Math.cos(ph),TG.z+dd*Math.sin(ph)*Math.cos(th));cam.lookAt(TG);
+  if(vi===0){cam.near=Math.max(.003,dd*.01);cam.far=dd*40+60;cam.updateProjectionMatrix();cam.updateMatrixWorld();etichette();}
+  R.render(scene,cam);var c=document.getElementById('carico');if(c)c.remove();}
+ resize();
+ return {evidenzia:evidenzia,vista:vista,resize:resize,zoom:zoom,
+  tempo:function(n,t){if(n===3)tempo3(t);else if(n===4)tempo4(t);dirty=true;},
+  caso:function(c){C4.caso=c;ultimiFori=-1;tempo4(S.t[4]);dirty=true;},
+  flagello:function(on){flaOn=on;dirty=true;},
+  sim:{reset:function(){SIM.reset();dirty=true;},anti:function(){SIM.anti();dirty=true;},plasmidi:SIM.plasmidi,stato:SIM.stato,corri:function(on){simOn=on;}},
+  reset:function(){th=V.th;ph=V.ph;if(vi===0){S.z=0;S.zt=null;S.play=false;aggPlay();mostraTempo();}else rad=V.rad;dirty=true;},
+  zoomStep:function(f){zoomPer(f);},
+  ruota:function(on){auto=on;dirty=true;}};
+}
+var scena=null;
+function avviaScena(){scena=Scena($('stage'));if(!scena)return;
+ scena.vista(S.sc);scena.evidenzia(S.sel?[S.sel]:[]);scena.caso(S.caso);scena.tempo(3,S.t[3]);mostraTempo();
+ scena.ruota($('oRot').getAttribute('aria-checked')==='true');scena.flagello($('oFla').getAttribute('aria-checked')==='true');if(S.sc===5)aggConta(true);}
+requestAnimationFrame(function(){setTimeout(avviaScena,0);});
+$('bReset').onclick=function(){if(scena)scena.reset();};
+$('bPiu').onclick=function(){if(scena)scena.zoomStep(.8);};
+$('bMeno').onclick=function(){if(scena)scena.zoomStep(1.25);};
+$('oRot').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);if(scena)scena.ruota(on);};
+schermoIntero($('b3d'),$('bIntero'),function(){setTimeout(function(){if(scena)scena.resize();},30);});
+/* croce e descrizione della console: le frecce toccano il chip vicino, nome e testo si copiano dalla pagina */
+(function(){
+ var C=$('pannello');
+ function chips(){return Array.prototype.slice.call(C.querySelectorAll('.chip'));}
+ function agg(){
+  var a=C.querySelector('.chip.attivo');$('pNome').textContent=a?a.textContent.trim():(S.sc===0?'Scegli un oggetto':S.sc===5?'Scegli un tipo':'Scegli una parte');
+  var p=$('pDesc');p.textContent='';var t=$('infoT').textContent.trim();
+  if(t){var b=document.createElement('b');b.textContent=t+' ';p.appendChild(b);}
+  p.appendChild(document.createTextNode($('infoD').textContent));}
+ $('pSel').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;
+  var k=chips(),n=k.length;if(!n)return;var i=k.indexOf(C.querySelector('.chip.attivo')),d=+b.dataset.d;
+  k[i<0?(d>0?0:n-1):(i+d+n)%n].click();});
+ var mo=new MutationObserver(agg);
+ [C,$('infoT'),$('infoD')].forEach(function(x){mo.observe(x,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});});
+ agg();})();
+
+/* ---- tempo: viaggio nel piccolo, ciclo del virus, antibiotico, colonia ---- */
+var tPrec=performance.now();
+(function giro(now){requestAnimationFrame(giro);
+ var dt=Math.max(0,Math.min(.1,(now-tPrec)/1000));tPrec=now;
+ if(S.tab==='quiz')return;
+ var sc=S.sc;
+ if(scena)scena.sim.corri(sc===5&&S.play);
+ if(sc===0){
+  if(S.play){S.z=Math.min(1,S.z+dt/DUR[0]);if(S.z>=1){S.play=false;aggPlay();}mostraTempo();}
+  else if(S.zt!=null){S.z+=(S.zt-S.z)*(1-Math.exp(-dt/.35));if(Math.abs(S.zt-S.z)<.0015){S.z=S.zt;S.zt=null;}mostraTempo();}}
+ else if((sc===3||sc===4)&&S.play){S.t[sc]=Math.min(1,S.t[sc]+dt/DUR[sc]);if(S.t[sc]>=1){S.play=false;aggPlay();}mostraTempo();infoTempo(false);}
+ else if(sc===5&&S.play){tGraf+=dt;if(tGraf>.25){tGraf=0;aggConta();}}
+})(tPrec);
+var Q={round:null,i:0,punti:0};
+impostaScheda(0);
+
+/* ---- quiz ---- */
+var IMG={hi:PT+'saluto.webp',idle:PT+'microscopio.webp',ok:PT+'occhiolino_indica.webp',ko:PT+'braccia_conserte.webp'};
+precarica(IMG);
+var DOMANDE=[
+ {q:"Quale di questi è il più piccolo?",o:["Un virus dell'influenza","Un batterio","Un globulo rosso"],d:["","Un batterio è circa venti volte più lungo di un virus dell'influenza.","Il globulo rosso è il più grande dei tre, circa 7 µm."]},
+ {q:"Quanto è lungo, circa, un batterio come Escherichia coli?",o:["2 µm, cioè 2 millesimi di millimetro","2 mm","2 nm"],d:["","Un oggetto di 2 mm si vedrebbe a occhio nudo, come un granello di sabbia.","2 nm è molto meno di qualsiasi virus."]},
+ {q:"Con quale strumento si vedono quasi tutti i virus?",o:["Il microscopio elettronico","Il microscopio ottico","Una lente d'ingrandimento"],d:["","Il microscopio ottico mostra i batteri, ma quasi tutti i virus sono troppo piccoli.","Una lente non basta nemmeno per i batteri."]},
+ {q:"Dove si trova il DNA di un batterio?",o:["Libero nel citoplasma, nel nucleoide","Dentro il nucleo","Dentro i mitocondri"],d:["","I batteri non hanno nucleo, sono cellule procarioti.","I batteri non hanno mitocondri."]},
+ {q:"Che cosa sono i plasmidi?",o:["Piccoli anelli di DNA in più","Filamenti per muoversi","Granuli che costruiscono proteine"],d:["","Per muoversi il batterio usa il flagello.","Le proteine le costruiscono i ribosomi."]},
+ {q:"A che cosa serve il flagello?",o:["A muoversi nel liquido","A difendersi dagli antibiotici","A produrre il DNA"],d:["","Il flagello non protegge dagli antibiotici, lo fanno alcuni geni.","Il DNA si copia nel citoplasma, il flagello serve a muoversi."]},
+ {q:"Perché un virus non è considerato una cellula?",o:["Non ha citoplasma né ribosomi e si moltiplica solo dentro una cellula","Perché è troppo piccolo","Perché non contiene materiale genetico"],d:["","Le dimensioni non c'entrano, contano la struttura e il modo di moltiplicarsi.","Ogni virus contiene DNA o RNA."]},
+ {q:"Che cosa fa il batteriofago dopo essersi agganciato al batterio?",o:["Inietta il suo DNA","Entra tutto intero e si divide in due","Mangia la parete"],d:["","Nel batterio entra solo il DNA, la testa resta fuori vuota.","Il virus non mangia, usa la cellula per costruire copie di sé."]},
+ {q:"Come escono i nuovi batteriofagi, alla fine del ciclo?",o:["Il batterio si rompe e li libera","Il batterio si divide in due","Escono uno alla volta lasciando il batterio intatto"],d:["","La divisione in due è il modo in cui si riproduce il batterio, non il virus.","Nel ciclo che hai visto il batterio viene distrutto, si chiama lisi."]},
+ {q:"Come agisce la penicillina?",o:["Blocca la costruzione della parete del batterio","Distrugge il DNA dei virus","Rinforza le nostre difese immunitarie"],d:["","La penicillina non agisce sui virus.","Gli antibiotici colpiscono direttamente i batteri."]},
+ {q:"Perché la penicillina non danneggia le nostre cellule?",o:["Le nostre cellule non hanno la parete di peptidoglicano","Le nostre cellule sono troppo grandi","Le nostre cellule hanno il flagello"],d:["","Le dimensioni non contano, conta il bersaglio.","Le nostre cellule non hanno il flagello dei batteri."]},
+ {q:"Hai l'influenza, causata da un virus. Gli antibiotici servono?",o:["No, nei virus non trovano bersagli","Sì, uccidono qualsiasi microbo","Sì, ma solo a dose doppia"],d:["","Gli antibiotici colpiscono strutture dei batteri, che i virus non hanno.","Aumentare la dose non serve, e favorisce la resistenza nei batteri."]},
+ {q:"Che cosa vuol dire che l'antibiotico seleziona i batteri resistenti?",o:["Uccide i sensibili e lascia moltiplicare i resistenti","Trasforma i batteri sensibili in resistenti","Trasforma i batteri in virus"],d:["","L'antibiotico non cambia il DNA dei batteri, sopravvive chi era già resistente.","Un batterio non può diventare un virus."]},
+ {q:"Come può un batterio diventare resistente senza una sua mutazione?",o:["Ricevendo un plasmide da un altro batterio","Mangiando l'antibiotico","Dividendosi più in fretta"],d:["","Il batterio non si nutre dell'antibiotico, lo subisce o lo distrugge.","La velocità di divisione non dà resistenza."]},
+ {q:"Perché gli antibiotici si prendono solo se li prescrive il medico?",o:["Ogni uso inutile favorisce la diffusione dei batteri resistenti","Perché funzionano solo contro i virus","Perché funzionano solo in ospedale"],d:["","È il contrario, contro i virus non funzionano.","Si usano anche a casa, ma solo con la prescrizione."]}];
+var PER_GIRO=10;
+function mescola(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function avviaQuiz(){Q.round=mescola(DOMANDE).slice(0,PER_GIRO);Q.i=0;Q.punti=0;domanda();}
+function domanda(){
+ var D=Q.round[Q.i],ord=mescola(D.o.map(function(t,k){return k;}));
+ $('quiz').innerHTML='<div class="qhead"><span>Domanda '+(Q.i+1)+' di '+Q.round.length+'</span><span>Punti '+Q.punti+'</span></div>'
+  +'<div class="qwrap"><div><p class="qq">'+D.q+'</p><div class="opts">'
+  +ord.map(function(k){return '<button class="opt" data-k="'+k+'">'+D.o[k]+'</button>';}).join('')
+  +'</div><div class="fb" id="qfb" aria-live="polite"></div><div class="azioni" id="qaz"></div></div><img id="qimg" src="'+IMG.idle+'" alt="Prof. T"></div>';
+ $('quiz').querySelector('.opts').onclick=function(e){
+  var b=e.target.closest('.opt');if(!b)return;var k=+b.dataset.k,giusta=k===0;
+  this.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(+x.dataset.k===0)x.classList.add('ok');});
+  if(giusta){Q.punti++;$('qfb').innerHTML='<b>Esatto.</b>';$('qimg').src=IMG.ok;}
+  else{b.classList.add('ko');$('qfb').innerHTML='<b>Non proprio.</b> '+D.d[k];$('qimg').src=IMG.ko;}
+  var ultima=Q.i+1>=Q.round.length;
+  $('qaz').innerHTML='<button class="azione primaria" id="qNext" style="flex:none;padding:10px 30px">'+(ultima?'Vedi il risultato':'Avanti')+'</button>';
+  $('qNext').onclick=function(){if(ultima)fine();else{Q.i++;domanda();}};};}
+function fine(){
+ $('quiz').innerHTML='<div class="qwrap"><div><p class="qq">Hai fatto '+Q.punti+' su '+Q.round.length+'.</p>'
+  +'<div class="azioni"><button class="azione primaria" id="qAgain" style="flex:none;padding:10px 30px">&#8635; Ricomincia</button></div></div><img src="'+IMG.hi+'" alt="Prof. T"></div>';
+ $('qAgain').onclick=avviaQuiz;}
+});
+</script>
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Le dimensioni di globuli rossi, batteri e virus a confronto, la struttura del batterio e di due virus in 3D, il ciclo del batteriofago che distrugge il batterio, come agisce la penicillina e perché non serve contro i virus, e come l'antibiotico seleziona i batteri resistenti. Con un quiz.</p>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Globulo rosso, diametro di circa 7 µm (da 6,2 a 8,2 µm). <a href="https://en.wikipedia.org/wiki/Red_blood_cell" target="_blank" rel="noopener">Wikipedia, Red blood cell</a></li><li>Escherichia coli, lungo circa 2 µm e largo meno di 1 µm (da 0,25 a 1 µm); in condizioni favorevoli si divide in circa 20 minuti. <a href="https://en.wikipedia.org/wiki/Escherichia_coli" target="_blank" rel="noopener">Wikipedia, Escherichia coli</a></li><li>Batteriofago T4, lungo circa 200 nm e largo circa 90 nm; da un batterio escono circa cento nuovi virus (da 100 a 150) in circa mezz'ora. <a href="https://en.wikipedia.org/wiki/Escherichia_virus_T4" target="_blank" rel="noopener">Wikipedia, Escherichia virus T4</a></li><li>Virus dell'influenza, diametro di circa 100 nm (da 80 a 120 nm), emoagglutinina e neuraminidasi nell'involucro (le lettere H e N dei nomi come H1N1), genoma di RNA in otto pezzi. <a href="https://en.wikipedia.org/wiki/Influenza_A_virus" target="_blank" rel="noopener">Wikipedia, Influenza A virus</a></li><li>Penicillina scoperta nel 1928 da Alexander Fleming; blocca gli enzimi che collegano le maglie del peptidoglicano della parete, e il batterio va incontro a lisi. <a href="https://en.wikipedia.org/wiki/Penicillin" target="_blank" rel="noopener">Wikipedia, Penicillin</a></li><li>Resistenza agli antibiotici per selezione e per passaggio di plasmidi tra batteri; nel 2019 circa 1,27 milioni di morti causate direttamente da batteri resistenti. <a href="https://en.wikipedia.org/wiki/Antimicrobial_resistance" target="_blank" rel="noopener">Wikipedia, Antimicrobial resistance</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
+<a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Biologia</a>
+<script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
