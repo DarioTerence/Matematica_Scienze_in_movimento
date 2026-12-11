@@ -91,6 +91,9 @@ button{font-family:inherit}
 #b3d.intero>div:first-child,#b3d.intero aside,#b3d.intero .aA,#b3d.intero .aB,#b3d.intero .azioni{display:contents}
 #b3d.intero .solo-intero{display:flex}
 #b3d.intero .hide{display:none!important}
+#b3d.intero .leva{position:absolute;z-index:4}
+#b3d:not([data-sc="3"]).intero .leva{display:none!important}
+#b3d[data-sc="5"].intero #pSel{display:none}
 #b3d.intero .stage{position:absolute!important;inset:0;height:auto!important;border:0;border-radius:0;overflow:visible}
 #b3d.intero .cap,#b3d.intero .card:not(#ctrlR),#b3d.intero #pannello,#b3d.intero #graf,#b3d.intero .conta{display:none}
 #b3d.intero #ctrlR{display:contents;background:none;border:0;padding:0}
@@ -122,6 +125,7 @@ button{font-family:inherit}
  #b3d.intero .cpan.sx,#b3d.intero .cpan.dx{display:none}
  #b3d.intero #sSel{top:calc(12px + var(--st));left:calc(12px + var(--sl));right:calc(60px + var(--sr))}
  #b3d.intero .opzioni{left:calc(12px + var(--sl));top:calc(70px + var(--st));width:150px}
+ #b3d.intero .leva{left:calc(172px + var(--sl));right:calc(60px + var(--sr));top:calc(70px + var(--st))}
  #b3d.intero .opzioni[open]{width:auto;right:calc(60px + var(--sr))}
  #b3d.intero .cpan.basso{left:calc(12px + var(--sl));right:calc(12px + var(--sr));bottom:calc(12px + var(--sb));height:176px}
  #b3d.intero #pSel{left:calc(20px + var(--sl));right:calc(20px + var(--sr));bottom:calc(124px + var(--sb))}
@@ -153,6 +157,9 @@ button{font-family:inherit}
  #b3d.intero #pSel .freccia svg{transform:rotate(90deg)}
  #b3d.intero #pSel .cnome{flex:none;width:100%;font-size:15px}
  #b3d.intero .cdesc{left:calc(26px + var(--sl));width:192px;top:calc(228px + var(--st));bottom:calc(22px + var(--sb))}
+ #b3d.intero .leva{left:calc(24px + var(--sl));width:196px;top:calc(220px + var(--st))}
+ #b3d[data-sc="3"].intero .cdesc{top:calc(272px + var(--st))}
+ #b3d[data-sc="5"].intero .cdesc{top:calc(86px + var(--st))}
  #b3d.intero .comando-console{right:-96px!important;top:calc(22px + var(--st))!important}
  #b3d.intero #bReset{right:-138px!important;top:calc(22px + var(--st))!important}
  #b3d.intero #bPiu{right:-96px!important;top:calc(64px + var(--st))!important}
@@ -191,6 +198,7 @@ button{font-family:inherit}
   <div class="cpan sx" aria-hidden="true"></div><div class="cpan dx" aria-hidden="true"></div><div class="cpan basso" aria-hidden="true"></div>
   <div class="csel" id="sSel"><button class="freccia" data-d="-1" aria-label="Scheda precedente" title="Scheda precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="cnome" id="sNome"></span><button class="freccia" data-d="1" aria-label="Scheda successiva" title="Scheda successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="csel" id="pSel"><button class="freccia" data-d="-1" aria-label="Voce precedente" title="Voce precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="cnome" id="pNome"></span><button class="freccia" data-d="1" aria-label="Voce successiva" title="Voce successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="leva" id="leva4" style="--leva:#8ee0a6"><button data-lv="fago">Batteriofago</button><button data-lv="flu">Influenza</button></div>
   <p class="cdesc" id="pDesc"></p>
   <div>
    <div class="stage" id="stage"><div id="carico" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5b6b82;font:15px Calibri,Carlito,sans-serif;pointer-events:none">Preparo il modello 3D&hellip;</div>
@@ -242,7 +250,8 @@ var PT='../immagini/prof_t/prof_t_biologo_';
 
 /* ================= dati ================= */
 var PARTI={
- z_rbc:{n:"Globulo rosso",c:"#c8323a",m:"circa 7 µm",d:"Una cellula del nostro sangue, a forma di disco più sottile al centro. Il diametro è di circa 7 µm (micrometri, cioè millesimi di millimetro). È una delle cellule più piccole del corpo umano, eppure qui è il gigante."},
+ z_cip:{n:"Cellula di cipolla",c:"#8fcf7a",m:"circa 250 µm",d:"Una cellula dell'epidermide della cipolla, la pellicina sottile tra uno strato e l'altro, che spesso è la prima cellula osservata al microscopio a scuola. È lunga circa 250 µm, cioè un quarto di millimetro, quanto più di trenta globuli rossi in fila. Le dimensioni delle cellule cambiano molto, nelle piante come negli animali. Ci sono cellule vegetali piccole e cellule animali enormi, come i neuroni motori, il cui prolungamento va dalla base della colonna vertebrale fino alle dita dei piedi e supera il metro."},
+ z_rbc:{n:"Globulo rosso",c:"#c8323a",m:"circa 7 µm",d:"Una cellula del nostro sangue, a forma di disco più sottile al centro. Il diametro è di circa 7 µm (micrometri, cioè millesimi di millimetro). È una delle cellule più piccole del corpo umano, accanto alla cellula di cipolla sembra minuscola, ma qui è ancora un gigante."},
  z_batt:{n:"Batterio",c:"#d9b37a",m:"circa 2 µm",d:"Un batterio a bastoncello come Escherichia coli, che vive nel nostro intestino. È lungo circa 2 µm e largo meno di 1 µm. Sul diametro di un globulo rosso, in fila, ne entrano tre o quattro."},
  z_fago:{n:"Batteriofago",c:"#5aa6d6",m:"circa 0,2 µm",d:"Un virus che attacca i batteri. È lungo circa 200 nm (nanometri, cioè milionesimi di millimetro), pari a 0,2 µm. È circa dieci volte più corto del batterio che infetta."},
  z_flu:{n:"Virus dell'influenza",c:"#5fae6e",m:"circa 0,1 µm",d:"Una piccola sfera di circa 100 nm di diametro, cioè 0,1 µm. Sulla lunghezza di un batterio se ne allineano una ventina, sul diametro di un globulo rosso circa settanta."},
@@ -264,18 +273,15 @@ var PARTI={
  f_dna:{n:"DNA del virus",c:"#3d6fd8",d:"Un lungo filamento di DNA ripiegato fitto dentro la testa. È questo che il virus inietta nel batterio."},
  f_coda:{n:"Coda",c:"#c98b4a",d:"Un tubo cavo avvolto da una guaina che si può contrarre. Contraendosi spinge il tubo interno attraverso la parete del batterio, come una siringa."},
  f_piastra:{n:"Piastra basale",c:"#a0704a",d:"La base della coda, a sei punte, che si appoggia sul batterio."},
- f_fibre:{n:"Fibre della coda",c:"#d2a466",d:"Sei zampe lunghe e piegate. Riconoscono la superficie del batterio giusto e lo afferrano, prima che la piastra si appoggi."},
- r_sens:{n:"Batteri sensibili",c:"#3f8fd0",d:"La maggior parte della colonia. In condizioni ideali un batterio come Escherichia coli si divide in circa 20 minuti. L'antibiotico uccide i batteri sensibili."},
- r_res:{n:"Batteri resistenti",c:"#c2185b",d:"Batteri che per una mutazione casuale del DNA, o grazie a un plasmide ricevuto da un altro batterio, hanno un gene che li protegge, per esempio producendo un enzima che distrugge l'antibiotico. Nel 2019 i batteri resistenti hanno causato direttamente circa 1,27 milioni di morti nel mondo."},
- r_anti:{n:"Antibiotico",c:"#f2c94c",d:"Quando premi Antibiotico la piastra si colora di giallo per qualche secondo. Muoiono i sensibili, i resistenti no. Per questo gli antibiotici si prendono solo quando li prescrive il medico, nei modi e per i giorni indicati."}};
+ f_fibre:{n:"Fibre della coda",c:"#d2a466",d:"Sei zampe lunghe e piegate. Riconoscono la superficie del batterio giusto e lo afferrano, prima che la piastra si appoggi."}};
 var SCHEDE=[
  {nome:"Le dimensioni",img:"microscopio",ctrl:1,cap:"Oggetti in scala tra loro",
-  sub:"Dal globulo rosso al virus, alla stessa scala. Scendi nel piccolo con il cursore o con Riproduci.",
-  fum:"Premi Riproduci per un viaggio dal globulo rosso fino al virus, oppure tocca un oggetto dall'elenco. Prova anche la modalità console, in alto a destra nella scena.",
-  anc:"Un batterio misura qualche micrometro (µm, millesimo di millimetro), un virus da qualche decina a qualche centinaio di nanometri (nm, milionesimo di millimetro). I batteri si vedono al microscopio ottico, quasi tutti i virus solo al microscopio elettronico.",
+  sub:"Dalla cellula di cipolla al virus, alla stessa scala. Scendi nel piccolo con il cursore o con Riproduci.",
+  fum:"Premi Riproduci per un viaggio dalla cellula di cipolla fino al virus, oppure tocca un oggetto dall'elenco. Prova anche la modalità console, in alto a destra nella scena.",
+  anc:"Una cellula misura da pochi micrometri (µm, millesimo di millimetro) a qualche decimo di millimetro, un batterio qualche micrometro, un virus da qualche decina a qualche centinaio di nanometri (nm, milionesimo di millimetro). I batteri si vedono al microscopio ottico, quasi tutti i virus solo al microscopio elettronico.",
   hint:"Trascina per ruotare, pizzica o usa la rotella per ingrandire, oppure muovi il cursore dell'ingrandimento. La barra in basso a destra indica la scala.",
   t:"Scegli un oggetto",d:"Tocca un oggetto o sceglilo dall'elenco. La vista si avvicina e qui compaiono le sue misure.",
-  gruppi:[{t:"Dal più grande al più piccolo",ids:["z_rbc","z_batt","z_fago","z_flu"]}]},
+  gruppi:[{t:"Dal più grande al più piccolo",ids:["z_cip","z_rbc","z_batt","z_fago","z_flu"]}]},
  {nome:"Il batterio",img:"vetrino_pensieroso",ctrl:0,cap:"Modello stilizzato, aperto per vedere l'interno",
   sub:"Un batterio a bastoncello, aperto per vedere l'interno.",
   fum:"Tocca una parte o sceglila dall'elenco. Nelle Opzioni puoi fermare il flagello. Prova anche la modalità console, in alto a destra nella scena.",
@@ -291,10 +297,10 @@ var SCHEDE=[
   t:"Tocca una parte",d:"Scegli una parte dall'elenco o toccala nel modello. A sinistra il virus dell'influenza, a destra un batteriofago.",
   gruppi:[{t:"Virus dell'influenza",ids:["v_inv","v_ha","v_na","v_mat","v_rna"]},{t:"Batteriofago",ids:["f_testa","f_dna","f_coda","f_piastra","f_fibre"]}]},
  {nome:"Un virus all'opera",img:"cellula",ctrl:1,cap:"Modello non in scala",
-  sub:"Tre batteriofagi attaccano un batterio. Guarda come il virus usa la cellula per moltiplicarsi.",
-  fum:"Premi Riproduci e guarda che cosa succede al batterio, oppure scegli una fase. Prova anche la modalità console, in alto a destra nella scena.",
+  sub:"Due virus all'opera, un batteriofago su un batterio e il virus dell'influenza su una nostra cellula. Guarda come il virus usa la cellula per moltiplicarsi.",
+  fum:"Scegli il virus, premi Riproduci e guarda che cosa succede alla cellula, oppure scegli una fase. Prova anche la modalità console, in alto a destra nella scena.",
   anc:"Il virus non si moltiplica da solo. Inietta le sue istruzioni e costringe la cellula a costruire nuovi virus, che alla fine la distruggono uscendo.",
-  hint:"Premi Riproduci o muovi il cursore del tempo. Scegli una fase per saltare a quel momento. Trascina per girare la vista."},
+  hint:"Scegli il virus, poi premi Riproduci o muovi il cursore del tempo. Scegli una fase per saltare a quel momento. Trascina per girare la vista."},
  {nome:"Gli antibiotici",img:"provetta_trionfo",ctrl:1,cap:"Modello non in scala",
   sub:"Che cosa fa un antibiotico come la penicillina, e perché non serve contro i virus.",
   fum:"Scegli il bersaglio e guarda che cosa succede. Prova con il batterio, poi con il virus e con una nostra cellula. Prova anche la modalità console, in alto a destra nella scena.",
@@ -304,15 +310,21 @@ var SCHEDE=[
   sub:"Una colonia di batteri su una piastra. Pochi, per caso, resistono all'antibiotico.",
   fum:"Premi Riproduci e lascia crescere la colonia, poi premi Antibiotico. Guarda chi sopravvive, aspetta che la colonia ricresca e ripeti. Prova anche la modalità console, in alto a destra nella scena.",
   anc:"L'antibiotico non crea la resistenza, la seleziona. Muoiono i batteri sensibili, sopravvivono i resistenti, che si moltiplicano e diventano la maggioranza.",
-  hint:"Trascina per girare la piastra. Tocca un batterio, o scegli un tipo dall'elenco, per leggerne la descrizione. Nelle Opzioni puoi attivare lo scambio di plasmidi.",
-  t:"La colonia",d:"In blu i batteri sensibili, in magenta i resistenti. Il grafico mostra come cambiano nel tempo.",
-  gruppi:[{t:"Nella piastra",ids:["r_sens","r_res","r_anti"]}]}];
+  hint:"Trascina per girare la piastra, pizzica o usa la rotella per avvicinarti. Nelle Opzioni puoi attivare lo scambio di plasmidi tra i batteri.",
+  t:"La colonia",d:""}];
 var FASI3=[
  {id:"aggancio",n:"Aggancio",c:"#d2a466",a0:0,a1:.16,d:"I batteriofagi si posano sul batterio. Le fibre della coda riconoscono la parete e la piastra basale si appoggia."},
  {id:"iniezione",n:"Iniezione",c:"#c98b4a",a0:.16,a1:.3,d:"La guaina della coda si contrae e il tubo interno buca la parete. Il DNA del virus, in verde, entra nel batterio. La testa resta fuori, vuota."},
  {id:"copie",n:"Copie del DNA",c:"#19a38a",a0:.3,a1:.52,d:"Il DNA del virus prende il comando. Il DNA del batterio, in blu, viene smontato, e la cellula produce tante copie del DNA del virus."},
  {id:"assemblaggio",n:"Assemblaggio",c:"#5aa6d6",a0:.52,a1:.76,d:"Con i suoi ribosomi e le sue risorse il batterio costruisce teste e code. Ogni testa si riempie di DNA e si unisce a una coda."},
  {id:"lisi",n:"Lisi",c:"#e98a6e",a0:.76,a1:1.01,d:"Il batterio si rompe e libera i nuovi virus, pronti ad attaccare altri batteri. Per il batteriofago T4 da un batterio ne escono circa cento, in circa mezz'ora."}];
+var FASIF=[
+ {id:"f_agg",n:"Aggancio",c:"#5fae6e",a0:0,a1:.14,d:"Il virus dell'influenza arriva su una cellula delle vie respiratorie. Le spine di emoagglutinina si legano ai recettori della membrana."},
+ {id:"f_ing",n:"Ingresso",c:"#f2b08a",a0:.14,a1:.3,d:"La membrana avvolge il virus e lo porta dentro la cellula, chiuso in una vescicola. Poi l'involucro si apre e libera gli otto pezzi di RNA."},
+ {id:"f_nuc",n:"Nel nucleo",c:"#7d5bbf",a0:.3,a1:.52,d:"I pezzi di RNA entrano nel nucleo. Qui la cellula ne produce tante copie, e i suoi ribosomi costruiscono le proteine del virus."},
+ {id:"f_gem",n:"Gemmazione",c:"#a889d4",a0:.52,a1:.82,d:"Copie dell'RNA e proteine si radunano sotto la membrana. I nuovi virus spuntano dalla cellula come gemme, avvolti in un pezzo della sua membrana."},
+ {id:"f_ril",n:"Rilascio",c:"#e8892a",a0:.82,a1:1.01,d:"La neuraminidasi taglia l'ultimo legame e i nuovi virus si staccano, pronti a infettare altre cellule. Non escono tutti insieme rompendo la cellula, come nel batteriofago, ma alla fine la cellula infettata muore."}];
+var VIRUS4=[{id:"fago",n:"Batteriofago",c:"#5aa6d6"},{id:"flu",n:"Virus dell'influenza",c:"#5fae6e"}];
 var CASI=[{id:"batt",n:"Batterio",c:"#d9b37a"},{id:"virus",n:"Virus",c:"#5fae6e"},{id:"cell",n:"Cellula umana",c:"#f0a29d"}];
 var FASI4=[
  {n:"Arriva la penicillina",a0:0,a1:.24,d:"Le molecole di penicillina, in giallo, raggiungono il batterio. Il batterio sta crescendo e costruisce di continuo nuova parete. La penicillina fu scoperta nel 1928 da Alexander Fleming."},
@@ -322,8 +334,8 @@ var FASI4=[
 var NOBERS={
  virus:{n:"Nessun bersaglio",d:"Le molecole di antibiotico passano accanto al virus senza trovare niente da colpire. Il virus non ha parete né ribosomi propri. Per questo l'antibiotico non serve contro l'influenza o il raffreddore, che sono causati da virus."},
  cell:{n:"Nessun bersaglio",d:"Le nostre cellule non hanno la parete e i loro ribosomi sono diversi da quelli dei batteri, così l'antibiotico non le danneggia. Può però colpire anche i batteri utili del nostro intestino."}};
-var DUR=[12,0,0,26,16,0];   /* secondi di Riproduci per le schede con il tempo (01 viaggio, 04 ciclo, 05 antibiotico) */
-var S={sc:0,sel:null,tab:'0',play:false,z:0,zt:null,t:[0,0,0,0,0,0],caso:'batt',fk:null};
+var DUR=[16,0,0,26,16,0];   /* secondi di Riproduci per le schede con il tempo (01 viaggio, 04 ciclo, 05 antibiotico) */
+var S={sc:0,sel:null,tab:'0',play:false,z:0,zt:null,t:[0,0,0,0,0,0],caso:'batt',v4:'fago',fk:null};
 
 /* ================= schede e pannello ================= */
 function vaiScheda(p){
@@ -341,17 +353,18 @@ function chip(id,n,c,att,attr){return '<button class="chip'+(att?' attivo':'')+'
 function pannello(){
  var h='',sc=S.sc,G=SCHEDE[sc].gruppi;
  if(G){G.forEach(function(g){h+='<div class="sect">'+g.t+'</div><div class="chips">'+g.ids.map(function(id){var p=PARTI[id];return chip(id,p.n,p.c,id===S.sel,'k');}).join('')+'</div>';});}
- else if(sc===3){h='<div class="sect">Le fasi</div><div class="chips">'+FASI3.map(function(f){return chip(f.id,f.n,f.c,f.id===S.fk,'f');}).join('')+'</div>';}
+ else if(sc===3){h='<div class="sect">Il virus</div><div class="chips">'+VIRUS4.map(function(v){return chip(v.id,v.n,v.c,v.id===S.v4,'v');}).join('')+'</div><div class="sect">Le fasi</div><div class="chips">'+fasi3().map(function(f){return chip(f.id,f.n,f.c,f.id===S.fk,'f');}).join('')+'</div>';}
  else if(sc===4){h='<div class="sect">Il bersaglio</div><div class="chips">'+CASI.map(function(c){return chip(c.id,c.n,c.c,c.id===S.caso,'c');}).join('')+'</div>';}
  $('pannello').innerHTML=h;}
 $('pannello').addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
  if(b.dataset.k)scegli(S.sel===b.dataset.k?null:b.dataset.k);
  else if(b.dataset.f)vaiFase(b.dataset.f);
- else if(b.dataset.c)scegliCaso(b.dataset.c);});
+ else if(b.dataset.c)scegliCaso(b.dataset.c);
+ else if(b.dataset.v)scegliVirus(b.dataset.v);});
 function aggiornaInfo(t,d,vuoto){
  $('infoT').textContent=t;$('infoD').textContent=d;$('infoD').className=vuoto?'hint':'';$('infoD').style.margin=vuoto?'0':'';}
-var ZOOMOF={z_rbc:0,z_batt:.36,z_fago:.72,z_flu:1};
+var ZOOMOF={z_cip:0,z_rbc:.25,z_batt:.52,z_fago:.78,z_flu:1};
 function scegli(id){
  S.sel=id;var p=id&&PARTI[id];
  if(p)aggiornaInfo(p.n,p.d,false);else infoBase();
@@ -360,17 +373,19 @@ function scegli(id){
 function infoBase(){
  var T=SCHEDE[S.sc];
  if(S.sc===3||S.sc===4){infoTempo(true);return;}
- if(S.sc===5){aggiornaInfo(T.t,T.d,false);return;}
+ if(S.sc===5){infoColonia(true);return;}
  aggiornaInfo(T.t,T.d,true);}
 function faseDi(L,a){for(var i=0;i<L.length;i++)if(a>=L[i].a0&&a<L[i].a1)return L[i];return L[L.length-1];}
 function infoTempo(forza){
  var t=S.t[S.sc],f;
- if(S.sc===3){f=faseDi(FASI3,t);
-  if(forza||f.id!==S.fk){S.fk=f.id;pannello();aggiornaInfo(f.n,f.d,false);$('gLab').textContent='Fase '+(FASI3.indexOf(f)+1)+' di 5, '+f.n.toLowerCase();}}
+ if(S.sc===3){var F3=fasi3();f=faseDi(F3,t);
+  if(forza||f.id!==S.fk){S.fk=f.id;pannello();aggiornaInfo(f.n,f.d,false);$('gLab').textContent='Fase '+(F3.indexOf(f)+1)+' di 5, '+f.n.toLowerCase();}}
  else if(S.sc===4){
   if(S.caso==='batt'){f=faseDi(FASI4,t);if(forza||f.n!==S.fk){S.fk=f.n;aggiornaInfo(f.n,f.d,false);$('gLab').textContent=f.n;}}
   else if(forza){var nb=NOBERS[S.caso];S.fk=null;aggiornaInfo(nb.n,nb.d,false);$('gLab').textContent=nb.n;}}}
-function vaiFase(id){var f=FASI3.filter(function(x){return x.id===id;})[0];S.play=false;aggPlay();S.t[3]=f.a0+.001;mostraTempo();infoTempo(true);}
+function fasi3(){return S.v4==='flu'?FASIF:FASI3;}
+function scegliVirus(v){S.v4=v;S.t[3]=0;S.fk=null;if(scena)scena.virus3(v);S.play=!reduce;aggPlay();mostraTempo();infoTempo(true);}
+function vaiFase(id){var f=fasi3().filter(function(x){return x.id===id;})[0];S.play=false;aggPlay();S.t[3]=f.a0+.001;mostraTempo();infoTempo(true);}
 function scegliCaso(c){S.caso=c;S.t[4]=0;S.fk=null;pannello();if(scena)scena.caso(c);S.play=!reduce;aggPlay();mostraTempo();infoTempo(true);}
 function aggPlay(){$('bPlay').textContent=S.play?'Pausa':'Riproduci';}
 function impostaScheda(sc){
@@ -380,6 +395,7 @@ function impostaScheda(sc){
  $('ptImg').src=PT+T.img+'.webp';$('cap').textContent=T.cap;
  $('sNome').textContent=('0'+(sc+1))+' '+T.nome;
  $('ctrlR').classList.toggle('hide',!T.ctrl);
+ $('pannello').classList.toggle('hide',sc===5);
  $('barra').classList.toggle('hide',T.ctrl!==1);
  $('bAnti').classList.toggle('hide',sc!==5);$('bRic').classList.toggle('hide',sc!==5);
  $('conta').classList.toggle('hide',sc!==5);$('graf').classList.toggle('hide',sc!==5);
@@ -412,6 +428,14 @@ $('bRic').onclick=function(){if(!scena)return;scena.sim.reset();S.play=false;agg
 $('oPla').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);if(scena)scena.sim.plasmidi(on);};
 $('oFla').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);if(scena)scena.flagello(on);};
 
+/* testo che segue la colonia: prima dell'antibiotico, durante, dopo */
+var chiaveCol='';
+function infoColonia(forza){
+ if(!scena)return;var st=scena.sim.stato(),n=st.s+st.r,pr=n?Math.round(st.r/n*100):0,k,t,d;
+ if(st.a){k='a';t="Antibiotico in azione";d="La piastra è gialla. Muoiono i batteri sensibili, i resistenti no.";}
+ else if(!st.dosi){k='0';t="La colonia";d="In blu i batteri sensibili, in magenta i resistenti, che all'inizio sono pochissimi. In condizioni ideali un batterio come Escherichia coli si divide in circa 20 minuti, qui il tempo è molto accelerato.";}
+ else{k='d'+st.dosi+'_'+pr;t="Dopo "+(st.dosi===1?"una dose":st.dosi+" dosi")+" di antibiotico";d="I resistenti sono il "+pr+"% della colonia. L'antibiotico ha selezionato i batteri che resistono, ed è per questo che gli antibiotici si prendono solo quando li prescrive il medico, nei modi e per i giorni indicati. Nel 2019 i batteri resistenti hanno causato direttamente circa 1,27 milioni di morti nel mondo.";}
+ if(forza||k!==chiaveCol){chiaveCol=k;aggiornaInfo(t,d,false);}}
 /* contatori e grafico della colonia */
 var tGraf=0;
 function aggConta(forza){
@@ -424,7 +448,8 @@ function aggConta(forza){
  function linea(k,col){var p=[];for(var i=0;i<H.length;i++)p.push((i*dx).toFixed(1)+','+(h-14-(h-22)*H[i][k]).toFixed(1));return p.length>1?'<polyline points="'+p.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/>':'';}
  s+=linea('n','#8fa0b8')+linea('f','#e0457f');
  s+='<text x="4" y="'+(h-3)+'" fill="#8fa0b8" font-size="9">grigio quanti sono, magenta resistenti in %, giallo antibiotico</text>';
- $('graf').innerHTML=s;}
+ $('graf').innerHTML=s;
+ if(S.sc===5)infoColonia(false);}
 
 /* ================= scena 3D ================= */
 function Scena(el){
@@ -496,6 +521,10 @@ function Scena(el){
   m.opacity=b.op*f;var tr=b.tr||f<.999;if(tr!==m.transparent){m.transparent=tr;m.needsUpdate=true;}m.depthWrite=f<.999?false:b.dw;});});}
  var Q4=new THREE.Quaternion(),V0=new THREE.Vector3(),V1=new THREE.Vector3(),SC=new THREE.Vector3(),MX=new THREE.Matrix4(),UP=new THREE.Vector3(0,1,0);
 
+ /* parallelepipedo arrotondato: ogni vertice va sul box interno più il raggio verso l'esterno */
+ function boxTondo(a,b,c,r){var g=new THREE.BoxGeometry(a,b,c,48,10,14),P=g.attributes.position,v=new THREE.Vector3(),q=new THREE.Vector3();
+  for(var i=0;i<P.count;i++){v.fromBufferAttribute(P,i);q.set(clamp(v.x,-a/2+r,a/2-r),clamp(v.y,-b/2+r,b/2-r),clamp(v.z,-c/2+r,c/2-r));v.sub(q);if(v.length()<1e-6)v.set(0,1,0);v.normalize().multiplyScalar(r).add(q);P.setXYZ(i,v.x,v.y,v.z);}
+  g.computeVertexNormals();return g;}
  /* virus dell'influenza, raggio 1 (50 nm) */
  function flu(o){o=o||{};var g=new THREE.Group(),rr=mulberry(o.seme||5),rg=o.reg?reg:function(i,x){return x;};
   var mInv=M(0xf2b08a,{ds:true,r:.42,cc:.5,sh:.5,shc:0xffe0c8}),mMat=M(0xa889d4,{ds:true,r:.5}),mHA=M(0x5fae6e,{r:.38,cc:.6}),mNA=M(0xe8892a,{r:.38,cc:.6}),mRNA=M(0x3d6fd8,{r:.32,cc:.7});
@@ -544,7 +573,16 @@ function Scena(el){
  /* ================= scheda 01, le dimensioni (unità = 1 µm) ================= */
  vb=0;var g0=G[0];
  (function(){
-  var vetro=new THREE.Mesh(new THREE.BoxGeometry(30,.14,16),M(0xe6f0f6,{op:.4,r:.08,cc:1,dw:false}));vetro.position.set(3,-.07,0);vetro.renderOrder=-2;g0.add(vetro);
+  var vetro=new THREE.Mesh(new THREE.BoxGeometry(340,.14,140),M(0xe6f0f6,{op:.4,r:.08,cc:1,dw:false}));vetro.position.set(-110,-.07,0);vetro.renderOrder=-2;g0.add(vetro);
+  /* cellula dell'epidermide di cipolla, lunga 250 */
+  var gc=new THREE.Group(),cx=-150;
+  gc.add(new THREE.Mesh(boxTondo(250,34,58,9),M(0xcfe8c4,{op:.42,r:.25,cc:.8,sh:.3,dw:false})));
+  gc.children[0].renderOrder=3;
+  var va=new THREE.Mesh(boxTondo(236,26,48,7),M(0xb9dcf2,{op:.3,r:.2,cc:.5,dw:false}));va.renderOrder=2;gc.add(va);
+  var nu=new THREE.Mesh(new THREE.SphereGeometry(9,40,28),M(0x7d5bbf,{r:.4,cc:.5}));nu.scale.set(1.2,.85,1);nu.position.set(40,2,20);gc.add(nu);
+  var nl=new THREE.Mesh(new THREE.SphereGeometry(3,20,14),M(0x4b2f86,{r:.4}));nl.position.set(42,3,27.5);gc.add(nl);
+  var rr0=mulberry(61);for(var q=0;q<70;q++){var gr=new THREE.Mesh(new THREE.SphereGeometry(.8+rr0()*1.2,8,6),M(0xd8cf9a,{r:.5}));gr.position.set((rr0()-.5)*230,(rr0()-.5)*28,(rr0()<.5?-1:1)*(25+rr0()*2));gc.add(gr);}
+  gc.position.set(cx,17.2,0);g0.add(reg('z_cip',gc));g0.add(ombra(300,90,cx,.004,0));
   /* globulo rosso, disco biconcavo di diametro 7,5 */
   var pr=[],n=40,i,Rg=3.75,h=function(r){return Math.sqrt(Math.max(0,1-r*r))*(.05+1.1*r*r-.7*r*r*r*r);};
   for(i=0;i<=n;i++){var r=Math.sin(PI/2*i/n);pr.push(new THREE.Vector2(Math.max(1e-4,r*Rg),-h(r)*Rg));}
@@ -559,9 +597,9 @@ function Scena(el){
   var F=fago({});F.g.scale.setScalar(.05);F.g.position.set(6.55,.122,0);F.g.rotation.y=.4;g0.add(reg('z_fago',F.g));g0.add(ombra(.24,.24,6.55,.003,0));
   var fl=flu({seme:3});fl.scale.setScalar(.05);fl.position.set(6.85,.062,.08);g0.add(reg('z_flu',fl));g0.add(ombra(.14,.14,6.85,.003,.08));
  })();
- var ETI=[{id:'z_rbc',p:new THREE.Vector3(0,2.3,0),s:7.5},{id:'z_batt',p:new THREE.Vector3(5.3,-.02,0),s:2,sotto:1},{id:'z_fago',p:new THREE.Vector3(6.55,.26,0),s:.2},{id:'z_flu',p:new THREE.Vector3(6.85,.135,.08),s:.1}];
+ var ETI=[{id:'z_cip',p:new THREE.Vector3(-150,36,0),s:250},{id:'z_rbc',p:new THREE.Vector3(0,2.3,0),s:7.5},{id:'z_batt',p:new THREE.Vector3(5.3,-.02,0),s:2,sotto:1},{id:'z_fago',p:new THREE.Vector3(6.55,.26,0),s:.2},{id:'z_flu',p:new THREE.Vector3(6.85,.135,.08),s:.1}];
  ETI.forEach(function(e){var d=document.createElement('div');d.className='etich';if(e.sotto)d.style.marginTop='30px';var P=PARTI[e.id];d.innerHTML=P.n+' <small>'+P.m+'</small>';$('etichette').appendChild(d);e.el=d;});
- var KZ=[{z:0,r:21,x:2.6,y:1},{z:.36,r:5.5,x:5.3,y:.42},{z:.72,r:1,x:6.6,y:.11},{z:1,r:.5,x:6.85,y:.065}];
+ var KZ=[{z:0,r:390,x:-128,y:16},{z:.25,r:21,x:2.6,y:1},{z:.52,r:5.5,x:5.3,y:.42},{z:.78,r:1,x:6.6,y:.11},{z:1,r:.5,x:6.85,y:.065}];
  var zoomZ=0;
  function posaZoom(z){for(var i=0;i<KZ.length-1;i++)if(z<=KZ[i+1].z||i===KZ.length-2){var a=KZ[i],b=KZ[i+1],s=ease((z-a.z)/(b.z-a.z));
    return {r:Math.exp(Math.log(a.r)+(Math.log(b.r)-Math.log(a.r))*s),x:a.x+(b.x-a.x)*s,y:a.y+(b.y-a.y)*s};}}
@@ -602,7 +640,7 @@ function Scena(el){
  g2.add(ombra(3.2,3.2,-2.3,-2.1,0));g2.add(ombra(4.6,4.6,2.1,-2.1,0));
 
  /* ================= scheda 04, il ciclo del batteriofago ================= */
- vb=3;var g3=G[3],C3={};
+ vb=3;var g3=new THREE.Group(),C3={v:'fago'};G[3].add(g3);
  (function(){
   var rr=mulberry(31),L=4.4,Rb=1.15,i,k;
   var gl=new THREE.Group();gl.rotation.z=PI/2;g3.add(gl);C3.gl=gl;
@@ -633,6 +671,7 @@ function Scena(el){
   g3.add(ombra(8,3.6,0,-1.7,0));
  })();
  function tempo3(t){
+  g3.visible=C3.v==='fago';CF.g.visible=C3.v==='flu';if(C3.v==='flu'){tempoFlu(t);return;}
   var i,u;
   /* aggancio, iniezione */
   C3.att.forEach(function(F,j){var ua=easeOut(seg(t,.02+j*.03,.13+j*.01)),c=ease(seg(t,.17+j*.015,.26));
@@ -651,6 +690,60 @@ function Scena(el){
   u=seg(t,.78,1);vola(C3.pz,u,1.7,2.5);C3.mW.opacity=.4*(1-ease(seg(t,.8,.95)));
   for(i=0;i<C3.rb.length;i++){var b=C3.rb[i];V0.copy(b);if(u>0){V1.set(b.x,b.y*.3,b.z);if(V1.length()<.01)V1.set(1,0,0);V1.normalize();V0.addScaledVector(V1,easeOut(u)*1.7*(.6+(i%7)/10));}MX.compose(V0,Q4.identity(),SC.set(1,1,1));C3.rib.setMatrixAt(i,MX);}
   C3.rib.instanceMatrix.needsUpdate=true;C3.rib.material.opacity=1-ease(seg(t,.86,1));C3.rib.material.transparent=true;
+ }
+
+ /* il virus dell'influenza su una nostra cellula (cellula delle vie respiratorie, non in scala) */
+ var CF={g:new THREE.Group()};G[3].add(CF.g);
+ (function(){
+  var g=CF.g,rr=mulberry(71),RC=2.6,i,k;CF.RC=RC;
+  var mb=new THREE.Mesh(new THREE.SphereGeometry(RC,72,54),M(0xf4c6b2,{op:.34,ds:true,r:.3,cc:.6,sh:.4,dw:false}));mb.renderOrder=5;g.add(mb);
+  CF.mN=M(0x7d5bbf,{r:.4,cc:.5,op:.92});var nc=new THREE.Mesh(new THREE.SphereGeometry(.95,48,32),CF.mN);nc.position.set(0,-.35,0);g.add(nc);CF.nc=nc;
+  var nl=new THREE.Mesh(new THREE.SphereGeometry(.3,24,16),M(0x4b2f86,{r:.4}));nl.position.set(.25,-.2,.3);g.add(nl);
+  for(i=0;i<7;i++){var mi=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.3,6,12),M(0xe8892a,{r:.4,cc:.4}));var a=i*.9+.4;mi.position.set(1.6*Math.cos(a),-.6+.5*Math.sin(a*2),1.6*Math.sin(a));mi.rotation.set(a,a*2,0);g.add(mi);}
+  var rib=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.035,1),M(0x8a4fa0,{r:.45}),160);
+  for(i=0;i<160;i++){V0.set(rr()-.5,rr()-.5,rr()-.5).normalize().multiplyScalar(1.15+rr()*1.2);MX.compose(V0,Q4.identity(),SC.set(1,1,1));rib.setMatrixAt(i,MX);}g.add(rib);
+  /* due virus che entrano, con la loro vescicola */
+  var mVes=M(0xf4c6b2,{op:.45,ds:true,r:.3,cc:.6,dw:false});CF.mVes=mVes;
+  CF.att=[new THREE.Vector3(-.5,1,.35).normalize(),new THREE.Vector3(.55,.95,.3).normalize()].map(function(d,j){
+   var v=flu({seme:20+j});v.scale.setScalar(.3);g.add(v);var ve=new THREE.Mesh(new THREE.SphereGeometry(.42,32,24),mVes);ve.renderOrder=6;g.add(ve);
+   var np=CF.nc.position.clone().addScaledVector(d,.95);return {v:v,ve:ve,d:d,np:np};});
+  /* pezzi di RNA: 16 che entrano, 48 copie */
+  var p=[];for(i=0;i<=30;i++){var t=i/30,an=t*PI*2*3;p.push(new THREE.Vector3(.04*Math.cos(an),-.15+.3*t,.04*Math.sin(an)));}
+  CF.rna=new THREE.InstancedMesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),40,.022,5),M(0x3d6fd8,{r:.32,cc:.7}),64);CF.rna.frustumCulled=false;g.add(CF.rna);
+  CF.rq=[];for(i=0;i<64;i++)CF.rq.push(new THREE.Quaternion().setFromEuler(new THREE.Euler(rr()*6,rr()*6,rr()*6)));
+  /* sei punti di gemmazione nella parte alta della membrana */
+  CF.siti=[];for(k=0;k<6;k++){var an2=k*PI/3+.3,el=.55+.25*(k%2);CF.siti.push(new THREE.Vector3(Math.cos(an2)*Math.sin(el),Math.cos(el),Math.sin(an2)*Math.sin(el)).normalize());}
+  CF.cp=[];for(i=0;i<48;i++){CF.cp.push({s:i%6,p0:CF.nc.position.clone().add(new THREE.Vector3(rr()-.5,rr()-.5,rr()-.5).normalize().multiplyScalar(.2+rr()*.6)),k:i/48,j:new THREE.Vector3(rr()-.5,rr()-.5,rr()-.5).multiplyScalar(.35)});}
+  /* proteine del virus che compaiono sulla membrana intorno ai siti */
+  CF.pr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.035,.025,.12,6),M(0xffffff,{r:.4,cc:.5}),72);CF.pr.frustumCulled=false;var cG=new THREE.Color(0x5fae6e),cO=new THREE.Color(0xe8892a);
+  CF.pp=[];for(i=0;i<72;i++){var s0=CF.siti[i%6],tg=new THREE.Vector3(rr()-.5,rr()-.5,rr()-.5);tg.addScaledVector(s0,-tg.dot(s0)).normalize();var dd=s0.clone().addScaledVector(tg,.08+rr()*.22).normalize();
+   CF.pp.push({d:dd,k:rr()});CF.pr.setColorAt(i,rr()<.2?cO:cG);}
+  g.add(CF.pr);
+  CF.nv=CF.siti.map(function(s0,k){var v=flu({seme:30+k});v.scale.setScalar(.3);g.add(v);return {v:v,s:s0,tg:new THREE.Vector3(rr()-.5,rr()-.5,rr()-.5).multiplyScalar(.5),k:k};});
+  g.add(ombra(7,7,0,-2.7,0));g.visible=false;
+ })();
+ function tempoFlu(t){
+  var RC=CF.RC,i,u,o;
+  CF.att.forEach(function(A,j){var ua=easeOut(seg(t,.02+j*.03,.12+j*.01)),ui=ease(seg(t,.16+j*.01,.28)),uf=ease(seg(t,.27,.32));
+   var r=RC+.36+(1-ua)*4-ui*1.25;A.v.position.copy(A.d).multiplyScalar(r);A.v.rotation.y=t*3+j;A.ve.position.copy(A.v.position);
+   A.ve.scale.setScalar(Math.max(.001,ease(seg(t,.15+j*.01,.2))*(1-uf)));A.ve.visible=t>.15&&uf<1;
+   opacita(A.v,1-uf);A.v.visible=uf<1;});
+  CF.mVes.opacity=.45;
+  /* RNA che entra nel nucleo, poi copie che escono verso i siti */
+  for(i=0;i<64;i++){var sc=0;V0.set(0,0,0);
+   if(i<16){var A=CF.att[i>>3],ur=ease(seg(t,.3,.42)),un=seg(t,.42,.47);sc=t>.29&&t<.47?1-un:0;
+    V0.copy(A.d).multiplyScalar(RC-1.25).add(V1.set(((i%8)-3.5)*.04,((i*7)%5-2)*.04,((i*3)%7-3)*.03)).lerp(A.np,ur);}
+   else{o=CF.cp[i-16];var uc=easeOut(seg(t,.44+o.k*.1,.5+o.k*.1)),um=ease(seg(t,.56+o.k*.08,.68+o.k*.08)),ug=seg(t,.64+o.s*.03,.72+o.s*.03);
+    sc=uc*(1-ug);var dst=CF.siti[o.s].clone().multiplyScalar(RC-.25).add(o.j.clone().multiplyScalar(.6));V0.copy(o.p0).lerp(dst,um);}
+   MX.compose(V0,CF.rq[i],SC.setScalar(Math.max(.001,sc)));CF.rna.setMatrixAt(i,MX);}
+  CF.rna.instanceMatrix.needsUpdate=true;
+  CF.mN.emissive.setRGB(.25,.12,.4).multiplyScalar(Math.sin(PI*seg(t,.42,.62)));
+  /* proteine sulla membrana */
+  for(i=0;i<72;i++){o=CF.pp[i];var up=easeOut(seg(t,.52+o.k*.06,.58+o.k*.06))*(1-ease(seg(t,.68,.8)));Q4.setFromUnitVectors(UP,o.d);MX.compose(V0.copy(o.d).multiplyScalar(RC+.03),Q4,SC.setScalar(Math.max(.001,up)));CF.pr.setMatrixAt(i,MX);}
+  CF.pr.instanceMatrix.needsUpdate=true;
+  /* gemme che crescono e si staccano */
+  CF.nv.forEach(function(N){var ug=easeOut(seg(t,.64+N.k*.03,.8+N.k*.02)),ul=easeOut(seg(t,.84+N.k*.015,1));
+   N.v.visible=ug>0;N.v.scale.setScalar(Math.max(.001,.3*(.35+.65*ug)));var r=RC-.2+.5*ug+ul*1.3;N.v.position.copy(N.s).multiplyScalar(r).addScaledVector(N.tg,ul);N.v.rotation.y=t*2+N.k;});
  }
 
  /* ================= scheda 05, gli antibiotici ================= */
@@ -801,7 +894,7 @@ function Scena(el){
  /* ---------- puntatore ---------- */
  var cv=R.domElement,ptr=new Map(),pd=0,mosso=0,t0=0;
  var dist=function(){var a=Array.from(ptr.values());return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);};
- function zoomPer(f){if(vi===0){S.play=false;S.zt=null;aggPlay();S.z=clamp(S.z-Math.log(f)/3.74,0,1);mostraTempo();}else{rad=clamp(rad*f,V.r0,V.r1);dirty=true;}}
+ function zoomPer(f){if(vi===0){S.play=false;S.zt=null;aggPlay();S.z=clamp(S.z-Math.log(f)/6.66,0,1);mostraTempo();}else{rad=clamp(rad*f,V.r0,V.r1);dirty=true;}}
  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);mosso=0;t0=performance.now();});
  cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY];
   if(ptr.size===1){var dx=n[0]-o[0],dy=n[1]-o[1];mosso+=Math.abs(dx)+Math.abs(dy);th-=dx*.008;ph=clamp(ph-dy*.008,.15,PI-.15);}
@@ -812,7 +905,7 @@ function Scena(el){
  cv.addEventListener('pointerup',su);cv.addEventListener('pointercancel',su);
  cv.addEventListener('wheel',function(e){e.preventDefault();zoomPer(1+e.deltaY*.001);},{passive:false});
  var ray=new THREE.Raycaster(),v2=new THREE.Vector2(),SFONDO={b_capsula:1,b_citoplasma:1};
- function tocco(e){if(vi===3||vi===4)return;var r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ function tocco(e){if(vi>=3)return;var r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
   ray.setFromCamera(v2,cam);
   var h=ray.intersectObjects(G[vi].children,true).filter(function(x){return x.object.userData.id&&x.object.visible;});
   var p=h.filter(function(x){return !SFONDO[x.object.userData.id];})[0]||h[0];
@@ -822,7 +915,7 @@ function Scena(el){
 
  /* ---------- scheda 01, ingrandimento, etichette e barra della scala ---------- */
  function zoom(z){zoomZ=z;var P=posaZoom(z);rad=P.r;TG.set(P.x,P.y,0);dirty=true;}
- var SCALE=[.01,.02,.05,.1,.2,.5,1,2,5,10],PV=new THREE.Vector3();
+ var SCALE=[.01,.02,.05,.1,.2,.5,1,2,5,10,20,50,100],PV=new THREE.Vector3();
  function etichette(){
   var w=el.clientWidth,h=el.clientHeight,d=rad*fit,wpp=2*d*Math.tan(cam.fov*PI/360)/h,L=SCALE[0];
   for(var i=0;i<SCALE.length;i++)if(SCALE[i]/wpp<=150)L=SCALE[i];
@@ -851,6 +944,7 @@ function Scena(el){
  resize();
  return {evidenzia:evidenzia,vista:vista,resize:resize,zoom:zoom,
   tempo:function(n,t){if(n===3)tempo3(t);else if(n===4)tempo4(t);dirty=true;},
+  virus3:function(v){C3.v=v;tempo3(S.t[3]);dirty=true;},
   caso:function(c){C4.caso=c;ultimiFori=-1;tempo4(S.t[4]);dirty=true;},
   flagello:function(on){flaOn=on;dirty=true;},
   sim:{reset:function(){SIM.reset();dirty=true;},anti:function(){SIM.anti();dirty=true;},plasmidi:SIM.plasmidi,stato:SIM.stato,corri:function(on){simOn=on;}},
@@ -860,7 +954,7 @@ function Scena(el){
 }
 var scena=null;
 function avviaScena(){scena=Scena($('stage'));if(!scena)return;
- scena.vista(S.sc);scena.evidenzia(S.sel?[S.sel]:[]);scena.caso(S.caso);scena.tempo(3,S.t[3]);mostraTempo();
+ scena.vista(S.sc);scena.evidenzia(S.sel?[S.sel]:[]);scena.caso(S.caso);scena.virus3(S.v4);mostraTempo();
  scena.ruota($('oRot').getAttribute('aria-checked')==='true');scena.flagello($('oFla').getAttribute('aria-checked')==='true');if(S.sc===5)aggConta(true);}
 requestAnimationFrame(function(){setTimeout(avviaScena,0);});
 $('bReset').onclick=function(){if(scena)scena.reset();};
@@ -871,15 +965,17 @@ schermoIntero($('b3d'),$('bIntero'),function(){setTimeout(function(){if(scena)sc
 /* croce e descrizione della console: le frecce toccano il chip vicino, nome e testo si copiano dalla pagina */
 (function(){
  var C=$('pannello');
- function chips(){return Array.prototype.slice.call(C.querySelectorAll('.chip'));}
+ function chips(){return Array.prototype.slice.call(C.querySelectorAll(S.sc===3?'.chip[data-f]':'.chip'));}
  function agg(){
-  var a=C.querySelector('.chip.attivo');$('pNome').textContent=a?a.textContent.trim():(S.sc===0?'Scegli un oggetto':S.sc===5?'Scegli un tipo':'Scegli una parte');
+  var a=C.querySelector(S.sc===3?'.chip[data-f].attivo':'.chip.attivo');
+  document.querySelectorAll('#leva4 button').forEach(function(x){x.classList.toggle('attivo',x.dataset.lv===S.v4);});$('pNome').textContent=a?a.textContent.trim():(S.sc===0?'Scegli un oggetto':'Scegli una parte');
   var p=$('pDesc');p.textContent='';var t=$('infoT').textContent.trim();
   if(t){var b=document.createElement('b');b.textContent=t+' ';p.appendChild(b);}
   p.appendChild(document.createTextNode($('infoD').textContent));}
  $('pSel').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;
-  var k=chips(),n=k.length;if(!n)return;var i=k.indexOf(C.querySelector('.chip.attivo')),d=+b.dataset.d;
+  var k=chips(),n=k.length;if(!n)return;var i=k.indexOf(C.querySelector(S.sc===3?'.chip[data-f].attivo':'.chip.attivo')),d=+b.dataset.d;
   k[i<0?(d>0?0:n-1):(i+d+n)%n].click();});
+ $('leva4').addEventListener('click',function(e){var b=e.target.closest('[data-lv]');if(!b)return;var c=C.querySelector('[data-v="'+b.dataset.lv+'"]');if(c)c.click();});
  var mo=new MutationObserver(agg);
  [C,$('infoT'),$('infoD')].forEach(function(x){mo.observe(x,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});});
  agg();})();
@@ -904,6 +1000,9 @@ impostaScheda(0);
 var IMG={hi:PT+'saluto.webp',idle:PT+'microscopio.webp',ok:PT+'occhiolino_indica.webp',ko:PT+'braccia_conserte.webp'};
 precarica(IMG);
 var DOMANDE=[
+ {q:"Quanto è lunga, circa, una cellula della pellicina della cipolla?",o:["250 µm, un quarto di millimetro","2,5 cm","2,5 nm"],d:["","2,5 cm si vedrebbero benissimo a occhio nudo.","2,5 nm è meno di un virus."]},
+ {q:"Le cellule delle piante sono sempre più grandi di quelle degli animali?",o:["No, le dimensioni variano molto in entrambi","Sì, sempre","No, sono sempre più piccole"],d:["","Ci sono cellule vegetali piccole e cellule animali enormi, come i neuroni lunghi più di un metro.","Molte cellule vegetali, come quelle della cipolla, sono più grandi di molte cellule animali."]},
+ {q:"Come escono i nuovi virus dell'influenza dalla cellula?",o:["Spuntano dalla membrana come gemme e si staccano","Fanno scoppiare subito la cellula","Escono dal nucleo attraverso un tubo"],d:["","Così fa il batteriofago con il batterio. L'influenza esce per gemmazione, anche se poi la cellula muore.","Il nucleo è dove si copia l'RNA, ma i virus nascono sotto la membrana."]},
  {q:"Quale di questi è il più piccolo?",o:["Un virus dell'influenza","Un batterio","Un globulo rosso"],d:["","Un batterio è circa venti volte più lungo di un virus dell'influenza.","Il globulo rosso è il più grande dei tre, circa 7 µm."]},
  {q:"Quanto è lungo, circa, un batterio come Escherichia coli?",o:["2 µm, cioè 2 millesimi di millimetro","2 mm","2 nm"],d:["","Un oggetto di 2 mm si vedrebbe a occhio nudo, come un granello di sabbia.","2 nm è molto meno di qualsiasi virus."]},
  {q:"Con quale strumento si vedono quasi tutti i virus?",o:["Il microscopio elettronico","Il microscopio ottico","Una lente d'ingrandimento"],d:["","Il microscopio ottico mostra i batteri, ma quasi tutti i virus sono troppo piccoli.","Una lente non basta nemmeno per i batteri."]},
@@ -942,8 +1041,8 @@ function fine(){
  $('qAgain').onclick=avviaQuiz;}
 });
 </script>
-<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Le dimensioni di globuli rossi, batteri e virus a confronto, la struttura del batterio e di due virus in 3D, il ciclo del batteriofago che distrugge il batterio, come agisce la penicillina e perché non serve contro i virus, e come l'antibiotico seleziona i batteri resistenti. Con un quiz.</p>
-<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Globulo rosso, diametro di circa 7 µm (da 6,2 a 8,2 µm). <a href="https://en.wikipedia.org/wiki/Red_blood_cell" target="_blank" rel="noopener">Wikipedia, Red blood cell</a></li><li>Escherichia coli, lungo circa 2 µm e largo meno di 1 µm (da 0,25 a 1 µm); in condizioni favorevoli si divide in circa 20 minuti. <a href="https://en.wikipedia.org/wiki/Escherichia_coli" target="_blank" rel="noopener">Wikipedia, Escherichia coli</a></li><li>Batteriofago T4, lungo circa 200 nm e largo circa 90 nm; da un batterio escono circa cento nuovi virus (da 100 a 150) in circa mezz'ora. <a href="https://en.wikipedia.org/wiki/Escherichia_virus_T4" target="_blank" rel="noopener">Wikipedia, Escherichia virus T4</a></li><li>Virus dell'influenza, diametro di circa 100 nm (da 80 a 120 nm), emoagglutinina e neuraminidasi nell'involucro (le lettere H e N dei nomi come H1N1), genoma di RNA in otto pezzi. <a href="https://en.wikipedia.org/wiki/Influenza_A_virus" target="_blank" rel="noopener">Wikipedia, Influenza A virus</a></li><li>Penicillina scoperta nel 1928 da Alexander Fleming; blocca gli enzimi che collegano le maglie del peptidoglicano della parete, e il batterio va incontro a lisi. <a href="https://en.wikipedia.org/wiki/Penicillin" target="_blank" rel="noopener">Wikipedia, Penicillin</a></li><li>Resistenza agli antibiotici per selezione e per passaggio di plasmidi tra batteri; nel 2019 circa 1,27 milioni di morti causate direttamente da batteri resistenti. <a href="https://en.wikipedia.org/wiki/Antimicrobial_resistance" target="_blank" rel="noopener">Wikipedia, Antimicrobial resistance</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Le dimensioni di cellule, batteri e virus a confronto, la struttura del batterio e di due virus in 3D, come si moltiplicano il batteriofago in un batterio e il virus dell'influenza in una nostra cellula, come agisce la penicillina e perché non serve contro i virus, e come l'antibiotico seleziona i batteri resistenti. Con un quiz.</p>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Cellule dell'epidermide della cipolla, lunghe circa 250 µm (da 250 a 400 µm). <a href="https://waynesword.net/lmexer1.htm" target="_blank" rel="noopener">Wayne's Word, W. P. Armstrong, Physical Properties and Structure of Cells</a></li><li>Il prolungamento di un neurone motorio va dalla base della colonna vertebrale alle dita dei piedi e supera il metro. <a href="https://en.wikipedia.org/wiki/Neuron" target="_blank" rel="noopener">Wikipedia, Neuron</a></li><li>Globulo rosso, diametro di circa 7 µm (da 6,2 a 8,2 µm). <a href="https://en.wikipedia.org/wiki/Red_blood_cell" target="_blank" rel="noopener">Wikipedia, Red blood cell</a></li><li>Escherichia coli, lungo circa 2 µm e largo meno di 1 µm (da 0,25 a 1 µm); in condizioni favorevoli si divide in circa 20 minuti. <a href="https://en.wikipedia.org/wiki/Escherichia_coli" target="_blank" rel="noopener">Wikipedia, Escherichia coli</a></li><li>Batteriofago T4, lungo circa 200 nm e largo circa 90 nm; da un batterio escono circa cento nuovi virus (da 100 a 150) in circa mezz'ora. <a href="https://en.wikipedia.org/wiki/Escherichia_virus_T4" target="_blank" rel="noopener">Wikipedia, Escherichia virus T4</a></li><li>Virus dell'influenza, diametro di circa 100 nm (da 80 a 120 nm), emoagglutinina e neuraminidasi nell'involucro (le lettere H e N dei nomi come H1N1), genoma di RNA in otto pezzi. <a href="https://en.wikipedia.org/wiki/Influenza_A_virus" target="_blank" rel="noopener">Wikipedia, Influenza A virus</a></li><li>Ciclo del virus dell'influenza, aggancio con l'emoagglutinina, ingresso in una vescicola, copie dell'RNA nel nucleo, uscita per gemmazione dalla membrana, distacco grazie alla neuraminidasi, morte della cellula infettata. <a href="https://en.wikipedia.org/wiki/Influenza" target="_blank" rel="noopener">Wikipedia, Influenza</a></li><li>Penicillina scoperta nel 1928 da Alexander Fleming; blocca gli enzimi che collegano le maglie del peptidoglicano della parete, e il batterio va incontro a lisi. <a href="https://en.wikipedia.org/wiki/Penicillin" target="_blank" rel="noopener">Wikipedia, Penicillin</a></li><li>Resistenza agli antibiotici per selezione e per passaggio di plasmidi tra batteri; nel 2019 circa 1,27 milioni di morti causate direttamente da batteri resistenti. <a href="https://en.wikipedia.org/wiki/Antimicrobial_resistance" target="_blank" rel="noopener">Wikipedia, Antimicrobial resistance</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Biologia</a>
 <script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
