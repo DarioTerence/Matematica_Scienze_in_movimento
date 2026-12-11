@@ -167,15 +167,15 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
 <p class="sub" id="sub"></p>
 
 <nav class="schede" role="tablist" aria-label="Schede">
- <button class="scheda attiva" role="tab" aria-selected="true" data-p="dna"><span class="num">01</span>Dal DNA ai cromosomi</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="ciclo"><span class="num">02</span>Il ciclo cellulare</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="mitosi"><span class="num">03</span>La mitosi</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="meiosi"><span class="num">04</span>La meiosi</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="quiz"><span class="num">05</span>Allenati</button>
+ <button class="scheda attiva" role="tab" id="t-dna" aria-controls="p-dna" aria-selected="true" data-p="dna"><span class="num">01</span>Dal DNA ai cromosomi</button>
+ <button class="scheda" role="tab" id="t-ciclo" aria-controls="p-ciclo" aria-selected="false" data-p="ciclo"><span class="num">02</span>Il ciclo cellulare</button>
+ <button class="scheda" role="tab" id="t-mitosi" aria-controls="p-mitosi" aria-selected="false" data-p="mitosi"><span class="num">03</span>La mitosi</button>
+ <button class="scheda" role="tab" id="t-meiosi" aria-controls="p-meiosi" aria-selected="false" data-p="meiosi"><span class="num">04</span>La meiosi</button>
+ <button class="scheda" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" data-p="quiz"><span class="num">05</span>Allenati</button>
 </nav>
 
 <!-- 01 dal DNA ai cromosomi -->
-<section id="p-dna">
+<section id="p-dna" role="tabpanel" aria-labelledby="t-dna">
  <div class="layout senza-tempo" data-intero id="iDna">
   <div>
    <div class="stage" id="st-dna">
@@ -200,7 +200,7 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
 </section>
 
 <!-- 02 il ciclo cellulare -->
-<section id="p-ciclo" class="hide">
+<section id="p-ciclo" class="hide" role="tabpanel" aria-labelledby="t-ciclo">
  <div class="layout senza-tempo con-anello" data-intero id="iCiclo">
   <div>
    <div class="stage" id="st-ciclo">
@@ -224,7 +224,7 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
 </section>
 
 <!-- 03 la mitosi -->
-<section id="p-mitosi" class="hide">
+<section id="p-mitosi" class="hide" role="tabpanel" aria-labelledby="t-mitosi">
  <div class="layout" data-intero id="iMitosi">
   <div>
    <div class="stage" id="st-mitosi">
@@ -255,7 +255,7 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
 </section>
 
 <!-- 04 la meiosi -->
-<section id="p-meiosi" class="hide">
+<section id="p-meiosi" class="hide" role="tabpanel" aria-labelledby="t-meiosi">
  <div class="layout" data-intero id="iMeiosi">
   <div>
    <div class="stage" id="st-meiosi">
@@ -293,7 +293,7 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
 </section>
 
 <!-- 05 allenati -->
-<section id="p-quiz" class="hide">
+<section id="p-quiz" class="hide" role="tabpanel" aria-labelledby="t-quiz">
  <div class="card quiz" id="quiz"></div>
 </section>
 </div>
