@@ -347,6 +347,31 @@ input[readonly][inputmode="none"] { caret-color: transparent; }
 .fonti a:hover,
 .fonti a:focus-visible { color: #c6d4ea; text-decoration-color: currentColor; }
 
+/* Link alla Pagina Facebook (dal 13 dic 2026): icona "f" in un cerchio dentro la riga "Fonti",
+   cosi' resta accanto alla parola anche quando l'elenco e' aperto. Cliccarla non apre le fonti. */
+.fonti a.link-fb {
+  display: inline-flex;
+  margin-left: 0.35em;
+  vertical-align: middle;
+  color: #6f819c;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.fonti a.link-fb svg {
+  width: 1.9em;
+  height: 1.9em;
+  padding: 0.35em;
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  fill: currentColor;
+  transition: box-shadow .2s ease;
+}
+.fonti a.link-fb:hover,
+.fonti a.link-fb:focus-visible { color: #6aa5ff; }
+.fonti a.link-fb:hover svg,
+.fonti a.link-fb:focus-visible svg { box-shadow: 0 0 8px rgba(106, 165, 255, .6); }
+
 /* ---------- Schermo intero di una scheda (dal 24 nov 2026) ---------- */
 /* Il blocco della scheda porta data-intero; il pulsante e la logica sono in schermoIntero()
    di animazioni.js. A schermo intero il blocco riempie la finestra: dentro restano la scena

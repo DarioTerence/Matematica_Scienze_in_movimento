@@ -511,7 +511,7 @@ footer .motto { display: block; }
 footer .copyright { display: block; margin-top: 8px; font-size: 0.78rem; color: var(--testo-dim); }
 
 /* Link alla Pagina Facebook: icona "f" in un cerchio, colore del testo attenuato, azzurro al passaggio */
-.link-fb {
+a.link-fb {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
@@ -519,7 +519,7 @@ footer .copyright { display: block; margin-top: 8px; font-size: 0.78rem; color: 
   text-decoration: none;
   transition: color 0.2s ease;
 }
-.link-fb svg {
+a.link-fb svg {
   width: 1.9em;
   height: 1.9em;
   flex: none;
@@ -529,11 +529,15 @@ footer .copyright { display: block; margin-top: 8px; font-size: 0.78rem; color: 
   fill: currentColor;
   transition: box-shadow 0.2s ease;
 }
-.link-fb:hover,
-.link-fb:focus-visible { color: #6aa5ff; }
-.link-fb:hover svg,
-.link-fb:focus-visible svg { box-shadow: 0 0 8px rgba(106, 165, 255, 0.6); }
-footer .link-fb { margin-top: 12px; font-size: 0.85rem; }
+a.link-fb:hover,
+a.link-fb:focus-visible { color: #6aa5ff; }
+a.link-fb:hover svg,
+a.link-fb:focus-visible svg { box-shadow: 0 0 8px rgba(106, 165, 255, 0.6); }
+/* Nel fondo pagina: accanto al copyright o, dove ci sono, dentro la riga "Fonti" (resta li' anche aprendo l'elenco) */
+footer a.link-fb,
+.fonti a.link-fb { margin-left: 0.35em; vertical-align: middle; color: var(--testo-dim); text-decoration: none; }
+footer a.link-fb:hover, footer a.link-fb:focus-visible,
+.fonti a.link-fb:hover, .fonti a.link-fb:focus-visible { color: #6aa5ff; }
 /* Nella pagina "Il progetto" il link ha i colori degli altri link del racconto; sottolineato solo il testo */
 .riga-fb .link-fb-testo { color: #9cc5ff; text-decoration: none; }
 .riga-fb .link-fb-testo span { text-decoration: underline; text-decoration-color: rgba(156, 197, 255, 0.4); text-underline-offset: 3px; }
