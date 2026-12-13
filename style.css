@@ -510,6 +510,38 @@ footer .firma-img {
 footer .motto { display: block; }
 footer .copyright { display: block; margin-top: 8px; font-size: 0.78rem; color: var(--testo-dim); }
 
+/* Link alla Pagina Facebook: icona "f" in un cerchio, colore del testo attenuato, azzurro al passaggio */
+.link-fb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--testo-dim);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.link-fb svg {
+  width: 1.9em;
+  height: 1.9em;
+  flex: none;
+  padding: 0.35em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  fill: currentColor;
+  transition: box-shadow 0.2s ease;
+}
+.link-fb:hover,
+.link-fb:focus-visible { color: #6aa5ff; }
+.link-fb:hover svg,
+.link-fb:focus-visible svg { box-shadow: 0 0 8px rgba(106, 165, 255, 0.6); }
+footer .link-fb { margin-top: 12px; font-size: 0.85rem; }
+/* Nella pagina "Il progetto" il link ha i colori degli altri link del racconto; sottolineato solo il testo */
+.riga-fb .link-fb-testo { color: #9cc5ff; text-decoration: none; }
+.riga-fb .link-fb-testo span { text-decoration: underline; text-decoration-color: rgba(156, 197, 255, 0.4); text-underline-offset: 3px; }
+.riga-fb .link-fb-testo:hover,
+.riga-fb .link-fb-testo:focus-visible { color: #c6dcff; }
+.riga-fb .link-fb-testo:hover span,
+.riga-fb .link-fb-testo:focus-visible span { text-decoration-color: currentColor; }
+
 /* Firma cliccabile (pagine di disciplina): porta alla home, bagliore al passaggio */
 footer .firma-home {
   display: block;
