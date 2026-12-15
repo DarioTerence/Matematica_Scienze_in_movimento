@@ -347,30 +347,16 @@ input[readonly][inputmode="none"] { caret-color: transparent; }
 .fonti a:hover,
 .fonti a:focus-visible { color: #c6d4ea; text-decoration-color: currentColor; }
 
-/* Link alla Pagina Facebook (dal 13 dic 2026): icona "f" in un cerchio dentro la riga "Fonti",
-   cosi' resta accanto alla parola anche quando l'elenco e' aperto. Cliccarla non apre le fonti. */
-.fonti a.link-fb {
-  display: inline-flex;
-  margin-left: 0.35em;
-  vertical-align: middle;
-  color: #6f819c;
-  text-decoration: none;
-  transition: color .2s ease;
-}
-.fonti a.link-fb svg {
-  width: 1.9em;
-  height: 1.9em;
-  padding: 0.35em;
-  box-sizing: border-box;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  fill: currentColor;
-  transition: box-shadow .2s ease;
-}
-.fonti a.link-fb:hover,
-.fonti a.link-fb:focus-visible { color: #6aa5ff; }
-.fonti a.link-fb:hover svg,
-.fonti a.link-fb:focus-visible svg { box-shadow: 0 0 8px rgba(106, 165, 255, .6); }
+/* Link alla Pagina Facebook (dal 15 dic 2026): riga propria sotto il paragrafo "di cosa parla", lontana dalla riga Fonti.
+   Icona "f" in un cerchio e testo sottolineato in modo leggero; area di tocco alta almeno 40 px. */
+.riga-fb { max-width: 640px; margin: 6px auto 0; padding: 0 16px; text-align: center; font: 13px/1.55 Calibri, Carlito, 'Segoe UI', sans-serif; }
+.riga-fb a.link-fb { display: inline-flex; align-items: center; gap: .5em; min-height: 40px; color: #9cc5ff; text-decoration: none; transition: color .2s ease; }
+.riga-fb a.link-fb svg { width: 1.9em; height: 1.9em; flex: none; padding: 0.35em; box-sizing: border-box; border: 1px solid currentColor; border-radius: 50%; fill: currentColor; transition: box-shadow .2s ease; }
+.riga-fb a.link-fb span { text-decoration: underline; text-decoration-color: rgba(156, 197, 255, .4); text-underline-offset: 3px; }
+.riga-fb a.link-fb:hover,
+.riga-fb a.link-fb:focus-visible { color: #c6dcff; }
+.riga-fb a.link-fb:hover svg,
+.riga-fb a.link-fb:focus-visible svg { box-shadow: 0 0 8px rgba(106, 165, 255, .6); }
 
 /* ---------- Schermo intero di una scheda (dal 24 nov 2026) ---------- */
 /* Il blocco della scheda porta data-intero; il pulsante e la logica sono in schermoIntero()
@@ -489,3 +475,17 @@ html.in-intero .torna-sito { display: none !important; }
 .leva > button:active { transform: translateY(1px); }
 /* la leva esiste solo nella console: fuori resta nascosta */
 [data-intero]:not(.intero) .leva { display: none !important; }
+
+/* ---- Scena fissa (15 dic 2026): su telefono in verticale la scena resta ferma in alto mentre si scorre il testo sotto.
+   Sul contenitore della colonna della scena `scena-fissa-col` (diventa display:contents, così la scena è figlia diretta della
+   griglia della scheda e resta ferma per tutta la scheda), sulla scena `scena-fissa`, sulla barra dei comandi subito sotto
+   (tempo, azioni) `scena-fissa-bar`, che si ferma sotto la scena. Altezza della scena nella variabile --sf-h.
+   Non vale in orizzontale né nella modalità console (`.intero`). ---- */
+@media (max-width: 760px) and (orientation: portrait) {
+  :root { --sf-h: max(36vh, 230px); }
+  .scena-fissa-col { display: contents; }
+  .stage.scena-fissa { position: sticky; top: 4px; z-index: 6; height: var(--sf-h); min-height: 0; }
+  .scena-fissa-bar { position: sticky; top: calc(var(--sf-h) + 8px); z-index: 6; background: var(--bg, #0a0f1a); padding-top: 4px; padding-bottom: 4px; }
+  .intero .stage.scena-fissa { position: absolute; top: 0; z-index: auto; height: auto; }
+  .intero .scena-fissa-bar { position: static; z-index: auto; background: none; padding: 0; }
+}
