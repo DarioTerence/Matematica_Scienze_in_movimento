@@ -90,7 +90,7 @@ function Atomo(z,nn,eti){
   var nuovo=[];
   for(var i=0;i<pos.length;i++){var t=tip[i],q=usati[t].shift();
    if(!q){q={t:t,m:palla(t==='p'?C_P:C_N,.125)};nuc.add(q.m);q.da=anima?fibo(Math.floor(Math.random()*40),40).multiplyScalar(RG(3)+1.2):pos[i].clone();q.m.position.copy(q.da);q.u=anima?0:1;}
-   else{q.da=q.m.position.clone();q.u=anima?0:1;}
+   else{q.da=q.m.position.clone();q.u=anima?0:1;q.m.scale.setScalar(.125);}
    q.a=pos[i];q.via=false;nuovo.push(q);}
   ['p','n'].forEach(function(t){usati[t].forEach(function(q){q.da=q.m.position.clone();q.a=q.da.clone().normalize().multiplyScalar(RG(3)+1.5);q.u=anima?0:1;q.via=true;if(!anima)nuc.remove(q.m);else nuovo.push(q);});});
   A.part=nuovo;
