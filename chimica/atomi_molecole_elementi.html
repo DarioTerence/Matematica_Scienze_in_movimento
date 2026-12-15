@@ -6,13 +6,13 @@
 <!-- © 2026 Prof. T. Tutti i diritti riservati. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Atomi, molecole ed elementi - Scienza in Movimento</title>
-<meta name="description" content="Dentro la materia fino all'atomo: protoni, neutroni ed elettroni, molecole, sostanze semplici e composte, tavola degli elementi e storia delle scoperte.">
+<meta name="description" content="Dentro la materia fino all'atomo: protoni, neutroni ed elettroni, isotopi e ioni, molecole, sostanze semplici e composte, tavola degli elementi e storia delle scoperte.">
 <link rel="canonical" href="https://scienzainmovimento.it/chimica/atomi_molecole_elementi.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scienza in Movimento">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Atomi, molecole ed elementi - Scienza in Movimento">
-<meta property="og:description" content="Dentro la materia fino all'atomo: protoni, neutroni ed elettroni, molecole, sostanze semplici e composte, tavola degli elementi e storia delle scoperte.">
+<meta property="og:description" content="Dentro la materia fino all'atomo: protoni, neutroni ed elettroni, isotopi e ioni, molecole, sostanze semplici e composte, tavola degli elementi e storia delle scoperte.">
 <meta property="og:url" content="https://scienzainmovimento.it/chimica/atomi_molecole_elementi.html">
 <meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
 <meta property="og:image:width" content="1200">
@@ -193,7 +193,7 @@ button{font-family:inherit}
 #b3d.intero .opzioni{top:calc(62px + var(--st));left:calc(12px + var(--sl));width:130px}
 #b3d.intero .opzioni[open]{width:auto;right:calc(64px + var(--sr))}
 #b3d.intero{--h:182px}
-#b3d.intero[data-s="2"]{--h:206px}
+#b3d.intero[data-s="2"]{--h:254px}
 #b3d.intero[data-s="3"]{--h:254px}
 #b3d.intero #selVoce{position:static}
 #b3d.intero .stage{bottom:calc(var(--h) + 24px + var(--sb))}
@@ -201,7 +201,7 @@ button{font-family:inherit}
 #b3d.intero .info{left:calc(24px + var(--sl));right:calc(24px + var(--sr));top:auto;bottom:calc(88px + var(--sb))}
 #b3d.intero .info p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0 0}
 #b3d.intero .azioni-scena,#b3d.intero #barra1{left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(22px + var(--sb));height:60px}
-#b3d.intero #modi3{left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(var(--h) - 46px + var(--sb))}
+#b3d.intero #modi3,#b3d.intero #modi2{left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(var(--h) - 46px + var(--sb))}
 #b3d.intero .conti{font-size:14px;margin:4px 0 0}
 #b3d.intero .azioni-scena .et{display:none}
 /* blocco 3D, orizzontale */
@@ -214,8 +214,8 @@ button{font-family:inherit}
  #b3d.intero .stage .comando-scena{right:-102px!important}
  #b3d.intero #selScheda{left:calc(24px + var(--sl));right:auto;width:216px}
  #b3d.intero .info{left:calc(24px + var(--sl));width:216px;top:calc(68px + var(--st));bottom:auto;max-height:calc(100% - 100px - var(--st));overflow:auto}
- #b3d.intero[data-s="3"] .info{top:calc(116px + var(--st))}
- #b3d.intero #modi3{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(66px + var(--st));bottom:auto}
+ #b3d.intero[data-s="3"] .info,#b3d.intero[data-s="2"] .info{top:calc(116px + var(--st))}
+ #b3d.intero #modi3,#b3d.intero #modi2{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(66px + var(--st));bottom:auto}
  #b3d.intero .info p{-webkit-line-clamp:7}
  #b3d.intero .azioni-scena{left:auto;right:calc(12px + var(--sr));width:140px;top:calc(196px + var(--st));bottom:auto;height:auto;flex-direction:column;gap:10px}
  #b3d.intero #barra1{left:calc(264px + var(--sl));right:calc(164px + var(--sr));bottom:calc(12px + var(--sb));height:72px;background:#232b3b;border:1px solid #2a3850;border-radius:16px;padding:0 14px}
@@ -230,7 +230,7 @@ button{font-family:inherit}
  .intero .csel>span{flex:1!important;min-height:40px!important;border:0!important;border-top:1px solid #34476b!important;border-bottom:1px solid #34476b!important}
  .intero .csel>.freccia:first-child{border-radius:12px 4px 4px 12px!important}
  .intero .csel>.freccia:last-child{border-radius:4px 12px 12px 4px!important}
- #b3d.intero #az2{flex-direction:row}
+ #b3d.intero #az2,#b3d.intero #az2i{flex-direction:row}
  #btav.intero #selVista>span{font-size:13px}
 }
 /* blocco della tavola */
@@ -328,8 +328,14 @@ button{font-family:inherit}
    <button data-m="0" aria-pressed="true">Semplici</button>
    <button data-m="1" aria-pressed="false">Composte</button>
   </div>
+  <div class="modalita hide" id="modi2" role="group" aria-label="Atomo, isotopi o ioni">
+   <button data-m="0" aria-pressed="true">Atomo</button>
+   <button data-m="1" aria-pressed="false">Isotopi</button>
+   <button data-m="2" aria-pressed="false">Ioni</button>
+  </div>
   <div class="card info" aria-live="polite">
    <div class="chips solo-pagina" id="chips1" style="margin:0 0 10px"></div>
+   <div class="chips solo-pagina hide" id="chips2" style="margin:0 0 10px"></div>
    <div class="chips solo-pagina hide" id="chips3" style="margin:0 0 10px"></div>
    <div class="csel" id="selVoce"><button class="freccia" data-d="-1" aria-label="Precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="selNome"></span><button class="freccia" data-d="1" aria-label="Successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
    <h2 class="solo-pagina" id="infoT" style="margin-top:10px"></h2>
@@ -340,6 +346,9 @@ button{font-family:inherit}
   <div class="azioni-scena hide" id="az2">
    <div><button class="tondo" id="bMenoP" aria-label="Togli un protone">−p</button><div class="et">togli</div></div>
    <div><button class="tondo pieno" id="bPiuP" aria-label="Aggiungi un protone">+p</button><div class="et">aggiungi</div></div>
+  </div>
+  <div class="azioni-scena hide" id="az2i">
+   <div><button class="tondo pieno" id="bPassa" style="width:auto;padding:0 20px;border-radius:999px">Passa l'elettrone</button></div>
   </div>
   <div class="azioni-scena hide" id="az3">
    <div><button class="tondo pieno" id="bSmonta" style="width:auto;padding:0 20px;border-radius:999px">Smonta</button></div>
@@ -406,6 +415,8 @@ var T_TAPPA=3.6;     /* s, viaggio da una tappa dello zoom alla successiva */
 var T_SOSTA=1.6;     /* s, sosta su ogni tappa quando lo zoom va da solo */
 var T_MENDEL=1.4;    /* s, la tavola si trasforma in quella di Mendeleev e ritorno */
 var T_VOLO=.9;       /* s, protone o neutrone che entra o esce dal nucleo */
+var T_ELET=1.5;      /* s, un elettrone passa da un atomo all'altro */
+var T_SEQ=.55;       /* s, tra un elettrone e il successivo quando ne passano due */
 var T_ATOMO=.32;     /* s, comparsa di un atomo quando si costruisce una molecola */
 var T_SMONTA=1.1;    /* s, la molecola si smonta o si ricompone */
 var T_STORIA=60;     /* s, tutta la storia delle scoperte */
@@ -550,7 +561,7 @@ $('selScheda').addEventListener('click',function(e){var b=e.target.closest('.fre
 
 /* ================= SCENA 3D ================= */
 /* forme 3D di atomi e molecole: file comune molecole_3d.js (tempi passati da qui) */
-var M3=Molecole3D(window.THREE,{T_VOLO:T_VOLO,T_ATOMO:T_ATOMO,T_SMONTA:T_SMONTA});
+var M3=Molecole3D(window.THREE,{T_VOLO:T_VOLO,T_ATOMO:T_ATOMO,T_SMONTA:T_SMONTA,T_ELET:T_ELET});
 var V=M3.V,COLA=M3.COLA,RA=M3.RA,C_P=M3.C_P,C_N=M3.C_N,C_E=M3.C_E,NOME_EL=M3.NOME_EL,NEUTRONI=M3.NEUTRONI,MOL=M3.MOL,
  Scena=M3.Scena,palla=M3.palla,cil=M3.cil,testo=M3.testo,fibo=M3.fibo,geo=M3.geo,sfera=M3.sfera,
  gusci=M3.gusci,RG=M3.RG,Atomo=M3.Atomo,reticolo=M3.reticolo,contaAtomi=M3.contaAtomi,Molecola=M3.Molecola,
@@ -644,17 +655,93 @@ $('chips1').addEventListener('click',function(e){var b=e.target.closest('[data-k
 var BUB1=['Una goccia d\'acqua. Tocca ▶ e scendi fino alle sue molecole e ai suoi atomi.','Un chiodo di ferro. Tocca ▶ e guarda come sono ordinati i suoi atomi.','Un palloncino pieno d\'aria. Tocca ▶ e scopri che l\'aria è fatta di molecole che corrono.'];
 function sostanza(i){S1.s=i;S1.u=0;S1.a=null;$('zoom1').value=0;fermo1();chips1();if(scena){var W=costruisci1();scena.usa(W,7.2,agg1);}ultimaT=-1;mostraTappa();dici('img3d','bub3d',BUB1[i],'hi');}
 
-/* ================= SCHEDA 02, l'atomo ================= */
-var S2={z:6,A:null};
-function info2(){var e=EL[S2.z-1],nn=NEUTRONI[S2.z],gs=gusci(S2.z);
+/* ================= SCHEDA 02, l'atomo, gli isotopi e gli ioni ================= */
+var S2={z:6,A:null,D:null,R:null,W:null,m:0,iso:0,ion:0,tr:null,fatto:false,eti:[null,null]};
+function plu(n,s,p){return n+' '+(n===1?s:p);}
+function conti2(a){$('conti').innerHTML=a.map(function(x){return '<span><i style="background:'+x[0]+'"></i>'+x[1]+'</span>';}).join('');}
+/* isotopi: numero di protoni, di neutroni, nome, simbolo e che cosa raccontare. Abbondanze da NIST, tempi di dimezzamento da EPA e USGS (vedi Fonti) */
+var ISO=[
+ {z:1,nn:0,n:'Prozio',s:'¹H',d:'È l\'idrogeno più comune, oltre il 99,98 % degli atomi di idrogeno. Il nucleo è un solo protone.'},
+ {z:1,nn:1,n:'Deuterio',s:'²H',d:'Ha un neutrone in più, per questo si chiama idrogeno pesante. È stabile ma raro, circa lo 0,01 % degli atomi di idrogeno.'},
+ {z:1,nn:2,n:'Trizio',s:'³H',d:'Ha due neutroni ed è radioattivo, con un tempo di dimezzamento di circa 12,3 anni. In natura ce n\'è pochissimo.'},
+ {z:6,nn:6,n:'Carbonio-12',s:'¹²C',d:'È il carbonio più comune, il 98,93 % degli atomi di carbonio. È stabile.'},
+ {z:6,nn:7,n:'Carbonio-13',s:'¹³C',d:'Ha un neutrone in più. È stabile e fa l\'1,07 % degli atomi di carbonio.'},
+ {z:6,nn:8,n:'Carbonio-14',s:'¹⁴C',d:'Ha otto neutroni ed è radioattivo, con un tempo di dimezzamento di circa 5700 anni. Se ne trova pochissimo, ma serve a datare reperti di origine vivente.'},
+ {z:17,nn:18,n:'Cloro-35',s:'³⁵Cl',d:'È il cloro più comune, il 75,76 % degli atomi di cloro.'},
+ {z:17,nn:20,n:'Cloro-37',s:'³⁷Cl',d:'Ha due neutroni in più e fa il 24,24 % degli atomi di cloro. Per questa miscela il peso atomico del cloro, 35,45, non è un numero intero.'}];
+/* ioni: l'atomo che cede (d) e quello che prende (a) gli elettroni */
+var IONI=[
+ {f:'NaCl',n:'Sale da cucina',d:{z:11,nn:12,s:'Na'},a:{z:17,nn:18,s:'Cl'},cede:1,
+  pre:'Il sodio ha un solo elettrone nel guscio più esterno, al cloro ne manca uno per riempirlo. Tocca Passa l\'elettrone.',
+  post:'Il sodio ha perso un elettrone, ha 11 protoni e 10 elettroni, carica +1, ed è lo ione Na⁺. Il cloro ne ha preso uno, ha 17 protoni e 18 elettroni, carica −1, ed è lo ione Cl⁻. Cariche opposte si attraggono, nel sale gli ioni formano il reticolo della scheda 03.'},
+ {f:'MgO',n:'Ossido di magnesio',d:{z:12,nn:12,s:'Mg'},a:{z:8,nn:8,s:'O'},cede:2,
+  pre:'Il magnesio ha due elettroni nel guscio più esterno, all\'ossigeno ne mancano due per riempirlo. Tocca Passa gli elettroni.',
+  post:'Il magnesio ha perso due elettroni, ha 12 protoni e 10 elettroni, carica +2, ed è lo ione Mg²⁺. L\'ossigeno ne ha presi due, ha 8 protoni e 10 elettroni, carica −2, ed è lo ione O²⁻. Cariche opposte si attraggono e tengono uniti gli ioni.'}];
+function simbolo(s,q){return s+(Math.abs(q)>1?'²':'')+(q>0?'⁺':(q<0?'⁻':''));}
+function caricaStr(q){return q===0?'0':(q>0?'+':'−')+Math.abs(q);}
+function info2(){if(S2.m===1)return info2b();if(S2.m===2)return info2c();
+ var e=EL[S2.z-1],nn=NEUTRONI[S2.z],gs=gusci(S2.z);
  $('selNome').textContent=e.n.charAt(0).toUpperCase()+e.n.slice(1)+' ('+e.s+')';$('infoT').textContent=$('selNome').textContent;
- $('conti').innerHTML='<span><i style="background:'+C_P+'"></i>'+S2.z+' protoni p⁺</span><span><i style="background:'+C_N+'"></i>'+nn+' neutroni n⁰</span><span><i style="background:'+C_E+'"></i>'+S2.z+' elettroni e⁻</span>';
+ conti2([[C_P,plu(S2.z,'protone','protoni')+' p⁺'],[C_N,plu(nn,'neutrone','neutroni')+' n⁰'],[C_E,plu(S2.z,'elettrone','elettroni')+' e⁻']]);
  $('infoD').textContent='Numero atomico '+S2.z+'. Elettroni sui gusci '+gs.join(', ')+'. '+(S2.z===1?'L\'idrogeno è l\'atomo più semplice, un protone e un elettrone.':'Con tanti elettroni quanti protoni l\'atomo è neutro.')+(S2.z===20?' Per gli atomi più grandi i gusci si riempiono in modo più complicato.':'');
  $('bMenoP').disabled=S2.z<=1;$('bPiuP').disabled=S2.z>=20;}
-function atomo2(z,anima){var prima=S2.z;S2.z=clamp(z,1,20);if(S2.A)S2.A.imposta(S2.z,NEUTRONI[S2.z],anima);if(scena)scena.raggio(RG(gusci(S2.z).length-1)*2.5+1.3);info2();
+function info2b(){var I=ISO[S2.iso],e=EL[I.z-1];
+ $('selNome').textContent=I.n+' '+I.s;$('infoT').textContent=I.n+' '+I.s;
+ conti2([[C_P,plu(I.z,'protone','protoni')+' p⁺'],[C_N,plu(I.nn,'neutrone','neutroni')+' n⁰'],[C_E,plu(I.z,'elettrone','elettroni')+' e⁻']]);
+ $('infoD').textContent='Numero atomico '+I.z+', numero di massa '+(I.z+I.nn)+', cioè protoni più neutroni. '+I.d;}
+function info2c(){var I=IONI[S2.ion],D=S2.D,R=S2.R,qd=D?D.z-D.ne:0,qr=R?R.z-R.ne:0;
+ $('selNome').textContent=I.f+', '+I.n.toLowerCase();$('infoT').textContent=I.n+' ('+I.f+')';
+ if(D)conti2([[COLA[I.d.s]||'#9fb3d1','<b>'+simbolo(I.d.s,qd)+'</b> '+D.z+' p⁺, '+D.ne+' e⁻, carica '+caricaStr(qd)],[COLA[I.a.s]||'#9fb3d1','<b>'+simbolo(I.a.s,qr)+'</b> '+R.z+' p⁺, '+R.ne+' e⁻, carica '+caricaStr(qr)]]);
+ $('infoD').textContent=S2.fatto?I.post:(S2.tr?'Gli elettroni passano da un atomo all\'altro.':I.pre);}
+function vista2(){var m=S2.m,p=scheda===2;
+ Array.prototype.forEach.call($('modi2').children,function(x){x.setAttribute('aria-pressed',+x.dataset.m===m);});
+ $('modi2').classList.toggle('hide',!p); $('chips2').classList.toggle('hide',!p||m===0);
+ $('az2').classList.toggle('hide',!p||m!==0);$('az2i').classList.toggle('hide',!p||m!==2);
+ $('selVoce').classList.toggle('solo-intero',!(p&&m===0));
+ if(p){$('anc3d').textContent=[ANC[2],'Stesso numero di protoni, numero di neutroni diverso, sono isotopi dello stesso elemento.','Un atomo che perde o guadagna elettroni diventa uno ione, con una carica.'][m];
+  $('bPassa').textContent=S2.fatto?'Ricomincia':(IONI[S2.ion].cede===1?'Passa l\'elettrone':'Passa gli elettroni');}
+ var h='';
+ if(m===1)h=ISO.map(function(o,i){return '<button class="chip'+(i===S2.iso?' attivo':'')+'" data-k="'+i+'" style="--chip:'+(COLA[EL[o.z-1].s]||'#9fb3d1')+'">'+o.n+'</button>';}).join('');
+ if(m===2)h=IONI.map(function(o,i){return '<button class="chip'+(i===S2.ion?' attivo':'')+'" data-k="'+i+'" style="--chip:'+(COLA[o.d.s]||'#9fb3d1')+'">'+o.f+'</button>';}).join('');
+ $('chips2').innerHTML=h;}
+function costruisci2(){var W=new THREE.Group();
+ if(S2.m<2){if(!S2.A)S2.A=Atomo(S2.z,NEUTRONI[S2.z],true);S2.A.g.position.set(0,0,0);W.add(S2.A.g);}
+ else{var I=IONI[S2.ion],X=2.6,K=.72;S2.D=Atomo(I.d.z,I.d.nn);S2.R=Atomo(I.a.z,I.a.nn);S2.tr=null;S2.fatto=false;S2.W=W;
+  [[S2.D,-X],[S2.R,X]].forEach(function(o){o[0].g.position.set(o[1],0,0);o[0].g.scale.setScalar(K);W.add(o[0].g);});
+  S2.eti=[null,null];etichette();}
+ return W;}
+function etichette(){var I=IONI[S2.ion];
+ [[S2.D,I.d,-2.6,0],[S2.R,I.a,2.6,1]].forEach(function(o){if(S2.eti[o[3]])S2.W.remove(S2.eti[o[3]]);
+  var sp=testo(simbolo(o[1].s,o[0].z-o[0].ne),'#fff',.5);sp.position.set(o[2],-2.5,0);S2.W.add(sp);S2.eti[o[3]]=sp;});}
+function trasf(dt){var T=S2.tr;if(!T)return;var I=IONI[S2.ion];T.t+=dt;
+ while(T.k<I.cede&&T.t>=T.k*T_SEQ){var pos=S2.D.cedi(1);S2.R.ricevi(pos[0]);T.k++;info2();}
+ if(T.k>=I.cede&&T.t>=(I.cede-1)*T_SEQ+T_ELET){S2.tr=null;S2.fatto=true;
+  S2.D.alone(S2.D.z-S2.D.ne);S2.R.alone(S2.R.z-S2.R.ne);etichette();
+  $('bPassa').disabled=false;vista2();info2();
+  dici('img3d','bub3d',I.d.s==='Na'?'Il sodio ha perso un elettrone e il cloro l\'ha preso. Sono diventati ioni, uno positivo e uno negativo.':'Il magnesio ha perso due elettroni e l\'ossigeno li ha presi. Sono due ioni con carica doppia.','ok');}}
+function agg2(dt){if(S2.m<2){if(S2.A)S2.A.agg(dt);}else if(S2.D){S2.D.agg(dt);S2.R.agg(dt);trasf(dt);}}
+function scena2(){if(!scena)return;scena.usa(costruisci2(),S2.m===2?8.6:7,agg2);if(S2.m<2)raggio2();}
+function raggio2(){var z=S2.m===1?ISO[S2.iso].z:S2.z;if(scena)scena.raggio(RG(gusci(z).length-1)*2.5+1.3);}
+function atomo2(z,anima){var prima=S2.z;S2.z=clamp(z,1,20);if(S2.A)S2.A.imposta(S2.z,NEUTRONI[S2.z],anima);raggio2();info2();
  if(anima&&S2.z>prima&&visto[2]!=='a'){visto[2]='a';dici('img3d','bub3d','Un protone in più e l\'atomo è diventato un altro elemento, '+EL[S2.z-1].n+'! Insieme al protone arrivano anche un elettrone e i neutroni.','ok');}}
+function iso2(i,anima){S2.iso=i;var I=ISO[i];S2.z=I.z;if(S2.A)S2.A.imposta(I.z,I.nn,anima);raggio2();vista2();info2();}
+function ione2(i){S2.ion=i;scena2();vista2();info2();}
+function modo2(m){if(m===S2.m)return;var prima=S2.m;S2.m=m;
+ if(m===1){var k=ISO.findIndex(function(o){return o.z===S2.z&&o.nn===NEUTRONI[S2.z];});S2.iso=k<0?0:k;}
+ if(prima===1&&m===0){S2.z=ISO[S2.iso].z;}
+ if(m<2&&prima===2){S2.A=null;}
+ if(m===2||prima===2){scena2();}
+ if(m===1&&prima===0&&S2.A){var I=ISO[S2.iso];S2.A.imposta(I.z,I.nn,true);raggio2();}
+ else if(m===0&&prima===1&&S2.A){S2.A.imposta(S2.z,NEUTRONI[S2.z],true);raggio2();}
+ else if(m<2&&prima===2){S2.A=Atomo(S2.z,m===1?ISO[S2.iso].nn:NEUTRONI[S2.z],true);scena2();}
+ vista2();info2();
+ dici('img3d','bub3d',['Tocca +p per aggiungere un protone. Guarda come cambia l\'elemento!','Scegli un isotopo. Il numero di protoni non cambia, cambiano i neutroni.','Scegli la coppia e tocca il pulsante. Guarda dove vanno gli elettroni.'][m],'ok');}
 $('bPiuP').onclick=function(){atomo2(S2.z+1,true);};
 $('bMenoP').onclick=function(){atomo2(S2.z-1,true);};
+$('modi2').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(b)modo2(+b.dataset.m);});
+$('chips2').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;if(S2.m===1)iso2(+b.dataset.k,true);else ione2(+b.dataset.k);});
+$('bPassa').onclick=function(){if(S2.m!==2||S2.tr)return;if(S2.fatto){ione2(S2.ion);return;}
+ S2.tr={t:0,k:0};this.disabled=true;info2();dici('img3d','bub3d',IONI[S2.ion].cede===1?'Guarda l\'elettrone più esterno del sodio. Va a riempire il guscio del cloro.':'Guarda gli elettroni più esterni del magnesio. Vanno a riempire il guscio dell\'ossigeno.','atomo');};
 
 /* ================= SCHEDA 03, molecole ================= */
 var S3={m:5,tipo:1,O:null};
@@ -680,7 +767,7 @@ $('oSim').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';t
 /* ---- selettore della voce: sostanza, elemento o molecola secondo la scheda ---- */
 $('selVoce').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(!b)return;var d=+b.dataset.d;
  if(scheda===1)sostanza((S1.s+d+3)%3);
- else if(scheda===2)atomo2(((S2.z-1+d)+20)%20+1,true);
+ else if(scheda===2){if(S2.m===0)atomo2(((S2.z-1+d)+20)%20+1,true);else if(S2.m===1)iso2((S2.iso+d+ISO.length)%ISO.length,true);else ione2((S2.ion+d+IONI.length)%IONI.length);}
  else{var lista=MOL.map(function(o,i){return i;}).filter(function(i){return MOL[i].tipo===S3.tipo;}),k=lista.indexOf(S3.m);molecola(lista[(k+d+lista.length)%lista.length]);}});
 
 var BUB={1:'Scegli una sostanza e tocca ▶ per entrare dentro la materia, fino all\'atomo.'+CONSOLE,
@@ -691,14 +778,14 @@ function mostra3d(p){
  $('chips3').classList.toggle('hide',p!==3);$('modi3').classList.toggle('hide',p!==3);$('az3').classList.toggle('hide',p!==3);
  $('az2').classList.toggle('hide',p!==2);$('conti').classList.toggle('hide',p!==2);$('molAtomi').classList.toggle('hide',p!==3);
  $('oSim').classList.toggle('hide',p!==3);
- $('selVoce').classList.toggle('solo-intero',p!==2);
  $('selScheda').querySelector('span').textContent=NOMI_S[p];
  $('anc3d').textContent=ANC[p];
+ vista2();
  $('cap').textContent=p===3?'Atomi con i colori convenzionali, non in scala':'Modello stilizzato, non in scala';
  $('hint3d').textContent=p===1?'Trascina per ruotare. Con la barra vai avanti e indietro tra le tappe.':'Trascina per ruotare, pizzica o usa la rotella per avvicinarti.';
  if(!scena){if(p===1){ultimaT=-1;mostraTappa();}else if(p===2)info2();else molecola(S3.m);dici('img3d','bub3d',BUB[p],p===2?'atomo':'hi');return;}
  if(p===1){scena.usa(S1.W||costruisci1(),7.2,agg1);ultimaT=-1;mostraTappa();}
- else if(p===2){if(!S2.A)S2.A=Atomo(S2.z,NEUTRONI[S2.z],true);var W=new THREE.Group();W.add(S2.A.g);scena.usa(W,7,function(dt){S2.A.agg(dt);});atomo2(S2.z,false);}
+ else if(p===2){scena2();info2();}
  else molecola(S3.m);
  dici('img3d','bub3d',visto['b'+p]?BUB[p].replace(CONSOLE,''):BUB[p],p===2?'atomo':(p===3?'ok':'hi'));visto['b'+p]=1;
  setTimeout(function(){if(scena)scena.resize();},30);}
@@ -877,6 +964,11 @@ var DOMANDE=[
  {l:3,q:'Perché scendendo lungo una colonna gli atomi diventano più grandi?',o:['Hanno un guscio di elettroni in più','Hanno meno protoni','Diventano liquidi','Hanno meno elettroni'],d:['','Scendendo i protoni aumentano.','Lo stato non c\'entra con la grandezza dell\'atomo.','Scendendo gli elettroni aumentano.']},
  {l:3,q:'Perché litio, sodio e potassio stanno nella stessa colonna?',o:['Si comportano in modo simile','Sono stati scoperti nello stesso anno','Hanno lo stesso numero di protoni','Sono tutti liquidi'],d:['','Sono stati scoperti in anni diversi.','Ogni elemento ha un numero di protoni diverso.','Sono metalli solidi.']},
  {l:3,q:'Un atomo ha 11 protoni e 11 elettroni. Su quanti gusci stanno gli elettroni?',o:['3','2','1','11'],d:['','2 più 8 fa 10, l\'undicesimo va nel terzo guscio.','Nel primo guscio ne stanno solo 2.','I gusci sono pochi, ognuno contiene più elettroni.']},
+ {l:2,q:'Il deuterio e l\'idrogeno comune sono',o:['isotopi, hanno lo stesso numero di protoni e neutroni diversi','due elementi diversi','isotopi, hanno neutroni uguali e protoni diversi','ioni dello stesso elemento'],d:['','Hanno 1 protone entrambi, quindi sono lo stesso elemento.','Il numero di protoni è uguale, cambiano i neutroni.','Gli ioni differiscono per gli elettroni, non per i neutroni.']},
+ {l:2,q:'Il carbonio-12 e il carbonio-14 differiscono per',o:['il numero di neutroni','il numero di protoni','il numero di elettroni dell\'atomo neutro','il simbolo chimico'],d:['','Tutti e due hanno 6 protoni, sono carbonio.','Con 6 protoni un atomo neutro ha 6 elettroni, in entrambi.','Il simbolo resta C, cambia il numero di massa.']},
+ {l:3,q:'Un atomo ha 11 protoni e 10 elettroni. Che cos\'è?',o:['Uno ione positivo, Na⁺','Uno ione negativo','Un atomo neutro','Un isotopo del neon'],d:['','Con più protoni che elettroni la carica è positiva.','Atomo neutro vuol dire protoni uguali agli elettroni.','Un isotopo cambia i neutroni, non gli elettroni, e il numero di protoni qui è 11, non 10.']},
+ {l:3,q:'Perché il cloro diventa lo ione Cl⁻?',o:['Prende un elettrone e ne ha uno in più dei protoni','Perde un elettrone','Perde un protone','Prende un neutrone'],d:['','Perdendo un elettrone avrebbe carica positiva.','I protoni non lasciano il nucleo nelle reazioni chimiche.','I neutroni non hanno carica, non cambiano la carica.']},
+ {l:3,q:'Quanti elettroni ha lo ione Mg²⁺, partendo da 12 protoni?',o:['10','12','14','2'],d:['','12 sono quelli dell\'atomo neutro, lo ione ne ha perso due.','14 sarebbe lo ione con carica negativa.','Ne restano di più, i gusci pieni sono due.']},
  {l:3,q:'Quale formula ha più atomi in una molecola?',o:['CH₄','H₂O','CO₂','O₃'],d:['','H₂O ha 3 atomi, CH₄ ne ha 5.','CO₂ ha 3 atomi, CH₄ ne ha 5.','O₃ ha 3 atomi, CH₄ ne ha 5.']},
  {l:2,q:'Indovina l\'elemento',i:['È un aeriforme.','È nell\'ultima colonna.','Fa volare i palloncini.'],o:['Elio','Idrogeno','Neon','Ossigeno'],d:['','L\'idrogeno è nella prima colonna.','Il neon è nell\'ultima colonna, ma è nelle insegne, non nei palloncini.','L\'ossigeno non è un gas nobile.']},
  {l:2,q:'Indovina l\'elemento',i:['È un metallo.','È nel sangue e porta l\'ossigeno.','Il suo simbolo è Fe.'],o:['Ferro','Rame','Calcio','Fluoro'],d:['','Il rame ha simbolo Cu.','Il calcio è nelle ossa, simbolo Ca.','Il fluoro ha simbolo F ed è un aeriforme.']},
@@ -913,7 +1005,7 @@ apri(1);
 </script>
 <p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Dalla goccia d'acqua, dal chiodo e dall'aria fino all'atomo; protoni, neutroni ed elettroni nel modello a gusci; molecole, sostanze semplici e composte; la tavola degli elementi con metalli e non metalli, stati, famiglie, raggio atomico e la storia delle scoperte, da Mendeleev a Marie Curie.</p>
 <p class="riga-fb"><a class="link-fb" href="https://www.facebook.com/scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sulla Pagina Facebook del progetto" title="Novità sulla Pagina Facebook del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg></a></p>
-<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Neutroni dell'atomo nella scheda 02 (isotopo più abbondante, dall'idrogeno al calcio). <a href="https://www.ciaaw.org/isotopic-abundances.htm" target="_blank" rel="noopener">CIAAW, Isotopic abundances</a></li><li>Tavola degli elementi, stato a 20 °C, metalli e non metalli, anni di scoperta (per alluminio, calcio e fluoro l'anno in cui furono isolati, dalla Royal Society of Chemistry). <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/" target="_blank" rel="noopener">PubChem, Periodic Table of Elements</a></li><li>Numerazione dei gruppi da 1 a 18. <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener">IUPAC, Periodic Table of Elements</a></li><li>Raggio atomico, raggio covalente in picometri (Pyykkö e Atsumi). <a href="https://en.wikipedia.org/wiki/Atomic_radii_of_the_elements_(data_page)" target="_blank" rel="noopener">Wikipedia, Atomic radii of the elements</a></li><li>Carte degli elementi, dove si incontrano e origine dei nomi; gallio che fonde in mano; fosforo, primo elemento con uno scopritore noto (Brand, 1669). <a href="https://www.rsc.org/periodic-table" target="_blank" rel="noopener">Royal Society of Chemistry, Periodic Table</a></li><li>Mendeleev nel 1869, 63 elementi conosciuti, previsioni di gallio, scandio e germanio. <a href="https://en.wikipedia.org/wiki/Mendeleev%27s_predicted_elements" target="_blank" rel="noopener">Wikipedia, Mendeleev's predicted elements</a></li><li>Davy isola sodio, potassio, calcio e magnesio con la corrente elettrica (1807-1808). <a href="https://en.wikipedia.org/wiki/Humphry_Davy" target="_blank" rel="noopener">Wikipedia, Humphry Davy</a></li><li>Ramsay e la scoperta dei gas nobili (1894-1898). <a href="https://en.wikipedia.org/wiki/William_Ramsay" target="_blank" rel="noopener">Wikipedia, William Ramsay</a></li><li>Marie e Pierre Curie scoprono polonio e radio (1898). <a href="https://en.wikipedia.org/wiki/Marie_Curie" target="_blank" rel="noopener">Wikipedia, Marie Curie</a></li><li>Tecnezio, primo elemento ottenuto in laboratorio (1937), usato negli esami medici. <a href="https://en.wikipedia.org/wiki/Technetium" target="_blank" rel="noopener">Wikipedia, Technetium</a></li><li>Francio, scoperto da Marguerite Perey nel 1939, ultimo elemento trovato in natura, poche decine di grammi nella crosta terrestre, raggio covalente stimato 260 pm. <a href="https://en.wikipedia.org/wiki/Francium" target="_blank" rel="noopener">Wikipedia, Francium</a></li><li>Meitnerio, in onore di Lise Meitner. <a href="https://en.wikipedia.org/wiki/Meitnerium" target="_blank" rel="noopener">Wikipedia, Meitnerium</a></li><li>Oganesson, atomi che durano meno di un millesimo di secondo. <a href="https://en.wikipedia.org/wiki/Oganesson" target="_blank" rel="noopener">Wikipedia, Oganesson</a></li><li>Nomi degli elementi 113, 115, 117 e 118 approvati nel 2016. <a href="https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/" target="_blank" rel="noopener">IUPAC, annuncio dei nomi</a></li><li>Corpo umano, ossigeno 65%, carbonio 18,5%, idrogeno 9,5%, azoto 2,6%, calcio 1,3%, fosforo 0,6% della massa. <a href="https://en.wikipedia.org/wiki/Composition_of_the_human_body" target="_blank" rel="noopener">Wikipedia, Composition of the human body</a></li><li>Aria, azoto 78%, ossigeno 21%, argon 0,9% del volume (quasi quattro quinti di azoto). <a href="https://en.wikipedia.org/wiki/Atmosphere_of_Earth" target="_blank" rel="noopener">Wikipedia, Atmosphere of Earth</a></li><li>Crosta terrestre, ossigeno 46%, silicio 28%, alluminio 8,2%, ferro 5,6%, calcio 4,2%, sodio 2,4%, magnesio 2,3%, potassio 2,1% della massa. <a href="https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust" target="_blank" rel="noopener">Wikipedia, Abundance of elements in Earth's crust</a></li><li>Tavola di Mendeleev del 1871, posizioni, pesi atomici, posti vuoti e titolo tradotto (ricostruzione senza le formule dei composti). <a href="https://digital.sciencehistory.org/works/9c67wp122" target="_blank" rel="noopener">Science History Institute, Mendeleyev's Periodic Table of the Elements (1871)</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Neutroni dell'atomo nella scheda 02 (isotopo più abbondante, dall'idrogeno al calcio). <a href="https://www.ciaaw.org/isotopic-abundances.htm" target="_blank" rel="noopener">CIAAW, Isotopic abundances</a></li><li>Tavola degli elementi, stato a 20 °C, metalli e non metalli, anni di scoperta (per alluminio, calcio e fluoro l'anno in cui furono isolati, dalla Royal Society of Chemistry). <a href="https://pubchem.ncbi.nlm.nih.gov/periodic-table/" target="_blank" rel="noopener">PubChem, Periodic Table of Elements</a></li><li>Numerazione dei gruppi da 1 a 18. <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" rel="noopener">IUPAC, Periodic Table of Elements</a></li><li>Raggio atomico, raggio covalente in picometri (Pyykkö e Atsumi). <a href="https://en.wikipedia.org/wiki/Atomic_radii_of_the_elements_(data_page)" target="_blank" rel="noopener">Wikipedia, Atomic radii of the elements</a></li><li>Carte degli elementi, dove si incontrano e origine dei nomi; gallio che fonde in mano; fosforo, primo elemento con uno scopritore noto (Brand, 1669). <a href="https://www.rsc.org/periodic-table" target="_blank" rel="noopener">Royal Society of Chemistry, Periodic Table</a></li><li>Mendeleev nel 1869, 63 elementi conosciuti, previsioni di gallio, scandio e germanio. <a href="https://en.wikipedia.org/wiki/Mendeleev%27s_predicted_elements" target="_blank" rel="noopener">Wikipedia, Mendeleev's predicted elements</a></li><li>Davy isola sodio, potassio, calcio e magnesio con la corrente elettrica (1807-1808). <a href="https://en.wikipedia.org/wiki/Humphry_Davy" target="_blank" rel="noopener">Wikipedia, Humphry Davy</a></li><li>Ramsay e la scoperta dei gas nobili (1894-1898). <a href="https://en.wikipedia.org/wiki/William_Ramsay" target="_blank" rel="noopener">Wikipedia, William Ramsay</a></li><li>Marie e Pierre Curie scoprono polonio e radio (1898). <a href="https://en.wikipedia.org/wiki/Marie_Curie" target="_blank" rel="noopener">Wikipedia, Marie Curie</a></li><li>Tecnezio, primo elemento ottenuto in laboratorio (1937), usato negli esami medici. <a href="https://en.wikipedia.org/wiki/Technetium" target="_blank" rel="noopener">Wikipedia, Technetium</a></li><li>Francio, scoperto da Marguerite Perey nel 1939, ultimo elemento trovato in natura, poche decine di grammi nella crosta terrestre, raggio covalente stimato 260 pm. <a href="https://en.wikipedia.org/wiki/Francium" target="_blank" rel="noopener">Wikipedia, Francium</a></li><li>Meitnerio, in onore di Lise Meitner. <a href="https://en.wikipedia.org/wiki/Meitnerium" target="_blank" rel="noopener">Wikipedia, Meitnerium</a></li><li>Oganesson, atomi che durano meno di un millesimo di secondo. <a href="https://en.wikipedia.org/wiki/Oganesson" target="_blank" rel="noopener">Wikipedia, Oganesson</a></li><li>Nomi degli elementi 113, 115, 117 e 118 approvati nel 2016. <a href="https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/" target="_blank" rel="noopener">IUPAC, annuncio dei nomi</a></li><li>Corpo umano, ossigeno 65%, carbonio 18,5%, idrogeno 9,5%, azoto 2,6%, calcio 1,3%, fosforo 0,6% della massa. <a href="https://en.wikipedia.org/wiki/Composition_of_the_human_body" target="_blank" rel="noopener">Wikipedia, Composition of the human body</a></li><li>Aria, azoto 78%, ossigeno 21%, argon 0,9% del volume (quasi quattro quinti di azoto). <a href="https://en.wikipedia.org/wiki/Atmosphere_of_Earth" target="_blank" rel="noopener">Wikipedia, Atmosphere of Earth</a></li><li>Crosta terrestre, ossigeno 46%, silicio 28%, alluminio 8,2%, ferro 5,6%, calcio 4,2%, sodio 2,4%, magnesio 2,3%, potassio 2,1% della massa. <a href="https://en.wikipedia.org/wiki/Abundance_of_elements_in_Earth%27s_crust" target="_blank" rel="noopener">Wikipedia, Abundance of elements in Earth's crust</a></li><li>Tavola di Mendeleev del 1871, posizioni, pesi atomici, posti vuoti e titolo tradotto (ricostruzione senza le formule dei composti). <a href="https://digital.sciencehistory.org/works/9c67wp122" target="_blank" rel="noopener">Science History Institute, Mendeleyev's Periodic Table of the Elements (1871)</a></li><li>Abbondanze degli isotopi di idrogeno, carbonio e cloro nella scheda 02 (prozio oltre il 99,98 %, deuterio circa lo 0,01 %, carbonio-12 98,93 %, carbonio-13 1,07 %, cloro-35 75,76 %, cloro-37 24,24 %). <a href="https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl" target="_blank" rel="noopener">NIST, Atomic Weights and Isotopic Compositions</a></li><li>Trizio radioattivo, tempo di dimezzamento di circa 12,3 anni. <a href="https://www.epa.gov/radiation/radionuclide-basics-tritium" target="_blank" rel="noopener">EPA, Radionuclide Basics, Tritium</a></li><li>Carbonio-14, tempo di dimezzamento di circa 5700 anni, usato per datare reperti di origine vivente. <a href="https://en.wikipedia.org/wiki/Carbon-14" target="_blank" rel="noopener">Wikipedia, Carbon-14</a></li><li>Ioni Na⁺, Cl⁻, Mg²⁺ e O²⁻, cariche e configurazione elettronica a gusci pieni. <a href="https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(LibreTexts)/04%3A_Atoms_and_Elements/4.07%3A_Ions" target="_blank" rel="noopener">LibreTexts, Ions</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#ffb454!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(255,180,84,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Chimica</a>
 <script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

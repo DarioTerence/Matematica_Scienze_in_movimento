@@ -3,7 +3,7 @@
    © 2026 Prof. T. Tutti i diritti riservati.
 
    Il vetro (materiali con userData.vetro) non scrive mai la profondità, così si vede ciò che c'è dentro.
-   Uso:  var M3 = Molecole3D(THREE, {T_VOLO:.9, T_ATOMO:.32, T_SMONTA:1.1});
+   Uso:  var M3 = Molecole3D(THREE, {T_VOLO:.9, T_ATOMO:.32, T_SMONTA:1.1, T_ELET:1.5});
    I tempi restano scritti in cima a ogni pagina e arrivano qui come parametri,
    così azioni uguali hanno la stessa durata in tutta la pagina.
    La pagina prende i nomi che usa:  var Scena = M3.Scena, Molecola = M3.Molecola, ...
@@ -15,7 +15,8 @@ function Molecole3D(THREE, T){
 T=T||{};
 var T_VOLO=T.T_VOLO||.9,       /* s, protone o neutrone che entra o esce dal nucleo */
     T_ATOMO=T.T_ATOMO||.32,    /* s, comparsa di un atomo quando si costruisce una molecola */
-    T_SMONTA=T.T_SMONTA||1.1;  /* s, la molecola si smonta o si ricompone */
+    T_SMONTA=T.T_SMONTA||1.1,  /* s, la molecola si smonta o si ricompone */
+    T_ELET=T.T_ELET||1.5;      /* s, un elettrone passa da un atomo all'altro */
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
 
@@ -79,12 +80,23 @@ function gusci(z){if(z<=20){var g=[],r=z,cap=[2,8,8,2];for(var k=0;k<4&&r>0;k++)
 function posNucleo(n){var o=[];for(var i=0;i<n;i++){var r=.16*Math.cbrt(n)*Math.cbrt((i+.5)/n)*1.25;o.push(fibo(i,n).multiplyScalar(r));}return o;}
 function tipiNucleo(p,nn){var t=[],a=0,b=0,n=p+nn;for(var i=0;i<n;i++){if(a*nn<=b*p&&a<p||b>=nn){t.push('p');a++;}else{t.push('n');b++;}}return t;}
 function RG(k){return 1+.5*k;}
-function Atomo(z,nn,eti){
+/* ne = numero di elettroni (default z, atomo neutro); con ne diverso da z l'atomo è uno ione.
+   cedi(n) stacca gli n elettroni più esterni e ne dà le posizioni nel mondo; ricevi(pos) aggiunge un elettrone che arriva volando
+   da quella posizione (tempo T_ELET); alone(q) accende un alone blu (carica positiva) o rosso (negativa), alone(0) lo spegne. */
+var haloTex=null;
+function haloTexture(){if(!haloTex){var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d'),gr=x.createRadialGradient(64,64,8,64,64,64);
+ gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.5)');gr.addColorStop(.78,'rgba(255,255,255,.2)');gr.addColorStop(1,'rgba(255,255,255,0)');
+ x.fillStyle=gr;x.fillRect(0,0,128,128);haloTex=new THREE.CanvasTexture(c);}return haloTex;}
+function giro(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;}
+function Atomo(z,nn,eti,ne){
  var g=new THREE.Group(),nuc=new THREE.Group(),elg=new THREE.Group();g.add(nuc);g.add(elg);
- var A={g:g,z:z,nn:nn,part:[],el:[],anelli:[],tempo:0,eti:!!eti};
+ var A={g:g,z:z,nn:nn,ne:ne===undefined?z:ne,part:[],el:[],anelli:[],tempo:0,eti:!!eti,hq:0,ha:0,ultimo:null};
+ var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTexture(),color:0xffffff,transparent:true,opacity:0,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending}));
+ halo.renderOrder=-1;g.add(halo);
  function anello(k){var t=new THREE.Mesh(new THREE.TorusGeometry(RG(k),.008,6,120),new THREE.MeshBasicMaterial({color:0x4a5f86,transparent:true,opacity:.55}));
   t.rotation.set(Math.PI/2+.5+k*.35,k*.9,0);return t;}
- A.imposta=function(z,nn,anima){
+ A.imposta=function(z,nn,anima,ne){
+  ne=ne===undefined?z:ne;
   var pos=posNucleo(z+nn),tip=tipiNucleo(z,nn),usati={p:[],n:[]};
   A.part.forEach(function(q){usati[q.t].push(q);});
   var nuovo=[];
@@ -94,24 +106,42 @@ function Atomo(z,nn,eti){
    q.a=pos[i];q.via=false;nuovo.push(q);}
   ['p','n'].forEach(function(t){usati[t].forEach(function(q){q.da=q.m.position.clone();q.a=q.da.clone().normalize().multiplyScalar(RG(3)+1.5);q.u=anima?0:1;q.via=true;if(!anima)nuc.remove(q.m);else nuovo.push(q);});});
   A.part=nuovo;
-  var gs=gusci(z);
+  var gs=gusci(ne);
   while(A.anelli.length<gs.length){var an=anello(A.anelli.length);A.anelli.push(an);elg.add(an);}
   while(A.anelli.length>gs.length){elg.remove(A.anelli.pop());}
-  var vecchi=A.el;A.el=[];
+  var vecchi=A.el;A.el=[];A.ultimo=null;
   gs.forEach(function(q,k){for(var j=0;j<q;j++){var e=vecchi.filter(function(x){return x.k===k&&!x.preso;})[0];
-   if(e){e.preso=true;e.cresce=e.cresce===undefined?1:e.cresce;}else{e={k:k,m:palla(C_E,.05),cresce:anima?0:1};elg.add(e.m);}
+   if(e){e.preso=true;e.cresce=e.cresce===undefined?1:e.cresce;
+    if(e.n!==q||e.j!==j){e.off=giro((e.off||0)+e.j/e.n*2*Math.PI-j/q*2*Math.PI);}}   /* gli elettroni si rispaziano senza saltare */
+   else{e={k:k,m:palla(C_E,.05),cresce:anima?0:1,off:0};elg.add(e.m);A.ultimo=e;}
    e.j=j;e.n=q;A.el.push(e);}});
   vecchi.forEach(function(e){if(!e.preso)elg.remove(e.m);e.preso=false;});
   A.el.forEach(function(e){e.preso=false;});
-  A.z=z;A.nn=nn;};
+  A.z=z;A.nn=nn;A.ne=ne;};
+ A.cedi=function(n){
+  var ord=A.el.slice().sort(function(a,b){return b.k-a.k||b.j-a.j;}).slice(0,n);
+  g.updateMatrixWorld(true);
+  var pos=ord.map(function(e){return e.m.getWorldPosition(new THREE.Vector3());});
+  A.imposta(A.z,A.nn,false,A.ne-n);return pos;};
+ A.ricevi=function(pw){
+  g.updateMatrixWorld(true);var da=elg.worldToLocal(pw.clone());
+  A.imposta(A.z,A.nn,false,A.ne+1);var e=A.ultimo;if(e)e.volo={u:0,da:da,arco:.9};};
+ A.alone=function(q,subito){A.hq=q;if(subito)A.ha=q?1:0;};
  A.agg=function(dt){A.tempo+=dt;
   A.part=A.part.filter(function(q){if(q.u<1){q.u=Math.min(1,q.u+dt/T_VOLO);var s=q.u*q.u*(3-2*q.u);q.m.position.lerpVectors(q.da,q.a,s);
     if(q.via){q.m.scale.setScalar(.125*(1-s));if(q.u>=1){nuc.remove(q.m);return false;}}}return true;});
-  A.el.forEach(function(e){var an=A.anelli[e.k];if(!an)return;var w=.9/(e.k+1),ang=e.j/e.n*Math.PI*2+A.tempo*w;
-   var p=V(Math.cos(ang)*RG(e.k),Math.sin(ang)*RG(e.k),0).applyEuler(an.rotation);e.m.position.copy(p);
+  A.el.forEach(function(e){var an=A.anelli[e.k];if(!an)return;if(e.off){e.off*=Math.exp(-dt*3.5);if(Math.abs(e.off)<.002)e.off=0;}
+   var w=.9/(e.k+1),ang=e.j/e.n*Math.PI*2+A.tempo*w+(e.off||0);
+   var p=V(Math.cos(ang)*RG(e.k),Math.sin(ang)*RG(e.k),0).applyEuler(an.rotation);
+   if(e.volo){var v=e.volo;v.u=Math.min(1,v.u+dt/T_ELET);var s=v.u*v.u*(3-2*v.u);p=v.da.clone().lerp(p,s);p.y+=Math.sin(Math.PI*s)*v.arco;if(v.u>=1)e.volo=null;}
+   e.m.position.copy(p);
    if(e.cresce<1){e.cresce=Math.min(1,e.cresce+dt/T_VOLO);}e.m.scale.setScalar(.05*e.cresce);});
+  /* alone dello ione */
+  var t=A.hq?1:0;A.ha+=(t-A.ha)*(1-Math.exp(-dt*3));if(!A.hq&&A.ha<.01)A.ha=0;
+  halo.visible=A.ha>0;if(halo.visible){var col=A.hq>0?C_P:C_E;halo.material.color.set(col);halo.material.opacity=.7*A.ha;
+   var R=2*(RG(Math.max(0,A.anelli.length-1))+.55);halo.scale.set(R,R,1);}
   if(!reduce)nuc.rotation.y+=dt*.3;};
- A.imposta(z,nn,false);
+ A.imposta(z,nn,false,A.ne);
  return A;}
 
 /* ---- molecole: atomi [elemento, x, y, z] e legami [i, j, ordine] ---- */
