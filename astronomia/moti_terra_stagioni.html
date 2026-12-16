@@ -263,7 +263,7 @@ var TAPPE=[
  {d:265,n:'Equinozio d’autunno',p:['Equinozio d’autunno: di nuovo dì e notte durano circa 12 ore in tutta la Terra.','ellisse'],t:'Di nuovo il Sole è allo zenit sull’equatore e dì e notte durano circa 12 ore.'},
  {d:354,n:'Solstizio d’inverno',p:['Solstizio d’inverno: il polo nord è inclinato lontano dal Sole. Da noi il Sole resta basso e le giornate sono le più corte.','idle'],t:'L’emisfero nord è inclinato lontano dal Sole, che è allo zenit sul tropico del Capricorno.'}];
 var LATS=[{n:'Equatore',b:'Equatore',f:0,k:'eq'},{n:'Tropico del Cancro',b:'Tropico',f:23.44,k:'tr'},{n:'38° N, Sud Italia',b:'38° N',f:38,k:'sud'},
- {n:'45° parallelo nord',b:'45° N',f:LAT_I,k:'nord'},{n:'Circolo polare artico',b:'Circolo polare',f:66.56,k:'polo'}];
+ {n:'45° parallelo nord',b:'45° N',f:LAT_I,k:'nord'},{n:'Circolo polare artico (Lapponia)',b:'Circolo polare',f:66.56,k:'polo'}];
 var S={p:1,d:354,ora:12,lat:3,asse:false,scala:false,fascio:false,archi:false,vista:'fuori',vicino:false,play:false};
 
 function incl(){return S.asse?0:INCL;}
@@ -455,12 +455,20 @@ function Scena(st){
   if(k==='sud')return h<0?c.set(0x8a7a5a):(h<2.4&&Math.hypot(x,z)<400)?c.set(0xd8c89a):c.set(quota>500?0x6e6a4a:0x7a7a48);
   return neveP()?c.set(0xeef2f7).offsetHSL(0,0,-(hs(Math.round(quota),1))*.05):c.set(quota>160?0x6f6f5a:0x5f6a48);}
  var Q0={nord:250,eq:30,tr:300,sud:0,polo:100};   /* quota del campo, per i colori */
+ /* aurora boreale: tende di luce verde con il bordo basso netto e i raggi verticali, la parte alta viola; si muovono piano */
+ var AURORA='vec3 tenda(float az,float el,float y0,float f,float fase){float yc=y0+0.06*sin(az*2.3+tm*0.13+fase)+0.035*sin(az*5.7-tm*0.21)+0.015*sin(az*14.0+tm*0.47);'
+  +'float a=el>yc?exp(-(el-yc)/0.20):exp(-pow((yc-el)/0.018,2.0));'
+  +'float r=0.5+0.5*sin(az*110.0+4.0*sin(az*9.0+tm*0.35+fase)+tm*0.9);r=mix(0.45,1.0,r*r);'
+  +'float lu=0.55+0.45*sin(az*1.7+tm*0.07+fase);'
+  +'return mix(vec3(0.12,1.0,0.42),vec3(0.75,0.22,0.85),smoothstep(0.03,0.32,el-yc))*a*r*lu*f;}'
+  +'vec3 aurora(vec3 d){float az=atan(d.x,-d.z);float el=asin(clamp(d.y,0.0,1.0));float w=smoothstep(2.3,1.0,abs(az));'
+  +'return (tenda(az,el,0.26,0.9,0.0)+tenda(az+0.4,el,0.5,0.45,2.1))*w;}';
  (function(){var s=C.scene;
   /* cielo: una sfera con i colori che cambiano con l'altezza del Sole */
   C.cielo=new THREE.Mesh(new THREE.SphereGeometry(90000,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
-   uniforms:{sole:{value:new THREE.Vector3(0,1,0)},alto:{value:new THREE.Color()},orizz:{value:new THREE.Color()},alone:{value:new THREE.Color()}},
+   uniforms:{sole:{value:new THREE.Vector3(0,1,0)},alto:{value:new THREE.Color()},orizz:{value:new THREE.Color()},alone:{value:new THREE.Color()},aur:{value:0},tm:{value:0}},
    vertexShader:'varying vec3 vd;void main(){vd=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-   fragmentShader:'uniform vec3 sole;uniform vec3 alto;uniform vec3 orizz;uniform vec3 alone;varying vec3 vd;void main(){vec3 d=normalize(vd);float e=max(d.y,0.0);vec3 c=mix(orizz,alto,pow(e,0.5));float k=max(dot(d,sole),0.0);c+=alone*(0.25*pow(k,6.0)+0.6*pow(k,60.0));if(d.y<0.0)c=orizz*0.85;gl_FragColor=vec4(c,1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
+   fragmentShader:'uniform vec3 sole;uniform vec3 alto;uniform vec3 orizz;uniform vec3 alone;uniform float aur;uniform float tm;varying vec3 vd;'+AURORA+'void main(){vec3 d=normalize(vd);float e=max(d.y,0.0);vec3 c=mix(orizz,alto,pow(e,0.5));float k=max(dot(d,sole),0.0);c+=alone*(0.25*pow(k,6.0)+0.6*pow(k,60.0));if(aur>0.0&&d.y>0.0)c+=aurora(d)*aur;if(d.y<0.0)c=orizz*0.85;gl_FragColor=vec4(c,1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
   C.cielo.renderOrder=-10;s.add(C.cielo);
   C.stelle=stelle(80000,1600);C.stelle.material.fog=false;s.add(C.stelle);
   s.fog=new THREE.FogExp2(0xa9c8e8,5.5e-5);
@@ -514,6 +522,16 @@ function Scena(st){
  var FOGLIA=null;function foglia(){if(!FOGLIA){FOGLIA=tela(64,256,function(x,w,h){x.strokeStyle='#3f6a26';x.lineWidth=3;x.beginPath();x.moveTo(w/2,h);x.lineTo(w/2,0);x.stroke();
    for(var y=6;y<h-6;y+=6){var l=(w/2-2)*Math.sin(Math.PI*y/h);x.strokeStyle=y%12?'#4f7f2e':'#5c8f34';x.lineWidth=2.5;x.beginPath();x.moveTo(w/2,y+4);x.lineTo(w/2-l,y-6);x.moveTo(w/2,y+4);x.lineTo(w/2+l,y-6);x.stroke();}});}return FOGLIA;}
  function svuota(){var s=C.scene;(C.extra||[]).forEach(function(o){s.remove(o);o.traverse(function(m){if(m.geometry)m.geometry.dispose();if(m.material){if(m.material.map&&!/texture/.test(m.material.map.image&&m.material.map.image.src||''))m.material.map.dispose();m.material.dispose();}});});C.extra=[];}
+ /* abete rosso: tronco, sei palchi di rami a stella con le punte che scendono e, d'inverno, la neve sopra i rami; altezza 1, poi si scala */
+ function abete(neve){var P=[],N=6;
+  function cono(rb,h,y,seg,col,sporgi){var g=new THREE.ConeGeometry(rb,h,seg,1,true).toNonIndexed(),p=g.attributes.position;
+   for(var i=0;i<p.count;i++){var x=p.getX(i),z=p.getZ(i),yy=p.getY(i);if(yy<0){var an=Math.atan2(z,x),k=1+sporgi*Math.max(0,Math.cos(an*seg/2))*.9;p.setXYZ(i,x*k,yy-.03*(k-1)*8,z*k);}}
+   g.translate(0,y+h/2,0);P.push([g,col]);}
+  var tr=new THREE.CylinderGeometry(.025,.04,.25,6).toNonIndexed();tr.translate(0,.125,0);P.push([tr,0x4a3a2c]);
+  for(var i=0;i<N;i++){var t=i/N,rb=.36*(1-t*.82),y=.12+t*.74,h=.3-t*.09;cono(rb,h,y,14,i%2?0x1f3a26:0x24402b,.35);if(neve)cono(rb*.86,h*.45,y+h*.32,14,0xf0f4f8,.25);}
+  cono(.05,.12,.88,8,0x24402b,0);
+  var pos=[],col=[],c=new THREE.Color();P.forEach(function(q){var a=q[0].attributes.position;c.set(q[1]);for(var j=0;j<a.count;j++){pos.push(a.getX(j),a.getY(j),a.getZ(j));col.push(c.r,c.g,c.b);}q[0].dispose();});
+  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();return g;}
  function metti(o){C.scene.add(o);C.extra.push(o);return o;}
  function costruisciPaesaggio(){var L=LATS[S.lat],k=L.k,st=stag(),chiave=k+st+(k==='polo'?neveP():'');if(chiave===paesaggioFatto)return;paesaggioFatto=chiave;
   svuota();
@@ -569,13 +587,12 @@ function Scena(st){
     for(var fr=0;fr<10;fr++){var fo=new THREE.Mesh(fg,fm);fo.position.y=ht;fo.rotation.set(-.35-hs(pz,fr)*.3,fr/10*Math.PI*2,0,'YXZ');pg.add(fo);}
     pg.position.set(x3,0,z3);metti(pg);}}
   /* circolo polare: taiga di abeti, neve sui rami d'inverno, un lago a ovest */
-  if(k==='polo'){var NT=1300,inv=neveP(),A1=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7),new THREE.MeshLambertMaterial({color:0xffffff}),NT),A2=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7),new THREE.MeshLambertMaterial({color:0xffffff}),NT);
-   for(var t3=0;t3<NT;t3++){var az4=hs(t3,31)*360,r4=45+Math.pow(hs(t3,32),1.4)*1900,x4=r4*Math.sin(az4*RAD),z4=-r4*Math.cos(az4*RAD);
+  if(k==='polo'){var NT=1400,inv=neveP(),AB=new THREE.InstancedMesh(abete(inv),new THREE.MeshLambertMaterial({vertexColors:true}),NT);
+   for(var t3=0;t3<NT;t3++){var gr=Math.floor(t3/7),az4=hs(gr,31)*360+(hs(t3,35)-.5)*3,r4=45+Math.pow(hs(gr,32),1.3)*1900+(hs(t3,36)-.5)*40,x4=r4*Math.sin(az4*RAD),z4=-r4*Math.cos(az4*RAD);   /* a gruppi, come nei boschi veri */
     var dl2=Math.hypot(x4+520,z4+40);if(!libero(x4,z4)||dl2<380)x4+=900;
-    var y4=H(x4,z4),hT=6+hs(t3,33)*9,wT=hT*.2;
-    m4.compose(v3.set(x4,y4+hT*.45,z4),q4,s3.set(wT,hT*.7,wT));A1.setMatrixAt(t3,m4);A1.setColorAt(t3,cl.set(0x23382a).multiplyScalar(.8+hs(t3,34)*.4));
-    m4.compose(v3.set(x4,y4+hT*.82,z4),q4,s3.set(wT*.62,hT*.42,wT*.62));A2.setMatrixAt(t3,m4);A2.setColorAt(t3,cl.set(inv?0xe8eef4:0x2a4430));}
-   metti(A1);metti(A2);
+    var y4=H(x4,z4),hT=5+hs(t3,33)*11,wT=hT*(.2+hs(t3,37)*.08);
+    q4.setFromEuler(eu.set(0,hs(t3,38)*6.3,0));m4.compose(v3.set(x4,y4,z4),q4,s3.set(wT,hT,wT));AB.setMatrixAt(t3,m4);AB.setColorAt(t3,cl.setScalar(.8+hs(t3,34)*.35));}
+   metti(AB);
    var lg=new THREE.CircleGeometry(1,64);lg.rotateX(-Math.PI/2);var lago=metti(new THREE.Mesh(lg,inv?new THREE.MeshLambertMaterial({color:0xd6e0ea,polygonOffset:true,polygonOffsetFactor:-3}):new THREE.MeshPhongMaterial({color:0x2f5e7e,shininess:120,specular:0xffffff,polygonOffset:true,polygonOffsetFactor:-3})));
    lago.scale.set(360,1,190);lago.position.set(-520,.2,-40);}
   capC=k==='nord'?'Montagne con il profilo ricavato da fotografie e le altezze angolari vere':k==='eq'?'Paesaggio di fantasia: foresta pluviale':k==='tr'?'Paesaggio di fantasia: deserto':k==='sud'?'Paesaggio di fantasia: costa del Sud':'Paesaggio di fantasia: Lapponia';}
@@ -590,6 +607,9 @@ function Scena(st){
   var col=coloriCielo(s.h),u=C.cielo.material.uniforms;u.sole.value.copy(d);u.alto.value.copy(col[0]);u.orizz.value.copy(col[1]);u.alone.value.copy(col[2]);
   C.scene.fog.color.copy(col[1]).multiplyScalar(.95);
   var notte=Math.max(0,Math.min(1,(-s.h-2)/8));C.stelle.material.opacity=notte*.9;C.stelle.visible=notte>.02;
+  /* l'aurora si vede da fine agosto a inizio aprile, quando le notti sono davvero buie */
+  var aur=L.k==='polo'&&(S.d>=235||S.d<=100)?Math.max(0,Math.min(1,(-s.h-8)/6)):0;u.aur.value=aur;C.aurora=aur>0;
+  if(aur>0&&!C.vistaAur){C.vistaAur=true;dici('Che spettacolo: l’aurora boreale! Le particelle del vento solare, guidate dal campo magnetico terrestre, fanno brillare l’aria in alto. In Lapponia si vede nelle notti buie e serene, da fine agosto ad aprile.','fine',true);}
   var giorno=Math.max(0,Math.min(1,(s.h+3)/12));
   C.luce.position.copy(d).multiplyScalar(80).add(C.luce.target.position);C.luce.intensity=Math.max(0,Math.sin(Math.max(0,s.h)*RAD))*2.2*Math.PI;
   C.luce.color.setRGB(1,1-.2*bassa,1-.45*bassa);C.hemi.intensity=(.05+.55*giorno)*Math.PI;C.hemi.color.copy(col[0]).lerp(new THREE.Color(0xffffff),.4);
@@ -632,7 +652,8 @@ function Scena(st){
  resize();
  function nascondiEtichette(){[A,B,C].forEach(function(X){X.et.forEach(function(e){e.el.style.display='none';});});}
  return {
-  capC:function(){return capC;},aggiorna:function(){var r=AGG[S.p]?AGG[S.p]():null;return r;},
+  capC:function(){return capC;},
+  tick:function(dt){if(S.p===3&&C.aurora){C.cielo.material.uniforms.tm.value+=reduce?0:dt;dirty=true;}},aggiorna:function(){var r=AGG[S.p]?AGG[S.p]():null;return r;},
   disegna:function(){if(!dirty||st.offsetParent===null||!SC[S.p])return;dirty=false;posCam();if(S.p===1)A.segno.quaternion.copy(cam.quaternion);R.render(SC[S.p].scene,cam);nascondiEtichette();posiziona(SC[S.p].et);},
   cambia:function(){nascondiEtichette();dirty=true;},
   reset:function(){var X=SC[S.p];if(!X)return;if(occhi())X.E=Object.assign({},X.E0);else if(vicino())A.W=Object.assign({},A.W0);else X.V=Object.assign({},X.V0);dirty=true;},
@@ -744,7 +765,7 @@ var last=performance.now();
     TAPPE.forEach(function(t){var td=t.d<d0?t.d+365:t.d;if(td>d0&&td<=d1){d1=td;sosta=T_SOSTA;}});S.d=d1%365;}parlaTappa();}
   else{S.ora=S.ora+dt*24/T_GIORNO;if(S.ora>=24){S.ora=24;S.play=false;}}
   if(scena)scena.aggiorna();barra();if(now-ultimoInfo>120){ultimoInfo=now;info();}}
- if(scena)scena.disegna();})(last);
+ if(scena){scena.tick(dt);scena.disegna();}})(last);
 
 $('bReset').onclick=function(){if(scena)scena.reset();};
 $('bPiu').onclick=function(){if(scena)scena.zoom(.8);};
