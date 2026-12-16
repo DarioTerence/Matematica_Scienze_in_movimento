@@ -56,8 +56,9 @@ button{font-family:inherit}
 .dati dd small{font-weight:400;color:var(--mut)}
 .calc{font-variant-numeric:tabular-nums;color:#f3d47e}
 .prof{display:flex;gap:12px;align-items:flex-end;margin:4px 0 12px}
-.prof img{height:190px;width:auto;flex:none}
-@media(max-width:760px){.prof img{height:145px}}
+.prof{margin:0 0 12px}
+.prof img{height:150px;width:auto;flex:none}
+@media(max-width:760px){.prof img{height:130px}}
 .bubble{position:relative;flex:1;min-width:0;background:#17233a;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:16px;line-height:1.4;min-height:56px;margin-bottom:22px}
 .bubble::before{content:"";position:absolute;left:-8px;bottom:22px;border:8px solid transparent;border-left:0;border-right-color:#17233a}
 /* barra del tempo */
@@ -148,6 +149,7 @@ button{font-family:inherit}
  #b3d.intero #levaLat{top:calc(158px + var(--st))}
  #b3d.intero.s3 #levaData{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(128px + var(--st))}
  #b3d.intero.s3 .info{top:calc(214px + var(--st))}
+ #b3d.intero.s1 .info{top:calc(128px + var(--st))}
  #b3d.intero.s3 .leva>button,#b3d.intero.s3 #levaData>button{flex:1 1 40%}
 }
 #b3d.intero #selScheda>.freccia{width:40px!important;height:40px!important;flex:none!important}
@@ -172,10 +174,7 @@ button{font-family:inherit}
 <div class="layout" id="b3d" data-intero>
  <div class="cpan sx"></div><div class="cpan dx"></div><div class="cpan basso"></div>
  <div class="scena-fissa-col">
-<div class="modalita solo-s3 hide" id="vista" role="group" aria-label="Punto di vista">
-   <button data-v="fuori" aria-pressed="true">Da fuori</button>
-   <button data-v="occhi" aria-pressed="false">Dagli occhi</button>
-  </div>
+<div class="modalita solo-s1 solo-s3" id="vista" role="group" aria-label="Punto di vista"></div>
   <div class="stage scena-fissa" id="stage">
    <div class="cap" id="cap"></div>
    <button class="comando-scena" id="bIntero" style="right:8px;top:8px;z-index:3"></button>
@@ -200,6 +199,7 @@ button{font-family:inherit}
   </details>
  </div>
  <aside>
+  <div class="prof solo-pagina" id="prof"><img id="imgP" alt="Prof. T vestito da Keplero" src="../immagini/prof_t/prof_t_keplero_saluto.webp"><div class="bubble" id="bub" aria-live="polite"></div></div>
   <div class="csel solo-intero" id="selScheda"><button class="freccia" data-d="-1" aria-label="Scheda precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="selNome">Rivoluzione</span><button class="freccia" data-d="1" aria-label="Scheda successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="card solo-pagina solo-s2 solo-s3 hide" id="cData">
    <div class="sect">Il giorno</div>
@@ -216,10 +216,7 @@ button{font-family:inherit}
  <div class="card quiz" id="quiz"></div>
 </section>
 
-<div class="layout sotto">
- <div class="prof solo-pagina" id="prof"><img id="imgP" alt="Prof. T vestito da Keplero" src="../immagini/prof_t/prof_t_keplero_saluto.webp"><div class="bubble" id="bub" aria-live="polite"></div></div>
- <div class="anchor">Le stagioni non dipendono dalla distanza dal Sole ma dall'inclinazione dell'asse terrestre, che cambia l'altezza del Sole nel cielo e le ore di luce.</div>
-</div>
+<div class="anchor" style="max-width:820px;margin:14px auto 0">Le stagioni non dipendono dalla distanza dal Sole ma dall'inclinazione dell'asse terrestre, che cambia l'altezza del Sole nel cielo e le ore di luce.</div>
 </div>
 
 <script src="../lib/three/three_r187.min.js"></script>
@@ -233,7 +230,8 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 /* ================= costanti (tempi uniformi) ================= */
 var T_ANNO=24;         /* secondi per un anno con ▶ */
 var T_GIORNO=16;       /* secondi per un giorno con ▶ */
-var T_FUM=6000;        /* ms di pausa minima tra due frasi automatiche di Prof. T */
+var T_FUM=6000;        
+var T_SOSTA=1.6;       /* secondi di sosta su ogni tappa dell'orbita */        /* ms di pausa minima tra due frasi automatiche di Prof. T */
 
 /* ================= dati astronomici ================= */
 var RAD=Math.PI/180,INCL=23.44,ECC=0.0167,UA=149.6,PERI=102.94;     /* inclinazione dell'asse, eccentricità, semiasse in milioni di km, longitudine del perielio */
@@ -250,16 +248,20 @@ var TAPPE=[
  {d:354,n:'Solstizio d’inverno',t:'L’emisfero nord è inclinato lontano dal Sole, che è allo zenit sul tropico del Capricorno.'}];
 var LATS=[{n:'Equatore',b:'Equatore',f:0,k:'eq'},{n:'Tropico del Cancro',b:'Tropico',f:23.44,k:'tr'},{n:'38° N, Sud Italia',b:'38° N',f:38,k:'sud'},
  {n:'45° parallelo nord',b:'45° N',f:LAT_I,k:'nord'},{n:'Circolo polare artico',b:'Circolo polare',f:66.56,k:'polo'}];
-var S={p:1,d:354,ora:12,lat:3,asse:false,scala:false,fascio:false,archi:false,vista:'fuori',play:false};
+var S={p:1,d:354,ora:12,lat:3,asse:false,scala:false,fascio:false,archi:false,vista:'fuori',vicino:false,play:false};
 
 function incl(){return S.asse?0:INCL;}
 function orbita(d){var M=2*Math.PI*(d-2)/365.256,nu=M+2*ECC*Math.sin(M)+1.25*ECC*ECC*Math.sin(2*M);
  return {r:UA*(1-ECC*ECC)/(1+ECC*Math.cos(nu)),L:PERI*RAD+nu};}
 function decl(d){var o=orbita(d);return Math.asin(Math.sin(incl()*RAD)*Math.sin(o.L+Math.PI))/RAD;}
-function oreLuce(f,dl){var x=-Math.tan(f*RAD)*Math.tan(dl*RAD);if(x>=1)return 0;if(x<=-1)return 24;return 2*Math.acos(x)/RAD/15;}
+/* alba e tramonto quando il bordo superiore del Sole tocca l'orizzonte: centro a -0,833° (rifrazione 34' più mezzo diametro del Sole 16') */
+var H_ALBA=-.833;
+function oreLuce(f,dl){var x=(Math.sin(H_ALBA*RAD)-Math.sin(f*RAD)*Math.sin(dl*RAD))/(Math.cos(f*RAD)*Math.cos(dl*RAD));if(x>=1)return 0;if(x<=-1)return 24;return 2*Math.acos(x)/RAD/15;}
+/* rifrazione: l'atmosfera fa vedere il Sole un po' più alto di dove è davvero (formula di Saemundsson, in gradi) */
+function rifr(h){if(h<-1.9)return 0;return 1.02/Math.tan((h+10.3/(h+5.11))*RAD)/60;}
 function altAz(f,dl,ora){var H=(ora-12)*15*RAD,fr=f*RAD,dr=dl*RAD,h=Math.asin(Math.sin(fr)*Math.sin(dr)+Math.cos(fr)*Math.cos(dr)*Math.cos(H));
  var c=(Math.sin(dr)-Math.sin(h)*Math.sin(fr))/Math.max(1e-9,Math.cos(h)*Math.cos(fr)),A=Math.acos(Math.max(-1,Math.min(1,c)));
- if(Math.sin(H)>0)A=2*Math.PI-A;return {h:h/RAD,A:A/RAD};}
+ if(Math.sin(H)>0)A=2*Math.PI-A;h/=RAD;return {h:h+rifr(h),A:A/RAD,hv:h};}
 function num(x,c){c=c==null?1:c;var s=(Math.round(x*Math.pow(10,c))/Math.pow(10,c)).toFixed(c).replace('.',',');return s==='-0,0'||s==='-0'?s.slice(1):s;}
 function dataTesto(d){d=((Math.round(d)%365)+365)%365;var m=0;while(d>=GM[m]){d-=GM[m];m++;}return (d+1)+' '+MESI[m];}
 function hm(h){var t=Math.round(h*60);return Math.floor(t/60)+' h '+(t%60<10?'0':'')+(t%60)+' min';}
@@ -314,7 +316,7 @@ function Scena(st){
  function parallelo(f,r,col,op){var p=[];for(var i=0;i<=180;i++)p.push(suTerra(f,i*2,r));return linea(p,col,op);}
 
  /* ---------- 01 Rivoluzione ---------- */
- var A={scene:new THREE.Scene(),V0:{th:.62,ph:1.08,rad:74},et:[]};A.V=Object.assign({},A.V0);
+ var A={scene:new THREE.Scene(),V0:{th:.62,ph:1.08,rad:74},W0:{th:1.05,ph:1.2,rad:15},et:[]};A.V=Object.assign({},A.V0);A.W=Object.assign({},A.W0);
  (function(){var s=A.scene;s.background=new THREE.Color(0x020308);s.add(stelle(900,1400));
   A.RO=26;A.RS=3.2;A.RE=2.3;
   A.sole=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),new THREE.MeshBasicMaterial({color:0xffd56b}));s.add(A.sole);
@@ -324,7 +326,7 @@ function Scena(st){
   var k=A.RO/UA,p=[];for(var i=0;i<=400;i++){var o=orbita(i/400*365.256);p.push(new THREE.Vector3(k*o.r*Math.cos(o.L),0,-k*o.r*Math.sin(o.L)));}
   s.add(linea(p,0x8a7bb8,.8));
   TAPPE.forEach(function(t){var o=orbita(t.d),v=new THREE.Vector3(k*o.r*Math.cos(o.L),0,-k*o.r*Math.sin(o.L));
-   var m=new THREE.Mesh(new THREE.SphereGeometry(.28,12,8),new THREE.MeshBasicMaterial({color:0xc9aaff}));m.position.copy(v);s.add(m);
+   var m=new THREE.Mesh(new THREE.SphereGeometry(.28,12,8),new THREE.MeshBasicMaterial({color:0xc9aaff}));m.position.copy(v);s.add(m);A.mk=(A.mk||[]).concat(m);
    var e=etichetta(dataTesto(t.d));e.d=t.d;e.p.copy(v).multiplyScalar(t.d===2||t.d===184?.78:1.16);A.et.push(e);});
   A.raggio=linea([new THREE.Vector3(),new THREE.Vector3(1,0,0)],0xffd56b,.35);s.add(A.raggio);
   A.T=new THREE.Group();s.add(A.T);
@@ -343,11 +345,10 @@ function Scena(st){
   A.sole.scale.setScalar(rs);A.alone.scale.set(rs*5,rs*5,1);
   A.T.position.copy(pos);A.T.scale.setScalar(re);
   A.asse.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(0,Math.cos(e),-Math.sin(e)));
-  A.terra.rotation.y=S.d*2*Math.PI*.9;     /* rotazione solo indicativa: la scheda 02 mostra il giorno */
   var dl=decl(S.d),f=dl*RAD,p=[];for(var i=0;i<=180;i++)p.push(suTerra(dl,i*2,1.014));A.zen.geometry.setFromPoints(p);
   A.raggio.geometry.setFromPoints([new THREE.Vector3(),pos]);
   A.segno.visible=S.scala;A.segno.position.copy(pos);A.segno.quaternion.copy(cam.quaternion);
-  A.et.forEach(function(e){if(e.d!=null)e.on=Math.abs(e.d-S.d)>5;});A.etT.p.copy(pos).add(new THREE.Vector3(0,(S.scala?2.4:A.RE*1.9),0));
+  A.et.forEach(function(e){if(e.d!=null)e.on=!S.vicino&&Math.abs(e.d-S.d)>5;});A.mk.forEach(function(m){m.visible=!S.vicino;});A.etT.on=!S.vicino;A.etT.p.copy(pos).add(new THREE.Vector3(0,(S.scala?2.4:A.RE*1.9),0));
   dirty=true;}
 
  /* ---------- 02 Rotazione ---------- */
@@ -460,7 +461,7 @@ function Scena(st){
   else {P.add(fascia(function(a){return .6+1.5*onde(a,5.5);},2000,inv?0xaeb8c4:0x4a5a44,inv?0xf2f5fa:0x6d7d62));col=function(){return c.set(inv?0xe8eef5:0x56684a);};}
   for(var i=0;i<pa.count;i++){var cc=col(pa.getX(i),pa.getZ(i));ca.setXYZ(i,cc.r,cc.g,cc.b);}ca.needsUpdate=true;
   capC=L.k==='nord'?'Profilo delle montagne ricavato da fotografie, altezze angolari vere':'Paesaggio stilizzato';}
- function percorso(f,dl){var p=[];for(var t=0;t<=24.001;t+=.1){var s=altAz(f,dl,t);if(s.h>-.5)p.push(dirAz(s.A,Math.max(0,s.h)).multiplyScalar(R0));}return p;}
+ function percorso(f,dl){var p=[];for(var t=0;t<=24.001;t+=.1){var s=altAz(f,dl,t);if(s.h>-.27)p.push(dirAz(s.A,Math.max(0,s.h)).multiplyScalar(R0));}return p;}
  function aggiornaC(){costruisciPaesaggio();var L=LATS[S.lat],f=L.f,dl=decl(S.d),s=altAz(f,dl,S.ora),d=dirAz(s.A,s.h);
   C.sole.position.copy(d).multiplyScalar(R0);C.aloneS.position.copy(C.sole.position);C.sole.visible=C.aloneS.visible=s.h>-1;
   var p=percorso(f,dl);C.arco.visible=p.length>1;if(p.length>1)C.arco.geometry.setFromPoints(p);
@@ -484,19 +485,22 @@ function Scena(st){
  /* ---------- camera e comandi ---------- */
  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
  function occhi(){return S.p===3&&S.vista==='occhi';}
+ function vicino(){return S.p===1&&S.vicino;}
+ function vista(X){return vicino()?A.W:X.V;}
  function posCam(){var X=SC[S.p];if(!X)return;
   if(occhi()){var E=X.E;cam.fov=E.fov;cam.position.set(0,2.2,-26);cam.lookAt(Math.sin(E.yaw)*Math.cos(E.pitch),2.2+Math.sin(E.pitch),-26+Math.cos(E.yaw)*Math.cos(E.pitch));}
-  else{var V=X.V,fit=Math.max(1,1.4/aspect),r=V.rad*fit,ty=V.y||0;cam.fov=40;
-   cam.position.set(r*Math.sin(V.ph)*Math.sin(V.th),ty+r*Math.cos(V.ph),r*Math.sin(V.ph)*Math.cos(V.th));cam.lookAt(0,ty,0);}
+  else{var V=vista(X),fit=Math.max(1,1.4/aspect),r=V.rad*fit,c=vicino()?A.T.position:new THREE.Vector3(0,V.y||0,0),th=V.th;cam.fov=40;
+   if(vicino())th+=Math.atan2(-c.x,-c.z);     /* da vicino la vista gira insieme alla direzione del Sole: la Terra si vede sempre metà al giorno e metà alla notte */
+   cam.position.set(c.x+r*Math.sin(V.ph)*Math.sin(th),c.y+r*Math.cos(V.ph),c.z+r*Math.sin(V.ph)*Math.cos(th));cam.lookAt(c);}
   cam.updateProjectionMatrix();}
  var cv=R.domElement,ptr=new Map(),pd=0;
- function lim(X){return X===C?[60,320]:X===A?[18,160]:[18,90];}
- function zoom(f){var X=SC[S.p];if(!X)return;if(occhi())X.E.fov=clamp(X.E.fov*f,30,80);else X.V.rad=clamp(X.V.rad*f,lim(X)[0],lim(X)[1]);dirty=true;}
+ function lim(X){return vicino()?[5,40]:X===C?[60,320]:X===A?[18,160]:[18,90];}
+ function zoom(f){var X=SC[S.p];if(!X)return;if(occhi())X.E.fov=clamp(X.E.fov*f,30,80);else{var V=vista(X);V.rad=clamp(V.rad*f,lim(X)[0],lim(X)[1]);}dirty=true;}
  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);});
  cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY],X=SC[S.p];
   if(ptr.size===1&&X){var dx=n[0]-o[0],dy=n[1]-o[1];
    if(occhi()){X.E.yaw+=dx*.005*X.E.fov/60;X.E.pitch=clamp(X.E.pitch+dy*.005*X.E.fov/60,-.3,1.45);}
-   else{X.V.th-=dx*.008;X.V.ph=clamp(X.V.ph-dy*.008,X===C?.25:.12,X===C?1.52:Math.PI-.12);}}
+   else{var V=vista(X);V.th-=dx*.008;V.ph=clamp(V.ph-dy*.008,X===C?.25:.12,X===C?1.52:Math.PI-.12);}}
   ptr.set(e.pointerId,n);
   if(ptr.size===2){var a=Array.from(ptr.values()),d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd)zoom(pd/d);pd=d;}
   dirty=true;});
@@ -510,7 +514,7 @@ function Scena(st){
   capC:function(){return capC;},aggiorna:function(){var r=AGG[S.p]?AGG[S.p]():null;return r;},
   disegna:function(){if(!dirty||st.offsetParent===null||!SC[S.p])return;dirty=false;posCam();if(S.p===1)A.segno.quaternion.copy(cam.quaternion);R.render(SC[S.p].scene,cam);nascondiEtichette();posiziona(SC[S.p].et);},
   cambia:function(){nascondiEtichette();dirty=true;},
-  reset:function(){var X=SC[S.p];if(!X)return;if(occhi())X.E=Object.assign({},X.E0);else X.V=Object.assign({},X.V0);dirty=true;},
+  reset:function(){var X=SC[S.p];if(!X)return;if(occhi())X.E=Object.assign({},X.E0);else if(vicino())A.W=Object.assign({},A.W0);else X.V=Object.assign({},X.V0);dirty=true;},
   zoom:zoom,resize:resize,sporca:function(){dirty=true;}};
 }
 var scena=Scena($('stage'));
@@ -524,7 +528,7 @@ function info(){var h='',t='';
   if(tp)h+='<dt></dt><dd><small>'+tp.t+'</small></dd>';}
  else if(S.p===2){var d2=decl(S.d),ol=oreLuce(LAT_I,d2),s2=altAz(LAT_I,d2,S.ora);t='Un giorno a 45° N';
   h=dt('Data',dataTesto(S.d))+dt('Ora solare',orario(S.ora))+dt('Il Sole',s2.h>0?'sopra l’orizzonte':'sotto l’orizzonte, è notte')
-   +dt('Alba e tramonto',ol>0&&ol<24?orario(12-ol/2)+' e '+orario(12+ol/2):'—')+dt('Ore di luce',hm(ol))
+   +dt('Alba e tramonto',ol>0&&ol<24?orario(12-ol/2)+' e '+orario(12+ol/2):'—')+dt('Ore di luce',hm(ol)+' <small>con la rifrazione</small>')
    +dt('Velocità a 45° N','circa '+num(1670*Math.cos(LAT_I*RAD)/10,0)+'0 km/h <small>verso est</small>');}
  else if(S.p===3){var L=LATS[S.lat],f=L.f,d3=decl(S.d),s3=altAz(f,d3,S.ora),ol3=oreLuce(f,d3),hm12,calc,dir;t=L.n;
   var fr=num(f),dr=num(Math.abs(d3));
@@ -557,7 +561,8 @@ function giorni(){var a=function(x){return Math.abs(x.d-S.d)<1;};
 function sceltaData(i){S.d=DATE[i].d;giorni();aggiornaTutto();
  if(S.p===3)dici(DATE[i].d===354?'Al solstizio d’inverno il Sole fa l’arco più basso e più corto: poche ore di luce e ombre lunghe.':DATE[i].d===171?'Al solstizio d’estate il Sole sorge a nord-est, sale più in alto e tramonta a nord-ovest.':'All’equinozio il Sole sorge esattamente a est e tramonta esattamente a ovest.','meridiana');}
 function sceltaLat(i){S.lat=i;giorni();aggiornaTutto();
- var k=LATS[i].k;if(k==='polo'&&S.d===354)dici('Il 21 dicembre, sul circolo polare, il Sole non sorge: è la notte polare.','ok');
+ var k=LATS[i].k;if(k==='polo'&&S.d===354)dici('Il 21 dicembre, sul circolo polare, il Sole spunta appena a sud per circa due ore. Più a nord non sorge affatto: è la notte polare.','ko');
+ else if(k==='polo'&&S.d===171)dici('Il 21 giugno, sul circolo polare, il Sole non tramonta: a mezzanotte sfiora l’orizzonte a nord.','ok');
  else if(k==='eq')dici('All’equatore il dì dura circa 12 ore tutto l’anno e il Sole a mezzogiorno è sempre alto.','meridiana');
  else if(k==='tr'&&S.d===171)dici('Il 21 giugno, sul tropico del Cancro, a mezzogiorno il Sole è allo zenit: lo gnomone non fa ombra.','ok');}
 
@@ -569,18 +574,21 @@ function mostra(){var p=S.p;
  $('p-scena').classList.toggle('hide',p===4);$('p-4').classList.toggle('hide',p!==4);
  $('sub').textContent=SCHEDE[p].sub;if(SCHEDE[p].hint)$('hint').textContent=SCHEDE[p].hint;
  $('selNome').textContent=SCHEDE[p].nome;
- $('cap').textContent=p===1?(S.scala?'Dimensioni in scala: la Terra è nel cerchietto':'Dimensioni e distanze non in scala, forma dell’orbita vera'):p===2?'Ora solare, senza la rifrazione dell’atmosfera':(scena?scena.capC():'');
+ $('cap').textContent=p===1?(S.scala?'Dimensioni in scala: la Terra è nel cerchietto':'Dimensioni e distanze non in scala, forma dell’orbita vera'):p===2?'Ora solare; alba e tramonto con la rifrazione dell’atmosfera':(scena?scena.capC():'');
  document.querySelectorAll('.scheda').forEach(function(x){var on=+x.dataset.p===p;x.setAttribute('aria-selected',on);x.classList.toggle('attiva',on);});
  centraScheda(document.querySelector('.schede'));
  if(scena){scena.cambia();scena.resize();}}
 function vaiScheda(p,frase){S.p=p;S.play=false;if(p!==1&&!DATE.some(function(x){return Math.abs(x.d-S.d)<1;})){var m=DATE[0];DATE.forEach(function(x){if(Math.abs(x.d-S.d)<Math.abs(m.d-S.d))m=x;});S.d=m.d;}
- mostra();giorni();if(p===4){if(!Q.round)avviaQuiz();}else aggiornaTutto();
+ mostra();capsula();giorni();if(p===4){if(!Q.round)avviaQuiz();}else aggiornaTutto();
  if(frase!==false)dici(SCHEDE[p].prof[0],SCHEDE[p].prof[1],true);}
 document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){vaiScheda(+t.dataset.p);});});
 $('selScheda').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;var p=S.p+ +b.dataset.d;if(p<1)p=3;if(p>3)p=1;vaiScheda(p);});
-$('vista').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;S.vista=b.dataset.v;
- Array.prototype.forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b);});aggiornaTutto();
- if(S.vista==='occhi')dici('Ora sei in piedi accanto allo gnomone. Trascina per girarti: a nord ci sono le montagne, a sud il Sole di mezzogiorno.','meridiana');});
+function capsula(){var v=S.p===1?[['orbita','Tutta l’orbita',!S.vicino],['vicino','La Terra da vicino',S.vicino]]:[['fuori','Da fuori',S.vista==='fuori'],['occhi','Dagli occhi',S.vista==='occhi']];
+ $('vista').innerHTML=v.map(function(x){return '<button data-v="'+x[0]+'" aria-pressed="'+x[2]+'">'+x[1]+'</button>';}).join('');}
+$('vista').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;var v=b.dataset.v;
+ if(v==='orbita'||v==='vicino')S.vicino=v==='vicino';else S.vista=v;capsula();aggiornaTutto();if(scena)scena.cambia();
+ if(v==='vicino')dici('Da vicino vedi metà della Terra illuminata dal Sole. Fai scorrere l’anno: guarda come la luce raggiunge il polo nord d’estate e non d’inverno.','globo');
+ if(S.vista==='occhi'&&v==='occhi')dici('Ora sei in piedi accanto allo gnomone. Trascina per girarti: a nord ci sono le montagne, a sud il Sole di mezzogiorno.','meridiana');});
 
 /* ================= opzioni ================= */
 function levetta(id,chiave,dopo){$(id).onclick=function(){S[chiave]=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',S[chiave]);if(dopo)dopo();aggiornaTutto();};}
@@ -590,13 +598,14 @@ levetta('oArchi','archi');
 levetta('oAsse','asse',function(){if(S.asse)dici('Senza l’inclinazione dell’asse il Sole sarebbe sempre allo zenit sull’equatore e farebbe ogni giorno lo stesso arco: niente stagioni.','ko');});
 
 /* ================= ciclo ================= */
-var ultimoInfo=0,vistoPerielio=false;
+var ultimoInfo=0,vistoPerielio=false,sosta=0;
 function aggiornaTutto(){if(scena)scena.aggiorna();barra();info();if(S.p===3&&scena)$('cap').textContent=scena.capC();}
 var last=performance.now();
 (function loop(now){requestAnimationFrame(loop);
  var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;     /* intervallo mai negativo */
  if(S.play&&S.p!==4){
-  if(S.p===1){S.d=(S.d+dt*365/T_ANNO)%365;var tp=tappaVicina(S.d);if(tp&&tp.d===2&&!vistoPerielio){vistoPerielio=true;dici('Il 3 gennaio la Terra è nel punto più vicino al Sole, eppure da noi è pieno inverno! Allora la distanza non c’entra.','ko',true);}}
+  if(S.p===1){if(sosta>0)sosta=Math.max(0,sosta-dt);else{var d0=S.d,d1=d0+dt*365/T_ANNO;
+    TAPPE.forEach(function(t){var td=t.d<d0?t.d+365:t.d;if(td>d0&&td<=d1){d1=td;sosta=T_SOSTA;}});S.d=d1%365;}var tp=tappaVicina(S.d);if(tp&&tp.d===2&&!vistoPerielio){vistoPerielio=true;dici('Il 3 gennaio la Terra è nel punto più vicino al Sole, eppure da noi è pieno inverno! Allora la distanza non c’entra.','ko',true);}}
   else{S.ora=S.ora+dt*24/T_GIORNO;if(S.ora>=24){S.ora=24;S.play=false;}}
   if(scena)scena.aggiorna();barra();if(now-ultimoInfo>120){ultimoInfo=now;info();}}
  if(scena)scena.disegna();})(last);
@@ -634,15 +643,15 @@ var DOMANDE=[   /* l = livello; o = risposte, la prima è quella giusta; d = dia
   d:['','Solo quando il Sole è allo zenit proprio su quella latitudine, cioè al solstizio d’estate.','Il tropico del Cancro è la linea più a nord dove il Sole arriva allo zenit, il 21 giugno.']},
  {l:3,q:'A 45,5° di latitudine nord, quanto è alto il Sole a mezzogiorno all’equinozio?',o:['Circa 44,5°','Circa 45,5°','Circa 90°','Circa 21°'],
   d:['','Agli equinozi l’altezza a mezzogiorno è 90° meno la latitudine, 90° − 45,5° = 44,5°.','Allo zenit il Sole arriva solo tra i due tropici.','Circa 21° è l’altezza al solstizio d’inverno.']},
- {l:3,q:'Sul circolo polare artico, il 21 dicembre…',o:['il Sole non sorge','il Sole non tramonta','il dì e la notte durano 12 ore'],
-  d:['','Il Sole che non tramonta si ha il 21 giugno: d’inverno c’è la notte polare.','Il dì di 12 ore si ha ovunque solo agli equinozi.']},
+ {l:3,q:'Sul circolo polare artico, il 21 giugno…',o:['il Sole non tramonta','il Sole non sorge','il dì e la notte durano 12 ore'],
+  d:['','Il 21 giugno il polo nord è inclinato verso il Sole: dal circolo polare in su il Sole resta sopra l’orizzonte tutto il giorno.','Il dì di 12 ore si ha ovunque solo agli equinozi.']},
  {l:3,q:'Se l’asse della Terra non fosse inclinato…',o:['non ci sarebbero le stagioni e il dì durerebbe sempre 12 ore','in Italia sarebbe sempre estate','non ci sarebbero il dì e la notte'],
   d:['','Il Sole farebbe ogni giorno l’arco degli equinozi: né estate né inverno.','Dì e notte dipendono dalla rotazione, che continuerebbe.']},
  {l:3,q:'A mezzogiorno del 21 giugno, chi sta all’equatore vede il Sole…',o:['a nord, alto circa 66,6°','allo zenit','a sud, alto circa 66,6°'],
   d:['','Il 21 giugno il Sole è allo zenit sul tropico del Cancro, più a nord dell’equatore.','Il Sole è allo zenit a 23,4° N: dall’equatore si vede verso nord.']},
  {l:3,q:'Al solstizio d’inverno, a 45° di latitudine nord, il Sole sorge…',o:['a sud-est','esattamente a est','a nord-est'],
   d:['','Esattamente a est il Sole sorge solo agli equinozi.','A nord-est il Sole sorge d’estate.']},
- {l:3,q:'A 45° di latitudine nord, il 21 giugno le ore di luce sono circa…',o:['15 e mezza','12','24'],
+ {l:3,q:'A 45° di latitudine nord, il 21 giugno le ore di luce sono circa…',o:['15 e tre quarti','12','24'],
   d:['','12 ore di luce si hanno agli equinozi.','24 ore di luce si hanno solo dal circolo polare in su.']},
  {l:3,q:'Perché l’estate dell’emisfero nord dura qualche giorno in più dell’inverno?',o:['D’estate la Terra è più lontana dal Sole e lungo l’orbita va più piano','Perché d’estate fa più caldo','Perché d’estate la Terra ruota più lentamente su sé stessa'],
   d:['','Il caldo non cambia la durata di una stagione: la durata dipende da quanto in fretta la Terra percorre il tratto di orbita.','La rotazione non cambia la durata delle stagioni: conta la velocità lungo l’orbita, come dice la seconda legge di Keplero.']}];
