@@ -146,22 +146,27 @@ button{font-family:inherit}
  /* i comandi della vista sono dentro la scena ma vanno nella colonna destra */
  #b3d.intero #bReset,#b3d.intero #bMeno{right:-78px!important}
  #b3d.intero #bIntero,#b3d.intero #bPiu{right:-122px!important}
- #b3d.intero #bIntero,#b3d.intero #bReset{top:calc(12px + var(--st))!important}
- #b3d.intero #bPiu,#b3d.intero #bMeno{top:calc(58px + var(--st))!important}
+ #b3d.intero #bIntero,#b3d.intero #bReset{top:0!important}
+ #b3d.intero #bPiu,#b3d.intero #bMeno{top:46px!important}   /* la scena parte già sotto la fascia libera */
  #b3d.intero #levaData{left:auto;right:calc(24px + var(--sr));width:116px;bottom:auto;top:calc(124px + var(--st))}
  #b3d.intero #levaLat{left:auto;right:calc(24px + var(--sr));width:116px;bottom:auto;top:calc(248px + var(--st))}
- #b3d.intero .leva>button{flex:1 1 100%}
+
  #b3d.intero .opzioni{top:auto;bottom:calc(24px + var(--sb));left:auto;right:calc(24px + var(--sr));width:116px}
  #b3d.intero .opzioni[open]{width:220px}
- #b3d.intero #levaLat{top:calc(158px + var(--st))}
+ #b3d.intero.s3 #levaLat{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(136px + var(--st));bottom:auto;grid-template-columns:1fr 1fr 1fr}
+ #b3d.intero.s3 #levaData{grid-template-columns:1fr 1fr 1fr 1fr}
+ #b3d.intero.s3 .leva>button{font-size:12px;padding:3px 2px}
  #b3d.intero.s3 #levaData{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(80px + var(--st));bottom:auto}
  #b3d.intero #levaData,#b3d.intero #levaLat{height:auto}
  #b3d.intero.s2 #levaData{bottom:auto}
- #b3d.intero.s3 .info{top:calc(166px + var(--st))}
+ #b3d.intero.s3 .info{top:calc(236px + var(--st))}
  #b3d.intero.s1 .info{top:calc(128px + var(--st))}
- #b3d.intero.s3 .leva>button,#b3d.intero.s3 #levaData>button{flex:1 1 40%}
 }
 #b3d.intero #selScheda>.freccia{width:40px!important;height:40px!important;flex:none!important}
+#b3d.intero #vista button{white-space:normal;line-height:1.1;font-size:13.5px;padding:6px 8px}
+#b3d.intero .leva{gap:6px;padding:6px}
+#b3d.intero .leva>button{border:1px solid #3d5278;background:#1b2a44;font-size:13px;line-height:1.1;white-space:normal;overflow-wrap:anywhere;min-height:36px;padding:4px 4px}
+#b3d.intero .leva>button.attivo{border-color:transparent;background:var(--leva)}
 #b3d.intero #selScheda>span{flex:1!important;min-width:0}
 </style>
 <link rel="stylesheet" href="../animazioni.css">
@@ -460,19 +465,20 @@ function Scena(st){
  /* aurora boreale: tende di luce verde con il bordo basso netto e i raggi verticali, la parte alta viola; si muovono piano */
  /* aurora boreale: un lungo arco da est a ovest passando per nord, basso agli estremi; tende con pieghe che scorrono,
     bordo basso netto con una frangia rosata, raggi verticali sottili, sopra un velo viola */
- var AURORA='float tenda(float az,float el,float y0,float sp,float fase,out float alto){'
-  +'float yc=y0+0.22*cos(az*0.8)+0.035*sin(az*3.1+tm*0.11+fase)+0.022*sin(az*7.3-tm*0.19+fase)+0.01*sin(az*17.0+tm*0.43);'
-  +'alto=el-yc;float a=alto>0.0?exp(-alto/sp):exp(-pow(alto/0.012,2.0));'
-  +'float r=0.5+0.5*sin(az*150.0+5.0*sin(az*8.0+tm*0.3+fase)+tm*0.7);r=mix(0.18,1.0,r*r*r);'
-  +'float onda=0.45+0.55*pow(0.5+0.5*sin(az*2.6-tm*0.5+fase),2.0);'
-  +'return a*r*onda;}'
-  +'vec3 aurora(vec3 d){float az=atan(d.x,-d.z);float el=asin(clamp(d.y,0.0,1.0));float w=smoothstep(2.1,1.4,abs(az))*smoothstep(-0.02,0.04,el);float h1;float h2;float h3;'
-  +'float t1=tenda(az,el,0.05,0.13,0.0,h1);float t2=tenda(az+0.5,el,0.13,0.11,2.1,h2)*0.6;float t3=tenda(az-0.3,el,0.21,0.08,4.2,h3)*0.35;'
-  +'vec3 verde=vec3(0.12,1.0,0.45);vec3 viola=vec3(0.62,0.2,0.85);vec3 rosa=vec3(1.0,0.3,0.55);'
-  +'vec3 c=t1*mix(verde,viola,smoothstep(0.05,0.3,h1))+t2*mix(verde,viola,smoothstep(0.04,0.22,h2))+t3*verde;'
-  +'c+=rosa*0.12*(exp(-pow((h1+0.004)/0.02,2.0))*t1+0.6*exp(-pow((h2+0.004)/0.02,2.0))*t2);'
-  +'c+=verde*0.03*exp(-pow((el-0.3)/0.2,2.0));'
-  +'return c*w*0.8;}';
+ /* aurora boreale: veli ampi e sfumati che salgono verso lo zenit con una curva lenta, striature leggere,
+    verde in basso e viola in alto, più un arco diffuso basso sull'orizzonte a nord */
+ var AURORA='float velo(float az,float el,float y0,float amp,float fr,float fase,float sp,out float alto){'
+  +'float yc=y0+amp*sin(az*fr+tm*0.05+fase)+0.05*sin(az*3.3-tm*0.08+fase*1.7);'
+  +'alto=el-yc;float a=alto>0.0?exp(-alto/sp)*(0.6+0.4*exp(-alto/0.05)):exp(-pow(alto/0.035,2.0));'
+  +'float r=0.5+0.5*sin(az*38.0+2.5*sin(az*5.0+tm*0.12+fase)+tm*0.25);a*=mix(0.6,1.0,r);'
+  +'return a*(0.55+0.45*sin(az*1.9-tm*0.18+fase));}'
+  +'vec3 aurora(vec3 d){float az=atan(d.x,-d.z);float el=asin(clamp(d.y,0.0,1.0));float h1;float h2;float h3;'
+  +'float v1=velo(az,el,0.3,0.24,1.25,0.0,0.2,h1)*smoothstep(2.0,0.9,abs(az-0.25));'
+  +'float v2=velo(az+0.8,el,0.62,0.16,1.6,2.4,0.16,h2)*0.55*smoothstep(1.8,0.6,abs(az+0.5));'
+  +'float v3=velo(az,el,0.04,0.015,2.0,4.1,0.09,h3)*0.7*smoothstep(1.9,1.0,abs(az));'
+  +'vec3 verde=vec3(0.25,1.0,0.6);vec3 viola=vec3(0.55,0.28,0.9);'
+  +'vec3 c=v1*mix(verde,viola,smoothstep(0.06,0.3,h1))+v2*mix(verde,viola,smoothstep(0.05,0.3,h2))+v3*verde;'
+  +'return c*0.9*smoothstep(-0.01,0.06,el);}';
  (function(){var s=C.scene;
   /* cielo: una sfera con i colori che cambiano con l'altezza del Sole */
   C.cielo=new THREE.Mesh(new THREE.SphereGeometry(90000,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
