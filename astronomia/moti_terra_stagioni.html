@@ -123,9 +123,12 @@ button{font-family:inherit}
 #b3d.intero #levaData{left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(140px + var(--sb))}
 #b3d.intero #levaLat{left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(96px + var(--sb))}
 #b3d.intero .barra{left:calc(24px + var(--sl));right:calc(24px + var(--sr));bottom:calc(20px + var(--sb));height:66px}
+#b3d.intero .barra.scena-fissa-bar{position:absolute;top:auto;background:none;padding:0}
 #b3d.intero.s1{--h:100px}
 #b3d.intero.s2{--h:146px}
 #b3d.intero.s2 #levaData{bottom:calc(96px + var(--sb))}
+#b3d.intero.s3{--h:300px}
+#b3d.intero.s3 #levaData{bottom:calc(222px + var(--sb))}
 /* orizzontale: a sinistra la scheda e i dati, a destra i comandi della vista, le leve e le Opzioni, in basso la barra */
 @media(orientation:landscape){
  #b3d.intero .cpan.sx{left:calc(12px + var(--sl));top:calc(12px + var(--st));bottom:calc(12px + var(--sb));width:240px}
@@ -147,8 +150,8 @@ button{font-family:inherit}
  #b3d.intero .opzioni{top:auto;bottom:calc(24px + var(--sb));left:auto;right:calc(24px + var(--sr));width:116px}
  #b3d.intero .opzioni[open]{width:220px}
  #b3d.intero #levaLat{top:calc(158px + var(--st))}
- #b3d.intero.s3 #levaData{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(128px + var(--st))}
- #b3d.intero.s3 .info{top:calc(214px + var(--st))}
+ #b3d.intero.s3 #levaData{left:calc(24px + var(--sl));right:auto;width:216px;top:calc(80px + var(--st))}
+ #b3d.intero.s3 .info{top:calc(166px + var(--st))}
  #b3d.intero.s1 .info{top:calc(128px + var(--st))}
  #b3d.intero.s3 .leva>button,#b3d.intero.s3 #levaData>button{flex:1 1 40%}
 }
@@ -174,7 +177,7 @@ button{font-family:inherit}
 <div class="layout" id="b3d" data-intero>
  <div class="cpan sx"></div><div class="cpan dx"></div><div class="cpan basso"></div>
  <div class="scena-fissa-col">
-<div class="modalita solo-s1 solo-s3" id="vista" role="group" aria-label="Punto di vista"></div>
+<div class="modalita solo-s1" id="vista" role="group" aria-label="Punto di vista"></div>
   <div class="stage scena-fissa" id="stage">
    <div class="cap" id="cap"></div>
    <button class="comando-scena" id="bIntero" style="right:8px;top:8px;z-index:3"></button>
@@ -194,7 +197,7 @@ button{font-family:inherit}
    <summary><b>Opzioni</b></summary>
    <button class="levetta solo-s1" role="switch" id="oScala" aria-checked="false">Dimensioni in scala</button>
    <button class="levetta solo-s3" role="switch" id="oFascio" aria-checked="false">Fascio di luce</button>
-   <button class="levetta solo-s3" role="switch" id="oArchi" aria-checked="false">Archi di solstizi ed equinozi</button>
+   <button class="levetta solo-s3" role="switch" id="oArchi" aria-checked="false">Percorso del Sole</button>
    <button class="levetta" role="switch" id="oAsse" aria-checked="false">Asse dritto</button>
   </details>
  </div>
@@ -208,6 +211,7 @@ button{font-family:inherit}
    <div class="chips scelte solo-s3 hide" id="chipsLat"></div>
   </div>
   <div class="card info" aria-live="polite"><h2 id="infoT"></h2><dl class="dati" id="infoD"></dl></div>
+  <div class="card solo-pagina hide" id="cFascio"><div class="sect">Fascio di luce</div><svg id="svgF" viewBox="0 0 320 166" style="display:block;width:100%;height:auto"></svg><p id="fF" class="hint" style="margin:4px 0 0"></p></div>
  </aside>
 </div>
 </section>
@@ -240,12 +244,12 @@ var MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agos
 var GM=[31,28,31,30,31,30,31,31,30,31,30,31];
 var DATE=[{n:'21 dicembre',b:'21 dic',d:354},{n:'20 marzo',b:'20 mar',d:78},{n:'21 giugno',b:'21 giu',d:171},{n:'23 settembre',b:'23 set',d:265}];
 var TAPPE=[
- {d:2,n:'Perielio',t:'La Terra è nel punto dell’orbita più vicino al Sole. Da noi è pieno inverno.'},
- {d:78,n:'Equinozio di primavera',t:'Il Sole è allo zenit sull’equatore: dì e notte durano circa 12 ore in tutta la Terra.'},
- {d:171,n:'Solstizio d’estate',t:'L’emisfero nord è inclinato verso il Sole, che è allo zenit sul tropico del Cancro.'},
- {d:184,n:'Afelio',t:'La Terra è nel punto più lontano dal Sole. Da noi è estate.'},
- {d:265,n:'Equinozio d’autunno',t:'Di nuovo il Sole è allo zenit sull’equatore e dì e notte durano circa 12 ore.'},
- {d:354,n:'Solstizio d’inverno',t:'L’emisfero nord è inclinato lontano dal Sole, che è allo zenit sul tropico del Capricorno.'}];
+ {d:2,n:'Perielio',p:['Il 3 gennaio la Terra è nel punto più vicino al Sole, eppure da noi è pieno inverno! Allora la distanza non c’entra.','ko'],t:'La Terra è nel punto dell’orbita più vicino al Sole. Da noi è pieno inverno.'},
+ {d:78,n:'Equinozio di primavera',p:['Equinozio di primavera: il Sole illumina allo stesso modo i due emisferi, dal polo nord al polo sud.','ellisse'],t:'Il Sole è allo zenit sull’equatore: dì e notte durano circa 12 ore in tutta la Terra.'},
+ {d:171,n:'Solstizio d’estate',p:['Solstizio d’estate: il polo nord è inclinato verso il Sole. Da noi il Sole sale alto e le giornate sono le più lunghe.','ok'],t:'L’emisfero nord è inclinato verso il Sole, che è allo zenit sul tropico del Cancro.'},
+ {d:184,n:'Afelio',p:['Afelio, a inizio luglio: la Terra è nel punto più lontano dal Sole, ma da noi è piena estate.','ko'],t:'La Terra è nel punto più lontano dal Sole. Da noi è estate.'},
+ {d:265,n:'Equinozio d’autunno',p:['Equinozio d’autunno: di nuovo dì e notte durano circa 12 ore in tutta la Terra.','ellisse'],t:'Di nuovo il Sole è allo zenit sull’equatore e dì e notte durano circa 12 ore.'},
+ {d:354,n:'Solstizio d’inverno',p:['Solstizio d’inverno: il polo nord è inclinato lontano dal Sole. Da noi il Sole resta basso e le giornate sono le più corte.','idle'],t:'L’emisfero nord è inclinato lontano dal Sole, che è allo zenit sul tropico del Capricorno.'}];
 var LATS=[{n:'Equatore',b:'Equatore',f:0,k:'eq'},{n:'Tropico del Cancro',b:'Tropico',f:23.44,k:'tr'},{n:'38° N, Sud Italia',b:'38° N',f:38,k:'sud'},
  {n:'45° parallelo nord',b:'45° N',f:LAT_I,k:'nord'},{n:'Circolo polare artico',b:'Circolo polare',f:66.56,k:'polo'}];
 var S={p:1,d:354,ora:12,lat:3,asse:false,scala:false,fascio:false,archi:false,vista:'fuori',vicino:false,play:false};
@@ -286,16 +290,16 @@ var SCHEDE={
   hint:'La barra scorre un giorno in ora solare: a mezzogiorno il Sole è nel punto più alto. Il parallelo è dorato dove è giorno, blu dove è notte.',
   prof:['Ogni giorno la Terra fa un giro su sé stessa, da ovest verso est. Guarda il 45° parallelo: la parte illuminata cambia con le stagioni.','globo']},
  3:{nome:'Il Sole nel cielo',sub:'Dove sorge, quanto sale e dove tramonta il Sole, a latitudini diverse.',
-  hint:'Scegli il giorno e la latitudine, poi scorri le ore. Dagli occhi guardi il cielo dal suolo: trascina per girarti.',
-  prof:['A mezzogiorno il Sole è più alto d’estate e più basso d’inverno. Cambia giorno e guarda l’ombra dello gnomone.','meridiana']},
+  hint:'Sei in piedi in un campo, lo gnomone è 5 m a sud. Trascina per girarti, con + e − stringi o allarghi lo sguardo. Scegli il giorno e la latitudine, poi scorri le ore.',
+  prof:['A mezzogiorno il Sole è più alto d’estate e più basso d’inverno. Cambia giorno e guarda dove cade l’ombra dello gnomone sulla pietra: i segni rossi sono i solstizi e gli equinozi.','meridiana']},
  4:{nome:'Allenati',sub:'Domande sui moti della Terra e sulle stagioni.',prof:['Gli esercizi diventano più difficili man mano che li risolvi.','hi']}};
 
 /* ================= scena 3D ================= */
 function Scena(st){
  if(typeof THREE==='undefined'){st.insertAdjacentHTML('beforeend','<div class="fail">La scena 3D non si è caricata. Riprova più tardi.</div>');return null;}
- var R;try{R=new THREE.WebGLRenderer({antialias:true});}catch(e){st.insertAdjacentHTML('beforeend','<div class="fail">Questo browser non supporta il 3D (WebGL).</div>');return null;}
+ var R;try{R=new THREE.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true});}catch(e){st.insertAdjacentHTML('beforeend','<div class="fail">Questo browser non supporta il 3D (WebGL).</div>');return null;}
  R.setPixelRatio(Math.min(2,devicePixelRatio));st.insertBefore(R.domElement,st.firstChild);
- R.toneMapping=THREE.NeutralToneMapping;
+ R.toneMapping=THREE.NeutralToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
  var cam=new THREE.PerspectiveCamera(40,1,.05,9000),dirty=true,aspect=1;
  function tela(w,h,f){var c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
  var ALONE=tela(128,128,function(x,w){var r=x.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,236,170,1)');r.addColorStop(.2,'rgba(255,214,120,.8)');r.addColorStop(.5,'rgba(255,180,80,.18)');r.addColorStop(1,'rgba(255,170,60,0)');x.fillStyle=r;x.fillRect(0,0,w,w);});
@@ -389,118 +393,157 @@ function Scena(st){
   B.etP.p.copy(B.pin.position).multiplyScalar(1.12).applyEuler(B.giro.rotation).applyQuaternion(B.asse.quaternion);
   dirty=true;}
 
- /* ---------- 03 Il Sole nel cielo ---------- */
- var C={scene:new THREE.Scene(),V0:{th:-.42,ph:1.38,rad:230,y:55},E0:{yaw:0,pitch:.14,fov:62},et:[]};C.V=Object.assign({},C.V0);C.E=Object.assign({},C.E0);
- var R0=60,SKY_DAY=new THREE.Color(0x6ea7dc),SKY_SET=new THREE.Color(0xe39a6a),SKY_NIGHT=new THREE.Color(0x05070d);
+ /* ---------- 03 Il Sole nel cielo: in piedi nel campo, con lo gnomone 5 m a sud ----------
+    Unità in metri. x verso est, z verso sud (nord = -z), y in alto. L'osservatore è nell'origine, occhi a 1,6 m. */
+ var C={scene:new THREE.Scene(),E0:{A:180,h:4,fov:62},et:[]};C.E=Object.assign({},C.E0);
+ var GN={z:7,h:1.0},R_SOLE=40000,R_ARCO=30000;
  function dirAz(A,h){A*=RAD;h*=RAD;return new THREE.Vector3(Math.cos(h)*Math.sin(A),Math.sin(h),-Math.cos(h)*Math.cos(A));}
- /* rumore liscio deterministico per i rilievi stilizzati */
- function onde(a,sem){return .5+.25*Math.sin(a*RAD*3+sem)+.15*Math.sin(a*RAD*7+sem*2.3)+.1*Math.sin(a*RAD*13+sem*.7);}
- /* Profilo di Mombarone e Serra, ricavato da una fotografia presa da est di Ivrea. Ogni punto è [azimut in gradi da nord, altezza in gradi sull'orizzonte]. */
+ function hs(x,y){var s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);}
+ function vn(x,y){var ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);
+  var a=hs(ix,iy),b=hs(ix+1,iy),c=hs(ix,iy+1),d=hs(ix+1,iy+1);return a+(b-a)*fx+(c-a)*fy+(a-b-c+d)*fx*fy;}
+ function fbm(x,y){return vn(x,y)*.5+vn(x*2.1,y*2.1)*.25+vn(x*4.3,y*4.3)*.125+vn(x*8.7,y*8.7)*.0625;}
+ function cresta(x,y){return 1-Math.abs(fbm(x,y)*2-1);}
+ function interp(tab,a){if(a<tab[0][0]||a>tab[tab.length-1][0])return 0;for(var i=1;i<tab.length;i++)if(a<=tab[i][0]){var t=(a-tab[i-1][0])/(tab[i][0]-tab[i-1][0]);return tab[i-1][1]+(tab[i][1]-tab[i-1][1])*t;}return 0;}
+ function liscio(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
+ /* Profilo del massiccio del Mombarone, ricavato da una fotografia presa da est di Ivrea: [azimut in gradi da nord, altezza in gradi sull'orizzonte].
+    La Colma (2371 m) è a circa 13 km verso nord, azimut circa 6°: da qui si vede alta circa 9°. */
  var MOMB=(function(){var px=[[0,175],[40,158],[90,128],[150,105],[200,92],[240,78],[272,66],[300,70],[340,72],[380,77],[420,84],[460,92],[490,96],[520,90],[545,84],[575,86],[600,88],[618,80],[632,70],[650,78],[680,92],[710,104],[745,113],[790,108],[830,104],[870,102],[920,100],[960,104],[1000,112],[1040,128],[1080,140],[1110,147]];
   var k=.0444,az0=5.9,out=[[-118,.3],[-100,.8],[-86,1.6],[-74,2.5],[-64,3.7],[-56,4.7],[-49,5.0],[-44,3.6],[-40,1.2],[-35,2.1],[-29,3.1]];
   px.forEach(function(q){out.push([az0+(q[0]-632)*k,(278-q[1])*k]);});out.push([32,4.9],[38,4.3],[46,3.6],[56,2.6],[68,1.2],[78,.2]);return out;})();
- var SERRA=[[7,0],[11,2.6],[15,4.6],[19,5.4],[23,5.3],[28,5.0],[38,4.4],[50,3.8],[62,3.2],[75,2.6],[88,2.0],[102,1.4],[116,.8],[128,.3],[136,0]];
- function interp(tab,a){if(a<tab[0][0]||a>tab[tab.length-1][0])return 0;for(var i=1;i<tab.length;i++)if(a<=tab[i][0]){var t=(a-tab[i-1][0])/(tab[i][0]-tab[i-1][0]);return tab[i-1][1]+(tab[i][1]-tab[i-1][1])*t;}return 0;}
- /* una fascia di rilievi tutt'intorno: altezza angolare el(az), colore in basso e in alto, neve sopra una quota angolare */
- function fascia(el,r,cBasso,cAlto,neve){var g=new THREE.BufferGeometry(),pos=[],col=[],idx=[],n=720,a=new THREE.Color(cBasso),b=new THREE.Color(cAlto),w=new THREE.Color(0xf2f5fa),c=new THREE.Color();
-  for(var i=0;i<=n;i++){var az=i/n*360-180,e=el(az),h=r*Math.tan(e*RAD),s=Math.sin(az*RAD),co=Math.cos(az*RAD),sn=neve&&e>neve.da?Math.min(1,(e-neve.da)/(neve.ampio||1.5)):0;
-   pos.push(r*s,-1,-r*co,  r*s,h*(1-.18*sn),-r*co,  r*s,h,-r*co);
-   col.push(a.r,a.g,a.b);c.copy(b).lerp(w,sn*.85);col.push(c.r,c.g,c.b);c.copy(b).lerp(w,sn);col.push(c.r,c.g,c.b);
-   if(i<n){var q=i*3;idx.push(q,q+3,q+1, q+1,q+3,q+4, q+1,q+4,q+2, q+2,q+4,q+5);}}
-  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);
-  return new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));}
- (function(){var s=C.scene;s.background=SKY_DAY.clone();
-  C.hemi=new THREE.HemisphereLight(0xdfe9ff,0x5a5040,.5*Math.PI);s.add(C.hemi);
-  C.luce=new THREE.DirectionalLight(0xfff2dc,1.6*Math.PI);s.add(C.luce);
-  C.stelle=stelle(5000,900);C.scene.fog=new THREE.Fog(0x6ea7dc,900,5200);s.add(C.stelle);
-  /* terreno: un disco largo colorato secondo luogo e stagione */
-  var g=new THREE.CircleGeometry(6000,128,0,Math.PI*2);g.rotateX(-Math.PI/2);C.suolo=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));
-  g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count*3),3));s.add(C.suolo);
-  var dg=new THREE.CircleGeometry(R0,96);dg.rotateX(-Math.PI/2);C.disco=new THREE.Mesh(dg,new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.12,depthWrite:false}));C.disco.position.y=.05;s.add(C.disco);
-  s.add(cerchio(R0,.1,0xe6ecf5,.6));
-  s.add(linea([new THREE.Vector3(0,.1,-R0),new THREE.Vector3(0,.1,R0)],0xe6ecf5,.3));s.add(linea([new THREE.Vector3(-R0,.1,0),new THREE.Vector3(R0,.1,0)],0xe6ecf5,.3));
-  /* cupola del cielo: alcuni cerchi di altezza e il meridiano */
-  C.cupola=new THREE.Group();s.add(C.cupola);
-  [30,60].forEach(function(h){C.cupola.add(cerchio(R0*Math.cos(h*RAD),R0*Math.sin(h*RAD),0xffffff,.16));});
-  var m=[];for(var a=0;a<=180;a+=3)m.push(new THREE.Vector3(0,R0*Math.sin(a*RAD),-R0*Math.cos(a*RAD)));C.cupola.add(linea(m,0xffffff,.16));
-  var m2=[];for(var a2=0;a2<=180;a2+=3)m2.push(new THREE.Vector3(R0*Math.cos(a2*RAD),R0*Math.sin(a2*RAD),0));C.cupola.add(linea(m2,0xffffff,.1));
-  /* gnomone con la sua ombra */
-  C.G=8;var gn=new THREE.Mesh(new THREE.CylinderGeometry(.32,.42,C.G,16),new THREE.MeshStandardMaterial({color:0xe9e2d2,roughness:.7}));gn.position.y=C.G/2;s.add(gn);
-  var base=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.6,.3,24),new THREE.MeshStandardMaterial({color:0xb9b1a0,roughness:.9}));base.position.y=.15;s.add(base);
-  var og=new THREE.PlaneGeometry(1,1);og.translate(0,.5,0);og.rotateX(-Math.PI/2);
-  C.ombra=new THREE.Mesh(og,new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.55,depthWrite:false}));C.ombra.position.y=.2;s.add(C.ombra);
-  /* Sole, percorso del giorno e archi di riferimento */
-  C.sole=new THREE.Mesh(new THREE.SphereGeometry(2.6,32,20),new THREE.MeshBasicMaterial({color:0xffe08a}));s.add(C.sole);C.aloneS=alone(22);s.add(C.aloneS);
-  C.arco=linea([new THREE.Vector3(),new THREE.Vector3(1,0,0)],0xffd56b);s.add(C.arco);
+ /* la Serra: un crinale dritto da nord-nord-est (vicino alla montagna) verso sud-est, che si abbassa piano */
+ var SER={x1:300,n1:7000,x2:16700,n2:-7400,h1:430,h2:90,w:950};
+ function altezze(k){   /* restituisce h(x,z): altezza del terreno in metri per il paesaggio k */
+  if(k==='nord')return function(x,z){var r=Math.hypot(x,z),az=Math.atan2(x,-z)/RAD,h=0;
+    if(az>-120&&az<80){var el=interp(MOMB,az),D=az<-38?19000:az<-28?19000-(az+38)*550:13500,Hc=D*Math.tan(el*RAD),W=D*(r<D?.42:.28);
+     h=Hc*Math.exp(-Math.pow((r-D)/W,2));h*=1+.16*(cresta(x*.0011,z*.0011)-.5)*liscio(.2,.7,h/Math.max(1,Hc));}
+    var n=-z,dx=SER.x2-SER.x1,dn=SER.n2-SER.n1,L2=dx*dx+dn*dn,t=((x-SER.x1)*dx+(n-SER.n1)*dn)/L2,tc=Math.max(0,Math.min(1,t)),d=Math.hypot(x-(SER.x1+tc*dx),n-(SER.n1+tc*dn));
+    var hs2=(SER.h1+(SER.h2-SER.h1)*tc)*Math.exp(-Math.pow(d/SER.w,2))*liscio(-.08,.04,t)*(1-liscio(.96,1.06,t));
+    hs2*=1+.12*(fbm(x*.002,z*.002)-.5);
+    return (Math.max(h,hs2)+18*fbm(x*.0015+3,z*.0015))*liscio(1200,3500,r);};   /* il campo intorno resta piano */
+  if(k==='eq')return function(x,z){var r=Math.hypot(x,z);return (40+260*fbm(x*.0004,z*.0004))*liscio(1800,7000,r);};
+  if(k==='tr')return function(x,z){var r=Math.hypot(x,z),a=fbm(x*.0012,z*.0006);return (12+55*Math.pow(cresta(x*.0009+1,z*.0005),2)+20*a)*liscio(600,3000,r);};
+  if(k==='sud')return function(x,z){var r=Math.hypot(x,z),az=Math.atan2(x,-z)/RAD;return Math.abs(az)<100?(160+420*fbm(x*.0004,z*.0004))*Math.pow(Math.cos(az*RAD*.9),.6)*liscio(2500,8000,r):(r<35?0:-3);};
+  return function(x,z){var r=Math.hypot(x,z);return (25+160*fbm(x*.0005,z*.0005))*liscio(1500,6000,r);};}
+ /* colori del terreno: quota sul livello del mare, stagione e luogo */
+ var COL={campo:{nord:[0xa39a78,0x6f9a45,0x7d9450],eq:[0x3d6e2c],tr:[0xd3ae72],sud:[0x8f8a5a,0x7a8045,0x8a8a55],polo:[0xe8eef4,0x5f7050,0x8f8f70]}};
+ function stag(){return S.d>=305||S.d<80?0:(S.d>=150&&S.d<260?1:2);}   /* 0 inverno, 1 estate, 2 mezze stagioni */
+ function coloreTerreno(k,quota,c){var st=stag();
+  if(k==='nord'){var neve=[1350,2700,1900][st];
+   if(quota>neve)return c.set(0xeef2f7);
+   if(quota>1950)return c.set(0x7c7770);
+   if(quota>1500)return c.set(st===0?0x7b7462:0x76804f);
+   if(quota>500)return c.set(st===0?0x6a604f:0x3a5a30);
+   return c.set(COL.campo.nord[st]);}
+  if(k==='eq')return c.set(quota>60?0x2b5626:0x3d6e2c);
+  if(k==='tr')return c.set(0xd3ae72).offsetHSL(0,0,(quota%23)/400);
+  if(k==='sud')return quota<1?c.set(0xc9b98a):c.set(quota>500?0x6e6a4a:0x7a7a48);
+  return c.set(st===0?0xeef2f7:(quota>120?0x6f6f62:0x5f7050));}
+ var Q0={nord:250,eq:30,tr:300,sud:0,polo:100};   /* quota del campo, per i colori */
+ (function(){var s=C.scene;
+  /* cielo: una sfera con i colori che cambiano con l'altezza del Sole */
+  C.cielo=new THREE.Mesh(new THREE.SphereGeometry(90000,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
+   uniforms:{sole:{value:new THREE.Vector3(0,1,0)},alto:{value:new THREE.Color()},orizz:{value:new THREE.Color()},alone:{value:new THREE.Color()}},
+   vertexShader:'varying vec3 vd;void main(){vd=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+   fragmentShader:'uniform vec3 sole;uniform vec3 alto;uniform vec3 orizz;uniform vec3 alone;varying vec3 vd;void main(){vec3 d=normalize(vd);float e=max(d.y,0.0);vec3 c=mix(orizz,alto,pow(e,0.5));float k=max(dot(d,sole),0.0);c+=alone*(0.25*pow(k,6.0)+0.6*pow(k,60.0));if(d.y<0.0)c=orizz*0.85;gl_FragColor=vec4(c,1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
+  C.cielo.renderOrder=-10;s.add(C.cielo);
+  C.stelle=stelle(80000,1600);C.stelle.material.fog=false;s.add(C.stelle);
+  s.fog=new THREE.FogExp2(0xa9c8e8,5.5e-5);
+  C.hemi=new THREE.HemisphereLight(0xcfe0ff,0x6a5a40,.5*Math.PI);s.add(C.hemi);
+  C.luce=new THREE.DirectionalLight(0xfff2dc,1.6*Math.PI);C.luce.castShadow=true;C.luce.shadow.mapSize.set(2048,2048);
+  var sc=C.luce.shadow.camera;sc.left=-7;sc.right=7;sc.top=7;sc.bottom=-7;sc.near=1;sc.far=200;sc.updateProjectionMatrix();C.luce.shadow.bias=-.0004;C.luce.shadow.normalBias=.02;
+  C.luce.target.position.set(0,0,GN.z-2);s.add(C.luce);s.add(C.luce.target);
+  /* Sole: disco della sua grandezza apparente (circa mezzo grado) e alone */
+  var disco=tela(128,128,function(x,w){var r=x.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,250,1)');r.addColorStop(.42,'rgba(255,250,230,1)');r.addColorStop(.5,'rgba(255,240,200,.6)');r.addColorStop(1,'rgba(255,230,180,0)');x.fillStyle=r;x.fillRect(0,0,w,w);});
+  C.sole=new THREE.Sprite(new THREE.SpriteMaterial({map:disco,fog:false,transparent:true,depthWrite:false}));var ds=2*R_SOLE*Math.tan(.27*RAD)*2;C.sole.scale.set(ds,ds,1);s.add(C.sole);
+  C.aloneS=alone(ds*14);C.aloneS.material.fog=false;C.aloneS.material.opacity=.55;s.add(C.aloneS);
+  /* campo vicino con l'erba disegnata dal codice */
+  var erba=tela(256,256,function(x,w){x.fillStyle='#808080';x.fillRect(0,0,w,w);for(var i=0;i<5200;i++){var v=110+Math.random()*80|0;x.fillStyle='rgb('+v+','+v+','+v+')';x.fillRect(Math.random()*w,Math.random()*w,1+Math.random()*2,2+Math.random()*4);}});
+  erba.wrapS=erba.wrapT=THREE.RepeatWrapping;erba.repeat.set(900,900);erba.colorSpace=THREE.NoColorSpace;
+  C.erba=erba;erba.repeat.set(1,1);
+  /* pietra con la linea meridiana e lo gnomone */
+  var pietra=new THREE.MeshStandardMaterial({color:0xcfc7b6,roughness:.85});
+  C.lastra=new THREE.Mesh(new THREE.BoxGeometry(1.2,.08,3.6),pietra);C.lastra.position.set(0,.04,GN.z-1.45);C.lastra.receiveShadow=true;s.add(C.lastra);
+  var lm=new THREE.Mesh(new THREE.BoxGeometry(.02,.01,3.4),new THREE.MeshBasicMaterial({color:0x4a4036}));lm.position.set(0,.085,GN.z-1.45);s.add(lm);
+  var gn=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,GN.h,12),new THREE.MeshStandardMaterial({color:0x3b3a38,roughness:.4,metalness:.6}));gn.position.set(0,GN.h/2+.08,GN.z);gn.castShadow=true;s.add(gn);
+  var pal=new THREE.Mesh(new THREE.SphereGeometry(.05,12,8),gn.material);pal.position.set(0,GN.h+.08,GN.z);pal.castShadow=true;s.add(pal);
+  C.segni=[];['21 giu','equinozi','21 dic'].forEach(function(n){var m=new THREE.Mesh(new THREE.BoxGeometry(.4,.012,.025),new THREE.MeshBasicMaterial({color:0x8a3a2a}));m.position.y=.086;s.add(m);var e=etichetta(n,'oro');C.et.push(e);C.segni.push({m:m,e:e});});
+  C.terreno=null;C.acqua=null;C.alberi=null;
+  C.arco=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xffe08a,transparent:true,opacity:.85,fog:false}));s.add(C.arco);
   C.archi=new THREE.Group();s.add(C.archi);
-  C.mezzo=new THREE.Mesh(new THREE.SphereGeometry(.7,12,8),new THREE.MeshBasicMaterial({color:0xffd56b}));s.add(C.mezzo);
-  /* fascio di luce: una colonna di sezione fissa e la macchia che lascia sul suolo */
-  C.F=new THREE.Group();s.add(C.F);C.F.position.set(-22,0,22);
-  C.fascio=new THREE.Mesh(new THREE.BoxGeometry(6,6,70),new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:.18,depthWrite:false}));C.F.add(C.fascio);
-  C.macchia=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:.75,depthWrite:false}));C.macchia.rotation.x=-Math.PI/2;C.macchia.position.y=.25;C.F.add(C.macchia);
-  var q=new THREE.EdgesGeometry(new THREE.PlaneGeometry(6,6));C.quad=new THREE.LineSegments(q,new THREE.LineBasicMaterial({color:0xffffff}));C.quad.rotation.x=-Math.PI/2;C.quad.position.y=.3;C.F.add(C.quad);
-  C.paesaggio=new THREE.Group();s.add(C.paesaggio);
-  [['N',0],['E',90],['S',180],['O',270]].forEach(function(c){var e=etichetta(c[0],'card-p');e.p.copy(dirAz(c[1],0)).multiplyScalar(R0+5);e.p.y=1;C.et.push(e);});
-  C.et12=etichetta('mezzogiorno','oro');C.et.push(C.et12);
+  C.ore=[];for(var o=4;o<=20;o++){var e2=etichetta(String(o),'oro');C.et.push(e2);C.ore.push({o:o,e:e2});}
+  [['N',0],['NE',45],['E',90],['SE',135],['S',180],['SO',225],['O',270],['NO',315]].forEach(function(c){var e=etichetta(c[0],c[0].length<2?'card-p':'');e.p.copy(dirAz(c[1],-.4)).multiplyScalar(900);C.et.push(e);});
  })();
  var paesaggioFatto='',capC='';
- function costruisciPaesaggio(){var L=LATS[S.lat],inv=S.d>=305||S.d<90,est=S.d>=150&&S.d<250,chiave=L.k+(L.k==='nord'||L.k==='polo'?(inv?'i':est?'e':'m'):'');
-  if(chiave===paesaggioFatto)return;paesaggioFatto=chiave;
-  var P=C.paesaggio;while(P.children.length){var o=P.children.pop();o.geometry.dispose();o.material.dispose();}
-  var col,c=new THREE.Color(),g=C.suolo.geometry,pa=g.attributes.position,ca=g.attributes.color;
-  if(L.k==='nord'){
-   var nv=inv?5.8:(est?9.6:7.2);       /* neve sopra circa 1800 m d'inverno, quasi niente d'estate */
-   P.add(fascia(function(a){return interp(MOMB,a);},2400,0x3f4a44,0x7d8a96,{da:nv,ampio:1.2}));
-   P.add(fascia(function(a){return interp(SERRA,a)+(a>14&&a<130?.12*Math.sin(a*.9):0);},1300,inv?0x4c4a3e:0x34502e,inv?0x77705e:0x55704a));
-   P.add(fascia(function(a){return interp([[190,0],[205,.5],[222,.9],[238,.6],[252,0]],a<0?a+360:a);},3600,0x55607a,0x7a86a0));
-   col=function(x,z){return c.set(inv?0x8a8466:(est?0x6a9444:0x7a9150));};}
-  else if(L.k==='eq'){P.add(fascia(function(a){return .9+1.8*onde(a,1.3);},2000,0x1f3d1e,0x356b2c));col=function(){return c.set(0x3f6e2e);};}
-  else if(L.k==='tr'){P.add(fascia(function(a){return .3+.9*onde(a,4.1);},2000,0xa47c45,0xd4ad6e));col=function(){return c.set(0xc9a66b);};}
-  else if(L.k==='sud'){P.add(fascia(function(a){return Math.abs(a)<95?(1.4+2.6*onde(a,2.2))*Math.cos(a*RAD*.9):0;},2400,0x4a4a30,0x7a7448));
-   col=function(x,z){return z>300?c.set(0x1f5d8a):c.set(0x7a7a4a);};}
-  else {P.add(fascia(function(a){return .6+1.5*onde(a,5.5);},2000,inv?0xaeb8c4:0x4a5a44,inv?0xf2f5fa:0x6d7d62));col=function(){return c.set(inv?0xe8eef5:0x56684a);};}
-  for(var i=0;i<pa.count;i++){var cc=col(pa.getX(i),pa.getZ(i));ca.setXYZ(i,cc.r,cc.g,cc.b);}ca.needsUpdate=true;
-  capC=L.k==='nord'?'Profilo delle montagne ricavato da fotografie, altezze angolari vere':'Paesaggio stilizzato';}
- function percorso(f,dl){var p=[];for(var t=0;t<=24.001;t+=.1){var s=altAz(f,dl,t);if(s.h>-.27)p.push(dirAz(s.A,Math.max(0,s.h)).multiplyScalar(R0));}return p;}
+ function costruisciPaesaggio(){var L=LATS[S.lat],k=L.k,chiave=k+stag();if(chiave===paesaggioFatto)return;paesaggioFatto=chiave;
+  var s=C.scene;[C.terreno,C.acqua,C.alberi].forEach(function(o){if(o){s.remove(o);o.geometry.dispose();o.material.dispose();}});C.acqua=C.alberi=null;
+  var H=altezze(k),NA=720,raggi=[0,1.5],r=2.2;while(r<42000){raggi.push(r);r*=1.075;}var st=stag(),cc=COL.campo[k],cBase=new THREE.Color(cc[Math.min(st,cc.length-1)]),uv=[];
+  var pos=[],col=[],idx=[],c=new THREE.Color(),NR=raggi.length;
+  for(var i=0;i<=NA;i++){var a=i/NA*Math.PI*2,sa=Math.sin(a),ca=Math.cos(a);
+   for(var j=0;j<NR;j++){var x=raggi[j]*sa,z=-raggi[j]*ca,h=H(x,z);pos.push(x,h,z);uv.push(x/3,z/3);
+    if(h<25&&k!=='tr'&&!(k==='sud'&&h<0)){var m=fbm(x*.004+11,z*.004),pz=Math.floor(m*6);c.copy(cBase).offsetHSL((hs(pz,3)-.5)*.05,(hs(pz,4)-.5)*.15,(hs(pz,5)-.5)*.10);var t2=liscio(8,25,h);if(t2>0){var c2=new THREE.Color();coloreTerreno(k,Q0[k]+h,c2);c.lerp(c2,t2);}}
+    else coloreTerreno(k,Q0[k]+h,c);
+    var v=.92+.16*hs(i,j);col.push(c.r*v,c.g*v,c.b*v);
+    if(i<NA&&j<NR-1){var q=i*NR+j;idx.push(q,q+NR,q+1,q+1,q+NR,q+NR+1);}}}
+  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+  C.terreno=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,map:C.erba}));C.terreno.receiveShadow=true;s.add(C.terreno);
+  if(k==='sud'){var wg=new THREE.RingGeometry(35,42000,96,1,Math.PI*1.05,Math.PI*.9);wg.rotateX(-Math.PI/2);
+   C.acqua=new THREE.Mesh(wg,new THREE.MeshPhongMaterial({color:0x2a6d9c,shininess:90,specular:0x88aacc}));C.acqua.position.y=.3;s.add(C.acqua);}
+  /* alberi in filari lungo i bordi dei campi: chioma arrotondata e tronco */
+  if(k!=='tr'){var conif=k==='polo',spogli=k==='nord'&&st===0,n=0,P=[],m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),v3=new THREE.Vector3(),s3=new THREE.Vector3(),cl=new THREE.Color();
+   for(var f2=0;f2<14;f2++){var az0=hs(f2,1)*360,r0=140+hs(f2,2)*1100,dir=hs(f2,3)*Math.PI,nn=8+Math.floor(hs(f2,4)*22),passo=7+hs(f2,5)*6;
+    if(az0>150&&az0<210&&r0<500)continue;
+    for(var t=0;t<nn;t++){var x0=r0*Math.sin(az0*RAD)+Math.cos(dir)*(t-nn/2)*passo,z0=-r0*Math.cos(az0*RAD)+Math.sin(dir)*(t-nn/2)*passo;P.push([x0,z0,f2*31+t]);}}
+   var tc=k==='polo'?0x2f4632:k==='sud'?0x7a845a:k==='eq'?0x2e5f25:(spogli?0x7a6a5c:0x3f6430);
+   var gC=conif?new THREE.ConeGeometry(1,1,8):new THREE.IcosahedronGeometry(1,1),gTr=new THREE.CylinderGeometry(.12,.18,1,6);
+   C.alberi=new THREE.Group();var IC=new THREE.InstancedMesh(gC,new THREE.MeshLambertMaterial({color:0xffffff,transparent:spogli,opacity:spogli?.82:1}),P.length),IT=new THREE.InstancedMesh(gTr,new THREE.MeshLambertMaterial({color:0x4a3a2c}),P.length);
+   P.forEach(function(p,t){var hh=(conif?8:spogli?11:9)+hs(p[2],3)*5,w=conif?hh*.22:hh*(k==='sud'?.3:.28);
+    m4.compose(v3.set(p[0],hh*.62,p[1]),q4,s3.set(w,conif?hh*.75:hh*.42,w));IC.setMatrixAt(t,m4);IC.setColorAt(t,cl.set(tc).multiplyScalar(.82+hs(p[2],5)*.36));
+    m4.compose(v3.set(p[0],hh*.22,p[1]),q4,s3.set(1,hh*.45,1));IT.setMatrixAt(t,m4);});
+   C.alberi.add(IC);C.alberi.add(IT);C.alberi.geometry={dispose:function(){gC.dispose();gTr.dispose();}};C.alberi.material={dispose:function(){IC.material.dispose();IT.material.dispose();}};s.add(C.alberi);}
+  capC=k==='nord'?'Montagne con il profilo ricavato da fotografie e le altezze angolari vere':'Paesaggio di fantasia';}
+ function percorso(f,dl,R){var p=[];for(var t=0;t<=24.001;t+=.1){var s=altAz(f,dl,t);if(s.h>-.27)p.push(dirAz(s.A,s.h).multiplyScalar(R));}return p;}
+ /* colori del cielo secondo l'altezza del Sole */
+ var CI=[[-14,0x02040a,0x070c18,0x000000],[-6,0x0b1530,0x3a3050,0x3a2010],[-1,0x1f3866,0xd6865a,0xff8a40],[4,0x3e6fb0,0xf0b07a,0xffb060],[12,0x3b78c6,0xb8cbe0,0xfff0c0],[40,0x2f6cc0,0xa6c4e4,0xfff6e0]];
+ function coloriCielo(h){var i=0;while(i<CI.length-2&&h>CI[i+1][0])i++;var t=Math.max(0,Math.min(1,(h-CI[i][0])/(CI[i+1][0]-CI[i][0])));
+  var a=new THREE.Color(CI[i][1]).lerp(new THREE.Color(CI[i+1][1]),t),b=new THREE.Color(CI[i][2]).lerp(new THREE.Color(CI[i+1][2]),t),c=new THREE.Color(CI[i][3]).lerp(new THREE.Color(CI[i+1][3]),t);return [a,b,c];}
  function aggiornaC(){costruisciPaesaggio();var L=LATS[S.lat],f=L.f,dl=decl(S.d),s=altAz(f,dl,S.ora),d=dirAz(s.A,s.h);
-  C.sole.position.copy(d).multiplyScalar(R0);C.aloneS.position.copy(C.sole.position);C.sole.visible=C.aloneS.visible=s.h>-1;
-  var p=percorso(f,dl);C.arco.visible=p.length>1;if(p.length>1)C.arco.geometry.setFromPoints(p);
-  var mz=altAz(f,dl,12);C.mezzo.visible=mz.h>0;C.mezzo.position.copy(dirAz(mz.A,mz.h)).multiplyScalar(R0);C.et12.p.copy(C.mezzo.position).multiplyScalar(1.1);C.et12.on=mz.h>0&&S.vista==='fuori';
+  C.sole.position.copy(d).multiplyScalar(R_SOLE);C.aloneS.position.copy(C.sole.position);C.sole.visible=C.aloneS.visible=s.h>-1.2;
+  var bassa=Math.max(0,Math.min(1,(8-s.h)/9));C.sole.material.color.setRGB(1,1-.25*bassa,1-.55*bassa);
+  var col=coloriCielo(s.h),u=C.cielo.material.uniforms;u.sole.value.copy(d);u.alto.value.copy(col[0]);u.orizz.value.copy(col[1]);u.alone.value.copy(col[2]);
+  C.scene.fog.color.copy(col[1]).multiplyScalar(.95);
+  var notte=Math.max(0,Math.min(1,(-s.h-2)/8));C.stelle.material.opacity=notte*.9;C.stelle.visible=notte>.02;
+  var giorno=Math.max(0,Math.min(1,(s.h+3)/12));
+  C.luce.position.copy(d).multiplyScalar(80).add(C.luce.target.position);C.luce.intensity=Math.max(0,Math.sin(Math.max(0,s.h)*RAD))*2.2*Math.PI;
+  C.luce.color.setRGB(1,1-.2*bassa,1-.45*bassa);C.hemi.intensity=(.05+.55*giorno)*Math.PI;C.hemi.color.copy(col[0]).lerp(new THREE.Color(0xffffff),.4);
+  /* percorso del Sole di oggi, con le ore */
+  C.arco.visible=S.archi;var p=percorso(f,dl,R_ARCO);if(S.archi&&p.length>1){C.arco.geometry.dispose();C.arco.geometry=new THREE.BufferGeometry().setFromPoints(p);}
+  C.ore.forEach(function(o){var q=altAz(f,dl,o.o);o.e.on=S.archi&&q.h>.5;o.e.p.copy(dirAz(q.A,q.h)).multiplyScalar(R_ARCO);});
   while(C.archi.children.length){var o=C.archi.children.pop();o.geometry.dispose();}
-  if(S.archi)[INCL,0,-INCL].forEach(function(x){var q=percorso(f,S.asse?0:x);if(q.length>1)C.archi.add(linea(q,0xffffff,.35));});
-  /* luce e cielo */
-  var t=Math.max(0,Math.min(1,(s.h+4)/14)),tr=Math.max(0,1-Math.abs(s.h-1)/7);
-  C.scene.background.copy(SKY_NIGHT).lerp(SKY_DAY,t).lerp(SKY_SET,tr*.45);C.scene.fog.color.copy(C.scene.background);
-  C.stelle.material.opacity=Math.max(0,1-t*1.6)*.9;C.stelle.visible=C.stelle.material.opacity>.02;
-  C.luce.position.copy(d).multiplyScalar(100);C.luce.intensity=Math.max(0,Math.sin(s.h*RAD))*1.8*Math.PI;C.hemi.intensity=(.12+.45*t)*Math.PI;
-  C.paesaggio.children.forEach(function(m){m.material.color.setScalar(.25+.75*t);});
-  /* ombra dello gnomone */
-  C.ombra.visible=s.h>.5;if(C.ombra.visible){var lo=Math.min(R0-2,C.G/Math.tan(s.h*RAD));C.ombra.scale.set(.7,1,lo);C.ombra.rotation.y=-(s.A+180)*RAD;}
-  /* fascio */
-  C.F.visible=S.fascio&&s.h>.5;if(C.F.visible){var sh=Math.max(.05,Math.sin(s.h*RAD));C.fascio.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),d);C.fascio.position.copy(d).multiplyScalar(35);
-   C.macchia.scale.set(6,Math.min(80,6/sh),1);C.macchia.rotation.set(-Math.PI/2,0,-(s.A)*RAD);}
+  if(S.archi)[INCL,0,-INCL].forEach(function(x){var q=percorso(f,S.asse?0:x,R_ARCO);if(q.length>1){var l=linea(q,0xffffff,.35);l.material.fog=false;C.archi.add(l);}});
+  /* segni dell'ombra di mezzogiorno sulla pietra: solstizi ed equinozi */
+  [INCL,0,-INCL].forEach(function(x,i){var hn=altAz(f,S.asse?0:x,12),sg=C.segni[i],L2=hn.h>0?GN.h/Math.tan(hn.h*RAD):99,dz=hn.A<90||hn.A>270?-1:1;
+   var ok=hn.h>0&&L2>.05&&(dz>0?L2<3.2:L2<.3);sg.m.visible=sg.e.on=ok;if(ok){sg.m.position.z=GN.z-dz*L2;sg.e.p.set(.45,.1,GN.z-dz*L2);}});
   dirty=true;return s;}
-
  var SC={1:A,2:B,3:C},AGG={1:aggiornaA,2:aggiornaB,3:aggiornaC};
  /* ---------- camera e comandi ---------- */
  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
- function occhi(){return S.p===3&&S.vista==='occhi';}
+ function occhi(){return S.p===3;}
  function vicino(){return S.p===1&&S.vicino;}
  function vista(X){return vicino()?A.W:X.V;}
  function posCam(){var X=SC[S.p];if(!X)return;
-  if(occhi()){var E=X.E;cam.fov=E.fov;cam.position.set(0,2.2,-26);cam.lookAt(Math.sin(E.yaw)*Math.cos(E.pitch),2.2+Math.sin(E.pitch),-26+Math.cos(E.yaw)*Math.cos(E.pitch));}
-  else{var V=vista(X),fit=Math.max(1,1.4/aspect),r=V.rad*fit,c=vicino()?A.T.position:new THREE.Vector3(0,V.y||0,0),th=V.th;cam.fov=40;
+  if(occhi()){var E=X.E;cam.fov=E.fov;cam.near=.1;cam.far=200000;cam.position.set(0,1.6,0);cam.lookAt(dirAz(E.A,E.h).add(cam.position));}
+  else{var V=vista(X),fit=Math.max(1,1.4/aspect),r=V.rad*fit,c=vicino()?A.T.position:new THREE.Vector3(0,V.y||0,0),th=V.th;cam.fov=40;cam.near=.05;cam.far=9000;
    if(vicino())th+=Math.atan2(-c.x,-c.z);     /* da vicino la vista gira insieme alla direzione del Sole: la Terra si vede sempre metà al giorno e metà alla notte */
    cam.position.set(c.x+r*Math.sin(V.ph)*Math.sin(th),c.y+r*Math.cos(V.ph),c.z+r*Math.sin(V.ph)*Math.cos(th));cam.lookAt(c);}
   cam.updateProjectionMatrix();}
  var cv=R.domElement,ptr=new Map(),pd=0;
- function lim(X){return vicino()?[5,40]:X===C?[60,320]:X===A?[18,160]:[18,90];}
- function zoom(f){var X=SC[S.p];if(!X)return;if(occhi())X.E.fov=clamp(X.E.fov*f,30,80);else{var V=vista(X);V.rad=clamp(V.rad*f,lim(X)[0],lim(X)[1]);}dirty=true;}
+ function lim(X){return vicino()?[5,40]:X===A?[18,160]:[18,90];}
+ function zoom(f){var X=SC[S.p];if(!X)return;if(occhi())X.E.fov=clamp(X.E.fov*f,8,75);else{var V=vista(X);V.rad=clamp(V.rad*f,lim(X)[0],lim(X)[1]);}dirty=true;}
  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);});
  cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY],X=SC[S.p];
   if(ptr.size===1&&X){var dx=n[0]-o[0],dy=n[1]-o[1];
-   if(occhi()){X.E.yaw+=dx*.005*X.E.fov/60;X.E.pitch=clamp(X.E.pitch+dy*.005*X.E.fov/60,-.3,1.45);}
-   else{var V=vista(X);V.th-=dx*.008;V.ph=clamp(V.ph-dy*.008,X===C?.25:.12,X===C?1.52:Math.PI-.12);}}
+   if(occhi()){var kk=X.E.fov/(st.clientHeight||400);X.E.A-=dx*kk;X.E.h=clamp(X.E.h+dy*kk,-20,85);}
+   else{var V=vista(X);V.th-=dx*.008;V.ph=clamp(V.ph-dy*.008,.12,Math.PI-.12);}}
   ptr.set(e.pointerId,n);
   if(ptr.size===2){var a=Array.from(ptr.values()),d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd)zoom(pd/d);pd=d;}
   dirty=true;});
@@ -538,8 +581,22 @@ function info(){var h='',t='';
    +dt('A mezzogiorno','<span class="calc">'+calc+'</span> <small>'+dir+'</small>');
   h+=dt('Ombra a mezzogiorno',hm12>89.8?'nessuna, il Sole è allo zenit':hm12>0?'lunga '+num(1/Math.tan(hm12*RAD))+' volte lo gnomone':'il Sole non sorge');
   h+=dt('Ore di luce',ol3>=24?'24 h, il Sole non tramonta':ol3<=0?'0 h, il Sole non sorge':hm(ol3));
-  if(S.fascio&&s3.h>.5)h+=dt('Fascio di luce','sparso su '+num(1/Math.sin(s3.h*RAD))+' volte la superficie del quadrato');}
- $('infoT').textContent=t;$('infoD').innerHTML=h;}
+}
+ $('infoT').textContent=t;$('infoD').innerHTML=h;
+ if(S.p===3&&S.fascio)fascio(altAz(LATS[S.lat].f,decl(S.d),S.ora).h);}
+/* fascio di luce: la stessa colonna di raggi paralleli colpisce il suolo con l'altezza del Sole di adesso */
+function fascio(h){var W=320,y0=140,w=40,el=$('svgF');
+ if(h<=.5){el.innerHTML='<text x="160" y="80" text-anchor="middle" fill="#8fa0b8" font-size="14">Il Sole è sotto l’orizzonte</text>';$('fF').textContent='';return;}
+ var a=h*RAD,ca=Math.cos(a),sa=Math.sin(a),L=Math.min(290,w/sa),x1=W/2-L/2+30,x2=x1+L,len=260,o='';
+ function p(x,t){return [x-ca*t,y0-sa*t];}   /* punto del raggio che arriva al suolo in x, t pixel prima */
+ o+='<polygon points="'+p(x1,len).concat([x1,y0,x2,y0],p(x2,len)).join(' ')+'" fill="rgba(255,224,138,.22)"/>';
+ for(var i=0;i<=4;i++){var xx=x1+(x2-x1)*i/4,q=p(xx,len);o+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+xx+'" y2="'+y0+'" stroke="#ffd56b" stroke-width="1.6"/>';}
+ o+='<line x1="0" y1="'+y0+'" x2="'+W+'" y2="'+y0+'" stroke="#8a9a6a" stroke-width="3"/>';
+ o+='<line x1="'+x1+'" y1="'+(y0+1)+'" x2="'+x2+'" y2="'+(y0+1)+'" stroke="#ffb454" stroke-width="6"/>';
+ var m=p(x1,70),m2=[m[0]+w*sa,m[1]-w*ca];   /* larghezza del fascio, di traverso ai raggi */
+ o+='<line x1="'+m[0]+'" y1="'+m[1]+'" x2="'+m2[0]+'" y2="'+m2[1]+'" stroke="#e6ecf5" stroke-width="2.5"/>';
+ o+='<text x="'+Math.max(4,m[0]-8)+'" y="'+(m[1]+18)+'" fill="#e6ecf5" font-size="12">fascio</text><text x="'+((x1+x2)/2)+'" y="'+(y0+20)+'" text-anchor="middle" fill="#ffb454" font-size="12">luce sul suolo</text>';
+ el.innerHTML=o;$('fF').textContent='Il Sole è alto '+num(h)+'°: la luce del fascio si sparge su una striscia di suolo '+num(1/sa)+' volte più larga del fascio. Ogni pezzo di suolo riceve meno luce e si scalda meno.';}
 
 /* ================= barra del tempo ================= */
 var PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',PAUSA='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
@@ -548,7 +605,7 @@ function barra(){var tr=$('tempo');
  else{tr.value=Math.round(S.ora/24*1000);$('tappa').textContent='ore '+orario(S.ora);tr.setAttribute('aria-label','Ora del giorno');}
  $('play').innerHTML=S.play?PAUSA:PLAY;$('play').setAttribute('aria-label',S.play?'Pausa':'Avvia');}
 $('tempo').addEventListener('input',function(){var v=+this.value/1000;
- if(S.p===1){var d=v*365,tp=tappaVicina(d);S.d=tp?tp.d:d;}else S.ora=v*24;
+ if(S.p===1){var d=v*365,tp=tappaVicina(d);S.d=tp?tp.d:d;parlaTappa();}else S.ora=v*24;
  aggiornaTutto();});
 $('play').onclick=function(){S.play=!S.play;if(S.play&&S.p!==1&&S.ora>=23.9)S.ora=0;barra();};
 
@@ -559,12 +616,12 @@ function giorni(){var a=function(x){return Math.abs(x.d-S.d)<1;};
  chipsHTML($('chipsData'),DATE,a,sceltaData);chipsHTML($('levaData'),DATE,a,sceltaData,true);
  var b=function(x,i){return i===S.lat;};chipsHTML($('chipsLat'),LATS,b,sceltaLat);chipsHTML($('levaLat'),LATS,b,sceltaLat,true);}
 function sceltaData(i){S.d=DATE[i].d;giorni();aggiornaTutto();
- if(S.p===3)dici(DATE[i].d===354?'Al solstizio d’inverno il Sole fa l’arco più basso e più corto: poche ore di luce e ombre lunghe.':DATE[i].d===171?'Al solstizio d’estate il Sole sorge a nord-est, sale più in alto e tramonta a nord-ovest.':'All’equinozio il Sole sorge esattamente a est e tramonta esattamente a ovest.','meridiana');}
+ if(S.p===3)dici(DATE[i].d===354?'Al solstizio d’inverno il Sole fa l’arco più basso e più corto: poche ore di luce e ombre lunghe.':DATE[i].d===171?'Al solstizio d’estate il Sole sorge a nord-est, sale più in alto e tramonta a nord-ovest.':'All’equinozio il Sole sorge esattamente a est e tramonta esattamente a ovest.','meridiana',true);}
 function sceltaLat(i){S.lat=i;giorni();aggiornaTutto();
- var k=LATS[i].k;if(k==='polo'&&S.d===354)dici('Il 21 dicembre, sul circolo polare, il Sole spunta appena a sud per circa due ore. Più a nord non sorge affatto: è la notte polare.','ko');
- else if(k==='polo'&&S.d===171)dici('Il 21 giugno, sul circolo polare, il Sole non tramonta: a mezzanotte sfiora l’orizzonte a nord.','ok');
- else if(k==='eq')dici('All’equatore il dì dura circa 12 ore tutto l’anno e il Sole a mezzogiorno è sempre alto.','meridiana');
- else if(k==='tr'&&S.d===171)dici('Il 21 giugno, sul tropico del Cancro, a mezzogiorno il Sole è allo zenit: lo gnomone non fa ombra.','ok');}
+ var k=LATS[i].k;if(k==='polo'&&S.d===354)dici('Il 21 dicembre, sul circolo polare, il Sole spunta appena a sud per circa due ore. Più a nord non sorge affatto: è la notte polare.','ko',true);
+ else if(k==='polo'&&S.d===171)dici('Il 21 giugno, sul circolo polare, il Sole non tramonta: a mezzanotte sfiora l’orizzonte a nord.','ok',true);
+ else if(k==='eq')dici('All’equatore il dì dura circa 12 ore tutto l’anno e il Sole a mezzogiorno è sempre alto.','meridiana',true);
+ else if(k==='tr'&&S.d===171)dici('Il 21 giugno, sul tropico del Cancro, a mezzogiorno il Sole è allo zenit: lo gnomone non fa ombra.','ok',true);}
 
 /* ================= schede ================= */
 function mostra(){var p=S.p;
@@ -583,29 +640,30 @@ function vaiScheda(p,frase){S.p=p;S.play=false;if(p!==1&&!DATE.some(function(x){
  if(frase!==false)dici(SCHEDE[p].prof[0],SCHEDE[p].prof[1],true);}
 document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){vaiScheda(+t.dataset.p);});});
 $('selScheda').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;var p=S.p+ +b.dataset.d;if(p<1)p=3;if(p>3)p=1;vaiScheda(p);});
-function capsula(){var v=S.p===1?[['orbita','Tutta l’orbita',!S.vicino],['vicino','La Terra da vicino',S.vicino]]:[['fuori','Da fuori',S.vista==='fuori'],['occhi','Dagli occhi',S.vista==='occhi']];
+function capsula(){var v=[['orbita','Tutta l’orbita',!S.vicino],['vicino','La Terra da vicino',S.vicino]];
  $('vista').innerHTML=v.map(function(x){return '<button data-v="'+x[0]+'" aria-pressed="'+x[2]+'">'+x[1]+'</button>';}).join('');}
 $('vista').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;var v=b.dataset.v;
- if(v==='orbita'||v==='vicino')S.vicino=v==='vicino';else S.vista=v;capsula();aggiornaTutto();if(scena)scena.cambia();
- if(v==='vicino')dici('Da vicino vedi metà della Terra illuminata dal Sole. Fai scorrere l’anno: guarda come la luce raggiunge il polo nord d’estate e non d’inverno.','globo');
- if(S.vista==='occhi'&&v==='occhi')dici('Ora sei in piedi accanto allo gnomone. Trascina per girarti: a nord ci sono le montagne, a sud il Sole di mezzogiorno.','meridiana');});
+ S.vicino=v==='vicino';capsula();aggiornaTutto();if(scena)scena.cambia();
+ if(v==='vicino')dici('Da vicino vedi metà della Terra illuminata dal Sole. Fai scorrere l’anno: guarda come la luce raggiunge il polo nord d’estate e non d’inverno.','globo',true);
+});
 
 /* ================= opzioni ================= */
 function levetta(id,chiave,dopo){$(id).onclick=function(){S[chiave]=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',S[chiave]);if(dopo)dopo();aggiornaTutto();};}
-levetta('oScala','scala',function(){mostra();if(S.scala)dici('In scala la Terra è così piccola che non si vede: il cerchietto dorato mostra dov’è.','ko');});
-levetta('oFascio','fascio',function(){if(S.fascio)dici('La stessa colonna di luce: con il Sole basso si sparge su una superficie più grande, e ogni metro quadrato si scalda meno.','meridiana');});
+levetta('oScala','scala',function(){mostra();if(S.scala)dici('In scala la Terra è così piccola che non si vede: il cerchietto dorato mostra dov’è.','ko',true);});
+levetta('oFascio','fascio',function(){$('cFascio').classList.toggle('hide',!S.fascio);if(S.fascio)dici('Guarda lo schema sotto i dati: la stessa colonna di luce, con il Sole basso, si sparge su una striscia più lunga e ogni pezzo di suolo si scalda meno.','meridiana',true);});
 levetta('oArchi','archi');
-levetta('oAsse','asse',function(){if(S.asse)dici('Senza l’inclinazione dell’asse il Sole sarebbe sempre allo zenit sull’equatore e farebbe ogni giorno lo stesso arco: niente stagioni.','ko');});
+levetta('oAsse','asse',function(){if(S.asse)dici('Senza l’inclinazione dell’asse il Sole sarebbe sempre allo zenit sull’equatore e farebbe ogni giorno lo stesso arco: niente stagioni.','ko',true);});
 
 /* ================= ciclo ================= */
-var ultimoInfo=0,vistoPerielio=false,sosta=0;
+var ultimoInfo=0,sosta=0,ultimaTappa=null;
+function parlaTappa(){var tp=S.p===1?tappaVicina(S.d):null;if(tp&&tp!==ultimaTappa)dici(tp.p[0],tp.p[1],true);ultimaTappa=tp;}
 function aggiornaTutto(){if(scena)scena.aggiorna();barra();info();if(S.p===3&&scena)$('cap').textContent=scena.capC();}
 var last=performance.now();
 (function loop(now){requestAnimationFrame(loop);
  var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;     /* intervallo mai negativo */
  if(S.play&&S.p!==4){
   if(S.p===1){if(sosta>0)sosta=Math.max(0,sosta-dt);else{var d0=S.d,d1=d0+dt*365/T_ANNO;
-    TAPPE.forEach(function(t){var td=t.d<d0?t.d+365:t.d;if(td>d0&&td<=d1){d1=td;sosta=T_SOSTA;}});S.d=d1%365;}var tp=tappaVicina(S.d);if(tp&&tp.d===2&&!vistoPerielio){vistoPerielio=true;dici('Il 3 gennaio la Terra è nel punto più vicino al Sole, eppure da noi è pieno inverno! Allora la distanza non c’entra.','ko',true);}}
+    TAPPE.forEach(function(t){var td=t.d<d0?t.d+365:t.d;if(td>d0&&td<=d1){d1=td;sosta=T_SOSTA;}});S.d=d1%365;}parlaTappa();}
   else{S.ora=S.ora+dt*24/T_GIORNO;if(S.ora>=24){S.ora=24;S.play=false;}}
   if(scena)scena.aggiorna();barra();if(now-ultimoInfo>120){ultimoInfo=now;info();}}
  if(scena)scena.disegna();})(last);
