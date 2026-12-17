@@ -231,7 +231,7 @@ var T_CAMERA=.9;   /* secondi per portare la camera su un nuovo punto di vista *
 var PARTI={
  /* 01 lo scheletro, regioni */
  cranio:{n:'Cranio',c:'#e0a35a',d:'Protegge l\'encefalo e gli organi di senso della testa. Ha 22 ossa (senza contare i tre ossicini di ogni orecchio), quasi tutte saldate tra loro da suture. L\'unico osso mobile è la mandibola. Sotto la mandibola c\'è l\'osso ioide, che non tocca nessun altro osso.'},
- colonna:{n:'Colonna vertebrale',c:'#d1763f',d:'L\'asse del corpo. Le vertebre sono di solito 33. Sette cervicali, dodici toraciche, cinque lombari, poi il sacro e il coccige, formati da vertebre saldate. Tra due vertebre c\'è un disco intervertebrale di cartilagine. Nel canale delle vertebre passa il midollo spinale. Vista di lato ha quattro curve che la rendono elastica.'},
+ colonna:{n:'Colonna vertebrale',c:'#d1763f',d:'L\'asse del corpo. Le vertebre sono di solito 33. Sette cervicali, dodici toraciche, cinque lombari, poi il sacro e il coccige, formati da vertebre saldate. Tra due vertebre c\'è un disco intervertebrale di cartilagine. Nel canale delle vertebre passa il midollo spinale. Vista di lato non è dritta ma curva, e le curve la rendono elastica.'},
  torace:{n:'Gabbia toracica',c:'#c9b23c',d:'Dodici paia di coste, lo sterno e le cartilagini costali. Protegge cuore e polmoni e si allarga a ogni respiro. Le prime sette paia si uniscono allo sterno con una cartilagine propria (coste vere), le tre paia successive attraverso la cartilagine della costa sopra (coste false), le ultime due paia restano libere davanti (coste fluttuanti).'},
  cs:{n:'Cingolo scapolare',c:'#7fae4e',d:'Le due clavicole e le due scapole. Collegano le braccia al tronco. La scapola è tenuta al tronco quasi solo dai muscoli, per questo la spalla si muove così tanto.'},
  as:{n:'Arti superiori',c:'#4f9e8f',d:'L\'omero nel braccio, il radio e l\'ulna nell\'avambraccio. La mano ha 27 ossa, 8 del carpo nel polso, 5 metacarpi nel palmo e 14 falangi nelle dita.'},
@@ -255,7 +255,7 @@ var PARTI={
  linea:{n:'Linea epifisaria',c:'#8c7a55',d:'Ciò che resta della cartilagine di accrescimento. Nei ragazzi questa cartilagine fa allungare l\'osso. Alla fine della crescita si trasforma in osso e rimane una linea.'},
  vasi:{n:'Vasi sanguigni',c:'#d8403f',d:'L\'osso è un tessuto vivo e ben irrorato. Un\'arteria entra nel corpo dell\'osso da un piccolo foro (foro nutritizio) e porta il sangue al midollo e all\'osso, una vena riporta il sangue indietro.'},
  /* 02 da vicino */
- osteone:{n:'Osteone',c:'#c9a46a',d:'L\'unità dell\'osso compatto. Una colonnina di lamelle concentriche, larga circa due decimi di millimetro e lunga qualche millimetro, disposta lungo l\'osso. Nel modello un osteone è sfilato dal blocco per mostrare le lamelle.'},
+ osteone:{n:'Osteone',c:'#c9a46a',d:'L\'unità dell\'osso compatto. Una colonnina di lamelle concentriche, larga due o tre decimi di millimetro e lunga da qualche millimetro a circa un centimetro, disposta lungo l\'osso. Nel modello un osteone è sfilato dal blocco per mostrare le lamelle.'},
  havers:{n:'Canale di Havers',c:'#d8403f',d:'Il canale al centro di ogni osteone. Ci passano un\'arteriola, una venula e un nervo.'},
  lamelle:{n:'Lamelle',c:'#d8b77a',d:'Strati concentrici di matrice ossea, fatta di fibre di collagene e di sali minerali di calcio e fosfato. Il collagene dà flessibilità, i minerali durezza. Le fibre cambiano direzione da una lamella all\'altra.'},
  osteociti:{n:'Osteociti',c:'#7a4a8c',d:'Le cellule dell\'osso, chiuse in piccole cavità tra le lamelle. Comunicano tra loro con prolungamenti sottilissimi. Insieme agli osteoblasti, che costruiscono osso, e agli osteoclasti, che lo riassorbono, rinnovano lo scheletro di continuo, circa il 10% ogni anno.'},
@@ -292,7 +292,7 @@ var PARTI={
 
  /* 05 muscoli e ossa */
  bicipite:{n:'Bicipite brachiale',c:'#d0453a',d:'Davanti al braccio. Ha due capi che partono dalla scapola e un tendine che si attacca al radio. Contraendosi piega il gomito (flessore) e gira l\'avambraccio con il palmo in alto.'},
- brachiale:{n:'Brachiale',c:'#e07a4a',d:'Sotto il bicipite, dall\'omero all\'ulna. È il flessore più forte del gomito e lavora insieme al bicipite.'},
+ brachiale:{n:'Brachiale',c:'#e07a4a',d:'Sotto il bicipite, dall\'omero all\'ulna. È uno dei flessori più potenti del gomito e lavora insieme al bicipite.'},
  tricipite:{n:'Tricipite brachiale',c:'#4a74c9',d:'Dietro al braccio. Ha tre capi, uno dalla scapola e due dall\'omero, e un tendine che si attacca all\'olecrano dell\'ulna, la punta del gomito. Contraendosi distende il gomito (estensore).'},
  omero:{n:'Omero',c:'#c9a62e',d:'L\'osso del braccio. In alto si articola con la scapola nella spalla (articolazione sferica), in basso con radio e ulna nel gomito.'},
  radio:{n:'Radio',c:'#7fae4e',d:'L\'osso dell\'avambraccio dal lato del pollice. Ruota attorno all\'ulna quando giri il palmo in alto o in basso. Qui si attacca il tendine del bicipite.'},
@@ -447,7 +447,7 @@ function etichettaTempo(k,t){
  if(k==='zoom'){var n=Math.min(5,Math.floor(t+.0001));return (n+1)+' di 6, '+PARTI['m'+n].n.toLowerCase();}
  if(k==='lev')return 'Gomito piegato di '+Math.round(angoloGomito(t))+'°';
  return '';}
-function angoloGomito(t){return 120*t;}
+function angoloGomito(t){return 115*t;}
 var ultimaTappa=-1;
 function mostraTempo(){
  var k=chiave(),V=VISTE[k];if(!V.tempo)return;
@@ -933,7 +933,7 @@ function Scena(el){
   function livello(){var l=new THREE.Group();g.add(l);zm.L.push(l);return l;}
   var ROSSO=0xa8322f;
   /* 0 il muscolo con i tendini e due ossa */
-  var L0=livello();
+  var L0=livello();L0.userData.s=.82;
   var tFib=(function(){var c=cnv(64,512),q=c.getContext('2d');q.fillStyle='#a8322f';q.fillRect(0,0,64,512);for(var n=0;n<64;n+=3){q.fillStyle=n%6?'rgba(255,170,150,.18)':'rgba(70,10,10,.25)';q.fillRect(n,0,1.5,512);}return txt(c,true);})();tFib.repeat.set(6,1);
   var prM=[];for(i=0;i<=40;i++){var y=-2+4*i/40;prM.push([.85*Math.pow(Math.max(0,1-y*y/4),.75)+.06,y]);}
   var mus=new THREE.Mesh(new THREE.LatheGeometry(prM.map(function(p){return new THREE.Vector2(p[0],p[1]);}),48),mat(0xffffff,{map:tFib,r:.45,sh:.5,cc:.35}));mus.rotation.z=Math.PI/2;L0.add(mus);
@@ -988,7 +988,7 @@ function Scena(el){
   [L0,L1,L2,L3,L4].forEach(function(l,n){l.traverse(function(o){if(o.material)mats(o.material).forEach(function(m){if(m.userData.o==null)m.userData.o=1;});});reg(k,new THREE.Group(),['m'+n]);});
   REG[k]=[];[L0,L1,L2,L3,L4].forEach(function(l,n){l.traverse(function(o){if(o.isMesh){o.userData.keys=['m'+n];REG[k].push(o);}});});
   /* etichette di ogni livello */
-  zm.et=[[['Tendine',V3(2.5,.25,0)],['Osso',V3(3.15,1.15,0)],['Muscolo',V3(0,1.05,0)]],[['Fascicolo',V3(1.9,.5,.3)],['Perimisio',V3(-1.2,-.62,.55)],['Vasi',V3(-1.6,.4,.3)]],
+  zm.et=[[['Tendine',V3(2.05,.22,0)],['Osso',V3(2.58,.95,0)],['Muscolo',V3(0,.9,0)]],[['Fascicolo',V3(1.9,.5,.3)],['Perimisio',V3(-1.2,-.62,.55)],['Vasi',V3(-1.6,.4,.3)]],
    [['Fibra muscolare',V3(1.9,.25,.4)],['Nuclei',V3(-.8,.75,.5)]],[['Miofibrilla',V3(1.9,.2,0)],['Mitocondrio',V3(-1.2,.42,.35)]],
    [['Linea Z',function(){return V3(zm.s.lati[1].position.x,1.1,0);}],['Actina',function(){return V3(zm.s.lati[1].position.x-.5,.37,.25);}],['Miosina',V3(-.3,.78,0)]]];
   zm.eti=zm.et.map(function(lst){return lst.map(function(e){return etichetta(k,e[0],e[1]);});});
@@ -998,8 +998,8 @@ function Scena(el){
   var n=Math.min(4,Math.floor(t)),f=t-Math.floor(t),fr=T_SOSTA/(T_SOSTA+T_TAPPA),p=liscio(0,1,(f-fr)/(1-fr)),i;
   if(t>=5){n=4;p=1;f=1;}
   var cont=n===4?p:0;
-  zm.L.forEach(function(l,i2){l.scale.setScalar(1);opacitaGruppo(l,0);});
-  if(n<4){var a=zm.L[n],b=zm.L[n+1];a.scale.setScalar(1+p*2.2);opacitaGruppo(a,(1-p)*(1-p));b.scale.setScalar(.2+.8*p);opacitaGruppo(b,p);
+  zm.L.forEach(function(l,i2){l.scale.setScalar(l.userData.s||1);opacitaGruppo(l,0);});
+  if(n<4){var a=zm.L[n],b=zm.L[n+1];a.scale.setScalar((a.userData.s||1)*(1+p*2.2));opacitaGruppo(a,(1-p)*(1-p));b.scale.setScalar((b.userData.s||1)*(.2+.8*p));opacitaGruppo(b,p);
    if(p<.001)opacitaGruppo(b,0);}
   else opacitaGruppo(zm.L[4],1);
   /* contrazione: le linee Z si avvicinano, l'actina scorre, le teste della miosina oscillano */
@@ -1068,7 +1068,7 @@ function Scena(el){
  var levaOn=true;
  function piegaBraccio(t,dir){
   if(!br.av)return;
-  var a=angoloGomito(t)*Math.PI/180,q=new THREE.Quaternion().setFromAxisAngle(br.ax,a),E=br.E,tmp=V3();
+  var a=-angoloGomito(t)*Math.PI/180,q=new THREE.Quaternion().setFromAxisAngle(br.ax,a),E=br.E,tmp=V3();
   br.av.quaternion.copy(q);br.av.position.copy(E).sub(E.clone().applyQuaternion(q));
   br.mus.forEach(function(M){var p=M.g.attributes.position,b=M.b,j;
    var I2=M.I.clone().sub(E).applyQuaternion(q).add(E),L=I2.distanceTo(M.O),f=Math.sqrt(M.L0/L),d0=M.I.clone().sub(M.O).normalize(),d1=I2.clone().sub(M.O).normalize();
@@ -1081,7 +1081,7 @@ function Scena(el){
     x.add(rad.multiplyScalar((f-1)*pancia*1.4));p.setXYZ(j,x.x,x.y,x.z);}
    p.needsUpdate=true;M.g.computeVertexNormals();
    var lav=S.play&&((dir>0&&M.n!=='tricipite')||(dir<0&&M.n==='tricipite'));
-   M.m.emissive.setHex(lav?0x5a0a08:0x000000);if(M.n==='tricipite')M.m.emissive.setHex(lav?0x0a1a5a:0);});
+   M.m.material.emissive.setHex(lav?(M.n==="tricipite"?0x0a1a5a:0x5a0a08):0);});
   /* frecce della leva */
   var ins=br.insB.clone().sub(E).applyQuaternion(q).add(E),mano=br.manoP.clone().sub(E).applyQuaternion(q).add(E);
   br.fulcro.position.copy(E).add(V3(-.25,0,0));
@@ -1093,15 +1093,15 @@ function Scena(el){
  /* ========== viste, camera, evidenziare, tocco ========== */
  var CAM={sch:{th:.35,ph:1.42,rad:7.6,ty:0},osso:{th:.38,ph:1.4,rad:7.4,ty:0},osteone:{th:.62,ph:1.05,rad:7.2,ty:-.1},
   fissa:{th:.35,ph:1.2,rad:7.4,ty:0},semi:{th:.75,ph:1.2,rad:7.6,ty:0},mobile:{th:.35,ph:1.42,rad:9.4,ty:.25},tipi:{th:.6,ph:1.2,rad:9.0,ty:-.6},
-  zoom:{th:.55,ph:1.2,rad:8.4,ty:0},tessuti:{th:.25,ph:1.4,rad:9.6,ty:0},lev:{th:-1.45,ph:1.45,rad:5.6,ty:-.2}};
- var th=0,ph=1.4,rad=7,ty=0,fit=1,dirty=true,auto=false,last=performance.now();
+  zoom:{th:.55,ph:1.2,rad:8.4,ty:0},tessuti:{th:.25,ph:1.4,rad:9.6,ty:0},lev:{th:-1.5,ph:1.5,rad:9.0,ty:-.05,tz:.8}};
+ var th=0,ph=1.4,rad=7,ty=0,tz=0,fit=1,dirty=true,auto=false,last=performance.now();
  var costruttori={osso:costruisciOsso,osteone:costruisciOsteone,fissa:costruisciFissa,semi:costruisciSemi,mobile:costruisciMobile,tipi:costruisciTipi,zoom:costruisciZoom,tessuti:costruisciTessuti};
  var attesa=null;
  function mostraCarico(on){var c=$('carico');if(on&&!c){el.insertAdjacentHTML('afterbegin','<div id="carico" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5b6b82;font:15px Calibri,Carlito,sans-serif;pointer-events:none;z-index:1">Preparo il modello 3D&hellip;</div>');}if(!on&&c)c.remove();}
  function vista(k){
   VISTA=k;Object.keys(G).forEach(function(x){G[x].visible=x===k;});
   Object.keys(ETI).forEach(function(x){ETI[x].forEach(function(e){e.el.classList.add('hide');});});
-  var C=CAM[k];th=C.th;ph=C.ph;rad=C.rad;ty=C.ty;
+  var C=CAM[k];th=C.th;ph=C.ph;rad=C.rad;ty=C.ty;tz=C.tz||0;
   if(!costruito[k]){
    if(k==='sch'||k==='lev'){if(attesa===k)return;attesa=k;mostraCarico(true);
     (k==='sch'?costruisciScheletro:costruisciBraccio)(function(){attesa=null;if(VISTA===k){G[k].visible=true;mostraCarico(false);rinfresca();}else G[k].visible=false;dirty=true;});return;}
@@ -1169,7 +1169,7 @@ function Scena(el){
   var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   if(auto&&!reduce){th+=dt*.25;dirty=true;}
   if(!dirty||el.offsetParent===null)return;dirty=false;
-  var d=rad*fit;cam.position.set(d*Math.sin(ph)*Math.sin(th),ty+d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.lookAt(0,ty,0);R.render(scene,cam);aggEtichette();}
+  var d=rad*fit;cam.position.set(d*Math.sin(ph)*Math.sin(th),ty+d*Math.cos(ph),tz+d*Math.sin(ph)*Math.cos(th));cam.lookAt(0,ty,tz);R.render(scene,cam);aggEtichette();}
  resize();requestAnimationFrame(loop);
  var api={vista:vista,evidenzia:evidenzia,tempo:tempo,tipo:tipo,resize:resize,dopo:null,
   reset:function(){var C=CAM[VISTA]||CAM.sch;th=C.th;ph=C.ph;rad=C.rad;dirty=true;},
@@ -1239,7 +1239,21 @@ function fine(){
 <p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Lo scheletro umano in 3D con regioni e forme delle ossa, la struttura di un osso lungo e dell'osteone, le articolazioni fisse, semimobili e mobili, il muscolo scheletrico dal muscolo intero al sarcomero, i tre tessuti muscolari, i muscoli antagonisti del braccio e la leva del gomito.</p>
 <p class="riga-fb"><a class="link-fb" href="https://www.facebook.com/scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sulla Pagina Facebook del progetto" title="Novità sulla Pagina Facebook del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg></a></p>
 <div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul>
-<li>FONTI DA SCRIVERE</li>
+<li>206 ossa nell'adulto, circa 270 alla nascita che in parte si saldano crescendo, 27 ossa nella mano (8 del carpo, 5 metacarpi, 14 falangi) e 26 nel piede (7 del tarso, 5 metatarsi, 14 falangi). <a href="https://en.wikipedia.org/wiki/List_of_bones_of_the_human_skeleton" target="_blank" rel="noopener">Wikipedia, List of bones of the human skeleton</a></li>
+<li>Cranio con 22 ossa. <a href="https://courses.lumenlearning.com/suny-dutchess-ap1/chapter/human-skeletal-system/" target="_blank" rel="noopener">Lumen Learning, Human Skeletal System</a></li>
+<li>Di solito 33 vertebre, 7 cervicali, 12 toraciche, 5 lombari, sacro e coccige formati da vertebre saldate. <a href="https://en.wikipedia.org/wiki/Vertebral_column" target="_blank" rel="noopener">Wikipedia, Vertebral column</a></li>
+<li>Dodici paia di coste, sette vere, tre false e due fluttuanti. <a href="https://ccri.edu/faculty_staff/biology/wjohnson/lab1web/ribtypes.htm" target="_blank" rel="noopener">Community College of Rhode Island, Rib types</a></li>
+<li>Femore, osso più lungo e robusto del corpo. <a href="https://www.ncbi.nlm.nih.gov/books/NBK534209/" target="_blank" rel="noopener">StatPearls, Anatomy, Bones</a></li>
+<li>Osso compatto circa l'80% della massa dello scheletro, matrice di collagene e idrossiapatite (calcio e fosfato), midollo rosso che produce le cellule del sangue (nell'adulto in femore, coste, vertebre e bacino) e midollo adiposo che aumenta con l'età, rinnovo di circa il 10% dello scheletro ogni anno, forme lunghe, corte, piatte, irregolari e sesamoidi. <a href="https://en.wikipedia.org/wiki/Bone" target="_blank" rel="noopener">Wikipedia, Bone</a></li>
+<li>Osteone largo da 0,25 a 0,35 mm e lungo da alcuni millimetri a circa un centimetro. <a href="https://en.wikipedia.org/wiki/Osteon" target="_blank" rel="noopener">Wikipedia, Osteon</a></li>
+<li>Fontanelle che si chiudono entro circa due anni (l'anteriore tra 18 e 24 mesi). <a href="https://radiopaedia.org/articles/fontanelles" target="_blank" rel="noopener">Radiopaedia, Fontanelles</a></li>
+<li>Più di 600 muscoli scheletrici, fibre muscolari lunghe alcuni centimetri con molti nuclei. <a href="https://en.wikipedia.org/wiki/Skeletal_muscle" target="_blank" rel="noopener">Wikipedia, Skeletal muscle</a></li>
+<li>Sarcomero lungo circa 2,5 µm a riposo nel muscolo scheletrico. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4415482/" target="_blank" rel="noopener">PubMed Central, Myofibril and sarcomere</a></li>
+<li>Nella contrazione actina e miosina scorrono e restano lunghe uguali, si accorcia il sarcomero. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2234565/" target="_blank" rel="noopener">PubMed Central, sliding filament mechanism</a></li>
+<li>Brachiale, uno dei flessori più potenti del gomito, dall'omero all'ulna. <a href="https://www.ncbi.nlm.nih.gov/books/NBK551630/" target="_blank" rel="noopener">StatPearls, Brachialis muscle</a></li>
+<li>Bicipite con due capi dalla scapola e tendine sul radio, tricipite con tre capi e tendine sull'olecrano. <a href="https://en.wikipedia.org/wiki/Biceps" target="_blank" rel="noopener">Wikipedia, Biceps</a>; <a href="https://en.wikipedia.org/wiki/Triceps" target="_blank" rel="noopener">Wikipedia, Triceps</a></li>
+<li>Muscoli antagonisti e leva di terzo genere nella flessione del gomito. <a href="https://louis.pressbooks.pub/humananatomyandphysiology1/chapter/12-biomechanics/" target="_blank" rel="noopener">Human Anatomy and Physiology I, Biomechanics</a></li>
+<li>Materiali. Ossa e muscoli dello scheletro e del braccio ricavati da BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International, semplificati per il web. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li>
 </ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Anatomia</a>
