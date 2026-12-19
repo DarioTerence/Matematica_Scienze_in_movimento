@@ -1010,7 +1010,7 @@ function Scena(el){
   function livello(){var l=new THREE.Group();g.add(l);zm.L.push(l);return l;}
   var ROSSO=0xa8322f;
   /* 0 il muscolo con i tendini e due ossa */
-  var L0=livello();L0.userData.s=.95;
+  var L0=livello();L0.userData.s=.62;
   var tFib=(function(){var c=cnv(64,512),q=c.getContext('2d');q.fillStyle='#a8322f';q.fillRect(0,0,64,512);for(var n=0;n<64;n+=3){q.fillStyle=n%6?'rgba(255,170,150,.18)':'rgba(70,10,10,.25)';q.fillRect(n,0,1.5,512);}return txt(c,true);})();tFib.repeat.set(6,1);
   /* muscolo a fuso che si assottiglia nei tendini, teso sopra un'articolazione tra due ossa lunghe */
   var prM=[];for(i=0;i<=60;i++){var u=-1+2*i/60;prM.push(new THREE.Vector2(.07+.58*Math.pow(Math.max(0,1-u*u),1.35)*(1+.12*u),u*1.75));}
@@ -1019,12 +1019,12 @@ function Scena(el){
     if(a>.93){var w=(a-.93)/.07;r=r0*1.75*Math.sqrt(Math.max(0,1-w*w))+.001;}pr.push(new THREE.Vector2(r,y));}
    return new THREE.Mesh(new THREE.LatheGeometry(pr,32),mat(0xeadcc0,{r:.6,sh:.15}));}
   /* un osso a ogni estremo del muscolo */
-  var o1=ossoLungo(3.4,.2);o1.rotation.z=-.12;o1.position.set(-2.75,0,0);L0.add(o1);
-  var o2=ossoLungo(3.4,.2);o2.rotation.z=.12;o2.position.set(2.75,0,0);L0.add(o2);
+  var o1=ossoLungo(3.0,.2);o1.rotation.z=Math.PI/2;o1.position.set(-3.55,-.22,0);L0.add(o1);
+  var o2=ossoLungo(3.0,.2);o2.rotation.z=Math.PI/2;o2.position.set(3.55,-.22,0);L0.add(o2);
   var mTe=mat(0xeeeae0,{r:.3,cc:.6});
-  [-1,1].forEach(function(s){var pts=[[s*1.72,.1,0],[s*2.15,.12,0],[s*2.5,.18,0]];
+  [-1,1].forEach(function(s){var pts=[[s*1.72,.1,0],[s*2.1,.12,0],[s*2.45,.16,0]];
    L0.add(new THREE.Mesh(new THREE.TubeGeometry(curva(pts),24,.065,10,false),mTe));
-   var at=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),mTe);at.scale.set(.05,.2,.15);at.position.set(s*2.53,.18,0);L0.add(at);});
+   var at=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),mTe);at.scale.set(.2,.05,.15);at.position.set(s*2.55,.15,0);L0.add(at);});
   /* 1 i fascicoli, con il perimisio e qualche vaso */
   var L1=livello(),P1=[];
   for(i=-3;i<=3;i++)for(j=-3;j<=3;j++){var x=i*.36+(j%2?.18:0),z=j*.31;if(Math.hypot(x,z)<1.05)P1.push([x,z]);}
@@ -1074,7 +1074,7 @@ function Scena(el){
   [L0,L1,L2,L3,L4].forEach(function(l,n){l.traverse(function(o){if(o.material)mats(o.material).forEach(function(m){if(m.userData.o==null)m.userData.o=1;});});reg(k,new THREE.Group(),['m'+n]);});
   REG[k]=[];[L0,L1,L2,L3,L4].forEach(function(l,n){l.traverse(function(o){if(o.isMesh){o.userData.keys=['m'+n];REG[k].push(o);}});});
   /* etichette di ogni livello */
-  zm.et=[[['Tendine',V3(2.1,.4,0)],['Osso',V3(-2.65,1.55,0)],['Muscolo',V3(0,.82,0)]],[['Fascicolo',V3(1.9,.5,.3)],['Perimisio',V3(-1.2,-.62,.55)],['Vasi',V3(-1.6,.4,.3)]],
+  zm.et=[[['Tendine',V3(1.35,.28,0)],['Osso',V3(-2.25,-.48,0)],['Muscolo',V3(0,.52,0)]],[['Fascicolo',V3(1.9,.5,.3)],['Perimisio',V3(-1.2,-.62,.55)],['Vasi',V3(-1.6,.4,.3)]],
    [['Fibra muscolare',V3(1.9,.25,.4)],['Nuclei',V3(-.8,.75,.5)]],[['Miofibrilla',V3(1.9,.2,0)],['Mitocondrio',V3(-1.2,.42,.35)]],
    [['Linea Z',function(){return V3(zm.s.lati[1].position.x,1.1,0);}],['Actina',function(){return V3(zm.s.lati[1].position.x-.5,.37,.25);}],['Miosina',V3(-.3,.78,0)]]];
   zm.eti=zm.et.map(function(lst){return lst.map(function(e){return etichetta(k,e[0],e[1]);});});
