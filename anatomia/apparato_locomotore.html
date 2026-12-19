@@ -50,7 +50,7 @@ button{font-family:inherit}
 .qhead{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;margin-bottom:8px}
 .qwrap{display:grid;grid-template-columns:1fr 130px;gap:14px;align-items:end}
 .qwrap img{width:130px;height:auto}
-@media(max-width:560px){.qwrap{grid-template-columns:1fr}.qwrap img{display:none}}
+@media(max-width:560px){.qwrap{grid-template-columns:1fr 84px;gap:8px}.qwrap img{width:84px}}
 .qq{font-size:19px;font-weight:700;margin:4px 0 12px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:560px){.opts{grid-template-columns:1fr}}
@@ -104,6 +104,8 @@ button{font-family:inherit}
 #b3d.intero #bReset{top:calc(54px + var(--st))!important;right:calc(12px + var(--sr))!important}
 #b3d.intero #bPiu{top:calc(96px + var(--st))!important;right:calc(12px + var(--sr))!important}
 #b3d.intero #bMeno{top:calc(138px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#b3d.intero #bSposta{top:calc(180px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#bSposta[aria-pressed="true"]{background:var(--disciplina)!important;color:#0a0f1a!important;border-color:var(--disciplina)!important}
 @media(orientation:portrait){
  #b3d.intero .cpan.sx,#b3d.intero .cpan.dx{display:none}
  #b3d.intero #sSel{top:calc(12px + var(--st));left:calc(12px + var(--sl));right:calc(60px + var(--sr))}
@@ -143,7 +145,8 @@ button{font-family:inherit}
  #b3d.intero #bReset{right:-138px!important;top:calc(22px + var(--st))!important}
  #b3d.intero #bPiu{right:-96px!important;top:calc(64px + var(--st))!important}
  #b3d.intero #bMeno{right:-138px!important;top:calc(64px + var(--st))!important}
- #b3d.intero .opzioni{right:calc(20px + var(--sr));top:calc(112px + var(--st));width:132px}
+ #b3d.intero #bSposta{right:-96px!important;top:calc(106px + var(--st))!important}
+ #b3d.intero .opzioni{right:calc(20px + var(--sr));top:calc(156px + var(--st));width:132px}
  #b3d.intero .opzioni[open]{width:260px}
  #b3d[data-t="1"].intero .cpan.basso{display:block;left:calc(244px + var(--sl));right:calc(172px + var(--sr));bottom:calc(12px + var(--sb));height:92px}
  #b3d[data-t="1"].intero .stage{bottom:calc(104px + var(--sb))}
@@ -181,6 +184,7 @@ button{font-family:inherit}
     <button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
     <button class="comando-scena" id="bPiu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
     <button class="comando-scena" id="bMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
+    <button class="comando-scena" id="bSposta" aria-label="Sposta la vista" title="Sposta la vista" aria-pressed="false" style="right:8px;top:176px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
    </div>
    <details class="opzioni" id="opz">
     <summary><b>Opzioni</b></summary>
@@ -274,9 +278,9 @@ var PARTI={
  sinoviale:{n:'Membrana sinoviale',c:'#d77a8a',d:'Riveste l\'interno della capsula e produce il liquido sinoviale.'},
  liquido:{n:'Liquido sinoviale',c:'#e6c53a',d:'Un liquido viscoso, simile all\'albume, che riempie la cavità articolare. Lubrifica le cartilagini e le nutre.'},
  legamenti:{n:'Legamenti',c:'#7a8fb0',d:'Cordoni di tessuto fibroso molto resistente che uniscono le ossa e impediscono movimenti eccessivi. Una distorsione è uno stiramento o una lesione dei legamenti.'},
- sferica:{n:'Sferica',c:'#d96c4f',d:'Una testa a forma di sfera in una cavità. Permette movimenti in tutte le direzioni e rotazioni. Spalla e anca.'},
- cerniera:{n:'A cerniera',c:'#3f9fc8',d:'Una superficie a rocchetto in un incavo. Si piega e si distende su un solo piano, come una porta sui cardini. Gomito e dita. Anche il ginocchio lavora soprattutto a cerniera, con una piccola rotazione.'},
- perno:{n:'A perno',c:'#8a6bc9',d:'Un osso ruota sul proprio asse dentro un anello di osso e legamento. Tra la prima e la seconda vertebra del collo, per girare la testa a destra e a sinistra, e tra radio e ulna vicino al gomito.'},
+ sferica:{n:'Sferica',c:'#d96c4f',d:'Una testa a forma di sfera in una cavità. Permette movimenti in tutte le direzioni e rotazioni. Spalla e anca. Nel modello la spalla destra, con la testa dell\'omero nella cavità della scapola.'},
+ cerniera:{n:'A cerniera',c:'#3f9fc8',d:'Una superficie a rocchetto in un incavo. Si piega e si distende su un solo piano, come una porta sui cardini. Gomito e dita. Anche il ginocchio lavora soprattutto a cerniera, con una piccola rotazione. Nel modello il gomito destro, con l\'ulna che ruota attorno all\'estremità dell\'omero.'},
+ perno:{n:'A perno',c:'#8a6bc9',d:'Un osso ruota sul proprio asse dentro un anello di osso e legamento. Tra la prima e la seconda vertebra del collo, per girare la testa a destra e a sinistra, e tra radio e ulna vicino al gomito. Nel modello la prima vertebra (atlante) ruota attorno al dente della seconda (epistrofeo).'},
 
  /* 04 dentro il muscolo */
  m0:{n:'Il muscolo',c:'#b03a3a',d:'Il muscolo scheletrico è avvolto da una guaina di tessuto connettivo (epimisio) e si attacca alle ossa con i tendini, cordoni bianchi e molto resistenti.'},
@@ -301,7 +305,7 @@ var PARTI={
 /* ---- le viste: una per scheda o per modalità della scheda ---- */
 var SCHEDE=[
  {nome:'Lo scheletro',sub:null},
- {nome:'Dentro l\'osso',sub:[['osso','L\'osso lungo'],['osteone','Da vicino']]},
+ {nome:'Dentro l\'osso',sub:[['osso','Lungo'],['piatto','Piatto'],['corto','Corto'],['osteone','Da vicino']]},
  {nome:'Le articolazioni',sub:[['fissa','Fisse'],['semi','Semimobili'],['mobile','Mobili'],['tipi','Tipi']]},
  {nome:'Dentro il muscolo',sub:[['zoom','Dal muscolo al sarcomero'],['tessuti','I tre tessuti']]},
  {nome:'Muscoli e ossa',sub:null}];
@@ -310,7 +314,7 @@ var VISTE={
   sub:'Lo scheletro di un adulto in 3D, ossa vere misurate da un corpo umano.',
   fum:'Scegli una regione o una forma, oppure tocca un osso per leggerne il nome. Prova anche la modalità console, in alto a destra nella scena.',
   anc:'Lo scheletro sostiene il corpo, protegge gli organi, permette il movimento insieme ai muscoli, produce le cellule del sangue nel midollo rosso e conserva calcio e fosforo.',
-  hint:'Trascina per ruotare lo scheletro, pizzica o usa la rotella per avvicinarti, tocca un osso per leggerne il nome.',
+  hint:'Trascina per ruotare, due dita (o il tasto con le frecce) per spostare la vista, doppio tocco per avvicinarti a un punto. Scegliendo una regione la vista la inquadra.',
   t:'Lo scheletro',d:'Un adulto ha 206 ossa. Alla nascita sono circa 270, poi alcune si saldano durante la crescita. Tocca un osso o scegli una regione.',
   cap:'Ossa da BodyParts3D, © DBCLS, CC BY 4.0',img:'hi',opz:['oRot']},
  osso:{voci:[{t:'Gli strati',ids:['periostio','compatto','spugnoso','cartilagine','linea']},{t:'Il midollo e i vasi',ids:['rosso','giallo','vasi']}],
@@ -319,6 +323,20 @@ var VISTE={
   anc:'L\'osso non è un sasso. È un tessuto vivo, con cellule, vasi e nervi, che si rinnova per tutta la vita.',
   hint:'Trascina per ruotare l\'osso, avvicinati con la rotella o con due dita, tocca una parte per leggerne la descrizione.',
   t:'L\'osso lungo',d:'Il corpo centrale si chiama diafisi, le due estremità epifisi. Scegli una parte dall\'elenco o toccala nel modello.',
+  cap:'Modello stilizzato, non in scala',img:'pens',opz:['oRot']},
+ piatto:{voci:[{t:'Gli strati',ids:['periostio','compatto','spugnoso','rosso']}],
+  sub:'Un pezzo della volta del cranio, un osso piatto, tagliato.',
+  fum:'Guarda il taglio. Due lamine dure con in mezzo osso spugnoso, come un panino. Nessuna cavità al centro.',
+  anc:'Lunghe, piatte o corte, le ossa sono fatte degli stessi tessuti. Cambia solo come sono disposti.',
+  hint:'Trascina per ruotare, tocca una parte del taglio o scegli una voce.',
+  t:'L\'osso piatto',d:'Due lamine di osso compatto, i tavolati, con in mezzo osso spugnoso pieno di midollo rosso (nel cranio si chiama diploe). Non c\'è una cavità midollare. Sono piatte le ossa della volta del cranio, lo sterno, le coste, la scapola.',
+  cap:'Modello stilizzato, non in scala',img:'pens',opz:['oRot']},
+ corto:{voci:[{t:'Gli strati',ids:['periostio','compatto','spugnoso','rosso','cartilagine']}],
+  sub:'Un osso corto, quasi un cubo, tagliato a metà.',
+  fum:'Un guscio sottile di osso compatto pieno di spugnoso. Le facce azzurre toccano le ossa vicine.',
+  anc:'Lunghe, piatte o corte, le ossa sono fatte degli stessi tessuti. Cambia solo come sono disposti.',
+  hint:'Trascina per ruotare, tocca una parte del taglio o scegli una voce.',
+  t:'L\'osso corto',d:'Un guscio sottile di osso compatto pieno di osso spugnoso con midollo rosso, senza cavità midollare. Le facce che toccano le ossa vicine sono rivestite di cartilagine, le altre di periostio. Sono corte le ossa del carpo e del tarso.',
   cap:'Modello stilizzato, non in scala',img:'pens',opz:['oRot']},
  osteone:{voci:[{t:'L\'osso compatto',ids:['osteone','lamelle','havers','osteociti','volkmann']},{t:'Intorno',ids:['periostio2','spugnoso2']}],
   sub:'Un blocchetto di osso compatto, ingrandito circa cento volte.',
@@ -350,11 +368,11 @@ var VISTE={
   cap:'Modello stilizzato in sezione',img:'pens',opz:['oRot']},
  tipi:{voci:[{t:'Tipi di articolazioni mobili',ids:['sferica','cerniera','perno']}],tempo:'ciclo',
   sub:'La forma dei capi articolari decide i movimenti possibili.',
-  fum:'Scegli un tipo e premi Riproduci. Poi prova a fare lo stesso movimento con la spalla, il gomito o la testa.',
+  fum:'Sono ossa vere. Scegli un tipo e premi Riproduci, poi prova a fare lo stesso movimento con la spalla, il gomito o la testa.',
   anc:'Più i capi articolari sono stretti e incastrati, meno movimenti sono possibili, ma più l\'articolazione è stabile.',
   hint:'Scegli un tipo dall\'elenco, premi Riproduci o muovi il cursore.',
   t:'Tipi di articolazioni mobili',d:'Scegli un tipo per vederlo in movimento.',
-  cap:'Modelli stilizzati',img:'idle',opz:['oRot']},
+  cap:'Ossa da BodyParts3D, © DBCLS, CC BY 4.0. In azzurro, indicative, le superfici a contatto',img:'idle',opz:['oRot']},
  zoom:{voci:[{t:'Dal grande al piccolo',ids:['m0','m1','m2','m3','m4','m5']}],tempo:'tappe',
   sub:'Un viaggio dentro il muscolo scheletrico, dal muscolo intero alle proteine che si accorciano.',
   fum:'Premi Riproduci. Ogni livello è un ingrandimento del precedente, fino al sarcomero che si contrae.',
@@ -372,7 +390,7 @@ var VISTE={
   sub:'Il braccio destro visto di lato, con i muscoli che muovono il gomito.',
   fum:'Premi Riproduci. Quando il bicipite si contrae il tricipite si rilassa, e quando il braccio si distende succede il contrario.',
   anc:'I muscoli possono solo tirare, non spingere. Per questo lavorano a coppie. Quando uno si contrae l\'altro si rilassa (muscoli antagonisti).',
-  hint:'Premi Riproduci o muovi il cursore per piegare il gomito. Tocca un muscolo o un osso per leggerne la descrizione.',
+  hint:'Premi Riproduci o muovi il cursore per piegare il gomito. Due dita (o il tasto con le frecce) spostano la vista, il doppio tocco avvicina. Scegliendo un muscolo o un osso la vista lo inquadra.',
   t:'Muscoli e ossa insieme',d:'',
   cap:'Ossa e muscoli da BodyParts3D, © DBCLS, CC BY 4.0',img:'pens',opz:['oLeva','oRot']}};
 var CHIAVI=['sch',null,null,null,'lev'];
@@ -409,7 +427,7 @@ function scegli(id,dalTocco){
  if(k==='zoom'&&id){var n=+id.slice(1);S.play=false;aggPlay();S.t.zoom=n;mostraTempo();}
  if(k==='tipi'&&id){S.tipo=id;if(scena)scena.tipo(id);}
  if(id&&k!=='zoom'){var p=PARTI[id];info(p.n,p.d,false);}else infoBase();
- pannello();if(scena)scena.evidenzia(id&&k!=='zoom'&&k!=='tipi'?[id]:[]);}
+ pannello();if(scena){scena.evidenzia(id&&k!=='zoom'&&k!=='tipi'?[id]:[]);if(id&&!dalTocco)scena.fuocoSu([id]);}}
 /* tocco su un osso dello scheletro: nome, regione e forma */
 function scegliOsso(o){
  if(!o){scegli(null);return;}
@@ -492,6 +510,7 @@ levetta('oLeva',function(on){if(scena)scena.leva(on);});
 $('bReset').onclick=function(){if(scena)scena.reset();};
 $('bPiu').onclick=function(){if(scena)scena.zoom(.8);};
 $('bMeno').onclick=function(){if(scena)scena.zoom(1.25);};
+$('bSposta').onclick=function(){var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);if(scena)scena.sposta(on);};
 
 /* ---- console: croce delle voci; le frecce toccano il chip vicino, nome e testo si copiano dalla pagina ---- */
 (function(){
@@ -648,7 +667,7 @@ function Scena(el){
    for(i=0;i<d.length;i+=4){var on=Math.abs(mappaDati[i]-cod)<12;if(on||b[i+3]===0){d[i]=b[i];d[i+1]=b[i+1];d[i+2]=b[i+2];d[i+3]=b[i+3];}
     else{d[i]=b[i]*.25+240*.75;d[i+1]=b[i+1]*.25+240*.75;d[i+2]=b[i+2]*.25+238*.75;d[i+3]=b[i+3];}}
    gx.putImageData(img,0,0);tex.needsUpdate=true;};
-  var fc=reg(k,new THREE.Mesh(faccia(sagoma(Rb,-YE,YE,240),B),mat(0xffffff,{map:tex,r:.75,sh:.1})),['compatto']);fc.position.z=.002;fc.userData.uv=regioneUV;
+  var fc=reg(k,new THREE.Mesh(faccia(sagoma(Rb,-YE,YE,240),B),mat(0xffffff,{map:tex,r:.75,sh:.1,side:THREE.DoubleSide})),['compatto']);fc.position.z=.002;fc.userData.uv=regioneUV;
   /* superficie esterna: periostio sulla diafisi, cartilagine sulle cupole */
   var prof=function(y0,y1){var a=[],i;for(i=0;i<=80;i++){var y=y0+(y1-y0)*i/80;a.push([Rb(y),y]);}return a;};
   var tPer=(function(){var c=cnv(256,512),q=c.getContext('2d'),r2=mulberry(9);q.fillStyle='#e7c6ad';q.fillRect(0,0,256,512);
@@ -668,6 +687,87 @@ function Scena(el){
   g.rotation.z=-.12;
   ETI.osso=[];
   etichetta(k,'Epifisi',V3(-.75,1.95,0));etichetta(k,'Diafisi',V3(-.62,0,0));etichetta(k,'Epifisi',V3(-.75,-1.95,0));
+  costruito[k]=true;}
+
+ /* ========== 02 faccia del taglio con mappa delle regioni (ossa piatte e corte) ==========
+    disegna(gc,col) disegna la sezione; col(id,colore) restituisce il colore vero o quello della mappa */
+ function taglio(W,H,REGS,disegna){
+  var cv=cnv(W,H),gx=cv.getContext('2d'),mc=cnv(W,H),gm=mc.getContext('2d',{willReadFrequently:true});
+  disegna(gx,function(id,c){return c;},false);disegna(gm,function(id){return 'rgb('+(REGS.indexOf(id)+1)*24+',0,0)';},true);
+  var base=gx.getImageData(0,0,W,H),md=gm.getImageData(0,0,W,H).data,tex=txt(cv);
+  return {tex:tex,
+   regione:function(u,v){var x=Math.floor(clamp(u,0,.9999)*W),y=Math.floor(clamp(1-v,0,.9999)*H),r=md[(y*W+x)*4];return r?REGS[Math.round(r/24)-1]||null:null;},
+   vela:function(id){if(!id||REGS.indexOf(id)<0){gx.putImageData(base,0,0);tex.needsUpdate=true;return;}
+    var img=gx.createImageData(W,H),d=img.data,b=base.data,cod=(REGS.indexOf(id)+1)*24,i;
+    for(i=0;i<d.length;i+=4){var on=Math.abs(md[i]-cod)<12;d[i+3]=b[i+3];if(on||!b[i+3]){d[i]=b[i];d[i+1]=b[i+1];d[i+2]=b[i+2];}else{d[i]=b[i]*.25+180;d[i+1]=b[i+1]*.25+180;d[i+2]=b[i+2]*.25+178;}}
+    gx.putImageData(img,0,0);tex.needsUpdate=true;}};}
+ /* travate dello spugnoso con il midollo rosso, dentro il percorso p */
+ function spugnoso(gc,col,p,W,H,seme,mappa){var r=mulberry(seme),i;gc.save();gc.clip(p);gc.fillStyle=col('rosso','#b7443c');gc.fillRect(0,0,W,H);
+  if(!mappa){gc.fillStyle='rgba(120,20,25,.35)';for(i=0;i<W*H/400;i++){ell(gc,r()*W,r()*H,2,2);gc.fill();}}
+  gc.strokeStyle=col('spugnoso','#efdcb4');gc.lineCap='round';
+  for(i=0;i<W*H/700;i++){gc.lineWidth=(2+r()*3)*(mappa?1.5:1);var x=r()*W,y=r()*H,a=r()*Math.PI*2,l=10+r()*18;gc.beginPath();gc.moveTo(x,y);gc.quadraticCurveTo(x+Math.cos(a+1)*l*.5,y+Math.sin(a+1)*l*.5,x+Math.cos(a)*l,y+Math.sin(a)*l);gc.stroke();}
+  gc.restore();}
+ var tagli={};
+ /* osso piatto: un pezzo della volta del cranio, curvo, tagliato davanti */
+ function costruisciPiatto(){
+  var k='piatto',g=gruppo(k),RA=4.2,SP=.5,A0=-.5,A1=.5,Z=1.3,i;
+  /* sezione ad arco: x=r sin a, y=r cos a - RA */
+  var B=[-2.3,-.75,2.3,.25],W=1024,H=Math.round(1024*(B[3]-B[1])/(B[2]-B[0]));
+  var X=function(x){return (x-B[0])/(B[2]-B[0])*W;},Y=function(y){return (B[3]-y)/(B[3]-B[1])*H;};
+  function arco(r0,r1){var p=new Path2D(),n=80;for(i=0;i<=n;i++){var a=A0+(A1-A0)*i/n;var x=r1*Math.sin(a),y=r1*Math.cos(a)-RA;if(i)p.lineTo(X(x),Y(y));else p.moveTo(X(x),Y(y));}
+   for(i=n;i>=0;i--){var a2=A0+(A1-A0)*i/n;p.lineTo(X(r0*Math.sin(a2)),Y(r0*Math.cos(a2)-RA));}p.closePath();return p;}
+  var T=taglio(W,H,['compatto','spugnoso','rosso','periostio'],function(gc,col,mappa){
+   gc.fillStyle=col('compatto','#ebdfc2');gc.fill(arco(RA-SP,RA));
+   spugnoso(gc,col,arco(RA-SP+.12,RA-.13),W,H,17,mappa);
+   gc.strokeStyle=col('periostio','#d27c80');gc.lineWidth=mappa?12:8;gc.stroke(arco(RA,RA+.012));});
+  tagli[k]=T;
+  /* faccia del taglio */
+  var sh=new THREE.Shape(),n=80;for(i=0;i<=n;i++){var a=A0+(A1-A0)*i/n;if(i)sh.lineTo(RA*Math.sin(a),RA*Math.cos(a)-RA);else sh.moveTo(RA*Math.sin(a),RA*Math.cos(a)-RA);}
+  for(i=n;i>=0;i--){var a2=A0+(A1-A0)*i/n;sh.lineTo((RA-SP)*Math.sin(a2),(RA-SP)*Math.cos(a2)-RA);}
+  var fg=new THREE.ShapeGeometry(sh),pos=fg.attributes.position,uv=fg.attributes.uv;for(i=0;i<pos.count;i++)uv.setXY(i,(pos.getX(i)-B[0])/(B[2]-B[0]),(pos.getY(i)-B[1])/(B[3]-B[1]));
+  var f=reg(k,new THREE.Mesh(fg,mat(0xffffff,{map:T.tex,r:.75,sh:.1,side:THREE.DoubleSide})),['compatto']);f.position.z=Z+.002;f.userData.uv=T.regione;
+  /* superfici: sopra il periostio (tavolato esterno), sotto il tavolato interno, i bordi tagliati */
+  function sup(r,c,ch,o){var ge=new THREE.CylinderGeometry(r,r,2*Z,64,1,true,Math.PI+A0,A1-A0);ge.rotateX(Math.PI/2);ge.translate(0,-RA,0);return reg(k,new THREE.Mesh(ge,mat(c,o||{r:.6,side:THREE.DoubleSide})),ch);}
+  sup(RA+.012,0xe2b9a6,['periostio'],{r:.55,sh:.35,side:THREE.DoubleSide});sup(RA-SP,0xe6d9bb,['compatto']);
+  [A0,A1].forEach(function(a){var q=[];[[RA-SP,-Z],[RA,-Z],[RA,Z],[RA-SP,Z]].forEach(function(v){q.push(v[0]*Math.sin(a),v[0]*Math.cos(a)-RA,v[1]);});
+   var gq=new THREE.BufferGeometry();gq.setAttribute('position',new THREE.Float32BufferAttribute(q,3));gq.setIndex([0,1,2,0,2,3]);gq.computeVertexNormals();reg(k,new THREE.Mesh(gq,mat(0xd9b08a,{r:.8,side:THREE.DoubleSide})),['spugnoso']);});
+  var fb=reg(k,new THREE.Mesh(fg,mat(0xffffff,{map:T.tex,r:.75,sh:.1,side:THREE.DoubleSide})),['compatto']);fb.position.z=-Z-.002;fb.userData.uv=T.regione;
+  /* vasi del periostio */
+  [[-.3,1],[.25,-1]].forEach(function(s){var pts=[],j;for(j=0;j<=10;j++){var z=-Z+2*Z*j/10,a=s[0]+Math.sin(j*.9)*.06;pts.push([(RA+.03)*Math.sin(a),(RA+.03)*Math.cos(a)-RA,z]);}tubo(k,pts,.018,0xc43b3b,['periostio']);});
+  g.position.y=.25;
+  etichetta(k,'Tavolato esterno',V3(-1.2,.25,Z));etichetta(k,'Tavolato interno',V3(1.0,-.6,Z));
+  costruito[k]=true;}
+ /* osso corto: quasi un cubo (come le ossa del polso), tagliato a metà */
+ function costruisciCorto(){
+  var k='corto',g=gruppo(k),L=1.25,RR=.3,i;
+  /* parallelepipedo arrotondato: metà dietro (z<=0) */
+  var ge=new THREE.BoxGeometry(2*L,2*L*.85,2*L*.9,40,34,36),p=ge.attributes.position,col=new Float32Array(p.count*3),c=new THREE.Color();
+  var hx=L-RR,hy=L*.85-RR,hz=L*.9-RR;
+  for(i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i),cx=clamp(x,-hx,hx),cy=clamp(y,-hy,hy),cz=clamp(z,-hz,hz),d=V3(x-cx,y-cy,z-cz);
+   if(d.length()<1e-6)d.set(0,0,1);d.normalize().multiplyScalar(RR);var X2=cx+d.x,Y2=cy+d.y,Z2=Math.min(0,cz+d.z);p.setXYZ(i,X2,Y2,Z2);
+   /* cartilagine sulle facce articolari (sopra e a destra), periostio sulle altre */
+   c.set(Y2>L*.85-RR*.9||X2>L-RR*.9?0xa9d2e4:0xe2b9a6);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
+  ge.setAttribute('color',new THREE.BufferAttribute(col,3));ge.computeVertexNormals();
+  reg(k,new THREE.Mesh(ge,mat(0xffffff,{vc:true,r:.55,sh:.3,side:THREE.DoubleSide})),['periostio']);
+  /* faccia del taglio */
+  var B=[-L,-L*.85,L,L*.85],W=640,H=Math.round(640*.85),X=function(x){return (x-B[0])/(B[2]-B[0])*W;},Y=function(y){return (B[3]-y)/(B[3]-B[1])*H;};
+  function rett(dd){var p2=new Path2D(),r=Math.max(.02,RR-dd);p2.roundRect(X(-L+dd),Y(L*.85-dd),X(L-dd)-X(-L+dd),Y(-L*.85+dd)-Y(L*.85-dd),r/(2*L)*W);return p2;}
+  var T=taglio(W,H,['compatto','spugnoso','rosso','periostio','cartilagine'],function(gc,col,mappa){
+   gc.fillStyle=col('compatto','#ebdfc2');gc.fill(rett(0));
+   spugnoso(gc,col,rett(.07),W,H,23,mappa);
+   /* cartilagine sopra e a destra, periostio sotto e a sinistra */
+   gc.save();gc.clip(rett(0));gc.lineWidth=mappa?26:22;gc.strokeStyle=col('cartilagine','#a9d2e4');
+   gc.beginPath();gc.moveTo(X(-L+RR),Y(L*.85));gc.lineTo(X(L),Y(L*.85));gc.lineTo(X(L),Y(-L*.85+RR));gc.stroke();
+   gc.lineWidth=mappa?12:8;gc.strokeStyle=col('periostio','#d27c80');gc.beginPath();gc.moveTo(X(-L+RR*.8),Y(L*.85));gc.lineTo(X(-L),Y(L*.85));gc.lineTo(X(-L),Y(-L*.85));gc.lineTo(X(L-RR*.8),Y(-L*.85));gc.stroke();gc.restore();});
+  tagli[k]=T;
+  var sh=new THREE.Shape(),n=16,pts=[];
+  [[hx,hy,0],[-hx,hy,1],[-hx,-hy,2],[hx,-hy,3]].forEach(function(q){for(var j=0;j<=n;j++){var a=(q[2]+j/n)*Math.PI/2;pts.push([q[0]+RR*Math.cos(a),q[1]+RR*Math.sin(a)]);}});
+  pts.forEach(function(q,j){if(j)sh.lineTo(q[0],q[1]);else sh.moveTo(q[0],q[1]);});
+  var fg=new THREE.ShapeGeometry(sh),pp=fg.attributes.position,uv=fg.attributes.uv;for(i=0;i<pp.count;i++)uv.setXY(i,(pp.getX(i)-B[0])/(B[2]-B[0]),(pp.getY(i)-B[1])/(B[3]-B[1]));
+  var f=reg(k,new THREE.Mesh(fg,mat(0xffffff,{map:T.tex,r:.75,sh:.1,side:THREE.DoubleSide})),['compatto']);f.position.z=.003;f.userData.uv=T.regione;
+  /* un'arteriola che entra da un foro della faccia non articolare */
+  tubo(k,[[-L-.5,-.6,-.5],[-L-.05,-.45,-.3],[-L+.25,-.3,.01],[-.2,-.1,.01]],.03,0xd23a3a,['periostio']);
+  etichetta(k,'Superfici articolari',V3(L*.55,L*.85+.18,-.2));
   costruito[k]=true;}
 
  /* ========== 02 da vicino: l'osso compatto e un osteone sfilato ========== */
@@ -767,7 +867,7 @@ function Scena(el){
    q.fillStyle='#b7443c';q.fillRect(14,14,484,228);q.strokeStyle='#efdcb4';q.lineCap='round';
    for(var t=0;t<260;t++){q.lineWidth=3+r2()*3;var x=14+r2()*484,yy=14+r2()*228,a=Math.PI/2+(r2()-.5)*.8;q.beginPath();q.moveTo(x,yy);q.lineTo(x+Math.cos(a)*18,yy+Math.sin(a)*18);q.stroke();}
    var bb=[-1,y0,1,y1],poly=[];for(i=0;i<=n;i++){var y2=y0+(y1-y0)*i/n;poly.push([Rv(y2),y2]);}for(i=n;i>=0;i--){var y3=y0+(y1-y0)*i/n;poly.push([-Rv(y3),y3]);}
-   var f=new THREE.Mesh(faccia(poly,bb),mat(0xffffff,{map:txt(c),r:.75}));f.position.z=.002;reg(k,f,['vertebre'],grp);
+   var f=new THREE.Mesh(faccia(poly,bb),mat(0xffffff,{map:txt(c),r:.75,side:THREE.DoubleSide}));f.position.z=.002;reg(k,f,['vertebre'],grp);
    return grp;}
   var giu=vertebra(false),su=vertebra(true),perno=new THREE.Group();g.add(giu);g.add(perno);perno.add(su);semi.su=perno;
   /* disco: anello fibroso (superficie e faccia del taglio) e nucleo polposo */
@@ -815,7 +915,7 @@ function Scena(el){
   /* cartilagine sulla testa */
   q1.fillStyle='#a9d2e4';q1.beginPath();for(i=0;i<=60;i++){var an=-Math.PI/2+Math.PI*(i/60-.5)*1.5;q1.lineTo(X1(C.x+Math.cos(an)*RA),Y1(C.y+Math.sin(an)*RA));}for(i=60;i>=0;i--){var an2=-Math.PI/2+Math.PI*(i/60-.5)*1.5;q1.lineTo(X1(C.x+Math.cos(an2)*(RA-TC)),Y1(C.y+Math.sin(an2)*(RA-TC)));}q1.fill();
   var su=new THREE.Group();g.add(su);
-  var f1=new THREE.Mesh(faccia(polySu,B1),mat(0xffffff,{map:txt(c1),r:.7}));f1.position.z=.004;reg(k,f1,['capi'],su);
+  var f1=new THREE.Mesh(faccia(polySu,B1),mat(0xffffff,{map:txt(c1),r:.7,side:THREE.DoubleSide}));f1.position.z=.004;reg(k,f1,['capi'],su);
   reg(k,new THREE.Mesh(meta(polySu.slice(0,121).reverse().map(function(p){return [p[0],p[1]];}),48),mat(0xeadcc0,{r:.6,side:THREE.DoubleSide})),['capi'],su);
   /* cartilagine in 3D sulla testa */
   var prC=[];for(i=0;i<=30;i++){var a2=Math.PI*i/30*.75;prC.push([Math.sin(a2)*RA,C.y-Math.cos(a2)*RA]);}
@@ -831,7 +931,7 @@ function Scena(el){
   q2.save();var pin2=new Path2D();full.forEach(function(p,j){var sx=Math.sign(p[0]),x5=p[0]-sx*.06,y5=p[1]-.06;if(j)pin2.lineTo(X2(x5),Y2(y5));else pin2.moveTo(X2(x5),Y2(y5));});q2.clip(pin2);
   q2.fillStyle='#b7443c';q2.fillRect(0,0,256,600);q2.strokeStyle='#efdcb4';q2.lineCap='round';for(i=0;i<300;i++){q2.lineWidth=2+r4()*2;var x6=r4()*256,y6=r4()*600,a3=Math.PI/2+(r4()-.5)*1.2;q2.beginPath();q2.moveTo(x6,y6);q2.lineTo(x6+Math.cos(a3)*12,y6+Math.sin(a3)*12);q2.stroke();}q2.restore();
   q2.fillStyle='#a9d2e4';q2.beginPath();for(i=0;i<=40;i++){var r6=-.72+1.44*i/40;q2.lineTo(X2(r6),Y2(yTop(r6)));}for(i=40;i>=0;i--){var r7=-.72+1.44*i/40;q2.lineTo(X2(r7),Y2(yTop(r7)-TC));}q2.fill();
-  var f2=new THREE.Mesh(faccia(full,B2),mat(0xffffff,{map:txt(c2),r:.7}));f2.position.z=.004;reg(k,f2,['capi'],giu);
+  var f2=new THREE.Mesh(faccia(full,B2),mat(0xffffff,{map:txt(c2),r:.7,side:THREE.DoubleSide}));f2.position.z=.004;reg(k,f2,['capi'],giu);
   reg(k,new THREE.Mesh(meta(polyGs,48),mat(0xeadcc0,{r:.6,side:THREE.DoubleSide})),['capi'],giu);
   var prC2=[];for(i=0;i<=30;i++){var r8=.72*i/30;prC2.push([r8,yTop(r8)]);}
   reg(k,new THREE.Mesh(meta(prC2,48),mat(0xa9d2e4,{r:.25,cc:.6,side:THREE.DoubleSide})),['cart2'],giu);
@@ -876,49 +976,33 @@ function Scena(el){
    for(i=0;i<p.count;i++){var w=s.w[i],an=a*w,c=Math.cos(an),sn=Math.sin(an),x=b[i*3]-C.x,y=b[i*3+1]-C.y;p.setXYZ(i,C.x+x*c-y*sn,C.y+x*sn+y*c,b[i*3+2]);}
    p.needsUpdate=true;s.g.computeVertexNormals();});}
 
- /* ========== 03 tipi di articolazioni mobili ========== */
+ /* ========== 03 tipi di articolazioni mobili, con ossa vere (BodyParts3D) ========== */
  var tipi={};
- function costruisciTipi(){
-  var k='tipi',g=gruppo(k),OS=0xeadcc0,CA=0xa9d2e4;
-  function osso(c){return mat(c||OS,{r:.6,side:THREE.DoubleSide});}
-  /* sferica: coppa in alto, testa con fusto che gira tutto intorno */
-  var sf=new THREE.Group();g.add(sf);
-  var coppa=new THREE.Mesh(new THREE.SphereGeometry(.78,40,20,0,Math.PI*2,0,Math.PI*.42),osso());coppa.position.y=.4;sf.add(coppa);
-  var cop2=new THREE.Mesh(new THREE.SphereGeometry(.72,40,20,0,Math.PI*2,0,Math.PI*.42),mat(CA,{r:.25,cc:.6,side:THREE.BackSide}));cop2.position.y=.4;sf.add(cop2);
-  var bl=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.3,.7,40),osso());bl.position.y=1.15;sf.add(bl);
-  var mvS=new THREE.Group();mvS.position.y=.4;sf.add(mvS);
-  mvS.add(new THREE.Mesh(new THREE.SphereGeometry(.68,40,24),mat(CA,{r:.25,cc:.6})));
-  var fs=new THREE.Mesh(new THREE.CylinderGeometry(.3,.34,2.4,32),osso());fs.position.y=-1.4;mvS.add(fs);
-  [coppa,cop2,bl].concat(mvS.children).forEach(function(m){reg(k,m,['sferica'],m.parent);});
-  /* a cerniera: incavo in alto, rocchetto con braccio che si piega su un piano */
-  var ce=new THREE.Group();g.add(ce);
-  var inc=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,1.6,40,1,true,Math.PI/2,Math.PI),osso());inc.rotation.z=Math.PI/2;inc.position.y=.25;ce.add(inc);
-  var inc2=new THREE.Mesh(new THREE.CylinderGeometry(.57,.57,1.58,40,1,true,Math.PI/2,Math.PI),mat(CA,{r:.25,cc:.6,side:THREE.DoubleSide}));inc2.rotation.z=Math.PI/2;inc2.position.y=.25;ce.add(inc2);
-  var bl2=new THREE.Mesh(new THREE.BoxGeometry(1.9,.8,1.5),osso());bl2.position.y=1.05;ce.add(bl2);
-  var mvC=new THREE.Group();mvC.position.y=.25;ce.add(mvC);
-  var roc=new THREE.LatheGeometry([[.5,-.75],[.56,-.6],[.44,-.2],[.44,.2],[.56,.6],[.5,.75]].map(function(p){return new THREE.Vector2(p[0],p[1]);}),40);roc.rotateZ(Math.PI/2);
-  mvC.add(new THREE.Mesh(roc,mat(CA,{r:.25,cc:.6})));
-  var br=new THREE.Mesh(new THREE.CylinderGeometry(.3,.36,2.4,32),osso());br.position.y=-1.5;mvC.add(br);
-  [inc,inc2,bl2].concat(mvC.children).forEach(function(m){reg(k,m,['cerniera'],m.parent);});
-  /* a perno: anello di osso e legamento, perno che ruota sul proprio asse */
-  var pe=new THREE.Group();g.add(pe);
-  var an=new THREE.Mesh(new THREE.TorusGeometry(.72,.24,20,48,Math.PI*1.4),osso());an.rotation.x=Math.PI/2;an.rotation.z=Math.PI*.8;pe.add(an);
-  var lg=new THREE.Mesh(new THREE.TorusGeometry(.72,.18,16,24,Math.PI*.6),mat(0x8a9cc0,{r:.4,sh:.5}));lg.rotation.x=Math.PI/2;lg.rotation.z=Math.PI*.2;pe.add(lg);
-  var bl3=new THREE.Mesh(new THREE.BoxGeometry(1.2,.5,.9),osso());bl3.position.set(0,0,-1.05);pe.add(bl3);
-  var mvP=new THREE.Group();pe.add(mvP);
-  mvP.add(new THREE.Mesh(new THREE.CylinderGeometry(.46,.46,.6,40),mat(CA,{r:.25,cc:.6})));
-  var pz=new THREE.Mesh(new THREE.CylinderGeometry(.46,.5,2.2,40),osso());pz.position.y=-1.4;mvP.add(pz);
-  var cap=new THREE.Mesh(new THREE.CylinderGeometry(.55,.46,.5,40),osso());cap.position.y=.55;mvP.add(cap);
-  var seg=new THREE.Mesh(new THREE.BoxGeometry(.9,.12,.16),mat(0xc0504a,{r:.5}));seg.position.set(.5,.62,0);mvP.add(seg);
-  [an,lg,bl3].concat(mvP.children).forEach(function(m){reg(k,m,['perno'],m.parent);});
-  tipi={sferica:[sf,mvS],cerniera:[ce,mvC],perno:[pe,mvP]};
-  costruito[k]=true;}
+ function costruisciTipi(fatto){
+  var k='tipi',g=gruppo(k);
+  fetch('modelli/articolazioni.bin').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(buf){
+   var dv=new DataView(buf),L=dv.getUint32(0,true),meta=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,L))),off=4+L,OS=new THREE.Color(0xeae0c8),CA=new THREE.Color(0x8fc3dc);
+   Object.keys(meta.modelli).forEach(function(nome){var M=meta.modelli[nome],grp=new THREE.Group(),mob=new THREE.Group(),P=V3(M.perno[0],M.perno[1],M.perno[2]);
+    g.add(grp);grp.add(mob);
+    M.parti.forEach(function(p){
+     var q=new Int16Array(buf,off,p.nv*3);off+=p.nv*6;var ix=new Uint16Array(buf,off,p.ni);off+=p.ni*2;var fl=new Uint8Array(buf,off,p.nv);off+=p.nv;off=(off+3)&~3;
+     var pos=new Float32Array(p.nv*3),col=new Float32Array(p.nv*3),j,c;
+     for(j=0;j<p.nv;j++){for(c=0;c<3;c++)pos[j*3+c]=p.min[c]+(q[j*3+c]+32767)*(p.max[c]-p.min[c])/65534;var cc=fl[j]?CA:OS;col[j*3]=cc.r;col[j*3+1]=cc.g;col[j*3+2]=cc.b;}
+     var ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(pos,3));ge.setAttribute('color',new THREE.BufferAttribute(col,3));ge.setIndex(new THREE.BufferAttribute(new Uint16Array(ix),1));ge.computeVertexNormals();
+     var m=new THREE.Mesh(ge,mat(0xffffff,{vc:true,r:.55,sh:.15}));reg(k,m,[nome],p.g==='mobili'?mob:grp);});
+    tipi[nome]={g:grp,m:mob,P:P,A:V3(M.asse[0],M.asse[1],M.asse[2]).normalize()};});
+   ETI.tipi=[];
+   costruito[k]=true;fatto();}).catch(function(){el.insertAdjacentHTML('beforeend','<div class="fail">Il modello delle articolazioni non si è caricato. Riprova più tardi.</div>');});}
  function muoviTipi(t){
-  var s=Math.sin(t*Math.PI*2),c=Math.cos(t*Math.PI*2);
-  /* sferica: il fusto descrive un cono (circonduzione) */
-  tipi.sferica[1].rotation.set(.5*s,0,.5*c);
-  tipi.cerniera[1].rotation.set(-1.0*(1-Math.cos(t*Math.PI*2))/2*1.25,0,0);
-  tipi.perno[1].rotation.set(0,1.2*s,0);}
+  if(!tipi.sferica)return;
+  var s=Math.sin(t*Math.PI*2),c=Math.cos(t*Math.PI*2),q=new THREE.Quaternion();
+  function ruota(o,qq){o.m.quaternion.copy(qq);o.m.position.copy(o.P).sub(o.P.clone().applyQuaternion(qq));}
+  /* sferica: l'omero descrive un cono attorno alla testa (circonduzione) */
+  q.setFromEuler(new THREE.Euler(.45*s,0,.45*(c-1)*.8));ruota(tipi.sferica,q);
+  /* cerniera: ulna e radio si piegano attorno all'asse del gomito */
+  ruota(tipi.cerniera,new THREE.Quaternion().setFromAxisAngle(tipi.cerniera.A,-(1-c)/2*1.9));
+  /* perno: l'atlante ruota attorno al dente dell'epistrofeo */
+  ruota(tipi.perno,new THREE.Quaternion().setFromAxisAngle(tipi.perno.A,.6*s));}
 
  /* ========== 04 dentro il muscolo: cinque livelli, uno dentro l'altro ========== */
  var zm={L:[]};
@@ -931,12 +1015,20 @@ function Scena(el){
   function livello(){var l=new THREE.Group();g.add(l);zm.L.push(l);return l;}
   var ROSSO=0xa8322f;
   /* 0 il muscolo con i tendini e due ossa */
-  var L0=livello();L0.userData.s=.82;
+  var L0=livello();L0.userData.s=.95;
   var tFib=(function(){var c=cnv(64,512),q=c.getContext('2d');q.fillStyle='#a8322f';q.fillRect(0,0,64,512);for(var n=0;n<64;n+=3){q.fillStyle=n%6?'rgba(255,170,150,.18)':'rgba(70,10,10,.25)';q.fillRect(n,0,1.5,512);}return txt(c,true);})();tFib.repeat.set(6,1);
-  var prM=[];for(i=0;i<=40;i++){var y=-2+4*i/40;prM.push([.85*Math.pow(Math.max(0,1-y*y/4),.75)+.06,y]);}
-  var mus=new THREE.Mesh(new THREE.LatheGeometry(prM.map(function(p){return new THREE.Vector2(p[0],p[1]);}),48),mat(0xffffff,{map:tFib,r:.45,sh:.5,cc:.35}));mus.rotation.z=Math.PI/2;L0.add(mus);
-  [-1,1].forEach(function(s){var te=new THREE.Mesh(new THREE.CylinderGeometry(.07,.12,1.0,20),mat(0xeeeae0,{r:.3,cc:.6}));te.rotation.z=Math.PI/2;te.position.x=s*2.45;L0.add(te);
-   var os=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,2.0,32),mat(0xeadcc0,{r:.6}));os.position.x=s*3.15;L0.add(os);});
+  /* muscolo a fuso che si assottiglia nei tendini, teso sopra un'articolazione tra due ossa lunghe */
+  var prM=[];for(i=0;i<=60;i++){var u=-1+2*i/60;prM.push(new THREE.Vector2(.07+.58*Math.pow(Math.max(0,1-u*u),1.35)*(1+.12*u),u*1.75));}
+  var mus=new THREE.Mesh(new THREE.LatheGeometry(prM,48),mat(0xffffff,{map:tFib,r:.45,sh:.5,cc:.35}));mus.rotation.z=-Math.PI/2;mus.position.set(-.85,.1,0);L0.add(mus);
+  function ossoLungo(l,r0){var pr=[],j;for(j=0;j<=50;j++){var u=-1+2*j/50,a=Math.abs(u),r=r0*(1+.75*Math.pow(a,6)),y=u*l/2;
+    if(a>.93){var w=(a-.93)/.07;r=r0*1.75*Math.sqrt(Math.max(0,1-w*w))+.001;}pr.push(new THREE.Vector2(r,y));}
+   var m=new THREE.Mesh(new THREE.LatheGeometry(pr,32),mat(0xeadcc0,{r:.6,sh:.15}));m.rotation.z=Math.PI/2;return m;}
+  var o1=ossoLungo(4.4,.2);o1.position.set(-1.15,-.95,0);L0.add(o1);
+  var o2=ossoLungo(2.6,.17);o2.rotation.z=Math.PI/2-.35;o2.position.set(2.35,-.5,0);L0.add(o2);
+  var mTe=mat(0xeeeae0,{r:.3,cc:.6});
+  [[[-2.6,.1,0],[-2.95,-.2,0],[-3.05,-.62,0]],[[.9,.1,0],[1.35,-.05,0],[1.55,-.48,0]]].forEach(function(pts){
+   L0.add(new THREE.Mesh(new THREE.TubeGeometry(curva(pts),24,.065,10,false),mTe));
+   var at=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),mTe);at.scale.set(.16,.06,.14);at.position.set(pts[2][0],pts[2][1]-.02,0);L0.add(at);});
   /* 1 i fascicoli, con il perimisio e qualche vaso */
   var L1=livello(),P1=[];
   for(i=-3;i<=3;i++)for(j=-3;j<=3;j++){var x=i*.36+(j%2?.18:0),z=j*.31;if(Math.hypot(x,z)<1.05)P1.push([x,z]);}
@@ -986,7 +1078,7 @@ function Scena(el){
   [L0,L1,L2,L3,L4].forEach(function(l,n){l.traverse(function(o){if(o.material)mats(o.material).forEach(function(m){if(m.userData.o==null)m.userData.o=1;});});reg(k,new THREE.Group(),['m'+n]);});
   REG[k]=[];[L0,L1,L2,L3,L4].forEach(function(l,n){l.traverse(function(o){if(o.isMesh){o.userData.keys=['m'+n];REG[k].push(o);}});});
   /* etichette di ogni livello */
-  zm.et=[[['Tendine',V3(2.05,.22,0)],['Osso',V3(2.58,.95,0)],['Muscolo',V3(0,.9,0)]],[['Fascicolo',V3(1.9,.5,.3)],['Perimisio',V3(-1.2,-.62,.55)],['Vasi',V3(-1.6,.4,.3)]],
+  zm.et=[[['Tendine',V3(1.15,.12,0)],['Osso',V3(-1.6,-1.0,0)],['Muscolo',V3(-.8,.62,0)]],[['Fascicolo',V3(1.9,.5,.3)],['Perimisio',V3(-1.2,-.62,.55)],['Vasi',V3(-1.6,.4,.3)]],
    [['Fibra muscolare',V3(1.9,.25,.4)],['Nuclei',V3(-.8,.75,.5)]],[['Miofibrilla',V3(1.9,.2,0)],['Mitocondrio',V3(-1.2,.42,.35)]],
    [['Linea Z',function(){return V3(zm.s.lati[1].position.x,1.1,0);}],['Actina',function(){return V3(zm.s.lati[1].position.x-.5,.37,.25);}],['Miosina',V3(-.3,.78,0)]]];
   zm.eti=zm.et.map(function(lst){return lst.map(function(e){return etichetta(k,e[0],e[1]);});});
@@ -1089,20 +1181,20 @@ function Scena(el){
   [br.etF,br.etR,br.etU].forEach(function(e){e.vis=levaOn;});br.leva.visible=levaOn;br.peso.visible=levaOn;}
 
  /* ========== viste, camera, evidenziare, tocco ========== */
- var CAM={sch:{th:.35,ph:1.42,rad:8.2,ty:-.05,fw:.65},osso:{th:.38,ph:1.4,rad:7.4,ty:0,fw:.75},osteone:{th:.62,ph:1.05,rad:7.2,ty:-.1},
-  fissa:{th:.35,ph:1.2,rad:7.4,ty:0},semi:{th:.75,ph:1.2,rad:7.6,ty:0,fw:.9},mobile:{th:.35,ph:1.42,rad:9.4,ty:.25,fw:.9},tipi:{th:.6,ph:1.2,rad:9.0,ty:-.6},
+ var CAM={sch:{th:.35,ph:1.42,rad:8.2,ty:-.05,fw:.65},osso:{th:.38,ph:1.4,rad:7.4,ty:0,fw:.75},osteone:{th:.62,ph:1.05,rad:7.2,ty:-.1},piatto:{th:.45,ph:1.15,rad:7.0,ty:0,fw:1.5},corto:{th:.5,ph:1.2,rad:6.6,ty:0,fw:1.0},
+  fissa:{th:.35,ph:1.2,rad:7.4,ty:0},semi:{th:.75,ph:1.2,rad:7.6,ty:0,fw:.9},mobile:{th:.35,ph:1.42,rad:9.4,ty:.25,fw:.9},tipi:{th:-.9,ph:1.35,rad:6.2,ty:0,fw:.9},
   zoom:{th:.55,ph:1.2,rad:8.4,ty:0,fw:1.6},tessuti:{th:.25,ph:1.4,rad:9.6,ty:0,fw:1.6},lev:{th:-1.5,ph:1.5,rad:9.4,ty:.15,tz:.8,fw:1.0}};
- var th=0,ph=1.4,rad=7,ty=0,tz=0,fit=1,dirty=true,auto=false,last=performance.now();
- var costruttori={osso:costruisciOsso,osteone:costruisciOsteone,fissa:costruisciFissa,semi:costruisciSemi,mobile:costruisciMobile,tipi:costruisciTipi,zoom:costruisciZoom,tessuti:costruisciTessuti};
+ var th=0,ph=1.4,rad=7,T=V3(0,0,0),Tvai=null,radVai=null,sposta=false,fit=1,dirty=true,auto=false,last=performance.now();
+ var costruttori={osso:costruisciOsso,piatto:costruisciPiatto,corto:costruisciCorto,osteone:costruisciOsteone,fissa:costruisciFissa,semi:costruisciSemi,mobile:costruisciMobile,tipi:costruisciTipi,zoom:costruisciZoom,tessuti:costruisciTessuti};
  var attesa=null;
  function mostraCarico(on){var c=$('carico');if(on&&!c){el.insertAdjacentHTML('afterbegin','<div id="carico" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5b6b82;font:15px Calibri,Carlito,sans-serif;pointer-events:none;z-index:1">Preparo il modello 3D&hellip;</div>');}if(!on&&c)c.remove();}
  function vista(k){
   VISTA=k;Object.keys(G).forEach(function(x){G[x].visible=x===k;});
   Object.keys(ETI).forEach(function(x){ETI[x].forEach(function(e){e.el.classList.add('hide');});});
-  var C=CAM[k];resize();th=C.th;ph=C.ph;rad=C.rad;ty=C.ty;tz=C.tz||0;
+  var C=CAM[k];resize();th=C.th;ph=C.ph;rad=C.rad;T.set(0,C.ty||0,C.tz||0);Tvai=null;radVai=null;
   if(!costruito[k]){
-   if(k==='sch'||k==='lev'){if(attesa===k)return;attesa=k;mostraCarico(true);
-    (k==='sch'?costruisciScheletro:costruisciBraccio)(function(){attesa=null;if(VISTA===k){G[k].visible=true;mostraCarico(false);rinfresca();}else G[k].visible=false;dirty=true;});return;}
+   if(k==='sch'||k==='lev'||k==='tipi'){if(attesa===k)return;attesa=k;mostraCarico(true);
+    ({sch:costruisciScheletro,lev:costruisciBraccio,tipi:costruisciTipi})[k](function(){attesa=null;if(VISTA===k){G[k].visible=true;mostraCarico(false);rinfresca();}else G[k].visible=false;dirty=true;});return;}
    costruttori[k]();G[k].visible=true;}
   mostraCarico(false);dirty=true;}
  /* dopo una costruzione: riporta la scena allo stato della pagina */
@@ -1111,33 +1203,46 @@ function Scena(el){
  function evidenzia(ids){
   var k=VISTA;if(!k||!REG[k])return;
   if(k==='osso'&&osso.vela)osso.vela(ids[0]);
+  if(tagli[k])tagli[k].vela(ids[0]);
   var col=ids.length?new THREE.Color(ids[0].charAt(0)==='#'?'#e8b34a':(PARTI[ids[0]]?PARTI[ids[0]].c:'#e8b34a')):null;
   REG[k].forEach(function(m){if(!m.material)return;var on=!ids.length||m.userData.keys.some(function(x){return ids.indexOf(x)>=0;});
    /* nella faccia del taglio dell'osso l'evidenza la fa il disegno */
-   if(k==='osso'&&m.userData.uv)on=true;
+   if((k==='osso'||tagli[k])&&m.userData.uv)on=true;
    mats(m.material).forEach(function(mt){var b=mt.userData.o==null?1:mt.userData.o,t=!!mt.userData.t;
     if(!on){mt.opacity=b*.12;mt.transparent=true;mt.depthWrite=false;}else{mt.opacity=b;mt.transparent=t;mt.depthWrite=!t;}
     if(mt.userData.c0){mt.color.copy(mt.userData.c0);if(k==='sch'&&ids.length&&on)mt.color.lerp(col,.6);}
-    if(mt.emissive&&k!=='lev')mt.emissive.copy(ids.length&&on&&k!=='sch'&&!(k==='osso'&&m.userData.uv)?mt.color:new THREE.Color(0)).multiplyScalar(.22);
+    if(mt.emissive&&k!=='lev')mt.emissive.copy(ids.length&&on&&k!=='sch'&&!m.userData.uv?mt.color:new THREE.Color(0)).multiplyScalar(.22);
     mt.needsUpdate=true;});});
   dirty=true;}
  function tempo(k,t){if(!costruito[k])return;
   if(k==='semi')piegaSemi(t);else if(k==='mobile')piegaMobile(t);else if(k==='tipi')muoviTipi(t);else if(k==='zoom')tempoZoom(t);else if(k==='lev')piegaBraccio(t,dirBraccio);
   dirty=true;}
- function tipo(id){if(!costruito.tipi)return;Object.keys(tipi).forEach(function(x){tipi[x][0].visible=x===id;});dirty=true;}
+ var VTIPI={sferica:[0,1.35,2.8],cerniera:[-1.1,1.4,2.8],perno:[.35,.8,4.2]};
+ function tipo(id){if(!costruito.tipi)return;Object.keys(tipi).forEach(function(x){tipi[x].g.visible=x===id;});if(VTIPI[id]){th=VTIPI[id][0];ph=VTIPI[id][1];fuoco(tipi[id].P.clone(),VTIPI[id][2]);}dirty=true;}
 
  /* ---------- puntatore ---------- */
  var cv=R.domElement,ptr=new Map(),pd=0,mosso=0,t0=0;
  var dist=function(){var a=Array.from(ptr.values());return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);};
  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);mosso=0;t0=performance.now();});
  cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY];
-  if(ptr.size===1){var dx=n[0]-o[0],dy=n[1]-o[1];mosso+=Math.abs(dx)+Math.abs(dy);th-=dx*.008;ph=clamp(ph-dy*.008,.15,Math.PI-.15);}
+  var dx=n[0]-o[0],dy=n[1]-o[1];
+  if(ptr.size===1){mosso+=Math.abs(dx)+Math.abs(dy);if(sposta||e.shiftKey||e.buttons===2||e.buttons===4)muovi(dx,dy);else{th-=dx*.008;ph=clamp(ph-dy*.008,.15,Math.PI-.15);}}
   ptr.set(e.pointerId,n);
-  if(ptr.size===2){var d=dist();if(pd)rad=clamp(rad*pd/d,1.2,16);pd=d;mosso+=10;}
+  if(ptr.size===2){var d=dist();if(pd)rad=clamp(rad*pd/d,.6,16);pd=d;mosso+=10;muovi(dx/2,dy/2);}
+  Tvai=null;radVai=null;
   dirty=true;});
- var su=function(e){var era=ptr.size;ptr.delete(e.pointerId);pd=0;if(e.type==='pointerup'&&era===1&&mosso<6&&performance.now()-t0<500)tocco(e);};
+ var su=function(e){var era=ptr.size;ptr.delete(e.pointerId);pd=0;if(e.type==='pointerup'&&era===1&&mosso<6&&performance.now()-t0<500){var ora=performance.now();if(ora-ultimoTocco<350){ultimoTocco=0;doppio(e);}else{ultimoTocco=ora;tocco(e);}}};
+ /* doppio tocco: avvicina sul punto toccato */
+ function doppio(e){var r=cv.getBoundingClientRect(),k=VISTA;if(!G[k])return;v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);
+  var h=ray.intersectObject(G[k],true).filter(function(x){var o=x.object;while(o){if(!o.visible)return false;o=o.parent;}return true;});if(h.length)fuoco(h[0].point,Math.max(.8,rad*.55));}
  cv.addEventListener('pointerup',su);cv.addEventListener('pointercancel',su);
- cv.addEventListener('wheel',function(e){e.preventDefault();rad=clamp(rad*(1+e.deltaY*.001),1.2,16);dirty=true;},{passive:false});
+ cv.addEventListener('wheel',function(e){e.preventDefault();rad=clamp(rad*(1+e.deltaY*.001),.6,16);radVai=null;dirty=true;},{passive:false});
+ cv.addEventListener('contextmenu',function(e){e.preventDefault();});
+ /* spostare il punto guardato nel piano dello schermo */
+ function muovi(dx,dy){var h=el.clientHeight||1,s=2*rad*fit*Math.tan(cam.fov*Math.PI/360)/h,rx=V3(),uy=V3();cam.updateMatrixWorld();rx.setFromMatrixColumn(cam.matrixWorld,0);uy.setFromMatrixColumn(cam.matrixWorld,1);T.addScaledVector(rx,-dx*s).addScaledVector(uy,dy*s);dirty=true;}
+ /* fuoco: la camera si porta con dolcezza su un punto e una distanza */
+ function fuoco(c,r){Tvai=c.clone();radVai=r;dirty=true;}
+ var ultimoTocco=0;
  var ray=new THREE.Raycaster(),v2=new THREE.Vector2();
  function tocco(e){var r=cv.getBoundingClientRect(),k=VISTA;if(!REG[k])return;v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
   ray.setFromCamera(v2,cam);
@@ -1167,11 +1272,17 @@ function Scena(el){
   var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   if(auto&&!reduce){th+=dt*.25;dirty=true;}
   if(!dirty||el.offsetParent===null)return;dirty=false;
-  var d=rad*fit;cam.position.set(d*Math.sin(ph)*Math.sin(th),ty+d*Math.cos(ph),tz+d*Math.sin(ph)*Math.cos(th));cam.lookAt(0,ty,tz);R.render(scene,cam);aggEtichette();}
+  if(Tvai){var f=1-Math.exp(-dt/(T_CAMERA/4));T.lerp(Tvai,f);if(radVai)rad+=(radVai-rad)*f;if(T.distanceTo(Tvai)<.002&&(!radVai||Math.abs(radVai-rad)<.002)){Tvai=null;radVai=null;}dirty=true;}
+  var d=rad*fit;cam.position.set(T.x+d*Math.sin(ph)*Math.sin(th),T.y+d*Math.cos(ph),T.z+d*Math.sin(ph)*Math.cos(th));cam.lookAt(T);R.render(scene,cam);aggEtichette();}
  resize();requestAnimationFrame(loop);
  var api={vista:vista,evidenzia:evidenzia,tempo:tempo,tipo:tipo,resize:resize,dopo:null,
-  reset:function(){var C=CAM[VISTA]||CAM.sch;th=C.th;ph=C.ph;rad=C.rad;dirty=true;},
-  zoom:function(f){rad=clamp(rad*f,1.2,16);dirty=true;},
+  reset:function(){var C=CAM[VISTA]||CAM.sch;th=C.th;ph=C.ph;fuoco(V3(0,C.ty||0,C.tz||0),C.rad);},
+  sposta:function(on){sposta=on;},
+  /* fuoco sulle parti scelte (scheletro e braccio): centro e grandezza delle mesh evidenziate */
+  fuocoSu:function(ids){var k=VISTA;if(!REG[k]||(k!=='sch'&&k!=='lev'))return;var C=CAM[k];if(!ids.length){fuoco(V3(0,C.ty||0,C.tz||0),C.rad);return;}
+   var b=new THREE.Box3(),n=0;REG[k].forEach(function(m){if(m.userData.keys.some(function(x){return ids.indexOf(x)>=0;})){b.expandByObject(m);n++;}});if(!n)return;
+   var c=b.getCenter(V3()),s=b.getSize(V3()),dim=Math.max(s.x,s.y,s.z);fuoco(c,clamp(dim*2.3,1.2,C.rad));},
+  zoom:function(f){rad=clamp(rad*f,.6,16);radVai=null;dirty=true;},
   ruota:function(on){auto=on;dirty=true;},
   leva:function(on){levaOn=on;if(costruito.lev)piegaBraccio(S.t.lev,dirBraccio);dirty=true;},
   etichette:function(on){dirty=true;}};
@@ -1179,7 +1290,7 @@ function Scena(el){
 }
 var scena=null;
 function avviaScena(){scena=Scena($('stage'));if(!scena)return;
- scena.dopo=function(){var k=chiave();scena.evidenzia(S.osso!=null?['#'+S.osso]:(S.sel&&k!=='zoom'&&k!=='tipi'?[S.sel]:[]));scena.tempo(k,S.t[k]);};
+ scena.dopo=function(){var k=chiave();if(k==='tipi')scena.tipo(S.tipo);scena.evidenzia(S.osso!=null?['#'+S.osso]:(S.sel&&k!=='zoom'&&k!=='tipi'?[S.sel]:[]));scena.tempo(k,S.t[k]);};
  scena.vista(chiave());scena.dopo();if(chiave()==='tipi')scena.tipo(S.tipo);scena.ruota($('oRot').getAttribute('aria-checked')==='true');}
 schermoIntero($('b3d'),$('bIntero'),function(){setTimeout(function(){if(scena)scena.resize();},30);});
 var Q={round:null,i:0,punti:0};
@@ -1251,7 +1362,7 @@ function fine(){
 <li>Brachiale, uno dei flessori più potenti del gomito, dall'omero all'ulna. <a href="https://www.ncbi.nlm.nih.gov/books/NBK551630/" target="_blank" rel="noopener">StatPearls, Brachialis muscle</a></li>
 <li>Bicipite con due capi dalla scapola e tendine sul radio, tricipite con tre capi e tendine sull'olecrano. <a href="https://en.wikipedia.org/wiki/Biceps" target="_blank" rel="noopener">Wikipedia, Biceps</a>; <a href="https://en.wikipedia.org/wiki/Triceps" target="_blank" rel="noopener">Wikipedia, Triceps</a></li>
 <li>Muscoli antagonisti e leva di terzo genere nella flessione del gomito. <a href="https://louis.pressbooks.pub/humananatomyandphysiology1/chapter/12-biomechanics/" target="_blank" rel="noopener">Human Anatomy and Physiology I, Biomechanics</a></li>
-<li>Materiali. Ossa e muscoli dello scheletro e del braccio ricavati da BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International, semplificati per il web. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li>
+<li>Materiali. Ossa e muscoli dello scheletro, delle articolazioni e del braccio ricavati da BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International, semplificati per il web. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li>
 </ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Anatomia</a>
