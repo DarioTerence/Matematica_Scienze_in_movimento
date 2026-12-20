@@ -8,7 +8,7 @@ Sito: https://scienzainmovimento.it/
 - `index.html`: home con le quattro aree (Numeri e forme, Materia ed energia, Viventi, Terra e cosmo) e il fumetto con le frasi
 - `style.css`: stile condiviso, tema scuro
 - `frasi.js`: rotazione casuale delle frasi nel fumetto della home
-- `temi.js` e `temi.css`: temi stagionali e ricorrenze della home (compleanno del sito, Natale)
+- `temi.js` e `temi.css`: temi stagionali e ricorrenze della home (compleanno del sito, Natale); `temi.js` accende anche il segnale NEW sulle card (vedi "Novità sulle card")
 - `animazioni.css`, `animazioni.js`: componenti condivisi dei comandi delle animazioni (vedi "Comandi delle animazioni")
 - `modello/`: pagine di partenza per le nuove animazioni (non collegate e non indicizzate): `modello_passi.html` (procedure a passi con Esplora e Allenati) e `modello_scena.html` (scena 3D o 2D da esplorare, parti da scegliere, Opzioni, quiz)
 - `favicon.svg`: icona del sito
@@ -84,6 +84,12 @@ Numerazione: sezioni della home "Sezione 01…04", card delle discipline in home
 1. In `index.html`, sostituire la card spenta (`<div class="card fisica in-arrivo">`) con il link (`<a class="card fisica" href="fisica/">`) e scrivere la descrizione con le animazioni.
 2. Creare `<disciplina>/index.html` copiando una pagina di disciplina esistente: cambiare classe di colore, titolo, description, canonical e Open Graph; restano favicon (`../favicon.svg`), le righe di `../temi.css` e `../temi.js` (neve di Natale), footer con "© 2026 Prof. T", bottone "← Scienza in Movimento" con la classe dell'area e GoatCounter.
 3. Aggiungere la pagina a `sitemap.xml` (con barra finale).
+
+## Novità sulle card
+Ogni card di una pagina nuova, e la card della sua disciplina in home, porta `data-new="AAAA-MM-GG"` con la **data di pubblicazione** (il giorno in cui va su main, non quello in cui è stata costruita): `<a class="card aritmetica" href="..." data-new="2026-12-20">`. L'ultima funzione di `temi.js` la legge e, finché non sono passati `GIORNI` giorni (7) dalla data, scrive nel titolo una scintilla pulsante con "NEW" (classe `.nuovo`, regole in fondo a `style.css`, colore dell'area, ferma con `prefers-reduced-motion`, testo nascosto "novità" per gli screen reader). Poi il segno sparisce da solo: l'attributo si può lasciare nell'HTML. Usa la data del dispositivo; senza JavaScript non compare nulla.
+- A ogni pubblicazione: `data-new` sulla card della pagina e sulla card della disciplina in home (aggiornando la data se la disciplina ha già un NEW). Nelle discipline appena attivate vale lo stesso, e la riga di `temi.js` c'è già.
+- Il 20 dic 2026 il segnale è stato introdotto con la data del giorno per le pagine uscite dal 7 dic (Cantiere delle espressioni, Tegumento, Apparato locomotore, Moti della Terra, Batteri e virus, Stazione meteo, Grafici meteo): NEW fino al 26 dic compreso.
+- Prova: aprire la home o una disciplina con la data del dispositivo cambiata, oppure controllare in Chromium che `.nuovo` ci sia (7 giorni) o non ci sia (dopo).
 
 ## Frasi della home
 Le frasi sono un elenco `<ul class="frasi">` in `index.html`. Per aggiungerne una, copiare un `<li>` e cambiare testo, fonte e classe della disciplina:
