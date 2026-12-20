@@ -631,7 +631,7 @@ footer .firma-home:focus-visible .firma-img {
 }
 
 /* segnale NEW (dal 20 dic 2026): lo accende temi.js sulle card con data-new="AAAA-MM-GG" per 7 giorni dalla data;
-   scintilla pulsante e scritta nel colore dell'area, dentro il titolo. Ferma con prefers-reduced-motion */
+   scintilla rotante e scritta nel colore dell'area, dentro il titolo. Ferma con prefers-reduced-motion */
 .nuovo {
   display: inline-flex;
   align-items: center;
@@ -644,10 +644,13 @@ footer .firma-home:focus-visible .firma-img {
   letter-spacing: 0.12em;
   color: var(--colore, var(--testo));
 }
-.nuovo svg { width: 11px; height: 11px; fill: currentColor; animation: nuovo-pulsa 2s ease-in-out infinite; }
+.nuovo svg { width: 11px; height: 11px; fill: currentColor; animation: nuovo-gira 8.8s linear infinite, nuovo-respira 4.4s ease-in-out infinite; }
 .nuovo .solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@keyframes nuovo-pulsa {
-  0%, 100% { transform: scale(1); opacity: 0.65; }
-  50% { transform: scale(1.3); opacity: 1; }
+/* rotazione lineare e continua (la scintilla ha simmetria a 90 gradi, quindi nessun punto di ripartenza visibile);
+   respirazione di dimensione e luminosità su un'animazione a parte, con proprietà rotate e scale separate */
+@keyframes nuovo-gira { to { rotate: 360deg; } }
+@keyframes nuovo-respira {
+  0%, 100% { scale: 0.9; opacity: 0.65; }
+  50% { scale: 1.2; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .nuovo svg { animation: none; opacity: 1; } }
