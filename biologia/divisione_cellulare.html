@@ -668,7 +668,7 @@ function Lievito(v,colori){
   var rb=.02+.3*S(.2,1)+.22*S(1,2)+.16*S(2,3)+.1*S(3,4.3),chiude=S(5,5.7),sep=.2*S(5.7,6),n=Math.min(.41,rb*.82)*(1-chiude);
   var xm=cM+AL*Math.sqrt(rM*rM-n*n),col=.07*Math.min(1,rb/.3),cB=xm+col+AL*Math.sqrt(rb*rb-n*n)+sep,xs=xm+col/2;
   formaBilobo(par,cM,rM,cB,rb,n,xs,AL);formaBilobo(mem,cM,rM-.07,cB,Math.max(.005,rb-.07),Math.max(0,n-.05),xs,AL);
-  var ra=Math.max(.13,n+.02);an.visible=rb>.12;an.position.x=xm+col/2;an.scale.setScalar(ra*S(.4,1)+.001);
+  var ra=n+.02,va=1-S(5.45,5.7);an.visible=rb>.12&&va>.01;   /* l'anello si stringe con il collo e sparisce prima che la gemma si stacchi */an.position.x=xm+col/2;an.scale.setScalar(ra*S(.4,1)*va+.001);
   /* nucleo: va verso il collo, si allunga nella gemma e solo alla fine si divide */
   var e=S(3,4),cN=mix(cM+.1,bordo-.62,S(1,2)),cL=mix(cN,cM-.1,e),cR=mix(cN,cB,e),rL=mix(.6,.5,e),
    rR=mix(.6,.4,e)-.12*Math.exp(-Math.pow((cR-bordo)/.42,2))*Math.min(1,e*8),nn=mix(.6,.17,Math.min(1,e*2.2))*(1-S(4,4.7));
@@ -877,7 +877,7 @@ var TESTI_M={ani:[
  'I cromosomi si allineano, sempre dentro il nucleo. Al posto dei centrioli ci sono due corpi polari, inseriti nella membrana del nucleo, da cui partono le fibre del fuso.',
  'I cromatidi fratelli si separano. Il nucleo si allunga e passa in parte nella gemma, attraverso il collo.',
  'Il nucleo si divide in due, uno resta nella madre e uno va nella gemma. I cromosomi tornano a distendersi.',
- 'Un anello si stringe nel collo e una nuova parete separa la gemma. La figlia è più piccola della madre, sulla quale resta una cicatrice.']};
+ 'Un anello si stringe nel collo e una nuova parete separa la gemma. La figlia è più piccola della madre.']};
 TESTI_M.veg=TESTI_M.ani.slice();
 TESTI_M.veg[1]='La cromatina si condensa in cromosomi a X, due cromatidi fratelli uniti nel centromero. La membrana del nucleo scompare e si forma il fuso. Non ci sono centrioli, i microtubuli partono dai MTOC, centri di organizzazione diffusi (i granuli verdi) che si raccolgono ai poli.';
 TESTI_M.veg[5]='La parete rigida non si può stringere. Al centro si forma la piastra cellulare, che cresce verso l\'esterno e diventa la nuova parete.';
