@@ -186,11 +186,12 @@ button{font-family:inherit}
 <nav class="schede" role="tablist" aria-label="Schede">
  <button class="scheda" role="tab" aria-selected="true" data-p="0"><span class="num">01</span>Le dimensioni</button>
  <button class="scheda" role="tab" aria-selected="false" data-p="1"><span class="num">02</span>Il batterio</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="2"><span class="num">03</span>Il virus</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="3"><span class="num">04</span>Un virus all'opera</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="4"><span class="num">05</span>Gli antibiotici</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="5"><span class="num">06</span>La resistenza</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="quiz"><span class="num">07</span>Allenati</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="6"><span class="num">03</span>La scissione binaria</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="2"><span class="num">04</span>Il virus</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="3"><span class="num">05</span>Un virus all'opera</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="4"><span class="num">06</span>Gli antibiotici</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="5"><span class="num">07</span>La resistenza</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="quiz"><span class="num">08</span>Allenati</button>
 </nav>
 
 <section id="p-3d">
@@ -311,7 +312,20 @@ var SCHEDE=[
   fum:"Premi Riproduci e lascia crescere la colonia, poi premi Antibiotico. Guarda chi sopravvive, aspetta che la colonia ricresca e ripeti. Prova anche la modalità console, in alto a destra nella scena.",
   anc:"L'antibiotico non crea la resistenza, la seleziona. Muoiono i batteri sensibili, sopravvivono i resistenti, che si moltiplicano e diventano la maggioranza.",
   hint:"Trascina per girare la piastra, pizzica o usa la rotella per avvicinarti. Nelle Opzioni puoi attivare lo scambio di plasmidi tra i batteri.",
-  t:"La colonia",d:""}];
+  t:"La colonia",d:""},
+ {nome:"La scissione binaria",img:"cellula",ctrl:1,cap:"Modello stilizzato, senza flagello e pili",
+  sub:"Come si moltiplicano i batteri. Una cellula si divide in due cellule uguali.",
+  fum:"Premi Riproduci e guarda il batterio che diventa due, oppure scegli una fase. Prova anche la modalità console, in alto a destra nella scena.",
+  anc:"La scissione binaria non è una mitosi. Il batterio non ha nucleo né fuso, e ha un solo cromosoma ad anello. Le cellule con il nucleo, come le nostre o quelle del lievito, si dividono con la <a href=\"divisione_cellulare.html#mitosi\" style=\"color:#8ee0a6\">mitosi</a>.",
+  hint:"Premi Riproduci o muovi il cursore del tempo. Scegli una fase per saltare a quel momento. Trascina per girare la vista."}];
+/* ordine delle schede nella pagina: la scissione (6) viene dopo il batterio (1) */
+var ORD=[0,1,6,2,3,4,5];
+var FASI6=[
+ {id:"s_dna",n:"Copia del DNA",c:"#3d6fd8",a0:0,a1:.27,d:"Il cromosoma ad anello si copia. La copia comincia da un punto e avanza nelle due direzioni, finché gli anelli sono due e identici. Qui la copia è più chiara solo per riconoscerla."},
+ {id:"s_all",n:"Allungamento",c:"#d9b37a",a0:.27,a1:.52,d:"Il batterio si allunga costruendo nuova parete e nuova membrana. I due cromosomi si allontanano verso le estremità, senza fuso. Aumentano anche i ribosomi, e si copiano i plasmidi."},
+ {id:"s_set",n:"Strozzatura",c:"#19a38a",a0:.52,a1:.82,d:"Al centro si forma un anello di proteine, che si stringe e guida la costruzione di una nuova parete tra le due metà."},
+ {id:"s_due",n:"Due batteri",c:"#e98a6e",a0:.82,a1:1.01,d:"I due batteri si separano. Hanno lo stesso DNA e possono dividersi di nuovo. In condizioni ideali Escherichia coli lo fa in circa 20 minuti, così da un batterio ne nascono 8 in un'ora."}];
+function conTempo(sc){return sc===3||sc===4||sc===6;}
 var FASI3=[
  {id:"aggancio",n:"Aggancio",c:"#d2a466",a0:0,a1:.16,d:"I batteriofagi si posano sul batterio. Le fibre della coda riconoscono la parete e la piastra basale si appoggia."},
  {id:"iniezione",n:"Iniezione",c:"#c98b4a",a0:.16,a1:.3,d:"La guaina della coda si contrae e il tubo interno buca la parete. Il DNA del virus, in verde, entra nel batterio. La testa resta fuori, vuota."},
@@ -335,8 +349,8 @@ var FASI4=[
 var NOBERS={
  virus:{n:"Nessun bersaglio",d:"Le molecole di antibiotico passano accanto al virus senza trovare niente da colpire. Il virus non ha parete né ribosomi propri. Per questo l'antibiotico non serve contro l'influenza o il raffreddore, che sono causati da virus."},
  cell:{n:"Nessun bersaglio",d:"Le nostre cellule non hanno la parete e i loro ribosomi sono diversi da quelli dei batteri, così l'antibiotico non le danneggia. Può però colpire anche i batteri utili del nostro intestino."}};
-var DUR=[14,0,0,26,16,0];   /* secondi di Riproduci per le schede con il tempo (01 viaggio, 04 ciclo, 05 antibiotico) */
-var S={sc:0,sel:null,tab:'0',play:false,z:0,zt:null,t:[0,0,0,0,0,0],caso:'batt',v4:'fago',fk:null};
+var DUR=[14,0,0,26,16,0,16];   /* secondi di Riproduci per le schede con il tempo (01 viaggio, ciclo del virus, antibiotico, scissione) */
+var S={sc:0,sel:null,tab:'0',play:false,z:0,zt:null,t:[0,0,0,0,0,0,0],caso:'batt',v4:'fago',fk:null};
 
 /* ================= schede e pannello ================= */
 function vaiScheda(p){
@@ -348,13 +362,14 @@ function vaiScheda(p){
  impostaScheda(+p);
  setTimeout(function(){if(scena)scena.resize();},0);}
 document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){vaiScheda(t.dataset.p);});});
-$('sSel').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;vaiScheda((S.sc+(+b.dataset.d)+6)%6);});
+$('sSel').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;vaiScheda(ORD[(ORD.indexOf(S.sc)+(+b.dataset.d)+ORD.length)%ORD.length]);});
 
 function chip(id,n,c,att,attr){return '<button class="chip'+(att?' attivo':'')+'" data-'+attr+'="'+id+'" style="--chip:'+c+'">'+n+'</button>';}
 function pannello(){
  var h='',sc=S.sc,G=SCHEDE[sc].gruppi;
  if(G){G.forEach(function(g){h+='<div class="sect">'+g.t+'</div><div class="chips">'+g.ids.map(function(id){var p=PARTI[id];return chip(id,p.n,p.c,id===S.sel,'k');}).join('')+'</div>';});}
  else if(sc===3){h='<div class="sect">Il virus</div><div class="chips">'+VIRUS4.map(function(v){return chip(v.id,v.n,v.c,v.id===S.v4,'v');}).join('')+'</div><div class="sect">Le fasi</div><div class="chips">'+fasi3().map(function(f){return chip(f.id,f.n,f.c,f.id===S.fk,'f');}).join('')+'</div>';}
+ else if(sc===6){h='<div class="sect">Le fasi</div><div class="chips">'+FASI6.map(function(f){return chip(f.id,f.n,f.c,f.id===S.fk,'f');}).join('')+'</div>';}
  else if(sc===4){h='<div class="sect">Il bersaglio</div><div class="chips">'+CASI.map(function(c){return chip(c.id,c.n,c.c,c.id===S.caso,'c');}).join('')+'</div>';}
  $('pannello').innerHTML=h;}
 $('pannello').addEventListener('click',function(e){
@@ -373,28 +388,28 @@ function scegli(id){
  if(S.sc===0&&id){S.play=false;S.zt=ZOOMOF[id];aggPlay();}}
 function infoBase(){
  var T=SCHEDE[S.sc];
- if(S.sc===3||S.sc===4){infoTempo(true);return;}
+ if(conTempo(S.sc)){infoTempo(true);return;}
  if(S.sc===5){infoColonia(true);return;}
  aggiornaInfo(T.t,T.d,true);}
 function faseDi(L,a){for(var i=0;i<L.length;i++)if(a>=L[i].a0&&a<L[i].a1)return L[i];return L[L.length-1];}
 function infoTempo(forza){
  var t=S.t[S.sc],f;
- if(S.sc===3){var F3=fasi3();f=faseDi(F3,t);
+ if(S.sc===3||S.sc===6){var F3=S.sc===6?FASI6:fasi3();f=faseDi(F3,t);
   if(forza||f.id!==S.fk){S.fk=f.id;pannello();aggiornaInfo(f.n,f.d,false);$('gLab').textContent='Fase '+(F3.indexOf(f)+1)+' di '+F3.length+', '+f.n.toLowerCase();}}
  else if(S.sc===4){
   if(S.caso==='batt'){f=faseDi(FASI4,t);if(forza||f.n!==S.fk){S.fk=f.n;aggiornaInfo(f.n,f.d,false);$('gLab').textContent=f.n;}}
   else if(forza){var nb=NOBERS[S.caso];S.fk=null;aggiornaInfo(nb.n,nb.d,false);$('gLab').textContent=nb.n;}}}
 function fasi3(){return S.v4==='flu'?FASIF:FASI3;}
 function scegliVirus(v){S.v4=v;S.t[3]=0;S.fk=null;if(scena)scena.virus3(v);S.play=!reduce;aggPlay();mostraTempo();infoTempo(true);}
-function vaiFase(id){var f=fasi3().filter(function(x){return x.id===id;})[0];S.play=false;aggPlay();S.t[3]=f.a0+.001;mostraTempo();infoTempo(true);}
+function vaiFase(id){var F=S.sc===6?FASI6:fasi3(),f=F.filter(function(x){return x.id===id;})[0];S.play=false;aggPlay();S.t[S.sc]=S.sc===6?Math.min(1,f.a1-.02):f.a0+.001;mostraTempo();infoTempo(true);}
 function scegliCaso(c){S.caso=c;S.t[4]=0;S.fk=null;pannello();if(scena)scena.caso(c);S.play=!reduce;aggPlay();mostraTempo();infoTempo(true);}
 function aggPlay(){$('bPlay').textContent=S.play?'Pausa':'Riproduci';}
 function impostaScheda(sc){
  var T=SCHEDE[sc];S.sc=sc;S.sel=null;S.play=false;S.fk=null;S.zt=null;
  var B=$('b3d');B.dataset.t=T.ctrl;B.dataset.sc=sc;
- $('sub').textContent=T.sub;$('fumetto').textContent=T.fum;$('ancora').textContent=T.anc;$('hint3d').textContent=T.hint;
+ $('sub').textContent=T.sub;$('fumetto').textContent=T.fum;$('ancora').innerHTML=T.anc;$('hint3d').textContent=T.hint;
  $('ptImg').src=PT+T.img+'.webp';$('cap').textContent=T.cap;
- $('sNome').textContent=('0'+(sc+1))+' '+T.nome;
+ $('sNome').textContent=('0'+(ORD.indexOf(sc)+1))+' '+T.nome;
  $('ctrlR').classList.toggle('hide',!T.ctrl);
  $('pannello').classList.toggle('hide',sc===5);
  $('barra').classList.toggle('hide',T.ctrl!==1);
@@ -406,7 +421,7 @@ function impostaScheda(sc){
  pannello();
  if(scena){scena.vista(sc);scena.evidenzia([]);}
  infoBase();
- if(sc===3||sc===4){S.t[sc]=0;S.play=!reduce;if(scena&&sc===4)scena.caso(S.caso);infoTempo(true);}
+ if(conTempo(sc)){S.t[sc]=0;S.play=!reduce;if(scena&&sc===4)scena.caso(S.caso);infoTempo(true);}
  if(sc===0)$('gLab').textContent='Ingrandimento';
  if(sc===5)aggConta(true);
  mostraTempo();aggPlay();}
@@ -415,10 +430,10 @@ function impostaScheda(sc){
 function mostraTempo(){
  var sc=S.sc;
  if(sc===0){$('rg').value=S.z;if(scena)scena.zoom(S.z);}
- else if(sc===3||sc===4){$('rg').value=S.t[sc];if(scena)scena.tempo(sc,S.t[sc]);}}
+ else if(conTempo(sc)){$('rg').value=S.t[sc];if(scena)scena.tempo(sc,S.t[sc]);}}
 $('bPlay').onclick=function(){
  var sc=S.sc;S.play=!S.play;
- if(S.play){if(sc===0){S.zt=null;if(S.z>=.999)S.z=0;}else if((sc===3||sc===4)&&S.t[sc]>=.999)S.t[sc]=0;}
+ if(S.play){if(sc===0){S.zt=null;if(S.z>=.999)S.z=0;}else if(conTempo(sc)&&S.t[sc]>=.999)S.t[sc]=0;}
  aggPlay();};
 $('rg').addEventListener('input',function(){
  S.play=false;aggPlay();
@@ -465,7 +480,7 @@ function Scena(el){
  var seg=function(t,a,b){return clamp((t-a)/(b-a),0,1);};
  function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
  var rnd=mulberry(11);
- var G=[0,1,2,3,4,5].map(function(){var g=new THREE.Group();g.visible=false;scene.add(g);return g;});
+ var G=[0,1,2,3,4,5,6].map(function(){var g=new THREE.Group();g.visible=false;scene.add(g);return g;});
 
  /* ---------- materiali, registro delle parti, texture dipinte ---------- */
  function M(c,o){o=o||{};var op=o.op==null?1:o.op;
@@ -474,7 +489,7 @@ function Scena(el){
    depthWrite:o.dw!=null?o.dw:op>=1,side:o.ds?THREE.DoubleSide:THREE.FrontSide,flatShading:!!o.flat,map:o.map||null,emissive:new THREE.Color(o.em||0)});
   if(o.am){m.alphaMap=o.am;m.alphaTest=.5;}
   m.userData.b={op:op,tr:m.transparent,dw:m.depthWrite,em:m.emissive.clone()};return m;}
- var PM={},VIDS=[[],[],[],[],[],[]],vb=0;
+ var PM={},VIDS=[[],[],[],[],[],[],[]],vb=0;
  function reg(id,obj){
   if(VIDS[vb].indexOf(id)<0)VIDS[vb].push(id);var a=PM[id]||(PM[id]=[]);
   obj.traverse(function(o){if(o.isMesh||o.isLine){o.userData.id=id;(Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){if(a.indexOf(m)<0)a.push(m);});}});
@@ -910,11 +925,68 @@ function Scena(el){
    stato:function(){var r=0;B.forEach(function(x){if(x.res)r++;});return {s:B.length-r,r:r,dosi:dosi,storia:storia};}};
  })();
 
+ /* ================= La scissione binaria (indice 6, scheda 03) ================= */
+ vb=6;var g6=G[6],C6={NC:48,NA:56,dna:[],pl:[],rb:[]};
+ (function(){
+  var i,k,rr=mulberry(61);
+  /* una metà del batterio, ricalcolata a ogni fotogramma; l'altra è la stessa ruotata di mezzo giro */
+  function meta(){var g=new THREE.BufferGeometry(),nr=C6.NC+1,na=C6.NA+1,ix=[];
+   g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(nr*na*3),3));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(nr*na*2),2));
+   for(var i=0;i<nr-1;i++)for(var j=0;j<na-1;j++){var a=i*na+j,b=a+na;ix.push(a,a+1,b,b,a+1,b+1);}g.setIndex(ix);return g;}
+  function doppio(mat,ro){var g=meta(),a=new THREE.Mesh(g,mat),b=new THREE.Mesh(g,mat);b.rotation.z=PI;[a,b].forEach(function(m){m.frustumCulled=false;m.renderOrder=ro;g6.add(m);});return {g:g,a:a,b:b};}
+  C6.par=doppio(M(0xe2c08a,{op:.42,map:maglia(1,1),r:.55,cc:.25,dw:false}),6);
+  C6.mem=doppio(M(0xe98a6e,{op:.26,r:.42,cc:.45,dw:false}),5);
+  /* cromosoma ad anello ripiegato, e la sua copia che cresce da un punto nelle due direzioni */
+  var p=[],N=80;for(i=0;i<N;i++){var s=i/N,x=.78*Math.sin(2*PI*s)+.13*Math.sin(2*PI*s*7),a=2*PI*s*3+1.2*Math.sin(2*PI*s*4),r=.16+.36*(.5+.5*Math.sin(2*PI*s*8+1));p.push(new THREE.Vector3(x,r*Math.sin(a),r*Math.cos(a)));}
+  var cu=new THREE.CatmullRomCurve3(p,true,'centripetal');C6.TS=720;C6.RS=6;
+  [0x3d6fd8,0x8fb8ff].forEach(function(c){var m=new THREE.Mesh(new THREE.TubeGeometry(cu,C6.TS,.034,C6.RS,true),M(c,{r:.32,cc:.7}));m.frustumCulled=false;g6.add(m);C6.dna.push(m);});
+  /* la copia comincia a metà del tubo: i triangoli disegnati si allargano dal centro verso i due capi */
+  var mPl=M(0xd6457a,{r:.32,cc:.7});for(k=0;k<4;k++){var q=new THREE.Mesh(new THREE.TubeGeometry(anelloCurva(.12,k),60,.02,6,true),mPl);g6.add(q);C6.pl.push(q);}
+  C6.nR=460;C6.rib=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.036,1),M(0x8a4fa0,{r:.45,cc:.3}),C6.nR);C6.rib.frustumCulled=false;g6.add(C6.rib);
+  for(k=0;k<C6.nR;k++)C6.rb.push({s:k%2?1:-1,u:.03+.95*rr(),r:Math.sqrt(rr())*.88,a:rr()*2*PI,n:k<C6.nR/2?0:.2+rr()*.75});
+  /* anello di proteine al centro */
+  C6.an=new THREE.Mesh(new THREE.TorusGeometry(1,.05,10,64),M(0x19a38a,{r:.38,cc:.6}));C6.an.rotation.y=PI/2;g6.add(C6.an);
+  C6.om=[ombra(5,2.6,0,-1.35,0),ombra(5,2.6,0,-1.35,0)];C6.om.forEach(function(o){g6.add(o);});
+ })();
+ /* raggio alla distanza d dal centro: Lh mezza lunghezza, k strozzatura, m chiusura rotonda dell'estremità interna */
+ function rag6(d,Lh,k,m,R){
+  var e=Lh-d,ro=e<R?Math.sqrt(Math.max(0,2*e*R-e*e)):R,W=.42,r1=ro*(1-k*Math.exp(-(d/W)*(d/W))),r2=d<R?Math.sqrt(Math.max(0,2*d*R-d*d)):R;
+  return Math.min(ro,(1-m)*r1+m*Math.min(ro,r2));}
+ function forma6(D,Lh,k,m,R){
+  var P=D.g.attributes.position.array,U=D.g.attributes.uv.array,n=0,q=0,NC=C6.NC,NA=C6.NA;
+  for(var i=0;i<=NC;i++){var d=Lh*(1-Math.cos(PI*i/NC))/2,r=i===NC?0:rag6(d,Lh,k,m,R);
+   for(var j=0;j<=NA;j++){var f=j/NA*2*PI;P[n++]=d;P[n++]=r*Math.sin(f);P[n++]=r*Math.cos(f);U[q++]=j/NA*4;U[q++]=d*.62;}}
+  D.g.attributes.position.needsUpdate=true;D.g.attributes.uv.needsUpdate=true;D.g.computeVertexNormals();
+  /* cucitura: stessa normale sul primo e sull'ultimo spicchio; al centro, prima della separazione, normale senza componente lungo l'asse */
+  var N=D.g.attributes.normal.array,w=(NA+1)*3;
+  for(i=0;i<=NC;i++){var a=i*w,b=a+NA*3,x=N[a]+N[b],y=N[a+1]+N[b+1],z=N[a+2]+N[b+2],l=Math.hypot(x,y,z)||1;N[a]=N[b]=x/l;N[a+1]=N[b+1]=y/l;N[a+2]=N[b+2]=z/l;}
+  if(m<.02)for(j=0;j<=NA;j++){f=j/NA*2*PI;N[j*3]=0;N[j*3+1]=Math.sin(f);N[j*3+2]=Math.cos(f);}}
+ function tempo6(t){
+  var gr=ease(seg(t,.2,.6)),Lh=1.95+1.35*gr,k=ease(seg(t,.54,.8)),m=ease(seg(t,.78,.88)),d=.32*ease(seg(t,.84,1)),R=.98,i,q;
+  forma6(C6.par,Lh,k,m,R);forma6(C6.mem,Lh-.07,k,m,R-.07);
+  C6.par.a.position.x=C6.mem.a.position.x=d;C6.par.b.position.x=C6.mem.b.position.x=-d;
+  /* DNA */
+  var cp=ease(seg(t,.02,.25)),sg=ease(seg(t,.24,.56)),dx=sg*(Lh*.5)+d,mz=C6.TS/2,h=Math.round(cp*mz),A=C6.dna[0],B=C6.dna[1];
+  A.position.x=-dx;B.position.set(dx,.09*(1-sg),.09*(1-sg));B.rotation.x=sg*1.3;
+  B.visible=h>0;B.geometry.setDrawRange((mz-h)*C6.RS*6,2*h*C6.RS*6);
+  /* plasmidi: due all'inizio, poi copiati, uno per tipo in ogni metà */
+  var pc=ease(seg(t,.3,.42)),ps=ease(seg(t,.36,.58));
+  [[-1,1.35,.5,.35],[1,1.2,-.5,.3]].forEach(function(o,i){var x0=o[0]*o[1],xf=Lh*.72;
+   var a=C6.pl[i*2],b=C6.pl[i*2+1];a.position.set(o[0]*(Math.abs(x0)+(xf-Math.abs(x0))*ps+d),o[2],o[3]);
+   b.position.set(x0+(-o[0]*(xf+d)-x0)*ps,o[2]*.9+.1*(1-ps),o[3]);b.scale.setScalar(Math.max(.001,pc));b.visible=pc>.01;a.rotation.set(i,i*2,.4);b.rotation.copy(a.rotation);});
+  /* ribosomi: restano dentro il profilo e raddoppiano mentre il batterio cresce */
+  for(i=0;i<C6.nR;i++){q=C6.rb[i];var x=q.u*(Lh-.12),rg=rag6(x,Lh,k,m,R),rr=q.r*Math.max(0,rg-.13),z=(q.n?ease(seg(gr,q.n-.15,q.n+.05)):1)*seg(rg,.12,.3);
+   MX.compose(V0.set(q.s*(x+d),rr*Math.sin(q.a),rr*Math.cos(q.a)),Q4.identity(),SC.setScalar(Math.max(.001,z)));C6.rib.setMatrixAt(i,MX);}
+  C6.rib.instanceMatrix.needsUpdate=true;
+  /* anello */
+  var av=ease(seg(t,.46,.54)),rc=Math.max(.03,rag6(0,Lh,k,0,R)-.1);C6.an.visible=av>.01&&k<.985;C6.an.scale.set(rc,rc,Math.max(.01,av)*(.4+.6*rc));
+  C6.om[0].position.x=-(Lh/2+d);C6.om[1].position.x=Lh/2+d;C6.om.forEach(function(o){o.scale.x=.45+Lh*.17;});}
+
  fluV.rotation.y=-.55;
 
  /* ---------- viste, camera e selezione ---------- */
  var VISTE=[{th:.35,ph:1.14,rad:21,T:[2.6,1,0],r0:.3,r1:30},{th:-.3,ph:1.08,rad:12.5,T:[.4,0,0],r0:4,r1:26},{th:.25,ph:1.22,rad:11.5,T:[0,.1,0],r0:4,r1:26},
-  {th:-.25,ph:1.12,rad:11,T:[0,.7,0],r0:5,r1:26},{th:-.3,ph:1.18,rad:10.5,T:[0,0,0],r0:4,r1:24},{th:.0,ph:.72,rad:10.5,T:[0,0,0],r0:4,r1:22}];
+  {th:-.25,ph:1.12,rad:11,T:[0,.7,0],r0:5,r1:26},{th:-.3,ph:1.18,rad:10.5,T:[0,0,0],r0:4,r1:24},{th:.0,ph:.72,rad:10.5,T:[0,0,0],r0:4,r1:22},{th:-.28,ph:1.16,rad:11.5,T:[0,0,0],r0:4,r1:24}];
  var vi=0,V=VISTE[0],th=V.th,ph=V.ph,rad=V.rad,TG=new THREE.Vector3(),fit=1,dirty=true,auto=false,simOn=false;
  function sporco(){dirty=true;}
  function evidenzia(ids){
@@ -983,7 +1055,7 @@ function Scena(el){
   R.render(scene,cam);var c=document.getElementById('carico');if(c)c.remove();}
  resize();
  return {evidenzia:evidenzia,vista:vista,resize:resize,zoom:zoom,
-  tempo:function(n,t){if(n===3)tempo3(t);else if(n===4)tempo4(t);dirty=true;},
+  tempo:function(n,t){if(n===3)tempo3(t);else if(n===4)tempo4(t);else if(n===6)tempo6(t);dirty=true;},
   virus3:function(v){C3.v=v;tempo3(S.t[3]);dirty=true;},
   caso:function(c){C4.caso=c;ultimiFori=-1;tempo4(S.t[4]);dirty=true;},
   flagello:function(on){flaOn=on;dirty=true;},
@@ -994,7 +1066,7 @@ function Scena(el){
 }
 var scena=null;
 function avviaScena(){scena=Scena($('stage'));if(!scena)return;
- scena.vista(S.sc);scena.evidenzia(S.sel?[S.sel]:[]);scena.caso(S.caso);scena.virus3(S.v4);mostraTempo();
+ scena.vista(S.sc);scena.evidenzia(S.sel?[S.sel]:[]);scena.caso(S.caso);scena.virus3(S.v4);scena.tempo(6,S.t[6]);mostraTempo();
  scena.ruota($('oRot').getAttribute('aria-checked')==='true');scena.flagello($('oFla').getAttribute('aria-checked')==='true');if(S.sc===5)aggConta(true);}
 requestAnimationFrame(function(){setTimeout(avviaScena,0);});
 $('bReset').onclick=function(){if(scena)scena.reset();};
@@ -1030,11 +1102,14 @@ var tPrec=performance.now();
  if(sc===0){
   if(S.play){S.z=Math.min(1,S.z+dt/DUR[0]);if(S.z>=1){S.play=false;aggPlay();}mostraTempo();}
   else if(S.zt!=null){S.z+=(S.zt-S.z)*(1-Math.exp(-dt/.35));if(Math.abs(S.zt-S.z)<.0015){S.z=S.zt;S.zt=null;}mostraTempo();}}
- else if((sc===3||sc===4)&&S.play){S.t[sc]=Math.min(1,S.t[sc]+dt/DUR[sc]);if(S.t[sc]>=1){S.play=false;aggPlay();}mostraTempo();infoTempo(false);}
+ else if(conTempo(sc)&&S.play){S.t[sc]=Math.min(1,S.t[sc]+dt/DUR[sc]);if(S.t[sc]>=1){S.play=false;aggPlay();}mostraTempo();infoTempo(false);}
  else if(sc===5&&S.play){tGraf+=dt;if(tGraf>.25){tGraf=0;aggConta();}}
 })(tPrec);
 var Q={round:null,i:0,punti:0};
 impostaScheda(0);
+/* indirizzo con #scissione: apre direttamente la scheda della scissione binaria */
+function daHash(){if(location.hash==='#scissione')vaiScheda(6);}
+daHash();window.addEventListener('hashchange',daHash);
 
 /* ---- quiz ---- */
 var IMG={hi:PT+'saluto.webp',idle:PT+'microscopio.webp',ok:PT+'occhiolino_indica.webp',ko:PT+'braccia_conserte.webp'};
@@ -1052,6 +1127,9 @@ var DOMANDE=[
  {q:"Perché un virus non è considerato una cellula?",o:["Non ha citoplasma né ribosomi e si moltiplica solo dentro una cellula","Perché è troppo piccolo","Perché non contiene materiale genetico"],d:["","Le dimensioni non c'entrano, contano la struttura e il modo di moltiplicarsi.","Ogni virus contiene DNA o RNA."]},
  {q:"Che cosa fa il batteriofago dopo essersi agganciato al batterio?",o:["Inietta il suo DNA","Entra tutto intero e si divide in due","Mangia la parete"],d:["","Nel batterio entra solo il DNA, la testa resta fuori vuota.","Il virus non mangia, usa la cellula per costruire copie di sé."]},
  {q:"Come escono i nuovi batteriofagi, alla fine del ciclo?",o:["Il batterio si rompe e li libera","Il batterio si divide in due","Escono uno alla volta lasciando il batterio intatto"],d:["","La divisione in due è il modo in cui si riproduce il batterio, non il virus.","Nel ciclo che hai visto il batterio viene distrutto, si chiama lisi."]},
+ {q:"Come si moltiplica un batterio?",o:["Per scissione binaria, si divide in due","Con la mitosi","Entrando in un'altra cellula"],d:["","La mitosi è la divisione del nucleo, e il batterio non ha nucleo.","Così fanno i virus. Il batterio si divide da solo."]},
+ {q:"Che cosa succede per prima cosa nella scissione binaria?",o:["Il DNA ad anello si copia","Il nucleo si divide","La cellula si strozza al centro"],d:["","Il batterio non ha nucleo, il suo DNA è libero nel citoplasma.","La strozzatura arriva dopo, quando i due cromosomi si sono allontanati."]},
+ {q:"Un batterio si divide ogni 20 minuti. Quanti batteri ci sono dopo un'ora?",o:["8","6","3"],d:["","A ogni divisione il numero raddoppia, 2, poi 4, poi 8.","In un'ora ci sono 3 divisioni, e ogni volta i batteri raddoppiano."]},
  {q:"Come agisce la penicillina?",o:["Blocca la costruzione della parete del batterio","Distrugge il DNA dei virus","Rinforza le nostre difese immunitarie"],d:["","La penicillina non agisce sui virus.","Gli antibiotici colpiscono direttamente i batteri."]},
  {q:"Perché la penicillina non danneggia le nostre cellule?",o:["Le nostre cellule non hanno la parete di peptidoglicano","Le nostre cellule sono troppo grandi","Le nostre cellule hanno il flagello"],d:["","Le dimensioni non contano, conta il bersaglio.","Le nostre cellule non hanno il flagello dei batteri."]},
  {q:"Hai l'influenza, causata da un virus. Gli antibiotici servono?",o:["No, nei virus non trovano bersagli","Sì, uccidono qualsiasi microbo","Sì, ma solo a dose doppia"],d:["","Gli antibiotici colpiscono strutture dei batteri, che i virus non hanno.","Aumentare la dose non serve, e favorisce la resistenza nei batteri."]},
@@ -1081,9 +1159,9 @@ function fine(){
  $('qAgain').onclick=avviaQuiz;}
 });
 </script>
-<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Le dimensioni di cellule, batteri e virus a confronto, la struttura del batterio e di due virus in 3D, come si moltiplicano il batteriofago in un batterio e il virus dell'influenza in una nostra cellula, come agisce la penicillina e perché non serve contro i virus, e come l'antibiotico seleziona i batteri resistenti. Con un quiz.</p>
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Le dimensioni di cellule, batteri e virus a confronto, la struttura del batterio e di due virus in 3D, la scissione binaria con cui i batteri si dividono, come si moltiplicano il batteriofago in un batterio e il virus dell'influenza in una nostra cellula, come agisce la penicillina e perché non serve contro i virus, e come l'antibiotico seleziona i batteri resistenti. Con un quiz.</p>
 <p class="riga-fb"><a class="link-fb" href="https://www.facebook.com/scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sulla Pagina Facebook del progetto" title="Novità sulla Pagina Facebook del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg></a> <a class="link-fb link-yt" href="https://www.youtube.com/@scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sul canale YouTube del progetto" title="Novità sul canale YouTube del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" transform="translate(1.2 1.2) scale(.9)" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.2V8.8l5.8 3.2z"/></svg></a></p>
-<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Cellule vegetali di solito tra 10 e 100 µm; nel modello una cellula di foglia di circa 20 µm. <a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108685" target="_blank" rel="noopener">BioNumbers, Harvard, Typical cell diameter (plants)</a></li><li>Il prolungamento di un neurone motorio va dalla base della colonna vertebrale alle dita dei piedi e supera il metro. <a href="https://en.wikipedia.org/wiki/Neuron" target="_blank" rel="noopener">Wikipedia, Neuron</a></li><li>Globulo rosso, diametro di circa 7 µm (da 6,2 a 8,2 µm). <a href="https://en.wikipedia.org/wiki/Red_blood_cell" target="_blank" rel="noopener">Wikipedia, Red blood cell</a></li><li>Escherichia coli, lungo circa 2 µm e largo meno di 1 µm (da 0,25 a 1 µm); in condizioni favorevoli si divide in circa 20 minuti. <a href="https://en.wikipedia.org/wiki/Escherichia_coli" target="_blank" rel="noopener">Wikipedia, Escherichia coli</a></li><li>Batteriofago T4, lungo circa 200 nm e largo circa 90 nm; da un batterio escono circa cento nuovi virus (da 100 a 150) in circa mezz'ora. <a href="https://en.wikipedia.org/wiki/Escherichia_virus_T4" target="_blank" rel="noopener">Wikipedia, Escherichia virus T4</a></li><li>Virus dell'influenza, diametro di circa 100 nm (da 80 a 120 nm), emoagglutinina e neuraminidasi nell'involucro (le lettere H e N dei nomi come H1N1), genoma di RNA in otto pezzi. <a href="https://en.wikipedia.org/wiki/Influenza_A_virus" target="_blank" rel="noopener">Wikipedia, Influenza A virus</a></li><li>Ciclo del virus dell'influenza, aggancio con l'emoagglutinina, ingresso in una vescicola, copie dell'RNA nel nucleo, uscita per gemmazione dalla membrana, distacco grazie alla neuraminidasi, morte della cellula infettata per apoptosi. <a href="https://en.wikipedia.org/wiki/Influenza" target="_blank" rel="noopener">Wikipedia, Influenza</a></li><li>Apoptosi, la cellula si raggrinzisce, la membrana forma piccole bolle, il nucleo si condensa e si frammenta; i frammenti vengono mangiati dai fagociti senza infiammazione. <a href="https://en.wikipedia.org/wiki/Apoptosis" target="_blank" rel="noopener">Wikipedia, Apoptosis</a></li><li>Penicillina scoperta nel 1928 da Alexander Fleming; blocca gli enzimi che collegano le maglie del peptidoglicano della parete, e il batterio va incontro a lisi. <a href="https://en.wikipedia.org/wiki/Penicillin" target="_blank" rel="noopener">Wikipedia, Penicillin</a></li><li>Resistenza agli antibiotici per selezione e per passaggio di plasmidi tra batteri; nel 2019 circa 1,27 milioni di morti causate direttamente da batteri resistenti. <a href="https://en.wikipedia.org/wiki/Antimicrobial_resistance" target="_blank" rel="noopener">Wikipedia, Antimicrobial resistance</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Cellule vegetali di solito tra 10 e 100 µm; nel modello una cellula di foglia di circa 20 µm. <a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108685" target="_blank" rel="noopener">BioNumbers, Harvard, Typical cell diameter (plants)</a></li><li>Il prolungamento di un neurone motorio va dalla base della colonna vertebrale alle dita dei piedi e supera il metro. <a href="https://en.wikipedia.org/wiki/Neuron" target="_blank" rel="noopener">Wikipedia, Neuron</a></li><li>Globulo rosso, diametro di circa 7 µm (da 6,2 a 8,2 µm). <a href="https://en.wikipedia.org/wiki/Red_blood_cell" target="_blank" rel="noopener">Wikipedia, Red blood cell</a></li><li>Escherichia coli, lungo circa 2 µm e largo meno di 1 µm (da 0,25 a 1 µm); in condizioni favorevoli si divide in circa 20 minuti. <a href="https://en.wikipedia.org/wiki/Escherichia_coli" target="_blank" rel="noopener">Wikipedia, Escherichia coli</a></li><li>Scissione binaria, il cromosoma ad anello si copia da un punto nelle due direzioni, la cellula si allunga, un anello di proteine (FtsZ) guida la nuova parete; niente nucleo né fuso. <a href="https://open.lib.umn.edu/introbio/chapter/mitosiscelldivision/" target="_blank" rel="noopener">University of Minnesota, Prokaryotic Cell Division</a></li><li>Batteriofago T4, lungo circa 200 nm e largo circa 90 nm; da un batterio escono circa cento nuovi virus (da 100 a 150) in circa mezz'ora. <a href="https://en.wikipedia.org/wiki/Escherichia_virus_T4" target="_blank" rel="noopener">Wikipedia, Escherichia virus T4</a></li><li>Virus dell'influenza, diametro di circa 100 nm (da 80 a 120 nm), emoagglutinina e neuraminidasi nell'involucro (le lettere H e N dei nomi come H1N1), genoma di RNA in otto pezzi. <a href="https://en.wikipedia.org/wiki/Influenza_A_virus" target="_blank" rel="noopener">Wikipedia, Influenza A virus</a></li><li>Ciclo del virus dell'influenza, aggancio con l'emoagglutinina, ingresso in una vescicola, copie dell'RNA nel nucleo, uscita per gemmazione dalla membrana, distacco grazie alla neuraminidasi, morte della cellula infettata per apoptosi. <a href="https://en.wikipedia.org/wiki/Influenza" target="_blank" rel="noopener">Wikipedia, Influenza</a></li><li>Apoptosi, la cellula si raggrinzisce, la membrana forma piccole bolle, il nucleo si condensa e si frammenta; i frammenti vengono mangiati dai fagociti senza infiammazione. <a href="https://en.wikipedia.org/wiki/Apoptosis" target="_blank" rel="noopener">Wikipedia, Apoptosis</a></li><li>Penicillina scoperta nel 1928 da Alexander Fleming; blocca gli enzimi che collegano le maglie del peptidoglicano della parete, e il batterio va incontro a lisi. <a href="https://en.wikipedia.org/wiki/Penicillin" target="_blank" rel="noopener">Wikipedia, Penicillin</a></li><li>Resistenza agli antibiotici per selezione e per passaggio di plasmidi tra batteri; nel 2019 circa 1,27 milioni di morti causate direttamente da batteri resistenti. <a href="https://en.wikipedia.org/wiki/Antimicrobial_resistance" target="_blank" rel="noopener">Wikipedia, Antimicrobial resistance</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Biologia</a>
 <script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
