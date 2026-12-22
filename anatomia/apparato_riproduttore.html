@@ -277,7 +277,7 @@ function Corpo(el){
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;uniform mat3 normalMatrix;\nfloat h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}\nfloat tes(vec3 p){return n3(p*16.+40.)*.6+n3(p*36.8+90.)*.4;}')
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float e=.012,h0=tes(vOP);vec3 gd=vec3(tes(vOP+vec3(e,0,0)),tes(vOP+vec3(0,e,0)),tes(vOP+vec3(0,0,e)))-h0;normal=normalize(normal-normalMatrix*gd*.55);}')
    .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=.9+.2*tes(vOP*.6+3.);');};}
- var centri={};
+ var centri={},velo=null;
  (function(){
   var avviso=document.createElement('div');avviso.className='film-clock';avviso.textContent='Carico il modello…';el.appendChild(avviso);
   Promise.all([fetch('modelli/femminile.bin').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}),
@@ -291,7 +291,7 @@ function Corpo(el){
     for(var k=0;k<p.nv*3;k++){var a=k%3;P[k]=M.min[a]+(q[k]+32767)/65534*(M.max[a]-M.min[a]);N[k]=nn[k]/127;C[k]=lin[cc[k]];}
     var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.setIndex(new THREE.BufferAttribute(ix,1));
     var leg=p.n==='leg',m=mat(0xffffff,{side:THREE.DoubleSide,r:.46,cc:.45,op:leg?.5:1,ctx:leg,pl:leg||p.n==='vulva'?null:'z'});m.vertexColors=true;m.userData.luce=true;tessuto(m);
-    var me=new THREE.Mesh(g,m);add('f',leg?'ctx':p.n,me,leg?0:1);
+    var me=new THREE.Mesh(g,m);add('f',leg?'ctx':p.n,me,leg?0:1);if(leg)velo=me;
     if(!leg){var b=new THREE.Box3(),v=new THREE.Vector3(),due=p.n==='tube'||p.n==='ovaie';for(k=0;k<p.nv;k++){v.fromArray(P,k*3);if(!due||v.x>.3)b.expandByPoint(v);}
      var s=b.getSize(new THREE.Vector3()),z=b.getCenter(new THREE.Vector3());centri[p.n]={x:z.x,y:z.y,z:0,rad:clamp(Math.max(s.x,s.y)*2.3+1,3.6,9)};}});
    M.tagli.forEach(function(p){
@@ -408,6 +408,7 @@ function Corpo(el){
  function applica(){
   regs.forEach(function(m){var pl=m.userData.plane;m.clippingPlanes=(sez&&pl)?[PL[pl]]:null;m.needsUpdate=true;});
   caps.forEach(function(c){c.visible=sez;});
+  if(velo)velo.position.z=sez?-.3:0; /* in sezione il legamento sta dietro, così non copre le cavità aperte */
   Object.keys(parti).forEach(function(k){parti[k].forEach(function(o){
    var m=o.material,on=sel===k,b=m.userData.o==null?1:m.userData.o,ctx=m.userData.ctx;
    if(sel&&!on){m.opacity=ctx?b*.35:b*.13;m.transparent=true;m.depthWrite=false;}
