@@ -536,6 +536,8 @@ a.link-fb:focus-visible svg { box-shadow: 0 0 8px rgba(106, 165, 255, 0.6); }
 /* Nel fondo pagina di home e discipline: accanto al copyright */
 footer a.link-fb { margin-left: 0.35em; vertical-align: middle; color: var(--testo-dim); text-decoration: none; }
 footer a.link-fb:hover, footer a.link-fb:focus-visible { color: #6aa5ff; }
+/* Icona YouTube (classi link-fb link-yt): stesso stile di quella Facebook, distanziata per non toccare quella sbagliata */
+footer a.link-yt { margin-left: 1.1em; }
 /* Nella pagina "Il progetto" il link ha i colori degli altri link del racconto; sottolineato solo il testo */
 .riga-fb .link-fb-testo { color: #9cc5ff; text-decoration: none; }
 .riga-fb .link-fb-testo span { text-decoration: underline; text-decoration-color: rgba(156, 197, 255, 0.4); text-underline-offset: 3px; }

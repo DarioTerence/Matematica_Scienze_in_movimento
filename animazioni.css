@@ -352,6 +352,7 @@ input[readonly][inputmode="none"] { caret-color: transparent; }
 .riga-fb { max-width: 640px; margin: 6px auto 0; padding: 0 16px; text-align: center; font: 13px/1.55 Calibri, Carlito, 'Segoe UI', sans-serif; }
 .riga-fb a.link-fb { display: inline-flex; align-items: center; gap: .5em; justify-content: center; min-width: 40px; min-height: 40px; color: #9cc5ff; text-decoration: none; transition: color .2s ease; }
 .riga-fb a.link-fb svg { width: 1.9em; height: 1.9em; flex: none; padding: 0.35em; box-sizing: border-box; border: 1px solid currentColor; border-radius: 50%; fill: currentColor; transition: box-shadow .2s ease; }
+.riga-fb a.link-yt:not(.link-fb-testo) { margin-left: 1.4em; }
 .riga-fb a.link-fb:hover,
 .riga-fb a.link-fb:focus-visible { color: #c6dcff; }
 .riga-fb a.link-fb:hover svg,
