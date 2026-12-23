@@ -89,24 +89,120 @@ svg .gr{font-size:13px;font-weight:700}
 .film-clock{position:absolute;left:10px;top:8px;font-size:13px;font-weight:700;color:#cfe0ff;background:rgba(10,15,26,.7);padding:2px 10px;border-radius:999px;pointer-events:none}
 .film-cap{position:absolute;left:10px;bottom:8px;font-size:13px;color:#9fb3d1;pointer-events:none}
 .fail{padding:24px}
-/* modalità console, uguale per le quattro schede con la scena */
-.con .solo-intero{display:none}
-.con.intero{display:block!important;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
+/* Prof. T che spiega, in cima alla colonna */
+.proft.parla{align-items:start;grid-template-columns:auto minmax(0,1fr)}
+.proft.parla img{height:138px}
+.proft.parla .fumetto{border-radius:2px 12px 12px 12px;min-height:138px}
+.proft.parla h2{font:700 19px/1.2 Cambria,Georgia,serif;margin:0 0 5px;color:var(--disciplina)}
+.proft.parla p{margin:0;line-height:1.42}
+/* barra dei comandi sotto la scena */
+.k-bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;margin:10px 0 0;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.k-bar .azione.primaria{flex:none;min-width:112px;padding:9px 14px;margin:0}
+.k-bar .barra input{display:block;width:100%;margin:0;accent-color:var(--disciplina)}
+.k-bar .chips{grid-column:1/-1;margin:2px 0 0}
+.capitoli{display:flex;gap:3px;margin-bottom:7px}
+.capitoli button{min-width:0;border:0;border-radius:7px;padding:6px 2px;font:700 13.5px/1.15 Calibri,Carlito,sans-serif;color:#0a0f1a;cursor:pointer;opacity:.68;white-space:nowrap;overflow:hidden}
+.capitoli button.qui{opacity:1;box-shadow:0 0 0 2px #fff}
+.card.stretta{padding:2px 4px;margin-bottom:8px}.card.stretta .levetta{border-top:0;margin:0}
+.csel .cnome{font-weight:700;color:#fff;text-align:center;line-height:1.15;font-size:15px}
+/* tendine, una aperta alla volta */
+.tendina{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.tendina summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;-webkit-tap-highlight-color:transparent}
+.tendina summary::-webkit-details-marker{display:none}
+.tendina summary b{flex:1;font:700 17px/1.2 Cambria,Georgia,serif;color:var(--disciplina)}
+.tendina summary i{font-style:normal;font-size:14px;color:#cfdaea;text-align:right}
+.tendina summary::after{content:"";flex:none;width:9px;height:9px;border:solid #8fa0b8;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.tendina[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.tendina summary:focus-visible{outline:2px solid var(--disciplina);outline-offset:-2px;border-radius:12px}
+.tendina .dentro{padding:0 14px 12px}
+.sotto2{margin-top:16px}.sotto2 .tendina summary b{font-size:19px}
+.elenco{position:relative;max-height:300px;overflow:auto;border-top:1px solid var(--line)}
+.elenco button{display:grid;grid-template-columns:62px 1fr;gap:2px 10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--txt);font:14.5px/1.32 Calibri,Carlito,sans-serif;padding:7px 6px;cursor:pointer}
+.elenco button[disabled]{cursor:default}
+.elenco button b{grid-row:1/3;font-size:14px}
+.elenco button u{text-decoration:none;color:#ffd27a;font-size:13.5px}
+.elenco button.qui{background:rgba(92,196,127,.18);box-shadow:inset 3px 0 0 var(--disciplina)}
+.hud{position:absolute;left:10px;bottom:10px;pointer-events:none;font-size:15px;font-weight:700;color:#fff;background:rgba(10,15,26,.72);border-radius:999px;padding:3px 12px}
+.hud:empty{display:none}
+#bSpostaA[aria-pressed="true"],#bSpostaF[aria-pressed="true"],#bSpostaG[aria-pressed="true"]{background:var(--disciplina)!important;color:#0a0f1a!important;border-color:var(--disciplina)!important}
+@media(max-width:760px){
+ .layout.con:not(.intero){display:flex;flex-direction:column;gap:10px;align-items:stretch}
+ .layout.con:not(.intero)>div:first-child{display:contents}
+ .layout.con:not(.intero)>aside{order:2}.layout.con:not(.intero) .hint{order:3;margin:0 2px}
+ .con:not(.intero) aside{display:flex;flex-direction:column}
+ .con:not(.intero) .k-sx,.con:not(.intero) .k-dx{display:contents}
+ .con:not(.intero) aside .proft{order:-1}
+ .proft.parla img{height:104px}.proft.parla .fumetto{min-height:104px}
+ .con:not(.intero) .stage.film{height:46vh;min-height:320px}
+ .k-bar{margin:0}.capitoli button{font-size:12px}.k-bar .azione.primaria{min-width:96px;padding:9px 10px}
+}
+/* ===== MODALITÀ CONSOLE, uguale per le quattro schede con la scena =====
+   Orizzontale, sempre DUE colonne con la scena in mezzo.
+   .k-sx  colonna sinistra, che cosa si guarda (modalità, spiegazione, mappa, valori)
+   .k-dx  colonna destra, i comandi (vista in alto, croce, opzioni, tasto Riproduci in fondo)
+   .k-bar barra del tempo in basso, sotto la scena
+   Verticale: scena, barra del tempo, pannello con le due colonne una sotto l'altra. */
+.con.intero{display:block!important;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sa:env(safe-area-inset-top,0px);--pan:#232b3b;--bordo:#2a3850;--tot:46%}
 .con.intero>div:first-child{display:contents}
-.con.intero .stage{position:absolute!important;left:var(--sl);right:var(--sr);top:var(--st,env(safe-area-inset-top,0px));bottom:calc(46% + var(--sb));height:auto!important;border:0;border-radius:0}
-.con.intero aside{position:absolute;z-index:3;left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));height:calc(46% - 10px);overflow:auto;background:#232b3b;border:1px solid #2a3850;border-radius:16px;padding:10px 12px}
-.con.intero aside .card{background:none;border:0;padding:0;margin:0 0 10px}
-.con.intero aside .card h2{font-size:18px;margin-bottom:2px}
-.con.intero aside .card p{font-size:14px;line-height:1.35;margin:0}
 .con.intero .hide{display:none!important}
+.con.intero .stage{position:absolute!important;left:var(--sl);right:var(--sr);top:var(--st,var(--sa))!important;bottom:calc(var(--tot) + var(--sb));height:auto!important;border:0;border-radius:0}
+.con.tempo.intero .stage{bottom:calc(var(--tot) + 84px + var(--sb))}
+.con.intero .k-bar{position:absolute;z-index:3;margin:0;left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(var(--tot) + 4px + var(--sb));height:76px;padding:6px 12px;background:var(--pan);border-color:var(--bordo);border-radius:16px}
+.con:not(.tempo).intero .k-bar{display:contents}
+.con.intero .azione.primaria.k-play{width:62px;height:62px;min-width:0;border-radius:50%;padding:0;font-size:12.5px;line-height:1.05;text-align:center;box-shadow:0 0 0 4px rgba(111,208,140,.22),inset 0 -4px 0 rgba(0,0,0,.25)}
+.con.intero .azione.primaria.k-play:active{transform:scale(.94)}
+.con.intero aside{position:absolute;z-index:3;display:flex;flex-direction:column;gap:10px;left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));height:calc(var(--tot) - 16px);overflow:auto;background:var(--pan);border:1px solid var(--bordo);border-radius:16px;padding:10px 12px;box-sizing:border-box}
+.con.intero .k-sx,.con.intero .k-dx{display:contents}
+.con.intero .k-sx>*,.con.intero .k-dx>*{flex:none}
+.con.intero aside .card,.con.intero aside .tendina{background:none;border:0;padding:0;margin:0}
+.con.intero aside .card p{font-size:14px;line-height:1.35}
+.con.intero .csel{display:flex;order:-3;align-items:stretch}
+.con.intero .csel .freccia{flex:0 0 52px;color:#fff;font-size:22px;cursor:pointer}
+.con.intero .csel .cnome{flex:1;min-width:0}
+.con.intero .proft{display:block;margin:0;order:-2}
+.con.intero .proft img{display:none}
+.con.intero .fumetto{background:none;border:0;padding:0;min-height:0!important}
+.con.intero .proft.parla h2{font-size:18px;margin-bottom:3px}
+.con.intero .proft.parla p{font-size:14.5px;line-height:1.36}
+.con.intero .modalita{margin-bottom:0}
+.con.intero .tendina summary{background:#1a2333;border:1px solid #34476b;border-radius:12px;padding:9px 12px}
+.con.intero .tendina summary b{font:700 14.5px/1.15 Calibri,Carlito,sans-serif;color:#e6ecf5}
+.con.intero .tendina .dentro{padding:8px 0 2px}
 @media(orientation:landscape){
- .con.intero .stage{right:calc(340px + var(--sr));bottom:var(--sb);overflow:visible!important}
- .con.intero aside{left:auto;right:calc(10px + var(--sr));top:calc(56px + var(--st,env(safe-area-inset-top,0px)));bottom:calc(10px + var(--sb));width:320px;height:auto}
- .con.intero .stage>.comando-scena{top:8px!important}
- .con.intero .stage>.comando-scena:nth-of-type(1){right:-52px!important}
- .con.intero .stage>.comando-scena:nth-of-type(2){right:-100px!important}
- .con.intero .stage>.comando-scena:nth-of-type(3){right:-148px!important}
- .con.intero .stage>.comando-scena:nth-of-type(4){right:-196px!important}
+ .con.intero{--wsx:clamp(212px,25vw,320px);--wdx:clamp(166px,18vw,220px);--cx:calc(24px + var(--wdx) + var(--sr));--cs:calc(24px + var(--wsx) + var(--sl))}
+ .con.intero .stage,.con.tempo.intero .stage{left:var(--cs);right:var(--cx);top:calc(12px + var(--sa))!important;bottom:calc(12px + var(--sb));overflow:visible!important}
+ .con.tempo.intero .stage{bottom:calc(96px + var(--sb))}
+ .con.intero aside{display:contents}
+ .con.intero .k-sx,.con.intero .k-dx,.con.intero::before,.con.play.intero::after{position:absolute;z-index:2;box-sizing:border-box;background:var(--pan);border:1px solid var(--bordo);border-radius:16px}
+ .con.intero .k-sx,.con.intero .k-dx{display:flex;flex-direction:column;gap:10px;overflow:auto;padding:12px;z-index:3}
+ .con.intero .k-sx{left:calc(12px + var(--sl));width:var(--wsx);top:calc(12px + var(--sa));bottom:calc(12px + var(--sb));padding-top:52px}
+ .con.intero .k-dx{right:calc(12px + var(--sr));width:var(--wdx);top:calc(120px + var(--sa));bottom:calc(12px + var(--sb))}
+ .con.play.intero .k-dx{bottom:calc(114px + var(--sb))}
+ .con.intero::before{content:"";right:calc(12px + var(--sr));width:var(--wdx);top:calc(12px + var(--sa));height:100px}
+ .con.play.intero::after{content:"";right:calc(12px + var(--sr));width:var(--wdx);bottom:calc(12px + var(--sb));height:94px}
+ .con.intero .stage>.comando-scena{z-index:4;--c:calc((var(--wdx) - 128px)/2 + 48px)}
+ .con.intero .stage>.comando-scena:nth-of-type(1){top:9px!important;right:calc(0px - var(--c))!important}
+ .con.intero .stage>.comando-scena:nth-of-type(2){top:9px!important;right:calc(-46px - var(--c))!important}
+ .con.intero .stage>.comando-scena:nth-of-type(3){top:9px!important;right:calc(-92px - var(--c))!important}
+ .con.intero .stage>.comando-scena:nth-of-type(4){top:54px!important;right:calc(-23px - var(--c))!important}
+ .con.intero .stage>.comando-scena:nth-of-type(5){top:54px!important;right:calc(-69px - var(--c))!important}
+ .con.intero .azione.primaria.k-play{position:absolute;z-index:4;right:calc(12px + var(--sr) + var(--wdx)/2 - 36px);bottom:calc(23px + var(--sb));width:72px;height:72px;font-size:13px}
+ #bC.intero .stage>.comando-scena{top:32px!important;right:calc(-46px - var(--c))!important}
+ #bA.intero .k-sx .card{order:-3}
+ .con.intero .k-bar{display:contents}
+ .con.tempo.intero .k-bar .barra{position:absolute;z-index:3;left:var(--cs);right:var(--cx);bottom:calc(12px + var(--sb));height:76px;box-sizing:border-box;background:var(--pan);border:1px solid var(--bordo);border-radius:16px;padding:8px 18px;display:flex;flex-direction:column;justify-content:center}
+ .con.intero .csel{flex-direction:column}
+ .con.intero .csel .freccia{flex:none;font-size:27px;line-height:1}.con.intero .csel .freccia span{display:inline-block;transform:rotate(90deg)}
+ .con.intero .csel .cnome{flex:none;min-height:44px!important}
+ .con.intero .elenco{max-height:250px}.con.intero .elenco button{grid-template-columns:44px 1fr}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .con.intero .k-sx{padding-top:12px}
+ .con.intero .proft.parla p{font-size:13.5px}
+ .con.intero .k-dx{padding:8px 10px;gap:7px}
+ .con.play.intero .k-dx{bottom:calc(96px + var(--sb))}.con.play.intero::after{height:76px}.con.intero .azione.primaria.k-play{width:58px;height:58px;right:calc(12px + var(--sr) + var(--wdx)/2 - 29px);bottom:calc(21px + var(--sb));font-size:12px}
+ .con.intero .csel{flex-direction:row}.con.intero .csel .freccia{flex:0 0 34px!important;width:34px!important;height:44px!important;border-radius:12px 4px 4px 12px!important}.con.intero .csel .freccia:last-child{border-radius:4px 12px 12px 4px!important}.con.intero .csel .cnome{flex:1!important;min-height:44px!important;font-size:13px;border:1px solid #34476b!important;border-width:1px 0!important}
+ .con.intero .tendina summary i{display:none}.con.intero .tendina summary{padding:8px 10px}.con.intero .levetta{font-size:13.5px;padding-left:4px;padding-right:4px}
 }
 /* tabelle e grafici */
 .tab{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.35}
@@ -141,18 +237,18 @@ svg .gr{font-size:13px;font-weight:700}
 @keyframes trema{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){.tess button.ko{animation:none}}
 /* 03 ciclo */
-.stage.ciclo{display:flex;flex-direction:column;height:clamp(470px,74vh,680px);background:radial-gradient(ellipse at 50% 30%,#16233b,#070b14);padding:0}
+.stage.ciclo{display:flex;flex-direction:column;height:clamp(430px,62vh,620px);background:radial-gradient(ellipse at 50% 30%,#16233b,#070b14);padding:0}
 .ciclo .figure{flex:1 1 auto;min-height:0;display:flex}
 .ciclo figure{position:relative;flex:1 1 0;min-width:0;margin:0}
 .ciclo figure canvas{position:absolute;inset:0;width:100%;height:100%}
 .ciclo figcaption{position:absolute;left:10px;top:8px;font-size:14px;font-weight:700;color:#cfe0ff;background:rgba(10,15,26,.7);border-radius:999px;padding:2px 10px}
 .ciclo figure p{position:absolute;left:10px;right:10px;bottom:4px;margin:0;font-size:13.5px;line-height:1.25;color:#c6d3e8;text-align:center}
 .ciclo .bxC{position:relative;flex:0 0 200px}.ciclo #svgC{display:block;width:100%;height:100%;touch-action:none;cursor:ew-resize}
-@media(max-width:560px){.stage.ciclo{height:500px}.ciclo .bxC{flex-basis:190px}.ciclo:not(.x) figcaption{top:52px}#svgG{overflow:visible!important;margin-bottom:22px}.scorri:has(#svgG){overflow:visible}#svgG text{font-size:27px!important}#svgG .tk{transform:translateY(10px)}#svgG .tt{transform:translateY(30px)}.ciclo figure p{font-size:12px}}
+@media(max-width:560px){.stage.ciclo{height:440px}.ciclo .bxC{flex-basis:180px}.ciclo:not(.x) figcaption{top:52px}.ciclo figure p{font-size:12px}}
 .con.intero .ciclo .bxC{flex-basis:clamp(130px,38%,200px)}
-@media(max-width:560px){#tabP td:first-child,#tabP th{white-space:normal}#tabP td,#tabP th{padding-left:5px;padding-right:5px}#tabF thead{display:none}#tabF tr,#tabF td{display:block}#tabF tr{padding:8px;border-bottom:1px solid var(--line)}#tabF td{border:0;padding:3px 0}#tabF td::before{content:attr(data-t);display:inline-block;width:76px;color:var(--mut);font-weight:700}#tabF td:not(:first-child){padding-left:76px;text-indent:-76px}#tabF td::before{text-indent:0}#tabF td:first-child::before{display:none}}
+@media(max-width:560px){#tabF thead{display:none}#tabF tr,#tabF td{display:block}#tabF tr{padding:8px;border-bottom:1px solid var(--line)}#tabF td{border:0;padding:3px 0}#tabF td::before{content:attr(data-t);display:inline-block;width:76px;color:var(--mut);font-weight:700}#tabF td:not(:first-child){padding-left:76px;text-indent:-76px}#tabF td::before{text-indent:0}#tabF td:first-child::before{display:none}}
 .con.intero .stage.ciclo{padding-top:44px}
-@media(orientation:landscape){.con.intero .stage.ciclo{padding-top:0}}
+@media(orientation:landscape){.con.intero .stage.ciclo{padding-top:0;overflow:visible}}
 .livelli{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:center;font-size:14.5px;margin-top:8px}
 .livelli div{height:9px;border-radius:9px;background:#0d1626;overflow:hidden}
 .livelli div i{display:block;height:100%;border-radius:9px}
@@ -190,15 +286,20 @@ svg .gr{font-size:13px;font-weight:700}
     <button class="comando-scena" id="bResetA" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
     <button class="comando-scena" id="bPiuA" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
     <button class="comando-scena" id="bMenoA" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
+    <button class="comando-scena" id="bSpostaA" aria-label="Sposta la vista" title="Sposta la vista" aria-pressed="false" style="right:8px;top:176px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
    </div>
    <p class="hint solo-pagina" id="hint1"></p>
   </div>
   <aside>
-   <div class="card"><div class="modalita" id="mApp" role="group" aria-label="Apparato"><button data-m="f" aria-pressed="true">Femminile</button><button data-m="m" aria-pressed="false">Maschile</button></div>
-    <div class="modalita" id="mSez" role="group" aria-label="Vista" style="margin-top:8px"><button data-s="0" aria-pressed="true">Intero</button><button data-s="1" aria-pressed="false">Sezione</button></div></div>
-   <div class="card" aria-live="polite"><h2 id="infoT1"></h2><p id="infoD1"></p></div>
-   <div class="card"><div class="sect">Parti</div><div class="chips" id="chips1"></div></div>
-   <div class="proft solo-pagina"><img src="../immagini/prof_t/prof_t_biologo_vetrino_pensieroso.webp" alt="Prof. T biologo"><div class="fumetto">Ruota il modello trascinando. Con Sezione lo tagli a metà e vedi dentro. Scegli una parte dall'elenco o toccala.</div></div>
+   <div class="k-sx">
+    <div class="proft parla"><img src="../immagini/prof_t/prof_t_biologo_vetrino_pensieroso.webp" alt="Prof. T biologo"><div class="fumetto" aria-live="polite"><h2 id="infoT1"></h2><p id="infoD1"></p></div></div>
+    <div class="card"><div class="modalita" id="mApp" role="group" aria-label="Apparato"><button data-m="f" aria-pressed="true">Femminile</button><button data-m="m" aria-pressed="false">Maschile</button></div>
+     <div class="modalita" id="mSez" role="group" aria-label="Vista" style="margin-top:8px"><button data-s="0" aria-pressed="true">Intero</button><button data-s="1" aria-pressed="false">Sezione</button></div></div>
+   </div>
+   <div class="k-dx">
+    <div class="csel solo-intero" id="cr1"><button class="freccia" aria-label="Parte precedente"><span>‹</span></button><span class="cnome"></span><button class="freccia" aria-label="Parte successiva"><span>›</span></button></div>
+    <div class="card"><div class="sect">Parti</div><div class="chips" id="chips1"></div></div>
+   </div>
    <div class="anchor solo-pagina">Ogni apparato ha le gonadi, che producono i gameti e gli ormoni, le vie che portano i gameti e le ghiandole che aggiungono liquidi.</div>
   </aside>
  </div>
@@ -206,20 +307,24 @@ svg .gr{font-size:13px;font-weight:700}
 
 <!-- 03 Dai gameti all'impianto (film 3D) -->
 <section id="p-03" class="hide">
- <div class="layout con" id="bF" data-intero>
+ <div class="layout con tempo play" id="bF" data-intero>
   <div>
    <div class="stage film" id="stage3">
     <button class="comando-scena" id="bInteroF" style="right:8px;top:8px;z-index:3"></button>
     <button class="comando-scena" id="bResetF" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
     <button class="comando-scena" id="bPiuF" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
     <button class="comando-scena" id="bMenoF" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
+    <button class="comando-scena" id="bSpostaF" aria-label="Sposta la vista" title="Sposta la vista" aria-pressed="false" style="right:8px;top:176px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
    </div>
+   <div class="k-bar"><button class="azione primaria k-play" id="bPlayF">Riproduci</button><div class="barra"><input type="range" id="rgF" min="0" max="120" step="0.05" value="0" aria-label="Tempo del film"></div><div class="chips solo-pagina" id="chips3"></div></div>
    <p class="hint solo-pagina">Trascina per ruotare, pizzica o usa la rotella per avvicinarti. Ovocita e spermatozoo sono nella stessa scala, ma la testa e la coda dello spermatozoo sono ingrandite circa 1,5 volte per renderle visibili. Il resto è schematico.</p>
   </div>
   <aside>
-   <div class="card" aria-live="polite"><h2 id="infoT3"></h2><p id="infoD3"></p></div>
-   <div class="card"><div class="azioni" style="margin-bottom:8px"><button class="azione primaria" id="bPlayF" style="flex:none;padding:8px 22px">Riproduci</button></div><input type="range" id="rgF" min="0" max="120" step="0.05" value="0" style="width:100%;accent-color:#5cc47f" aria-label="Tempo del film"><div class="sect" style="margin-top:10px">Tappe</div><div class="chips" id="chips3"></div></div>
-   <div class="card solo-pagina"><div class="sect">Dove succede</div><div class="mappa"><img src="../immagini/anatomia/mappa_tuba.webp" width="920" height="680" alt="Utero, tuba uterina e ovaia in sezione"><svg id="svgM" viewBox="0 0 920 680" role="group" aria-label="Il viaggio dall'ovaia all'utero"></svg></div><p class="nota">Tocca un punto del percorso per andare a quel momento.</p></div>
+   <div class="k-sx">
+    <div class="card"><div class="sect">Il viaggio verso l'utero</div><div class="mappa"><img src="../immagini/anatomia/mappa_tuba.webp" width="920" height="680" alt="Utero, tuba uterina e ovaia in sezione"><svg id="svgM" viewBox="0 0 920 680" role="group" aria-label="Il viaggio verso l'utero"></svg></div><p class="nota solo-pagina">Tocca un punto del percorso per andare a quel momento.</p></div>
+    <div class="proft parla"><img src="../immagini/prof_t/prof_t_biologo_cellula.webp" alt="Prof. T biologo"><div class="fumetto" aria-live="polite"><h2 id="infoT3"></h2><p id="infoD3"></p></div></div>
+   </div>
+   <div class="k-dx"><div class="csel solo-intero" id="cr3"><button class="freccia" aria-label="Tappa precedente"><span>‹</span></button><span class="cnome"></span><button class="freccia" aria-label="Tappa successiva"><span>›</span></button></div></div>
    <div class="anchor solo-pagina">I gameti hanno metà dei cromosomi delle altre cellule. Unendosi, ricostruiscono il numero completo.</div>
   </aside>
  </div>
@@ -228,51 +333,63 @@ svg .gr{font-size:13px;font-weight:700}
 
 <!-- 04 Il ciclo -->
 <section id="p-04" class="hide">
- <div class="layout con" id="bC" data-intero>
+ <div class="layout con play" id="bC" data-intero>
   <div>
    <div class="stage ciclo" id="stage4">
     <button class="comando-scena" id="bInteroC" style="right:8px;top:8px;z-index:3"></button>
     <div class="figure"><figure><canvas id="cvO" role="img" aria-label="Ovaia in sezione"></canvas><figcaption>Ovaia</figcaption><p id="capO"></p></figure><figure><canvas id="cvE" role="img" aria-label="Endometrio in sezione"></canvas><figcaption>Endometrio</figcaption><p id="capE"></p></figure></div>
     <svg id="svgC" class="scuro" viewBox="0 0 640 200" preserveAspectRatio="none" role="slider" tabindex="0" aria-label="Giorno del ciclo" aria-valuemin="1" aria-valuemax="28"></svg>
    </div>
+   <div class="k-bar"><button class="azione primaria k-play" id="bPlay4">Riproduci</button><div class="riga-az solo-pagina"><button class="azione icona" id="bC0" aria-label="Giorno precedente">‹</button><button class="azione icona" id="bC1" aria-label="Giorno successivo">›</button></div></div>
    <p class="hint solo-pagina">Trascina il dito sul grafico per cambiare giorno. Ciclo tipico di 28 giorni, le curve mostrano l'andamento e non le quantità. Ovaia ed endometrio sono ingranditi in modo diverso.</p>
   </div>
   <aside>
-   <div class="card" aria-live="polite"><h2 id="infoT4"></h2><p id="infoD4"></p><div class="livelli" id="livelli"></div></div>
-   <div class="card"><div class="riga-az"><button class="azione icona" id="bC0" aria-label="Giorno precedente">‹</button><button class="azione primaria" id="bPlay4">Riproduci</button><button class="azione icona" id="bC1" aria-label="Giorno successivo">›</button></div>
-    <button class="levetta" id="lvG" role="switch" aria-checked="false" style="margin-top:10px">Se inizia una gravidanza</button></div>
-   <div class="card"><div class="sect">Trova il giorno</div><p id="sfC" style="margin:0 0 8px"></p><div class="riga-az"><button class="azione primaria" id="bSfC">Comincia la sfida</button></div><p class="fb1" id="fbC" aria-live="polite"></p></div>
+   <div class="k-sx">
+    <div class="proft parla"><img src="../immagini/prof_t/prof_t_biologo_provetta_trionfo.webp" alt="Prof. T biologo"><div class="fumetto" aria-live="polite"><h2 id="infoT4"></h2><p id="infoD4"></p></div></div>
+    <div class="card"><div class="sect">Ormoni di oggi</div><div class="livelli" id="livelli" style="margin-top:0"></div></div>
+   </div>
+   <div class="k-dx">
+    <div class="csel solo-intero" id="cr4"><button class="freccia" aria-label="Giorno precedente"><span>‹</span></button><span class="cnome"></span><button class="freccia" aria-label="Giorno successivo"><span>›</span></button></div>
+    <div class="card stretta"><button class="levetta" id="lvG" role="switch" aria-checked="false">Se inizia una gravidanza</button></div>
+    <div class="card"><div class="sect">Trova il giorno</div><p id="sfC" style="margin:0 0 8px"></p><div class="riga-az"><button class="azione primaria" id="bSfC">Comincia la sfida</button></div><p class="fb1" id="fbC" aria-live="polite"></p></div>
+   </div>
   </aside>
  </div>
- <div class="card sotto"><h2>Le fasi a confronto</h2><div class="scorri"><table class="tab" id="tabF"><thead><tr><th>Fase</th><th>Giorni</th><th>Nell'ovaia</th><th>Nell'utero</th><th>Ormoni</th></tr></thead><tbody></tbody></table></div><p class="nota">Tocca una riga per andare a quella fase. La fase follicolare comincia il primo giorno, insieme alla mestruazione. Nella realtà la durata cambia da persona a persona e da un mese all'altro. Di solito cambia la fase follicolare, mentre la luteale resta vicina ai 14 giorni.</p></div>
- <div class="card sotto"><h2>Quanto ormone c'è nel sangue</h2><div class="scorri"><table class="tab"><thead><tr><th>Giorni</th><th class="n">Estradiolo (pg/mL)</th><th class="n">Progesterone (ng/mL)</th></tr></thead><tbody><tr><td>3-9</td><td class="n">48</td><td class="n">1,3</td></tr><tr><td>10-16</td><td class="n">118</td><td class="n">2,0</td></tr><tr><td>17-23</td><td class="n">121</td><td class="n">8,5</td></tr><tr><td>24-28</td><td class="n">95</td><td class="n">6,1</td></tr></tbody></table></div><p class="nota">Valori medi misurati in un gruppo di donne. L'estradiolo è il principale degli estrogeni. Un picogrammo è mille volte più piccolo di un nanogrammo.</p></div>
+ <div class="sotto2" data-tendine>
+ <details class="tendina" open><summary><b>Le fasi a confronto</b></summary><div class="dentro"><div class="scorri"><table class="tab" id="tabF"><thead><tr><th>Fase</th><th>Giorni</th><th>Nell'ovaia</th><th>Nell'utero</th><th>Ormoni</th></tr></thead><tbody></tbody></table></div><p class="nota">Tocca una riga per andare a quella fase. La fase follicolare comincia il primo giorno, insieme alla mestruazione. Nella realtà la durata cambia da persona a persona e da un mese all'altro. Di solito cambia la fase follicolare, mentre la luteale resta vicina ai 14 giorni.</p></div></details>
+ <details class="tendina"><summary><b>Quanto ormone c'è nel sangue</b></summary><div class="dentro"><div class="scorri"><table class="tab"><thead><tr><th>Giorni</th><th class="n">Estradiolo (pg/mL)</th><th class="n">Progesterone (ng/mL)</th></tr></thead><tbody><tr><td>3-9</td><td class="n">48</td><td class="n">1,3</td></tr><tr><td>10-16</td><td class="n">118</td><td class="n">2,0</td></tr><tr><td>17-23</td><td class="n">121</td><td class="n">8,5</td></tr><tr><td>24-28</td><td class="n">95</td><td class="n">6,1</td></tr></tbody></table></div><p class="nota">Valori medi misurati in un gruppo di donne. L'estradiolo è il principale degli estrogeni. Un picogrammo è mille volte più piccolo di un nanogrammo.</p></div></details>
+ </div>
 </section>
 
 <!-- INIZIO SCHEDA 05 (pannello) -->
 <section id="p-05" class="hide">
- <div class="layout con" id="bG" data-intero>
+ <div class="layout con tempo play" id="bG" data-intero>
   <div>
    <div class="stage film" id="stage5">
     <button class="comando-scena" id="bInteroG" style="right:8px;top:8px;z-index:3"></button>
     <button class="comando-scena" id="bResetG" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
     <button class="comando-scena" id="bPiuG" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
     <button class="comando-scena" id="bMenoG" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
-    <div class="film-clock" id="clkG"></div><div class="riga-cm" id="righello"><span></span></div>
+    <button class="comando-scena" id="bSpostaG" aria-label="Sposta la vista" title="Sposta la vista" aria-pressed="false" style="right:8px;top:176px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+    <div class="film-clock" id="clkG"></div><div class="hud" id="hudG"></div><div class="riga-cm" id="righello"><span></span></div>
    </div>
+   <div class="k-bar"><button class="azione primaria k-play" id="bPlayG">Riproduci</button><div class="barra"><div class="capitoli" id="capG"></div><input type="range" id="rgG" min="6" max="52" step="0.02" value="6" aria-label="Dalla sesta settimana alla nascita"></div></div>
    <p class="hint solo-pagina" id="hintG"></p>
   </div>
-  <aside>
-   <div class="card"><div class="modalita" id="mGr" role="group" aria-label="Che cosa guardare" style="margin-bottom:10px"><button data-m="g" aria-pressed="true">Gravidanza</button><button data-m="p" aria-pressed="false">Parto</button></div>
-    <div class="barra"><input type="range" id="rgG" min="6" max="40" step="1" value="6" style="width:100%;accent-color:#5cc47f" aria-label="Settimana di gravidanza"></div>
-    <button class="levetta" id="lvS" role="switch" aria-checked="false" style="margin-top:8px">Sempre alla stessa scala</button></div>
-   <div class="card" aria-live="polite" id="cardG"><h2 id="infoT5"></h2><p id="infoD5"></p><div class="misure" id="misG"></div></div>
-   <div class="card" id="cardSf"><div class="sect">Che settimana è?</div><p id="sfG" style="margin:0 0 8px">Guarda la scena e la riga graduata, poi scegli.</p><div class="opts" id="opG"></div><div class="riga-az"><button class="azione primaria" id="bSfG">Comincia la sfida</button></div><p class="fb1" id="fbG" aria-live="polite"></p></div>
+  <aside data-tendine>
+   <div class="k-sx">
+    <div class="proft parla"><img src="../immagini/prof_t/prof_t_biologo_occhiolino_indica.webp" alt="Prof. T biologo"><div class="fumetto" aria-live="polite"><h2 id="infoT5"></h2><p id="infoD5"></p></div></div>
+    <details class="tendina" id="tdM" open><summary><b>Quanto è grande</b><i id="somM"></i></summary><div class="dentro"><svg id="svgG" class="scuro" viewBox="0 0 440 262" style="display:block;width:100%;height:auto;cursor:pointer" role="img" aria-label="Lunghezza e peso settimana per settimana"></svg><p class="nota">Fino alla settimana 13 si misura dalla testa al sedere, poi fino ai talloni. Per questo la linea fa un salto.</p></div></details>
+   </div>
+   <div class="k-dx">
+    <div class="csel solo-intero" id="cr5"><button class="freccia" aria-label="Tappa precedente"><span>‹</span></button><span class="cnome"></span><button class="freccia" aria-label="Tappa successiva"><span>›</span></button></div>
+    <div class="card stretta"><button class="levetta" id="lvS" role="switch" aria-checked="false">Dimensioni in proporzione</button></div>
+    <details class="tendina" id="tdT"><summary><b>Settimana per settimana</b><i id="somT"></i></summary><div class="dentro"><div class="elenco" id="tabG"></div><p class="nota">Le settimane si contano dal primo giorno dell'ultima mestruazione, quindi la fecondazione cade verso la fine della seconda. Sono valori medi.</p></div></details>
+    <details class="tendina" id="tdP"><summary><b>Il parto in tre fasi</b><i id="somP"></i></summary><div class="dentro"><div class="misure" id="misP" style="margin:0 0 8px"></div><div class="elenco" id="tabP"></div><p class="nota">Le durate cambiano molto da una donna all'altra e di solito sono più lunghe al primo figlio. Quando serve, il bambino nasce con il taglio cesareo, un'operazione che apre l'addome e l'utero.</p></div></details>
+    <details class="tendina" id="tdS"><summary><b>Gioca, che settimana è?</b></summary><div class="dentro"><p id="sfG" style="margin:0 0 8px">Guarda la scena e la riga graduata, poi scegli.</p><div class="opts" id="opG"></div><div class="riga-az"><button class="azione primaria" id="bSfG">Comincia la sfida</button></div><p class="fb1" id="fbG" aria-live="polite"></p></div></details>
+   </div>
   </aside>
  </div>
- <div id="sottoG">
- <div class="card sotto"><h2>Quanto cresce</h2><div class="scorri"><svg id="svgG" class="scuro" viewBox="0 0 720 270" style="display:block;width:100%;height:auto;cursor:pointer" role="img" aria-label="Lunghezza e peso settimana per settimana"></svg></div><p class="nota">Tocca il grafico per scegliere la settimana. Fino alla tredicesima la lunghezza si misura dalla testa al sedere, dalla quattordicesima dalla testa ai talloni, per questo la linea fa un salto.</p></div>
- <div class="card sotto"><h2>Le tappe in tabella</h2><div class="scorri"><table class="tab" id="tabG"><thead><tr><th>Settimana</th><th class="n">Lunghezza</th><th class="n">Peso</th><th>Che cosa succede</th></tr></thead><tbody></tbody></table></div><p class="nota">Le settimane si contano dal primo giorno dell'ultima mestruazione, quindi la fecondazione cade verso la fine della seconda. Sono valori medi.</p></div></div>
- <div class="card sotto hide" id="sottoP"><h2>Il parto in tre fasi</h2><div class="scorri"><table class="tab" id="tabP"><thead><tr><th>Fase</th><th>Che cosa succede</th><th>Quanto dura</th></tr></thead><tbody></tbody></table></div><p class="nota">Le durate cambiano molto da una donna all'altra e di solito sono più lunghe al primo figlio. Quando serve, il bambino nasce con il taglio cesareo, un'operazione che apre l'addome e l'utero.</p></div>
 </section>
 <!-- FINE SCHEDA 05 (pannello) -->
 
@@ -291,7 +408,7 @@ var $=function(id){return document.getElementById(id);};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- schede ---- */
-var SUB={'01':'Due apparati in 3D, interi o in sezione. Scegli una parte per leggerne la funzione.','03':'Dalla fecondazione all\'impianto, una scena 3D da esplorare scorrendo il tempo.','04':'Scegli un giorno e guarda che cosa cambia nell\'ovaia, nell\'utero e negli ormoni.','05':'Scegli una settimana e guarda come cresce, poi segui le tre fasi del parto.','07':'Alcune domande per verificare quello che hai imparato.'};
+var SUB={'01':'Due apparati in 3D, interi o in sezione. Scegli una parte per leggerne la funzione.','03':'Dalla fecondazione all\'impianto, una scena 3D da esplorare scorrendo il tempo.','04':'Scegli un giorno e guarda che cosa cambia nell\'ovaia, nell\'utero e negli ormoni.','05':'Premi Riproduci e guarda la gravidanza e il parto. Puoi fermarti, ruotare e ingrandire quando vuoi.','07':'Alcune domande per verificare quello che hai imparato.'};
 function vaiScheda(p){
  document.querySelectorAll('.scheda').forEach(function(x){x.setAttribute('aria-selected',x.dataset.p===p);});
  document.querySelectorAll('section[id^="p-"]').forEach(function(s){s.classList.toggle('hide',s.id!=='p-'+p);});
@@ -302,12 +419,23 @@ function vaiScheda(p){
  if(p==='03'){iniFilm();if(film){film.resize();aggFilm();}}
  if(p==='04')iniCiclo();
  if(p==='05'&&typeof iniGrav==='function')iniGrav();
- if(p!=='05'&&typeof Gv==='object')Gv.play=false;
+ if(p!=='05'&&typeof fermaG==='function')fermaG();
  if(p==='03'&&!Tg.ord.length)nuoveTappe();
  if(p==='01'){iniCorpo();if(corpo)corpo.resize();}
  if(p==='07'&&!Q.round)avviaQuiz();}
 document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){vaiScheda(t.dataset.p);});});
 
+/* tempo di lettura di una spiegazione, vale per il ciclo e per la gravidanza */
+var MS_CARATTERE=65,MS_BASE=1500;
+function tLettura(t){return Math.max(5000,MS_BASE+t.length*MS_CARATTERE);}
+/* croce della console, le frecce scorrono le voci della scheda */
+function croce(id,vai){var c=$(id),b=c.querySelectorAll('.freccia');b[0].onclick=function(){vai(-1);};b[1].onclick=function(){vai(1);};}
+function nomeCroce(id,t){$(id).querySelector('.cnome').textContent=t;}
+function vicino(chips,d){var L=Array.prototype.slice.call(chips.children),i=L.findIndex(function(x){return x.classList.contains('attivo');});i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;L[i].click();}
+/* tendine, aprendone una si chiudono le altre dello stesso gruppo */
+document.querySelectorAll('[data-tendine]').forEach(function(g){g.addEventListener('click',function(e){var m=e.target.closest('summary');if(!m)return;g.querySelectorAll('details').forEach(function(d){if(d!==m.parentNode)d.open=false;});});});
+/* pulsante Sposta */
+function tastoSposta(id,f){$(id).onclick=function(){var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);f(on);};}
 /* ---- utilità per le schede con elenco e scheda informativa ---- */
 function chipsHTML(lista,sel){return lista.map(function(p){return '<button class="chip'+(p.id===sel?' attivo':'')+'" data-k="'+p.id+'" style="--chip:'+p.c+'">'+p.n+'</button>';}).join('');}
 function evidenzia(svg,id){svg.classList.toggle('sel',!!id);svg.querySelectorAll('.parte').forEach(function(g){g.classList.toggle('on',!!id&&g.dataset.k.split(' ').indexOf(id)>=0);});}
@@ -394,13 +522,14 @@ function Corpo(el){
  var T_VISTA=700;
  function verso(x,y,z,r){va={a:[T.x,T.y,T.z,rad],b:[x,y,z,r],u:0};tv=performance.now();dirty=true;}
  function inquadra(id){var c=id&&centri[id];if(c)verso(c.x,c.y,c.z,c.rad);else verso(0,V.ty,V.tz,V.rad);}
+ var man=false;
  function sposta(dx,dy){var k=rad*fit*.65/Math.max(200,el.clientHeight);T.x=clamp(T.x-dx*k*Math.cos(th),-3,3);T.z=clamp(T.z+dx*k*Math.sin(th),-3,3);T.y=clamp(T.y+dy*k*Math.sin(ph),-3.6,2.6);}
  var cv=R.domElement,ptr=new Map(),pd=0,mosso=0,t0=0;
  var dist=function(){var a=Array.from(ptr.values());return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);};
  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);mosso=0;t0=performance.now();va=null;});
  cv.addEventListener('contextmenu',function(e){e.preventDefault();});
  cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY];
-  if(ptr.size===1){var dx=n[0]-o[0],dy=n[1]-o[1];mosso+=Math.abs(dx)+Math.abs(dy);if(e.shiftKey||e.buttons===2)sposta(dx,dy);else{th-=dx*.008;ph=clamp(ph-dy*.008,.2,Math.PI-.2);}}
+  if(ptr.size===1){var dx=n[0]-o[0],dy=n[1]-o[1];mosso+=Math.abs(dx)+Math.abs(dy);if(man||e.shiftKey||e.buttons===2)sposta(dx,dy);else{th-=dx*.008;ph=clamp(ph-dy*.008,.2,Math.PI-.2);}}
   else if(ptr.size===2)sposta((n[0]-o[0])/2,(n[1]-o[1])/2);
   ptr.set(e.pointerId,n);
   if(ptr.size===2){var d=dist();if(pd)rad=clamp(rad*pd/d,2.6,22);pd=d;mosso+=10;}
@@ -426,6 +555,7 @@ function Corpo(el){
   setSez:function(on){sez=!!on;if(modo==='f'&&sez&&Math.cos(th)<.5)th=V.th;if(modo==='m')th=sez?1.5:VISTE.m.th;applica();},
   evid:function(id){sel=id;applica();inquadra(id);},
   onPick:function(f){onPick=f;},
+  mano:function(on){man=on;},
   reset:function(){th=(modo==='m'&&sez)?1.5:V.th;ph=V.ph;verso(0,V.ty,V.tz,V.rad);},
   zoom:function(f){va=null;rad=clamp(rad*f,2.6,22);dirty=true;}};
 }
@@ -455,14 +585,15 @@ var HINT1={f:'Utero e ovaie ricavati dai modelli dello Human Reference Atlas, le
 var S1={m:'f',sel:null,sez:false},corpo=null;
 function info1(){var p=S1.sel&&ORG[S1.sel];$('infoT1').textContent=p?p.n:(S1.m==='f'?'Apparato femminile':'Apparato maschile');
  $('infoD1').textContent=p?p.d:'Scegli una parte dall\'elenco o toccala nel modello. Le altre si attenuano e qui compaiono nome e funzione.';
- $('infoD1').className=p?'':'hint';$('infoD1').style.margin=p?'':'0';}
+ nomeCroce('cr1',p?p.n:'Scegli una parte');}
 function lista1(){$('chips1').innerHTML=chipsHTML(LISTA[S1.m].map(function(k){return {id:k,n:ORG[k].n,c:ORG[k].c};}),S1.sel);}
 function scegli1(id){S1.sel=id;lista1();info1();if(corpo)corpo.evid(id);}
 function disegna1(){$('hint1').textContent=HINT1[S1.m];lista1();info1();}
 function iniCorpo(){if(corpo)return;corpo=Corpo($('stage1'));if(!corpo)return;
  corpo.onPick(function(id){scegli1(id&&S1.sel!==id?id:null);});
  schermoIntero($('bA'),$('bInteroA'),function(){setTimeout(function(){corpo.resize();},30);});
- $('bResetA').onclick=function(){corpo.reset();};$('bPiuA').onclick=function(){corpo.zoom(.8);};$('bMenoA').onclick=function(){corpo.zoom(1.25);};}
+ $('bResetA').onclick=function(){corpo.reset();};$('bPiuA').onclick=function(){corpo.zoom(.8);};$('bMenoA').onclick=function(){corpo.zoom(1.25);};tastoSposta('bSpostaA',corpo.mano);}
+croce('cr1',function(d){vicino($('chips1'),d);});
 $('chips1').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)scegli1(S1.sel===b.dataset.k?null:b.dataset.k);});
 $('mApp').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;S1.m=b.dataset.m;S1.sel=null;
  Array.prototype.forEach.call($('mApp').children,function(x){x.setAttribute('aria-pressed',x===b);});disegna1();if(corpo)corpo.setModo(S1.m);});
@@ -965,14 +1096,16 @@ function Film(el){
  }
 
  /* ---------- camera e comandi ---------- */
- var uTh=0,uPh=0,uZ=1,dirty=true,cv=R.domElement,ptr=new Map(),pd=0;
+ var uTh=0,uPh=0,uZ=1,uP=V3(0,0,0),man=false,dirty=true,cv=R.domElement,ptr=new Map(),pd=0;
  function camAt(t){var K=t>=90?CK2:CK,i=0;while(i<K.length-2&&t>K[i+1][0])i++;var a=K[i],b=K[i+1],q=sm(a[0],b[0],t);
   return {c:V3(lerp(a[1][0],b[1][0],q),lerp(a[1][1],b[1][1],q),lerp(a[1][2],b[1][2],q)),d:lerp(a[2],b[2],q),th:lerp(a[3],b[3],q),ph:lerp(a[4],b[4],q)};}
  function frame(){var c=camAt(Fx.t),d=c.d*uZ*fit,th=c.th+uTh,ph=clamp(c.ph+uPh,.2,Math.PI-.2);
+  c.c.add(V3(uP.x*Math.cos(th),uP.y,-uP.x*Math.sin(th)).multiplyScalar(d));
   cam.position.set(c.c.x+d*Math.sin(ph)*Math.sin(th),c.c.y+d*Math.cos(ph),c.c.z+d*Math.sin(ph)*Math.cos(th));cam.lookAt(c.c);cam.updateMatrixWorld();}
  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);});
  cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY];
-  if(ptr.size===1){uTh-=(n[0]-o[0])*.008;uPh-=(n[1]-o[1])*.008;}
+  var dx=n[0]-o[0],dy=n[1]-o[1];if(ptr.size===2||man||e.shiftKey||e.buttons===2){var ks=2*Math.tan(cam.fov*Math.PI/360)/Math.max(200,el.clientHeight)/ptr.size;uP.x=clamp(uP.x-dx*ks,-.4,.4);uP.y=clamp(uP.y+dy*ks,-.4,.4);}
+  else{uTh-=dx*.008;uPh-=dy*.008;}
   ptr.set(e.pointerId,n);
   if(ptr.size===2){var a=Array.from(ptr.values()),d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd)uZ=clamp(uZ*pd/d,.45,2.2);pd=d;}
   dirty=true;});
@@ -995,7 +1128,7 @@ function Film(el){
  })(last);
  resize();
  return {setT:function(t){Fx.t=clamp(t,0,TT);dirty=true;},resize:resize,redraw:function(){dirty=true;},
-  reset:function(){uTh=0;uPh=0;uZ=1;dirty=true;},zoom:function(f){uZ=clamp(uZ*f,.45,2.2);dirty=true;}};
+  mano:function(on){man=on;},reset:function(){uTh=0;uPh=0;uZ=1;uP.set(0,0,0);dirty=true;},zoom:function(f){uZ=clamp(uZ*f,.45,2.2);dirty=true;}};
 }
 
 /* ---- mappa del viaggio, coordinate in pixel dell'immagine mappa_tuba.webp (920x680) ---- */
@@ -1023,12 +1156,13 @@ var CORTI=['Arrivo','Zona pellucida','Fusione','Il DNA','Prima divisione','Blast
 var lastCap=-1,film=null;
 function aggFilm(){var c=capDi(Fx.t);
  $('rgF').value=Fx.t;mappaF();$('bPlayF').textContent=Fx.play?'Pausa':(Fx.t>=TT?'Ricomincia':'Riproduci');
- if(c!==lastCap){lastCap=c;$('infoT3').textContent=CAP[c].n;$('infoD3').textContent=CAP[c].d;
+ if(c!==lastCap){lastCap=c;$('infoT3').textContent=CAP[c].n;$('infoD3').textContent=CAP[c].d;nomeCroce('cr3',CORTI[c]);
   $('chips3').innerHTML=chipsHTML(CORTI.map(function(n,i){return {id:String(i),n:n,c:'#5cc47f'};}),String(c));}}
 function iniFilm(){if(film)return;film=Film($('stage3'));if(!film)return;
  Fx.onTick=aggFilm;Fx.onEnd=aggFilm;aggFilm();
  schermoIntero($('bF'),$('bInteroF'),function(){setTimeout(function(){film.resize();},30);});
- $('bResetF').onclick=function(){film.reset();};$('bPiuF').onclick=function(){film.zoom(.8);};$('bMenoF').onclick=function(){film.zoom(1.25);};}
+ $('bResetF').onclick=function(){film.reset();};$('bPiuF').onclick=function(){film.zoom(.8);};$('bMenoF').onclick=function(){film.zoom(1.25);};tastoSposta('bSpostaF',film.mano);$('stage3').addEventListener('contextmenu',function(e){e.preventDefault();});}
+croce('cr3',function(d){vicino($('chips3'),d);});
 $('chips3').addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b||!film)return;Fx.play=false;film.setT(CAP[+b.dataset.k].t0+.01);aggFilm();});
 $('bPlayF').addEventListener('click',function(){if(!film)return;if(Fx.play){Fx.play=false;}else{if(Fx.t>=TT)film.setT(0);Fx.play=true;}aggFilm();});
 $('rgF').addEventListener('input',function(){if(!film)return;Fx.play=false;film.setT(+this.value);aggFilm();});
@@ -1036,7 +1170,7 @@ $('rgF').addEventListener('input',function(){if(!film)return;Fx.play=false;film.
 /* ================= 04 IL CICLO =================
    Ovaia ed endometrio sono 28 immagini ciascuno (una per giorno) nei file ciclo_ovaia.webp e ciclo_endometrio.webp,
    7 colonne per 4 righe, ricavate da modelli 3D. Il grafico è anche il comando, si trascina per cambiare giorno. */
-var GIORNO_MS=520;     /* durata di un giorno nella riproduzione, valore unico */
+var T_PASSO=1200;      /* millisecondi per passare da un giorno al successivo; la sosta su ogni giorno dipende dal testo da leggere */
 var gau=function(d,c,s){return Math.exp(-(d-c)*(d-c)/(2*s*s));};
 var spez=function(d,P){for(var i=1;i<P.length;i++)if(d<=P[i][0]){var a=P[i-1],b=P[i],u=(d-a[0])/(b[0]-a[0]);u=u*u*(3-2*u);return a[1]+(b[1]-a[1])*u;}return P[P.length-1][1];};
 var EST=function(d){return spez(d,[[1,.12],[5,.17],[9,.42],[12.6,.96],[14.6,.42],[21,.62],[25,.42],[28,.13]]);};
@@ -1058,7 +1192,7 @@ var FASI=[
  {n:'Follicolare',a:6,b:13,v:10,c:'#f0b36a',g:'1-13',o:'Un follicolo diventa dominante e matura',u:'L\'endometrio si ricostruisce e si ispessisce',h:'Estrogeni in aumento, poi picco di LH'},
  {n:'Ovulazione',a:14,b:14,v:14,c:'#6fd08c',g:'14',o:'Il follicolo si apre e libera l\'ovocita',u:'L\'endometrio è già spesso',h:'Avviene poco dopo il picco di LH'},
  {n:'Luteale',a:15,b:28,v:21,c:'#8fb4ff',g:'15-28',o:'Il follicolo vuoto diventa corpo luteo, poi regredisce',u:'Ghiandole e arterie si avvolgono, l\'endometrio è pronto ad accogliere un embrione',h:'Progesterone alto, cala alla fine'}];
-var S4={d:1,play:false,gr:false,pronto:false,sf:null,vis:1};
+var S4={d:1,play:false,gr:false,pronto:false,sf:null,vis:1,t:0};
 function faseDi(d){return FASI.filter(function(f){return d>=f.a&&d<=f.b;})[0];}
 function testoDi(d){
  if(S4.gr&&d>=21)return d<24?'L\'embrione si sta impiantando. Produce l\'ormone hCG, che tiene in vita il corpo luteo.':'Il corpo luteo continua a produrre progesterone. L\'endometrio non si sfalda e la mestruazione non arriva.';
@@ -1081,13 +1215,13 @@ function figC(cv,im,d){var w=cv.clientWidth,h=cv.clientHeight,k=Math.min(deviceP
  var met=function(g,o){g=Math.min(28,Math.max(1,g))-1;c.globalAlpha=o;c.drawImage(im,(g%7)*W,Math.floor(g/7)*H,W,H,x,y,dw,dh);};
  if(f<.02)met(a,1);else{met(a,1);met(a+1,f);}c.globalAlpha=1;}
 var XG=function(d){return 14+(d-1)/27*612;},YG=function(v){return 166-v*126;};
-function graficoC(){var d=S4.d,h='',i,sf=S4.sf&&!S4.sf.ok;
- FASI.forEach(function(f){var x0=f.a===1?0:XG(f.a-.5),x1=f.b===28?640:XG(f.b+.5);h+='<rect x="'+x0+'" y="172" width="'+(x1-x0)+'" height="28" fill="'+f.c+'" opacity="'+(d>=f.a&&d<=f.b?.95:.3)+'"/>';});
+function graficoC(){var d=S4.play?S4.vis:S4.d,h='',i,sf=S4.sf&&!S4.sf.ok;
+ FASI.forEach(function(f){var x0=f.a===1?0:XG(f.a-.5),x1=f.b===28?640:XG(f.b+.5);h+='<rect x="'+x0+'" y="172" width="'+(x1-x0)+'" height="28" fill="'+f.c+'" opacity="'+(S4.d>=f.a&&S4.d<=f.b?.95:.3)+'"/>';});
  for(i=1;i<=28;i++)if(i%7===0||i===1)h+='<path d="M'+XG(i)+' 34 V172" stroke="#fff" opacity=".08" vector-effect="non-scaling-stroke"/>';
  var L=S4.gr?ORM.concat(OHCG):ORM;
  L.forEach(function(o){var q='';for(i=1;i<=28.01;i+=.25)q+=(q?' L':'M')+XG(i).toFixed(1)+' '+YG(o.f(i)).toFixed(1);h+='<path d="'+q+'" fill="none" stroke="'+o.c+'" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>';});
  h+='<rect x="'+(XG(d)-1.5)+'" y="30" width="3" height="170" fill="#fff"/>';
- $('svgC').innerHTML=h;$('svgC').setAttribute('aria-valuenow',d);$('svgC').setAttribute('aria-valuetext','Giorno '+d+(sf?'':', '+faseDi(d).n));
+ $('svgC').innerHTML=h;$('svgC').setAttribute('aria-valuenow',S4.d);$('svgC').setAttribute('aria-valuetext','Giorno '+S4.d+(sf?'':', '+faseDi(S4.d).n));
  /* testi e punti stanno fuori dal disegno, così non si deformano con la larghezza */
  var t='<span style="position:absolute;left:10px;top:4px;right:10px;font-size:13.5px;font-weight:700">'+L.map(function(o){return '<span style="color:'+o.c+';margin-right:12px;white-space:nowrap">'+o.n+'</span>';}).join('')+'</span>';
  L.forEach(function(o){t+='<i style="position:absolute;width:11px;height:11px;border-radius:50%;border:2px solid #0a0f1a;background:'+o.c+';left:'+(XG(d)/6.4)+'%;top:'+(YG(o.f(d))/2)+'%;transform:translate(-50%,-50%)"></i>';});
@@ -1098,9 +1232,12 @@ function disegna4(){var d=S4.d,f=faseDi(d),gr=S4.gr&&d>=21,sf=S4.sf&&!S4.sf.ok;
  $('capO').textContent=sf?'':capOv(d);$('capE').textContent=sf?'':capEn(d);
  $('infoT4').innerHTML='Giorno '+d+(sf?'':' <span class="fase-badge" style="background:'+(gr?'#d79bf0':f.c)+'">'+(gr?'Inizio gravidanza':f.n)+'</span>');
  $('infoD4').textContent=sf?'Durante la sfida le spiegazioni sono nascoste. Guarda le immagini e le curve.':testoDi(d);
+ nomeCroce('cr4','Giorno '+d);
  $('livelli').innerHTML=(S4.gr?ORM.concat(OHCG):ORM).map(function(o){return '<span>'+o.n+'</span><div><i style="width:'+Math.round(Math.max(.02,Math.min(1,o.f(d)))*100)+'%;background:'+o.c+'"></i></div>';}).join('');
  document.querySelectorAll('#tabF tbody tr').forEach(function(t,i){t.classList.toggle('qui',!sf&&FASI[i]===f&&!gr);});}
 function vaiG(d,fermo){if(fermo!==false)ferma4();S4.d=Math.min(28,Math.max(1,Math.round(d)));S4.vis=S4.d;disegna4();}
+/* i giorni con la stessa spiegazione si dividono il tempo che serve per leggerla */
+function durataGiorno(d){var t=testoDi(d),a=d,b=d;while(a>1&&testoDi(a-1)===t)a--;while(b<28&&testoDi(b+1)===t)b++;return Math.max(T_PASSO+400,tLettura(t)/(b-a+1));}
 function ferma4(){S4.play=false;if($('bPlay4'))$('bPlay4').textContent='Riproduci';}
 function iniCiclo(){if(S4.pronto){requestAnimationFrame(disegna4);return;}S4.pronto=true;
  var s=$('svgC'),box=document.createElement('div');box.className='bxC';s.parentNode.insertBefore(box,s);box.appendChild(s);
@@ -1113,8 +1250,9 @@ function iniCiclo(){if(S4.pronto){requestAnimationFrame(disegna4);return;}S4.pro
  ['pointerup','pointercancel'].forEach(function(n){s.addEventListener(n,function(){giu=false;});});
  s.addEventListener('keydown',function(e){var k={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(k){e.preventDefault();vaiG(S4.d+k);}});
  $('bC0').onclick=function(){vaiG(S4.d>1?S4.d-1:28);};$('bC1').onclick=function(){vaiG(S4.d<28?S4.d+1:1);};
- $('bPlay4').onclick=function(){if(S4.play){vaiG(S4.d);return;}if(S4.d>=28)S4.vis=S4.d=1;S4.play=true;this.textContent='Pausa';ultimo=performance.now();};
+ $('bPlay4').onclick=function(){if(S4.play){vaiG(S4.d);return;}if(S4.d>=28)S4.vis=S4.d=1;S4.vis=S4.d;S4.t=0;S4.play=true;this.textContent='Pausa';ultimo=performance.now();};
  $('lvG').onclick=function(){S4.gr=!S4.gr;this.setAttribute('aria-checked',S4.gr);if(S4.gr&&S4.d<21&&!S4.play)vaiG(24);else disegna4();};
+ croce('cr4',function(k){$(k<0?'bC0':'bC1').click();});
  $('bSfC').onclick=sfidaC;
  schermoIntero($('bC'),$('bInteroC'),function(){setTimeout(disegna4,40);});
  if(window.ResizeObserver)new ResizeObserver(function(){disegna4();}).observe($('stage4'));else window.addEventListener('resize',disegna4);
@@ -1122,8 +1260,9 @@ function iniCiclo(){if(S4.pronto){requestAnimationFrame(disegna4);return;}S4.pro
 var ultimo=performance.now();
 (function giro(now){requestAnimationFrame(giro);
  var dt=Math.max(0,Math.min(.1,(now-ultimo)/1000));ultimo=now;if(!S4.play)return;
- S4.vis=Math.min(28,S4.vis+dt*1000/GIORNO_MS);S4.d=Math.min(28,Math.floor(S4.vis+.001));if(reduce)S4.vis=S4.vis;
- disegna4();if(S4.vis>=28)ferma4();})(ultimo);
+ S4.t+=dt*1000;var D=durataGiorno(S4.d),q=Math.max(0,Math.min(1,(S4.t-(D-T_PASSO))/T_PASSO)),v=S4.d+(reduce?0:q*q*(3-2*q)),fine=S4.t>=D;
+ if(fine){if(S4.d>=28){S4.vis=28;disegna4();ferma4();return;}S4.d++;S4.t=0;v=S4.d;}
+ if(S4.d>=28)v=28;if(v!==S4.vis||fine){S4.vis=v;disegna4();}})(ultimo);
 /* ---- sfida, trova il giorno ---- */
 var SFC=[
  {q:'Porta il cursore sul giorno in cui l\'ovocita esce dal follicolo.',a:14,b:14,m:'Guarda l\'ovaia e cerca il follicolo che si apre.'},
@@ -1163,12 +1302,20 @@ var NOTE=[
  [31,34,'Il feto aumenta rapidamente di peso e di grasso. Le ossa sono formate ma ancora morbide. Di solito si dispone a testa in giù.','Aumenta di peso, ossa ancora morbide'],
  [35,37,'La pelle è meno rugosa e il sonno ha ritmi regolari. Cuore e vasi sanguigni sono completi.','Cuore e vasi completi, ritmi di sonno'],
  [38,40,'La lanugine è quasi scomparsa e i capelli sono più robusti. La nascita può avvenire in qualsiasi giorno.','Pronto per la nascita']];
-var RIGHE=[6,8,9,10,12,16,20,22,24,26,28,32,36,40];
 var PARTO=[
- {n:'Dilatazione',t:'Le contrazioni accorciano la cervice e la aprono fino a circa 10 cm. Il sacco amniotico si rompe e il liquido esce.',r:'Cervice aperta fino a 10 cm',q:'È la più lunga, anche molte ore'},
- {n:'Nascita',t:'Con le contrazioni e le spinte il bambino attraversa la cervice e la vagina, di solito con la testa in avanti. Poi si taglia il cordone ombelicale.',r:'Il bambino esce, di solito di testa',q:'Da 20 minuti ad alcune ore'},
- {n:'Espulsione della placenta',t:'La placenta si stacca dalla parete dell\'utero ed esce. L\'utero si contrae e comincia a tornare piccolo.',r:'La placenta si stacca ed esce',q:'Di solito meno di 30 minuti'}];
-var Gv={w:6,vis:6,p:0,modo:'g',scala:false,sf:null,play:false},grav=null;
+ {n:'Dilatazione',b:'dilatazione',t:'Le contrazioni accorciano la cervice e la aprono fino a circa 10 cm. Il sacco amniotico si rompe e il liquido esce.',r:'Cervice aperta fino a 10 cm',q:'È la più lunga, anche molte ore'},
+ {n:'Nascita',b:'nascita',t:'Con le contrazioni e le spinte il bambino attraversa la cervice e la vagina, di solito con la testa in avanti. Poi si taglia il cordone ombelicale.',r:'Il bambino esce, di solito di testa',q:'Da 20 minuti ad alcune ore'},
+ {n:'Espulsione della placenta',b:'placenta',t:'La placenta si stacca dalla parete dell\'utero ed esce. L\'utero si contrae e comincia a tornare piccolo.',r:'La placenta si stacca ed esce',q:'Di solito meno di 30 minuti'}];
+/* Una sola linea del tempo x, da 6 a 40 le settimane di gravidanza, da 40 a 52 le tre fasi del parto (non in proporzione).
+   x è il punto scelto, xv quello mostrato, che lo raggiunge con un movimento continuo. */
+var XF=40,X1=52,Gv={x:6,xv:6,w:6,vis:6,p:0,modo:'g',scala:false,sf:null,play:false},grav=null;
+var faseP=function(p){return p<.5?0:p<.84?1:2;};
+var CAPIT=[{n:'1° trimestre',b:'1° tr.',a:6,z:13.5,c:'#f0b36a',v:6},{n:'2° trimestre',b:'2° tr.',a:13.5,z:27.5,c:'#8ee0a6',v:14},{n:'3° trimestre',b:'3° tr.',a:27.5,z:40,c:'#c9aaff',v:28},{n:'Parto',b:'Parto',a:40,z:52,c:'#ff9d94',v:40.02}];
+var TAPG=[[6,'1° trimestre'],[14,'2° trimestre'],[28,'3° trimestre'],[40.02,'Dilatazione'],[46.05,'Nascita'],[50.15,'Placenta']];
+function deriva(){Gv.w=Math.round(Math.min(XF,Gv.x));Gv.modo=Gv.x>XF?'p':'g';Gv.p=Math.max(0,(Gv.x-XF)/(X1-XF));}
+/* durata di un tratto, quanto serve per leggere la spiegazione che lo accompagna */
+function tratto(x){if(x>=XF){var f=faseP((x-XF)/(X1-XF)),e=[0,.5,.84,1];return [(e[f+1]-e[f])*(X1-XF),tLettura(PARTO[f].t)];}
+ var n=notaDi(Math.round(x));return [Math.min(XF,n[1]+.5)-Math.max(6,n[0]-.5),tLettura(n[2])];}
 var notaDi=function(w){return NOTE.filter(function(n){return w>=n[0]&&w<=n[1];})[0];};
 var num=function(x){return String(x).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,x>=1000?'.':'');};
 var misL=function(w){var l=CRE[w][0];return l<1?num(Math.round(l*100)/10)+' mm':num(l)+' cm';},misP=function(w){var g=CRE[w][1];return g==null?'meno di 35 g':g<1000?g+' g':num((g/1000).toFixed(1))+' kg';};
@@ -1176,6 +1323,7 @@ function Grav(el){
  if(typeof THREE==='undefined')return null;
  var R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){el.insertAdjacentHTML('beforeend','<div class="fail" style="color:#e6ecf5">Questo browser non supporta il 3D (WebGL).</div>');return null;}
  R.setPixelRatio(Math.min(devicePixelRatio,2));el.insertBefore(R.domElement,el.firstChild);
+ var velo=document.createElement('div');velo.className='film-fade';el.insertBefore(velo,R.domElement.nextSibling);
  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.05,60),root=new THREE.Group(),dirty=true;scene.add(root);
  KitLuce(R,scene,{ambiente:.32,hemi:.3,key:.85,fill:.32,esposizione:1,ombre:false});
  var V3=function(x,y,z){return new THREE.Vector3(x,y,z);},cl=function(v,a,b){return Math.max(a,Math.min(b,v));},ss=function(a,b,x){x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x);},mx=function(a,b,k){return a+(b-a)*k;};
@@ -1219,10 +1367,10 @@ function Grav(el){
  function forma(w){if(Math.abs(w-ultW)<.01)return;ultW=w;var a=K[0],b=K[1],i;if(w>K[1].w){a=K[1];b=K[2];}var u=cl((w-a.w)/(b.w-a.w),0,1),P=feto.geometry.attributes.position.array,C=feto.geometry.attributes.color.array;
   for(i=0;i<P.length;i++){P[i]=a.P[i]+(b.P[i]-a.P[i])*u;C[i]=a.C[i]+(b.C[i]-a.C[i])*u;}
   feto.geometry.attributes.position.needsUpdate=true;feto.geometry.attributes.color.needsUpdate=true;feto.geometry.computeVertexNormals();omb.set(mx(a.o[0],b.o[0],u)-.015,mx(a.o[1],b.o[1],u),mx(a.o[2],b.o[2],u));}
- var th=.22,ph=1.5,rad=1,fit=1,un=1;
+ var th=.22,ph=1.5,rad=1,fit=1,un=1,px=0,py=0,man=false,ultD=7;
  function update(){
-  var w=Gv.vis,parto=Gv.modo==='p',p=parto?Gv.p:0,picc=!parto&&w<10.5;if(parto)w=40;
-  emb.forEach(function(e){e.m.visible=picc&&Math.round(w)===e.w;});ut.visible=!picc;
+  var w=Math.min(XF,Gv.xv),parto=Gv.xv>XF,p=parto?(Gv.xv-XF)/(X1-XF):0,picc=w<10.5;
+  emb.forEach(function(e){var o=cl((.6-Math.abs(w-e.w))/.2,0,1),m=e.m.material;e.m.visible=picc&&o>0;m.transparent=o<1;m.opacity=o;});ut.visible=!picc;velo.style.opacity=Gv.play?cl(1.25-Math.abs(w-10.5)/.04,0,1):0;
   un=2.1;                               /* unità di scena per una figura */
   var sc=Gv.scala&&!parto?RACC(w)/RACC(40):1;root.scale.setScalar(un*sc);
   if(picc){amn.visible=true;amn.scale.set(.78,.78,.78);amn.position.set(0,0,0);un*=1;return;}
@@ -1240,66 +1388,85 @@ function Grav(el){
  if(window.ResizeObserver)new ResizeObserver(resize).observe(el);
  var cv=R.domElement,ptr=new Map(),pd=0;
  cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);});
- cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY];if(ptr.size===1){th-=(n[0]-o[0])*.008;ph=cl(ph-(n[1]-o[1])*.008,.35,2.6);}ptr.set(e.pointerId,n);
-  if(ptr.size===2){var a=Array.from(ptr.values()),d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd)rad=cl(rad*pd/d,.35,1.8);pd=d;}dirty=true;});
+ cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY];var dx=n[0]-o[0],dy=n[1]-o[1];if(ptr.size===2||man||e.shiftKey||e.buttons===2){var ks=ultD*.573/Math.max(200,el.clientHeight)/ptr.size;px=cl(px-dx*ks,-1.8,1.8);py=cl(py+dy*ks,-1.8,1.8);}else{th-=dx*.008;ph=cl(ph-dy*.008,.35,2.6);}ptr.set(e.pointerId,n);
+  if(ptr.size===2){var a=Array.from(ptr.values()),d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd)rad=cl(rad*pd/d,.2,1.8);pd=d;}dirty=true;});
  var su=function(e){ptr.delete(e.pointerId);pd=0;};cv.addEventListener('pointerup',su);cv.addEventListener('pointercancel',su);
- cv.addEventListener('wheel',function(e){e.preventDefault();rad=cl(rad*(1+e.deltaY*.001),.35,1.8);dirty=true;},{passive:false});
- function righello(D){var w=Gv.modo==='p'?40:Gv.vis,pxcm=el.clientHeight/2/Math.tan(16*Math.PI/180)/D*(un*root.scale.x/un)*(ut.visible?gr0:1)/RACC(w),L=[.1,.2,.5,1,2,5,10,20],best=L[0];L.forEach(function(l){if(l*pxcm<=Math.min(150,el.clientHeight*.32))best=l;});
+ cv.addEventListener('wheel',function(e){e.preventDefault();rad=cl(rad*(1+e.deltaY*.001),.2,1.8);dirty=true;},{passive:false});
+ function righello(D){var w=Math.min(XF,Gv.xv),pxcm=el.clientHeight/2/Math.tan(16*Math.PI/180)/D*(un*root.scale.x/un)*(ut.visible?gr0:1)/RACC(w),L=[.1,.2,.5,1,2,5,10,20],best=L[0];L.forEach(function(l){if(l*pxcm<=Math.min(150,el.clientHeight*.32))best=l;});
   var r=$('righello');r.style.height=(best*pxcm).toFixed(1)+'px';r.firstChild.textContent=best<1?best*10+' mm':best+' cm';}
  var T_SETT=140,last=performance.now();   /* millisecondi per passare da una settimana alla successiva */
  (function loop(now){requestAnimationFrame(loop);var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
-  if(Gv.vis!==Gv.w){var k=dt*1000/T_SETT*Math.max(1,Math.abs(Gv.w-Gv.vis)/5),d=Gv.w-Gv.vis;Gv.vis=reduce||Math.abs(d)<=k?Gv.w:Gv.vis+Math.sign(d)*k;dirty=true;}
+  if(Gv.play&&el.offsetParent!==null){var tr=tratto(Gv.x);Gv.x=Gv.xv=Math.min(X1,Gv.x+dt*1000*tr[0]/tr[1]);if(Gv.x>=X1)Gv.play=false;battito();dirty=true;}
+  else if(Gv.xv!==Gv.x){var d=Gv.x-Gv.xv,k=dt*1000/T_SETT*Math.max(1,Math.abs(d)/5);Gv.xv=reduce||Math.abs(d)<=k?Gv.x:Gv.xv+Math.sign(d)*k;dirty=true;}
   if(!dirty||el.offsetParent===null)return;dirty=false;update();
-  var picc=ut.visible===false,D=(picc?4.6:7.0)*fit*rad,cy=picc?0:-.05;if(Gv.modo==='p'){var gi=ss(.45,.8,Gv.p);cy=-.35-.75*gi;D*=1.05+.14*gi;}
-  cam.position.set(D*Math.sin(ph)*Math.sin(th),cy+D*Math.cos(ph),D*Math.sin(ph)*Math.cos(th));cam.lookAt(0,cy,0);R.render(scene,cam);righello(D);})(last);
+  var p=Math.max(0,(Gv.xv-XF)/(X1-XF)),picc=ut.visible===false,D=(picc?4.6:7.0)*fit*rad,k0=ss(0,.12,p),gi=ss(.45,.8,p),cy=(picc?0:mx(-.05,-.35,k0))-.75*gi;D*=1+.05*k0+.14*gi;ultD=D;
+  var ax=px*Math.cos(th),ay=cy+py,az=-px*Math.sin(th);
+  cam.position.set(ax+D*Math.sin(ph)*Math.sin(th),ay+D*Math.cos(ph),az+D*Math.sin(ph)*Math.cos(th));cam.lookAt(ax,ay,az);R.render(scene,cam);righello(D);})(last);
  resize();
- return {resize:resize,ridisegna:function(){dirty=true;},reset:function(){th=.22;ph=1.5;rad=1;dirty=true;},zoom:function(f){rad=cl(rad*f,.35,1.8);dirty=true;}};
+ return {resize:resize,ridisegna:function(){dirty=true;},mano:function(on){man=on;},reset:function(){th=.22;ph=1.5;rad=1;px=py=0;dirty=true;},zoom:function(f){rad=cl(rad*f,.2,1.8);dirty=true;}};
 }
 /* ---- grafico di lunghezza e peso ---- */
-function graficoG(){var X=function(w){return 58+(w-6)/34*600;},YL=function(l){return 226-l/55*196;},YP=function(g){return 226-g/4000*196;},h='',i,w=Gv.w,sf=Gv.sf&&!Gv.sf.ok;
- [[6,13.5,'#f0b36a','1° trimestre'],[13.5,27.5,'#8ee0a6','2° trimestre'],[27.5,40,'#c9aaff','3° trimestre']].forEach(function(t){h+='<rect x="'+X(t[0])+'" y="232" width="'+(X(t[1])-X(t[0]))+'" height="7" fill="'+t[2]+'"/><text x="'+(X(t[0])+X(t[1]))/2+'" y="266" class="tt" text-anchor="middle" style="font-size:13px;fill:'+t[2]+'">'+t[3]+'</text>';});
- for(i=0;i<=50;i+=10)h+='<path d="M58 '+YL(i)+' H658" stroke="#fff" opacity=".08"/><text x="50" y="'+(YL(i)+4)+'" text-anchor="end" style="font-size:13px;fill:#7fd0ff">'+i+'</text>';
- for(i=0;i<=4;i++)h+='<text x="666" y="'+(YP(i*1000)+4)+'" style="font-size:13px;fill:#ffc27a">'+i+'</text>';
- h+='<text x="58" y="18" style="font-size:14px;font-weight:700;fill:#7fd0ff">Lunghezza (cm)</text><text x="658" y="18" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ffc27a">Peso (kg)</text>';
+function graficoG(){var X=function(w){return 40+(w-6)/34*352;},YL=function(l){return 206-l/55*172;},YP=function(g){return 206-g/4000*172;},h='',i,w=Gv.w,F='font-size:15px;';
+ var CT=['1° trim.','2° trim.','3° trim.'];CAPIT.slice(0,3).forEach(function(t){h+='<rect x="'+X(t.a)+'" y="212" width="'+(X(t.z)-X(t.a))+'" height="7" fill="'+t.c+'"/><text x="'+(X(t.a)+X(t.z))/2+'" y="256" text-anchor="middle" style="'+F+'fill:'+t.c+'">'+CT[CAPIT.indexOf(t)]+'</text>';});
+ for(i=0;i<=50;i+=10)h+='<path d="M40 '+YL(i)+' H392" stroke="#fff" opacity=".08"/><text x="33" y="'+(YL(i)+5)+'" text-anchor="end" style="'+F+'fill:#7fd0ff">'+i+'</text>';
+ for(i=0;i<=4;i++)h+='<text x="400" y="'+(YP(i*1000)+5)+'" style="'+F+'fill:#ffc27a">'+i+'</text>';
+ h+='<text x="4" y="16" style="'+F+'font-weight:700;fill:#7fd0ff">Lunghezza (cm)</text><text x="436" y="16" text-anchor="end" style="'+F+'font-weight:700;fill:#ffc27a">Peso (kg)</text>';
  var a='',b='',c='';for(i=6;i<=40;i++){if(i<14)a+=(a?' L':'M')+X(i)+' '+YL(CRE[i][0]);else b+=(b?' L':'M')+X(i)+' '+YL(CRE[i][0]);if(CRE[i][1])c+=(c?' L':'M')+X(i)+' '+YP(CRE[i][1]);}
  h+='<path d="'+a+'" fill="none" stroke="#7fd0ff" stroke-width="3"/><path d="'+b+'" fill="none" stroke="#7fd0ff" stroke-width="3"/><path d="'+c+'" fill="none" stroke="#ffc27a" stroke-width="3"/>';
- [6,10,14,20,28,36,40].forEach(function(k){h+='<text x="'+X(k)+'" y="252" class="tk" text-anchor="middle" style="font-size:13px">'+k+'</text>';});
- if(!sf){h+='<path d="M'+X(w)+' 28 V232" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><circle cx="'+X(w)+'" cy="'+YL(CRE[w][0])+'" r="6" fill="#7fd0ff" stroke="#0a0f1a" stroke-width="2"/>'+(CRE[w][1]?'<circle cx="'+X(w)+'" cy="'+YP(CRE[w][1])+'" r="6" fill="#ffc27a" stroke="#0a0f1a" stroke-width="2"/>':'');}
+ [6,14,20,28,34,40].forEach(function(k){h+='<text x="'+X(k)+'" y="236" text-anchor="middle" style="'+F+'">'+k+'</text>';});
+ h+='<path d="M'+X(w)+' 26 V212" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><circle cx="'+X(w)+'" cy="'+YL(CRE[w][0])+'" r="6" fill="#7fd0ff" stroke="#0a0f1a" stroke-width="2"/>'+(CRE[w][1]?'<circle cx="'+X(w)+'" cy="'+YP(CRE[w][1])+'" r="6" fill="#ffc27a" stroke="#0a0f1a" stroke-width="2"/>':'');
  $('svgG').innerHTML=h;}
-function mostra5(){var p=Gv.modo==='p',sf=Gv.sf&&!Gv.sf.ok,w=Gv.w;
- $('sottoG').classList.toggle('hide',p);$('sottoP').classList.toggle('hide',!p);$('cardSf').classList.toggle('hide',p);$('lvS').classList.toggle('hide',p);
- $('cardG').classList.toggle('hide',!p&&!!sf);var r=$('rgG');
- if(p){r.min=0;r.max=100;r.value=Math.round(Gv.p*100);r.setAttribute('aria-label','Avanzamento del parto');var f=Gv.p<.5?0:Gv.p<.84?1:2,cm=Math.round(Math.min(1,Gv.p/.48)*10);
-  $('infoT5').textContent=(f+1)+'. '+PARTO[f].n;$('infoD5').textContent=PARTO[f].t;$('misG').innerHTML='<div>Apertura della cervice<b>'+(f===0?cm+' cm':f===1?'10 cm':'si richiude')+'</b></div><div>Durata<b style="font-size:15px">'+PARTO[f].q+'</b></div>';
-  $('clkG').textContent=PARTO[f].n;$('hintG').textContent='Trascina la barra per seguire le tre fasi. L\'utero è aperto davanti per vedere dentro, la vagina non è disegnata.';
-  document.querySelectorAll('#tabP tbody tr').forEach(function(t,i){t.classList.toggle('qui',i===f);});}
- else{r.min=6;r.max=40;r.value=w;r.setAttribute('aria-label','Settimana di gravidanza');var n=notaDi(w);
-  $('infoT5').innerHTML='Settimana '+w+' <span class="fase-badge" style="background:'+(w<14?'#f0b36a':w<28?'#8ee0a6':'#c9aaff')+'">'+(w<14?'1°':w<28?'2°':'3°')+' trimestre</span>';$('infoD5').textContent=n[2];
-  $('misG').innerHTML='<div>Lunghezza, '+(w<14?'testa-sedere':'testa-talloni')+'<b>'+misL(w)+'</b></div><div>Peso<b'+(CRE[w][1]?'':' style="font-size:16px"')+'>'+misP(w)+'</b></div>';
-  $('clkG').textContent=sf?'Che settimana è?':'Settimana '+w+' · '+(w<=10?'embrione':'feto');
-  $('hintG').textContent=w<=10?'Embrione vero della collezione Carnegie, ricostruito in 3D, molto ingrandito. Il tubo tagliato davanti alla pancia è l\'inizio del cordone ombelicale. Intorno il sacco amniotico.':'L\'utero è aperto davanti. La placenta è attaccata alla parete e il cordone la collega al feto. Forma del feto e posizione sono indicative.';
-  document.querySelectorAll('#tabG tbody tr').forEach(function(t){t.classList.toggle('qui',!sf&&+t.dataset.v===w);});graficoG();}
- r.disabled=!!sf&&!p;if(grav)grav.ridisegna();}
-function vaiW(w){Gv.w=Math.min(40,Math.max(6,Math.round(w)));mostra5();}
+/* segna la riga di adesso in un elenco e la porta in vista, senza muovere la pagina */
+function segui(el,i){Array.prototype.forEach.call(el.children,function(b,k){b.classList.toggle('qui',k===i);});var b=el.children[i];if(b&&el.offsetParent)el.scrollTop=b.offsetTop-el.clientHeight/2+b.offsetHeight/2;}
+var ultK='',ultModo='g';
+/* a ogni fotogramma della riproduzione: la barra si muove, i testi cambiano solo quando serve */
+function battito(){deriva();$('rgG').value=Gv.x;var k=chiaveG();if(k!==ultK)mostra5();if(!Gv.play)etichettaG();}
+function chiaveG(){return Gv.modo+(Gv.modo==='p'?faseP(Gv.p)+'|'+Math.round(Math.min(1,Gv.p/.48)*10):Gv.w)+(Gv.sf&&!Gv.sf.ok?'s':'');}
+function etichettaG(){$('bPlayG').textContent=Gv.play?'Pausa':Gv.x>=X1?'Ricomincia':'Riproduci';}
+function fermaG(){Gv.play=false;if($('bPlayG'))etichettaG();}
+function mostra5(){deriva();ultK=chiaveG();var p=Gv.modo==='p',sf=Gv.sf&&!Gv.sf.ok,w=Gv.w,f=faseP(Gv.p),i;
+ $('rgG').value=sf?6:Gv.x;$('rgG').disabled=!!sf;$('bPlayG').disabled=!!sf;$('stage5').classList.toggle('sfida',!!sf);
+ Array.prototype.forEach.call($('capG').children,function(b,k){b.classList.toggle('qui',!sf&&(Gv.x>XF?k===3:k<3&&w>=CAPIT[k].a&&w<CAPIT[k].z+(k===2?1:0)));b.disabled=!!sf;var n=CAPIT[k][$('capG').clientWidth<470?'b':'n'];if(b.textContent!==n)b.textContent=n;});
+ for(i=TAPG.length-1;i>0&&Gv.x<TAPG[i][0]-.5*(i<3);i--);nomeCroce('cr5',sf?'…':TAPG[i][1]);
+ /* passando dalla gravidanza al parto si apre la tendina giusta, se era aperta l'altra */
+ if(Gv.modo!==ultModo&&!sf){var A=$(p?'tdM':'tdP'),B=$(p?'tdP':'tdM');if(A.open){A.open=false;B.open=true;}ultModo=Gv.modo;}
+ var cm=Math.round(Math.min(1,Gv.p/.48)*10);
+ $('misP').innerHTML='<div>Apertura della cervice<b>'+(!p?'chiusa':f===0?cm+' cm':f===1?'10 cm':'si richiude')+'</b></div><div>Durata<b style="font-size:15px">'+(p?PARTO[f].q:'Premi Riproduci')+'</b></div>';
+ $('somP').textContent=p?PARTO[f].b:'';segui($('tabP'),p?f:-1);
+ if(sf){$('infoT5').textContent='Che settimana è?';$('infoD5').textContent='Guarda la forma del corpo e la riga graduata nella scena, poi scegli la risposta.';$('clkG').textContent='Che settimana è?';$('hudG').textContent='';$('somM').textContent=$('somT').textContent='?';$('svgG').innerHTML='';segui($('tabG'),-1);}
+ else{
+  if(p){$('infoT5').textContent=(f+1)+'. '+PARTO[f].n;$('infoD5').textContent=PARTO[f].t;$('clkG').textContent='Parto · '+PARTO[f].n.toLowerCase();$('hudG').textContent=f===0?'Cervice '+cm+' cm':'';}
+  else{var t=w<14?0:w<28?1:2;$('infoT5').innerHTML='Settimana '+w+' <span class="fase-badge" style="background:'+CAPIT[t].c+'">'+CAPIT[t].n+'</span>';$('infoD5').textContent=notaDi(w)[2];$('clkG').textContent='Settimana '+w+' · '+(w<=10?'embrione':'feto');$('hudG').textContent=misL(w)+(CRE[w][1]?' · '+misP(w):'');}
+  $('somM').textContent=misL(w)+(CRE[w][1]?', '+misP(w):'');$('somT').textContent=p?'':'settimana '+w;
+  segui($('tabG'),p?-1:3+NOTE.indexOf(notaDi(w)));graficoG();}
+ $('hintG').textContent=(p?'L\'utero è aperto davanti per vedere dentro, la vagina non è disegnata.':w<=10?'Embrione vero della collezione Carnegie, ricostruito in 3D, molto ingrandito. Il tubo tagliato davanti alla pancia è l\'inizio del cordone ombelicale, intorno c\'è il sacco amniotico.':'L\'utero è aperto davanti. La placenta è attaccata alla parete e il cordone la collega al feto. Forma del feto e posizione sono indicative.')+' Trascina per ruotare, pizzica o usa la rotella per ingrandire, con il tasto a quattro frecce sposti la vista.';
+ $('lvS').disabled=!!sf;etichettaG();if(grav)grav.ridisegna();}
+function vaiX(x){if(Gv.sf&&!Gv.sf.ok)return;Gv.play=false;Gv.x=Math.min(X1,Math.max(6,x));mostra5();}
 function sfidaG(){if(Gv.sf&&!Gv.sf.ok)return;var L=[6,7,8,10,12,16,20,28,36].filter(function(x){return x!==Gv.w;}),w=L[Math.floor(Math.random()*L.length)],C=[6,8,10,12,16,20,24,28,32,36,40].filter(function(x){return Math.abs(x-w)>=(w<=8?2:w<=12?3:w<=20?6:8);});
- var o=mescola(C).slice(0,3).concat(w).sort(function(a,b){return a-b;});Gv.sf={w:w,ok:false};if(Gv.scala){Gv.scala=false;$('lvS').setAttribute('aria-checked','false');}
- $('opG').innerHTML=o.map(function(x){return '<button class="opt" data-k="'+x+'">Settimana '+x+'</button>';}).join('');$('fbG').textContent='';$('bSfG').classList.add('hide');Gv.w=Gv.vis=w;mostra5();}
+ var o=mescola(C).slice(0,3).concat(w).sort(function(a,b){return a-b;});if(Gv.scala){Gv.scala=false;$('lvS').setAttribute('aria-checked','false');}
+ fermaG();Gv.sf={w:w,ok:false};$('opG').innerHTML=o.map(function(x){return '<button class="opt" data-k="'+x+'">Settimana '+x+'</button>';}).join('');$('fbG').textContent='';$('bSfG').classList.add('hide');Gv.x=Gv.xv=w;mostra5();}
 function iniGrav(){if(grav){grav.resize();return;}
  grav=Grav($('stage5'));
- $('tabG').querySelector('tbody').innerHTML='<tr><td>3</td><td class="n">0,1 mm</td><td class="n"></td><td>Fecondazione, zigote e blastocisti (scheda 02)</td></tr><tr><td>4</td><td class="n"></td><td class="n"></td><td>La blastocisti si impianta nell\'endometrio</td></tr><tr><td>5</td><td class="n"></td><td class="n"></td><td>Comincia l\'embrione, si formano cervello, midollo spinale e cuore</td></tr>'
-  +RIGHE.map(function(w){return '<tr data-v="'+w+'"><td>'+w+'</td><td class="n">'+misL(w)+'</td><td class="n">'+(CRE[w][1]?misP(w):'')+'</td><td>'+notaDi(w)[3]+'</td></tr>';}).join('');
- $('tabP').querySelector('tbody').innerHTML=PARTO.map(function(f,i){return '<tr data-v="'+[.25,.62,.92][i]+'"><td>'+(i+1)+'. '+f.n+'</td><td>'+f.r+'</td><td>'+f.q+'</td></tr>';}).join('');
- $('tabG').addEventListener('click',function(e){var t=e.target.closest('[data-v]');if(t&&!(Gv.sf&&!Gv.sf.ok))vaiW(+t.dataset.v);});
- $('tabP').addEventListener('click',function(e){var t=e.target.closest('[data-v]');if(t){Gv.p=+t.dataset.v;mostra5();}});
- $('svgG').addEventListener('click',function(e){if(Gv.sf&&!Gv.sf.ok)return;var r=this.getBoundingClientRect();vaiW(6+((e.clientX-r.left)/r.width*720-58)/600*34);});
- $('rgG').addEventListener('input',function(){if(Gv.modo==='p'){Gv.p=+this.value/100;mostra5();}else vaiW(+this.value);});
- $('mGr').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;Gv.modo=b.dataset.m;if(Gv.sf&&!Gv.sf.ok){Gv.sf=null;$('opG').innerHTML='';$('bSfG').classList.remove('hide');}Array.prototype.forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b);});mostra5();});
+ $('capG').innerHTML=CAPIT.map(function(c,i){return '<button data-k="'+i+'" style="flex:'+(c.z-c.a)+' 1 0;background:'+c.c+'">'+c.n+'</button>';}).join('');
+ $('capG').addEventListener('click',function(e){var b=e.target.closest('button');if(b)vaiX(CAPIT[+b.dataset.k].v);});
+ $('tabG').innerHTML=[['3','0,1 mm','Fecondazione, zigote e blastocisti (scheda 02)'],['4','','La blastocisti si impianta nell\'endometrio'],['5','','Comincia l\'embrione, si formano cervello, midollo spinale e cuore']].map(function(q){return '<button disabled><b>'+q[0]+'</b><u>'+q[1]+'</u><span>'+q[2]+'</span></button>';}).join('')
+  +NOTE.map(function(n){var a=n[0],b=n[1];return '<button data-v="'+a+'"><b>'+(a===b?a:a+'-'+b)+'</b><u>'+(a===b?misL(a)+(CRE[a][1]?' · '+misP(a):''):'da '+misL(a)+' a '+misL(b)+(CRE[a][1]?' · fino a '+misP(b):''))+'</u><span>'+n[3]+'</span></button>';}).join('');
+ $('tabP').innerHTML=PARTO.map(function(f,i){return '<button data-v="'+TAPG[3+i][0]+'" style="grid-template-columns:18px 1fr"><b>'+(i+1)+'</b><u>'+f.n+' · '+f.q.charAt(0).toLowerCase()+f.q.slice(1)+'</u><span>'+f.r+'</span></button>';}).join('');
+ [$('tabG'),$('tabP')].forEach(function(t){t.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(b)vaiX(+b.dataset.v);});});
+ $('tdT').addEventListener('toggle',function(){if(this.open)mostra5();});
+ $('svgG').addEventListener('click',function(e){var r=this.getBoundingClientRect();vaiX(Math.min(40,Math.max(6,Math.round(6+((e.clientX-r.left)/r.width*440-40)/352*34))));});
+ $('rgG').addEventListener('input',function(){Gv.play=false;Gv.x=Gv.xv=+this.value;mostra5();});
+ $('bPlayG').onclick=function(){if(Gv.play){fermaG();return;}if(Gv.x>=X1)Gv.x=6;Gv.xv=Gv.x;Gv.play=true;mostra5();};
+ croce('cr5',function(d){for(var i=TAPG.length-1;i>0&&Gv.x<TAPG[i][0]-.5*(i<3);i--);vaiX(TAPG[(i+d+TAPG.length)%TAPG.length][0]);});
  $('lvS').onclick=function(){Gv.scala=!Gv.scala;this.setAttribute('aria-checked',Gv.scala);mostra5();};
  $('bSfG').onclick=sfidaG;
  $('opG').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||!Gv.sf||Gv.sf.ok)return;var k=+b.dataset.k,w=Gv.sf.w,ok=k===w;Gv.sf.ok=true;this.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(+x.dataset.k===w)x.classList.add('ok');});if(!ok)b.classList.add('ko');
   $('fbG').innerHTML=(ok?'<b class="si">Esatto.</b> ':'<b class="no">Non proprio.</b> ')+'Alla settimana '+w+' è lungo '+misL(w)+'.';$('bSfG').textContent='Un\'altra';$('bSfG').classList.remove('hide');mostra5();});
- if(grav){schermoIntero($('bG'),$('bInteroG'),function(){setTimeout(function(){grav.resize();},30);});
-  $('bResetG').onclick=function(){grav.reset();};$('bPiuG').onclick=function(){grav.zoom(.8);};$('bMenoG').onclick=function(){grav.zoom(1.25);};}
+ /* chiudendo il gioco a metà si torna alla scena normale */
+ $('tdS').addEventListener('toggle',function(){if(!this.open&&Gv.sf&&!Gv.sf.ok){Gv.sf=null;$('opG').innerHTML='';$('bSfG').classList.remove('hide');mostra5();}});
+ if(grav){schermoIntero($('bG'),$('bInteroG'),function(on){ /* in console le tendine passano nella colonna sinistra, così non coprono la scena */
+   var L=[$('tdT'),$('tdP'),$('tdS')],dove=$('bG').querySelector(on?'.k-sx':'.k-dx');L.forEach(function(d){dove.appendChild(d);});setTimeout(function(){grav.resize();mostra5();},30);});$('stage5').addEventListener('contextmenu',function(e){e.preventDefault();});
+  $('bResetG').onclick=function(){grav.reset();};$('bPiuG').onclick=function(){grav.zoom(.8);};$('bMenoG').onclick=function(){grav.zoom(1.25);};tastoSposta('bSpostaG',grav.mano);}
  mostra5();}
 /* FINE SCHEDA 05 (script) -------------------------------------------------------------- */
 
