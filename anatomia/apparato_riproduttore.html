@@ -89,18 +89,78 @@ svg .gr{font-size:13px;font-weight:700}
 .film-clock{position:absolute;left:10px;top:8px;font-size:13px;font-weight:700;color:#cfe0ff;background:rgba(10,15,26,.7);padding:2px 10px;border-radius:999px;pointer-events:none}
 .film-cap{position:absolute;left:10px;bottom:8px;font-size:13px;color:#9fb3d1;pointer-events:none}
 .fail{padding:24px}
-#bF .solo-intero,#bA .solo-intero{display:none}
-#bF.intero,#bA.intero{display:block!important;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
-#bF.intero>div:first-child,#bA.intero>div:first-child{display:contents}
-#bF.intero .stage,#bA.intero .stage{position:absolute!important;left:var(--sl);right:var(--sr);top:var(--st,env(safe-area-inset-top,0px));bottom:calc(46% + var(--sb));height:auto!important;border:0;border-radius:0}
-#bF.intero aside,#bA.intero aside{position:absolute;z-index:3;left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));height:calc(46% - 10px);overflow:auto;background:#232b3b;border:1px solid #2a3850;border-radius:16px;padding:10px 12px}
-#bF.intero aside .card,#bA.intero aside .card{background:none;border:0;padding:0;margin:0 0 8px}
-#bF.intero aside .card h2,#bA.intero aside .card h2{font-size:18px;margin-bottom:2px}
-#bF.intero aside .card p,#bA.intero aside .card p{font-size:14px;line-height:1.35;margin:0}
+/* modalità console, uguale per le quattro schede con la scena */
+.con .solo-intero{display:none}
+.con.intero{display:block!important;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
+.con.intero>div:first-child{display:contents}
+.con.intero .stage{position:absolute!important;left:var(--sl);right:var(--sr);top:var(--st,env(safe-area-inset-top,0px));bottom:calc(46% + var(--sb));height:auto!important;border:0;border-radius:0}
+.con.intero aside{position:absolute;z-index:3;left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));height:calc(46% - 10px);overflow:auto;background:#232b3b;border:1px solid #2a3850;border-radius:16px;padding:10px 12px}
+.con.intero aside .card{background:none;border:0;padding:0;margin:0 0 10px}
+.con.intero aside .card h2{font-size:18px;margin-bottom:2px}
+.con.intero aside .card p{font-size:14px;line-height:1.35;margin:0}
+.con.intero .hide{display:none!important}
 @media(orientation:landscape){
- #bF.intero .stage,#bA.intero .stage{right:calc(340px + var(--sr));bottom:var(--sb)}
- #bF.intero aside,#bA.intero aside{left:auto;right:calc(10px + var(--sr));top:calc(10px + var(--st,env(safe-area-inset-top,0px)));bottom:calc(10px + var(--sb));width:320px;height:auto}
+ .con.intero .stage{right:calc(340px + var(--sr));bottom:var(--sb);overflow:visible!important}
+ .con.intero aside{left:auto;right:calc(10px + var(--sr));top:calc(56px + var(--st,env(safe-area-inset-top,0px)));bottom:calc(10px + var(--sb));width:320px;height:auto}
+ .con.intero .stage>.comando-scena{top:8px!important}
+ .con.intero .stage>.comando-scena:nth-of-type(1){right:-52px!important}
+ .con.intero .stage>.comando-scena:nth-of-type(2){right:-100px!important}
+ .con.intero .stage>.comando-scena:nth-of-type(3){right:-148px!important}
+ .con.intero .stage>.comando-scena:nth-of-type(4){right:-196px!important}
 }
+/* tabelle e grafici */
+.tab{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.35}
+.tab th{color:var(--mut);font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tab td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.tab td:first-child{font-weight:700;white-space:nowrap}
+.tab tbody tr[data-v]{cursor:pointer}
+.tab tbody tr.qui{background:rgba(92,196,127,.16);box-shadow:inset 3px 0 0 var(--disciplina)}
+.tab .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scorri{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sotto{margin-top:16px}
+.sotto h2{margin:0 0 8px}
+.nota{color:var(--mut);font-size:13.5px;line-height:1.4;margin:8px 2px 0}
+.scuro text{fill:#cfdaea}
+.fb1{margin:8px 0 0;font-size:15px;line-height:1.4;min-height:1.4em}
+.fb1 b.si{color:#8ee0a6}.fb1 b.no{color:var(--warn)}
+.riga-az{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.riga-az .azione{flex:none;padding:8px 18px}
+/* 02 mappa e gioco */
+.mappa{position:relative;border-radius:12px;overflow:hidden;background:#0c1426}
+.mappa img{display:block;width:100%;height:auto}
+.mappa svg{position:absolute;inset:0;width:100%;height:100%}
+.mappa g[data-c]{cursor:pointer}
+.tess{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:760px){.tess{grid-template-columns:repeat(3,1fr)}}
+.tess button{position:relative;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#0c1426;cursor:pointer;aspect-ratio:1;display:block;width:100%}
+.tess button span.im{position:absolute;inset:0;background-image:url(../immagini/anatomia/tappe_impianto.webp);background-size:600% 100%}
+.tess button b{position:absolute;left:6px;top:6px;min-width:26px;height:26px;border-radius:999px;background:var(--disciplina);color:#0a0f1a;font:700 15px/26px Calibri,Carlito,sans-serif;display:none}
+.tess button i{position:absolute;left:0;right:0;bottom:0;padding:4px 6px;font:700 12.5px/1.2 Calibri,Carlito,sans-serif;color:#fff;background:rgba(10,15,26,.82);display:none}
+.tess button.ok{border-color:#8ee0a6}.tess button.ok b,.tess button.ok i{display:block}
+.tess button.ko{border-color:var(--warn);animation:trema .3s}
+@keyframes trema{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.tess button.ko{animation:none}}
+/* 03 ciclo */
+.stage.ciclo{display:flex;flex-direction:column;height:clamp(470px,74vh,680px);background:radial-gradient(ellipse at 50% 30%,#16233b,#070b14);padding:0}
+.ciclo .figure{flex:1 1 auto;min-height:0;display:flex}
+.ciclo figure{position:relative;flex:1 1 0;min-width:0;margin:0}
+.ciclo figure canvas{position:absolute;inset:0;width:100%;height:100%}
+.ciclo figcaption{position:absolute;left:10px;top:8px;font-size:14px;font-weight:700;color:#cfe0ff;background:rgba(10,15,26,.7);border-radius:999px;padding:2px 10px}
+.ciclo figure p{position:absolute;left:10px;right:10px;bottom:4px;margin:0;font-size:13.5px;line-height:1.25;color:#c6d3e8;text-align:center}
+.ciclo #svgC{flex:0 0 auto;display:block;width:100%;height:200px;touch-action:none;cursor:ew-resize}
+@media(max-width:560px){.stage.ciclo{height:500px}.ciclo #svgC{height:190px}.ciclo figure p{font-size:12px}}
+.con.intero .ciclo #svgC{height:min(200px,38%)}
+.con.intero .stage.ciclo{padding-top:44px}
+@media(orientation:landscape){.con.intero .stage.ciclo{padding-top:0}}
+.livelli{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:center;font-size:14.5px;margin-top:8px}
+.livelli div{height:9px;border-radius:9px;background:#0d1626;overflow:hidden}
+.livelli div i{display:block;height:100%;border-radius:9px}
+/* 04 gravidanza */
+.riga-cm{position:absolute;right:14px;bottom:16px;width:14px;border:2px solid #cfe0ff;border-left:0;pointer-events:none}
+.riga-cm span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:#cfe0ff;background:rgba(10,15,26,.7);border-radius:999px;padding:1px 8px}
+.misure{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.misure div{background:#0d1626;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;color:var(--mut);line-height:1.25}
+.misure b{display:block;font-size:20px;color:var(--txt)}
 .big{font-size:17px;line-height:1.55}
 .big p{margin:0 0 10px}
 </style>
@@ -122,7 +182,7 @@ svg .gr{font-size:13px;font-weight:700}
 
 <!-- 01 Gli apparati (modelli 3D) -->
 <section id="p-01">
- <div class="layout" id="bA" data-intero>
+ <div class="layout con" id="bA" data-intero>
   <div>
    <div class="stage film" id="stage1">
     <button class="comando-scena" id="bInteroA" style="right:8px;top:8px;z-index:3"></button>
@@ -145,7 +205,7 @@ svg .gr{font-size:13px;font-weight:700}
 
 <!-- 03 Dai gameti all'impianto (film 3D) -->
 <section id="p-03" class="hide">
- <div class="layout" id="bF" data-intero>
+ <div class="layout con" id="bF" data-intero>
   <div>
    <div class="stage film" id="stage3">
     <button class="comando-scena" id="bInteroF" style="right:8px;top:8px;z-index:3"></button>
@@ -229,7 +289,15 @@ document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('cli
 function chipsHTML(lista,sel){return lista.map(function(p){return '<button class="chip'+(p.id===sel?' attivo':'')+'" data-k="'+p.id+'" style="--chip:'+p.c+'">'+p.n+'</button>';}).join('');}
 function evidenzia(svg,id){svg.classList.toggle('sel',!!id);svg.querySelectorAll('.parte').forEach(function(g){g.classList.toggle('on',!!id&&g.dataset.k.split(' ').indexOf(id)>=0);});}
 
-/* ================= 01 GLI APPARATI ================= */
+/* ---- resa dei tessuti, comune alle scene 3D: piccoli rilievi e variazioni di colore calcolati dalla scheda grafica ---- */
+var LINEARE=[];for(var li=0;li<256;li++){var lc=li/255;LINEARE[li]=lc<=.04045?lc/12.92:Math.pow((lc+.055)/1.055,2.4);}
+function TESSUTO(m,scala,forza){scala=(scala||1.2).toFixed(2);forza=(forza==null?.55:forza).toFixed(2);m.onBeforeCompile=function(s){
+ s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOP=position*'+scala+';');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;uniform mat3 normalMatrix;\nfloat h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}\nfloat tes(vec3 p){return n3(p*16.+40.)*.6+n3(p*36.8+90.)*.4;}')
+  .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float e=.012,h0=tes(vOP);vec3 gd=vec3(tes(vOP+vec3(e,0,0)),tes(vOP+vec3(0,e,0)),tes(vOP+vec3(0,0,e)))-h0;normal=normalize(normal-normalMatrix*gd*'+forza+');}')
+  .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=.9+.2*tes(vOP*.6+3.);');};
+ m.customProgramCacheKey=function(){return 'tessuto'+scala+forza;};}
+
 /* ================= 01 GLI APPARATI (modelli 3D) ================= */
 function Corpo(el){
  if(typeof THREE==='undefined'){el.insertAdjacentHTML('beforeend','<div class="fail" style="color:#e6ecf5">Il modello 3D richiede la connessione a internet. Riprova più tardi.</div>');return null;}
@@ -241,189 +309,68 @@ function Corpo(el){
  var G={f:new THREE.Group(),m:new THREE.Group()};scene.add(G.f);scene.add(G.m);G.m.visible=false;
  var V3=function(x,y,z){return new THREE.Vector3(x,y,z);},V2=function(x,y){return new THREE.Vector2(x,y);};
  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
- var PL={z:new THREE.Plane(V3(0,0,-1),0),x:new THREE.Plane(V3(1,0,0),0),x2:new THREE.Plane(V3(1,0,0),-.42)};
+ var X2=-19.5/34,PL={z:new THREE.Plane(V3(0,0,-1),0),x:new THREE.Plane(V3(-1,0,0),0),x2:new THREE.Plane(V3(-1,0,0),X2)};
  var parti={},regs=[],caps=[],modo='f',sez=false,sel=null,dirty=true;
  function mat(c,o){o=o||{};var op=o.op==null?1:o.op;
   var m=new THREE.MeshPhysicalMaterial({color:c,sheen:.4,sheenRoughness:.55,sheenColor:0xffd9cc,clearcoat:o.cc||0,clearcoatRoughness:.25,roughness:o.r==null?.55:o.r,transparent:op<1,opacity:op,side:o.side||THREE.FrontSide,depthWrite:op>=1});
   m.userData={o:op,t:op<1,plane:o.pl||null,ctx:!!o.ctx};regs.push(m);return m;}
  function add(g,id,m,order,isCap){m.userData.id=id;if(order)m.renderOrder=order;if(!parti[id])parti[id]=[];parti[id].push(m);G[g].add(m);
   if(isCap){m.visible=false;caps.push(m);}return m;}
- function pw(pts){return function(y){if(y<=pts[0][0])return pts[0][1];for(var i=1;i<pts.length;i++){if(y<=pts[i][0]){var a=pts[i-1],b=pts[i],t=(y-a[0])/(b[0]-a[0]);t=t*t*(3-2*t);return a[1]+(b[1]-a[1])*t;}}return pts[pts.length-1][1];};}
- function outline(wf,y0,y1,n){var r=[],l=[],i;for(i=0;i<=n;i++){var y=y0+(y1-y0)*i/n,w=wf(y);r.push(V2(w,y));l.push(V2(-w,y));}return r.concat(l.reverse());}
- function shape(outer,holes){var s=new THREE.Shape(outer);(holes||[]).forEach(function(h){s.holes.push(new THREE.Path(h));});return s;}
- function ellPts(cx,cy,rx,ry,rot,n){var p=[],i;n=n||40;for(i=0;i<n;i++){var a=i/n*Math.PI*2,x=Math.cos(a)*rx,y=Math.sin(a)*ry;p.push(V2(cx+x*Math.cos(rot||0)-y*Math.sin(rot||0),cy+x*Math.sin(rot||0)+y*Math.cos(rot||0)));}return p;}
- function lat(wf,y0,y1,n,fz,seg){var pts=[],i;for(i=0;i<=n;i++){var y=y0+(y1-y0)*i/n;pts.push(V2(Math.max(.0006,wf(y)),y));}var g=new THREE.LatheGeometry(pts,seg||40);g.scale(1,1,fz);return g;}
- function capShape(g,id,sh,color,z,o){var m=new THREE.Mesh(new THREE.ShapeGeometry(sh,24),mat(color,Object.assign({side:THREE.DoubleSide,r:.7},o||{})));m.position.z=z||0;return add(g,id,m,2,true);}
- function capCirc(g,id,x,y,r,color,z,par){var m=new THREE.Mesh(new THREE.CircleGeometry(r,24),mat(color,{side:THREE.DoubleSide,r:.7}));m.position.set(x,y,z);m.renderOrder=3;m.userData.id=id;if(!parti[id])parti[id]=[];parti[id].push(m);(par||G[g]).add(m);m.visible=false;caps.push(m);return m;}
- function curva(pts){return new THREE.CatmullRomCurve3(pts.map(function(p){return V3(p[0],p[1],p[2]);}));}
- /* tubo con raggio variabile lungo una curva, tra s0 e s1 */
- function tubeR(g,id,cur,s0,s1,rf,color,o){o=o||{};var N=o.n||36,seg=o.seg||12,pos=[],idx=[],i,j,N0=o.n0||V3(1,0,0);
-  for(i=0;i<=N;i++){var s=s0+(s1-s0)*i/N,p=cur.getPointAt(s),T=cur.getTangentAt(s).normalize(),B=new THREE.Vector3().crossVectors(T,N0).normalize(),Nn=new THREE.Vector3().crossVectors(B,T).normalize(),r=rf(s);
-   for(j=0;j<seg;j++){var a=j/seg*Math.PI*2,c=Math.cos(a)*r,d=Math.sin(a)*r;pos.push(p.x+Nn.x*c+B.x*d,p.y+Nn.y*c+B.y*d,p.z+Nn.z*c+B.z*d);}}
-  for(i=0;i<N;i++)for(j=0;j<seg;j++){var a1=i*seg+j,b1=i*seg+(j+1)%seg,c1=(i+1)*seg+j,d1=(i+1)*seg+(j+1)%seg;idx.push(a1,c1,b1,b1,c1,d1);}
-  var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
-  var m=new THREE.Mesh(geo,mat(color,Object.assign({side:THREE.DoubleSide},o)));return add(g,id,m,o.order||1);}
- function tubo(g,id,pts,r,color,o){var cur=curva(pts);return tubeR(g,id,cur,0,1,function(){return r;},color,Object.assign({n:Math.max(12,pts.length*8),seg:8},o||{}));}
- function conico(g,id,pts,r0,r1,color,o){var cur=curva(pts);return tubeR(g,id,cur,0,1,function(s){return r0+(r1-r0)*s;},color,Object.assign({n:Math.max(12,pts.length*8),seg:10},o||{}));}
- function sfera(g,id,c,x,y,z,sx,sy,sz,o){var m=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),mat(c,o));m.scale.set(sx,sy||sx,sz||sx);m.position.set(x,y,z);return add(g,id,m,1);}
- function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-
- /* ================= APPARATO FEMMINILE (modello in modelli/femminile.bin) =================
-    Utero e ovaie dalle forme dello Human Reference Atlas, il resto modellato. Ogni parte ha posizioni, normali e colori;
-    le facce del taglio sono piatte, sul piano z=0, e usano l'immagine femminile_taglio.webp. */
- /* grana fine del tessuto, calcolata dalla scheda grafica (piccoli rilievi e variazioni di colore) */
- function tessuto(m){m.onBeforeCompile=function(s){
-  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOP=position*1.2;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;uniform mat3 normalMatrix;\nfloat h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}\nfloat tes(vec3 p){return n3(p*16.+40.)*.6+n3(p*36.8+90.)*.4;}')
-   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float e=.012,h0=tes(vOP);vec3 gd=vec3(tes(vOP+vec3(e,0,0)),tes(vOP+vec3(0,e,0)),tes(vOP+vec3(0,0,e)))-h0;normal=normalize(normal-normalMatrix*gd*.55);}')
-   .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=.9+.2*tes(vOP*.6+3.);');};}
+ /* grana fine del tessuto, calcolata dalla scheda grafica (vedi TESSUTO) */
  var centri={},velo=null;
- (function(){
-  var avviso=document.createElement('div');avviso.className='film-clock';avviso.textContent='Carico il modello…';el.appendChild(avviso);
-  Promise.all([fetch('modelli/femminile.bin').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}),
-   new Promise(function(ok,no){new THREE.TextureLoader().load('../immagini/anatomia/femminile_taglio.webp',ok,null,no);})]).then(function(x){
-   var buf=x[0],tex=x[1],nj=new DataView(buf).getUint32(0,true),M=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,nj))),o=4+nj,su4=function(n){return (n+3)&~3;};
-   tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());
-   var lin=[];for(var i=0;i<256;i++){var c=i/255;lin[i]=c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);}
+ /* ================= MODELLI =================
+    modelli/femminile.bin e modelli/maschile.bin. Il file contiene, dopo 4 byte con la lunghezza, un indice in JSON e poi i dati.
+    Ogni parte ha posizioni, normali e colori per vertice; i tagli sono facce piatte che usano un'immagine.
+    Femminile, utero e ovaie dallo Human Reference Atlas. Maschile, proporzioni da BodyParts3D. Il resto è modellato. */
+ function modello(g,file,immagini,scelta){
+  var avviso=document.createElement('div');avviso.className='film-clock';avviso.textContent='Carico il modello…';if(g==='f')el.appendChild(avviso);
+  var tx=immagini.map(function(u){return new Promise(function(ok,no){new THREE.TextureLoader().load(u,ok,null,no);});});
+  Promise.all([fetch(file).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})].concat(tx)).then(function(x){
+   var buf=x[0],nj=new DataView(buf).getUint32(0,true),M=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,nj))),o=4+nj,q4=function(n){return (n+3)&~3;};
+   for(var t=1;t<x.length;t++){x[t].colorSpace=THREE.SRGBColorSpace;x[t].anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());}
    M.parti.forEach(function(p){
-    var q=new Int16Array(buf,o,p.nv*3);o+=su4(p.nv*6);var nn=new Int8Array(buf,o,p.nv*3);o+=su4(p.nv*3);var cc=new Uint8Array(buf,o,p.nv*3);o+=su4(p.nv*3);var ix=new Uint16Array(buf,o,p.ni);o+=su4(p.ni*2);
-    var P=new Float32Array(p.nv*3),N=new Float32Array(p.nv*3),C=new Float32Array(p.nv*3);
-    for(var k=0;k<p.nv*3;k++){var a=k%3;P[k]=M.min[a]+(q[k]+32767)/65534*(M.max[a]-M.min[a]);N[k]=nn[k]/127;C[k]=lin[cc[k]];}
-    var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.setIndex(new THREE.BufferAttribute(ix,1));
-    var leg=p.n==='leg',m=mat(0xffffff,{side:THREE.DoubleSide,r:.46,cc:.45,op:leg?.5:1,ctx:leg,pl:leg||p.n==='vulva'?null:'z'});m.vertexColors=true;m.userData.luce=true;tessuto(m);
-    var me=new THREE.Mesh(g,m);add('f',leg?'ctx':p.n,me,leg?0:1);if(leg)velo=me;
-    if(!leg){var b=new THREE.Box3(),v=new THREE.Vector3(),due=p.n==='tube'||p.n==='ovaie';for(k=0;k<p.nv;k++){v.fromArray(P,k*3);if(!due||v.x>.3)b.expandByPoint(v);}
-     var s=b.getSize(new THREE.Vector3()),z=b.getCenter(new THREE.Vector3());centri[p.n]={x:z.x,y:z.y,z:0,rad:clamp(Math.max(s.x,s.y)*2.3+1,3.6,9)};}});
+    var q=new Int16Array(buf,o,p.nv*3);o+=q4(p.nv*6);var nn=new Int8Array(buf,o,p.nv*3);o+=q4(p.nv*3);var cc=new Uint8Array(buf,o,p.nv*3);o+=q4(p.nv*3);var ix=new Uint16Array(buf,o,p.ni);o+=q4(p.ni*2);
+    var P=new Float32Array(p.nv*3),N=new Float32Array(p.nv*3),C=new Float32Array(p.nv*3),k;
+    for(k=0;k<p.nv*3;k++){var a=k%3;P[k]=M.min[a]+(q[k]+32767)/65534*(M.max[a]-M.min[a]);N[k]=nn[k]/127;C[k]=LINEARE[cc[k]];}
+    var ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(P,3));ge.setAttribute('normal',new THREE.BufferAttribute(N,3));ge.setAttribute('color',new THREE.BufferAttribute(C,3));ge.setIndex(new THREE.BufferAttribute(ix,1));
+    var e=scelta(p.n),m=mat(0xffffff,{side:THREE.DoubleSide,r:.46,cc:.45,op:e.op||1,ctx:e.id==='ctx',pl:e.pl});m.vertexColors=true;m.userData.luce=true;m.userData.velato=!!e.velato;TESSUTO(m);
+    var me=new THREE.Mesh(ge,m);add(g,e.id,me,e.velato?3:1);if(e.velo)velo=me;
+    if(e.id!=='ctx'){var b=new THREE.Box3(),v=new THREE.Vector3(),n=0;for(k=0;k<p.nv;k++){v.fromArray(P,k*3);if(!e.lato||v.x*e.lato>.3){b.expandByPoint(v);n++;}}
+     if(centri[e.id])b.union(centri[e.id].b);var s=b.getSize(new THREE.Vector3()),z=b.getCenter(new THREE.Vector3());centri[e.id]={b:b,x:z.x,y:z.y,z:g==='f'?0:z.z,rad:clamp(Math.max(s.x,s.y,g==='f'?0:s.z)*2.3+1,3.4,9)};}});
    M.tagli.forEach(function(p){
-    var f=new Float32Array(buf,o,p.nv*2);o+=p.nv*8;var ix=new Uint16Array(buf,o,p.ni);o+=su4(p.ni*2);var P=new Float32Array(p.nv*3),U=new Float32Array(p.nv*2),N=new Float32Array(p.nv*3);
-    for(var k=0;k<p.nv;k++){P[k*3]=f[k*2];P[k*3+1]=f[k*2+1];P[k*3+2]=.002;N[k*3+2]=1;U[k*2]=(f[k*2]-M.uv[0])/M.uv[2];U[k*2+1]=(f[k*2+1]-M.uv[1])/M.uv[3];}
-    var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setIndex(new THREE.BufferAttribute(ix,1));
-    var m=mat(0xffffff,{side:THREE.DoubleSide,r:.5,cc:.35});m.map=tex;m.sheen=0;m.userData.luce=true;add('f',p.n,new THREE.Mesh(g,m),2,true);});
+    var f=new Float32Array(buf,o,p.nv*5);o+=p.nv*20;var ix=new Uint16Array(buf,o,p.ni);o+=q4(p.ni*2);
+    var P=new Float32Array(p.nv*3),U=new Float32Array(p.nv*2),N=new Float32Array(p.nv*3);
+    for(var k=0;k<p.nv;k++)for(var a=0;a<3;a++){P[k*3+a]=f[k*5+a];N[k*3+a]=p.z[a];if(a<2)U[k*2+a]=f[k*5+3+a];}
+    var ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(P,3));ge.setAttribute('normal',new THREE.BufferAttribute(N,3));ge.setAttribute('uv',new THREE.BufferAttribute(U,2));ge.setIndex(new THREE.BufferAttribute(ix,1));
+    var m=mat(0xffffff,{side:THREE.DoubleSide,r:.5,cc:.35,ctx:p.n==='ctx'});m.map=x[1+p.t];m.sheen=0;m.userData.luce=true;add(g,p.n,new THREE.Mesh(ge,m),2,true);});
    avviso.remove();applica();if(sel)inquadra(sel);
-  }).catch(function(){avviso.textContent='Il modello non si è caricato. Controlla la connessione e ricarica la pagina.';});
- })();
-
- /* ================= APPARATO MASCHILE (taglio sagittale, piano x) ================= */
- (function(){
-  var g='m',X='x';
-  function capX(id,sh,color,x,o){var m=new THREE.Mesh(new THREE.ShapeGeometry(sh,24),mat(color,Object.assign({side:THREE.DoubleSide,r:.7},o||{})));m.rotation.y=-Math.PI/2;m.position.x=x;return add(g,id,m,2,true);}
-  function dotX(id,z,y,r,color,x){var m=new THREE.Mesh(new THREE.CircleGeometry(r,16),mat(color,{side:THREE.DoubleSide,r:.7}));m.rotation.y=-Math.PI/2;m.position.set(x+.001,y,z);m.renderOrder=3;m.userData.id=id;parti[id].push(m);G[g].add(m);m.visible=false;caps.push(m);return m;}
-  /* contesto: vescica e ureteri (solo per orientarsi) */
-  sfera(g,'ctx',0x9fb3c8,0,2.1,-.1,.7,.66,.66,{pl:X,op:.3,ctx:1});
-  capX('ctx',shape(ellPts(-.1,2.1,.66,.66,0,48),[ellPts(-.1,2.08,.58,.58,0,48)]),0xb8c6d4,0,{ctx:1});
-  [-1,1].forEach(function(s){tubo(g,'ctx',[[s*.5,2.6,-.5],[s*.4,2.2,-.55],[s*.25,1.8,-.4]],.04,0xb8c6d4,{pl:X,op:.5,ctx:1});});
-  /* prostata */
-  sfera(g,'prostata',0xd9a066,0,1.18,0,.45,.4,.42,{pl:X});
-  capX('prostata',shape(ellPts(0,1.18,.42,.4,0,48),[ellPts(.02,1.18,.05,.1,0,16)]),0xc98f58,0);
-  for(var i=0;i<14;i++){var a=i*2.4,rr=.1+.24*((i*7)%11)/11;dotX('prostata',Math.cos(a)*rr,1.18+Math.sin(a)*rr*.9,.022,0xe7bb85,0);}
-  /* ghiandole bulbouretrali */
-  [-1,1].forEach(function(s){sfera(g,'bulbouretrale',0xe7c36b,s*.2,.6,.08,.1,.1,.1,{pl:X});});
-  /* vescicole seminali, a sacculi */
-  [-1,1].forEach(function(s){for(var k=0;k<7;k++){var t=k/6;sfera(g,'vescicole',0xe0b04a,s*(.4-.25*t)+Math.sin(k*2)*.02,1.62-.42*t,-.58+.22*t,.11+.02*Math.sin(k*1.7),.13,.11,{pl:X});}});
-  /* scroto: sacco aperto lungo il piano di taglio */
-  sfera(g,'scroto',0xdcae93,0,-1.0,0,1.0,.85,.58,{pl:X,op:.3});
-  capX('scroto',shape(ellPts(0,-1.0,.58,.85,0,60),[ellPts(0,-1.0,.52,.79,0,60)]),0xe3b49a,0);
-  [-1,1].forEach(function(s){
-   var tx=s*.42,TY=-1.02,PLT=s>0?'x2':X;
-   sfera(g,'testicoli',0xf2ead8,tx,TY,0,.28,.46,.3,{pl:PLT,op:.42});
-   var Mw=V3(tx,TY+.2,-.2);
-   function ttube(pts,r,color,order){var m=new THREE.Mesh(new THREE.TubeGeometry(curva(pts),Math.max(30,pts.length*4),r,6,false),mat(color,{pl:PLT,r:.55}));return add(g,'testicoli',m,order||2);}
-   /* tubuli seminiferi, avvolti a gomitolo dentro i lobuli, che convergono nella rete testis */
-   var tr=mulberry(40+s+5),nl=0;
-   while(nl<12){var dv=V3(tr()*2-1,tr()*2-1,tr()*2-1).normalize();if(dv.y>.2&&dv.z<-.2)continue;nl++;
-    var P0=V3(dv.x*.28*.84,dv.y*.46*.84,dv.z*.3*.84),M0=V3(0,.2,-.2),ax=M0.clone().sub(P0),n1=new THREE.Vector3().crossVectors(ax,V3(0,0,1)).normalize(),n2=new THREE.Vector3().crossVectors(ax,n1).normalize(),ph=tr()*6,pts=[];
-    for(var u=0;u<=1.001;u+=.025){var am=.06*(1-.55*u);pts.push([tx+P0.x+ax.x*u+(n1.x*Math.sin(u*22+ph)+n2.x*Math.cos(u*17+ph))*am,TY+P0.y+ax.y*u+(n1.y*Math.sin(u*22+ph)+n2.y*Math.cos(u*17+ph))*am,P0.z+ax.z*u+(n1.z*Math.sin(u*22+ph)+n2.z*Math.cos(u*17+ph))*am]);}
-    ttube(pts,.0085,0xf2cf62,2);}
-   sfera(g,'testicoli',0xb98a52,Mw.x,Mw.y,Mw.z,.05,.04,.04,{pl:PLT});
-   for(var ed=0;ed<4;ed++)ttube([[Mw.x,Mw.y,Mw.z],[tx+s*.1,TY+.3,-.2+ed*.01],[s*.52,-.66+ed*.015,-.22],[s*.62,-.58,-.18]],.011,0xc9a06c,2);
-   if(s>0){
-    var tgc=new THREE.Group();tgc.position.set(tx,TY,0);tgc.rotation.y=-Math.PI/2;G[g].add(tgc);
-    function tc(m,zz){m.userData.id='testicoli';m.renderOrder=3;parti.testicoli.push(m);m.position.z=zz;tgc.add(m);m.visible=false;caps.push(m);return m;}
-    function te2(rx,ry,cx,cy,c,zz){return tc(new THREE.Mesh(new THREE.ShapeGeometry(shape(ellPts(cx,cy,rx,ry,0,48)),24),mat(c,{side:THREE.DoubleSide,r:.7})),zz);}
-    te2(.3,.46,0,0,0xf4efe4,.001);te2(.27,.43,0,0,0xe2c08c,.002);
-    var M2=V2(-.2,.2),hits=[],na=9,ai;
-    for(ai=0;ai<=na;ai++){var an=(-72+144*ai/na)*Math.PI/180,dx=Math.cos(an),dy=Math.sin(an),A=dx*dx/(.27*.27)+dy*dy/(.43*.43),B=2*(M2.x*dx/(.27*.27)+M2.y*dy/(.43*.43)),C=M2.x*M2.x/(.27*.27)+M2.y*M2.y/(.43*.43)-1,tt3=(-B+Math.sqrt(B*B-4*A*C))/(2*A);hits.push(V2(M2.x+dx*tt3*.99,M2.y+dy*tt3*.99));}
-    for(ai=0;ai<na;ai++){var wd=new THREE.Shape([M2,hits[ai],hits[ai+1]]);if(ai%2===0)tc(new THREE.Mesh(new THREE.ShapeGeometry(wd),mat(0xd2a96f,{side:THREE.DoubleSide,r:.7})),.0025);
-     var mid=hits[ai].clone().add(hits[ai+1]).multiplyScalar(.5),dd=mid.clone().sub(M2),nn=V2(-dd.y,dd.x).normalize();
-     for(var tb=0;tb<2;tb++){var pp=[],ph2=ai*1.7+tb*2.4;for(var u2=0;u2<=1.001;u2+=.03){var base=mid.clone().multiplyScalar(.9).add(M2.clone().multiplyScalar(.1)).lerp(M2.clone().add(dd.clone().multiplyScalar(.12)),u2),off=(tb?.028:-.028)+Math.sin(u2*(13+tb*3)+ph2)*.03*(1-.4*u2);pp.push([base.x+nn.x*off,base.y+nn.y*off,.006]);}
-      var cur2=curva(pp);tc(new THREE.Mesh(new THREE.TubeGeometry(cur2,60,.0125,6,false),mat(0xa57a2a,{r:.6})),.0);tc(new THREE.Mesh(new THREE.TubeGeometry(cur2,60,.0085,6,false),mat(0xf2cf62,{r:.5})),.002);}}
-    for(ai=0;ai<=na;ai++){var sp0=hits[ai].clone().sub(M2),L2=sp0.length(),spm=new THREE.Mesh(new THREE.PlaneGeometry(L2,.01),mat(0xeee0c0,{side:THREE.DoubleSide}));spm.rotation.z=Math.atan2(sp0.y,sp0.x);spm.position.set(M2.x+sp0.x/2,M2.y+sp0.y/2,.003);tc(spm,.003);}
-    te2(.055,.05,M2.x,M2.y,0xb98a52,.005);
-   }
-   /* epididimo: testa, corpo e coda */
-   var ep=[];for(var i=0;i<=40;i++){var t=i/40,yy=-.58-t*.9,xx=s*(.7+.08*Math.sin(t*Math.PI)),zz=-.22-.1*Math.sin(t*Math.PI)+Math.sin(i*1.6)*.01;ep.push([xx,yy,zz]);}
-   tubeR(g,'epididimo',curva(ep),0,1,function(t){return .06+.05*Math.exp(-t*7)+.03*t*(1-t);},0xa3708a,{pl:X,n:60});
-   sfera(g,'epididimo',0xa3708a,s*.62,-.58,-.18,.12,.1,.1,{pl:X});
-   /* funicolo spermatico, dotto deferente e vasi */
-   tubo(g,'funicolo',[[s*.5,-.55,-.1],[s*.42,0,-.08],[s*.34,.45,-.06],[s*.3,.85,-.06]],.13,0xe6c9d3,{pl:X,op:.55});
-   tubo(g,'funicolo',[[s*.46,-.45,-.04],[s*.4,0,-.03],[s*.33,.45,-.03],[s*.3,.85,-.04]],.016,0xd23a3a,{pl:X});
-   for(var v=0;v<5;v++){var vp=[];for(var q2=0;q2<=14;q2++){var u2=q2/14;vp.push([s*(.44-.14*u2)+Math.sin(u2*14+v)*.045,-.42+u2*.62,-.08+Math.cos(u2*13+v*2)*.045]);}tubo(g,'funicolo',vp,.012,0x3a5bd0,{pl:X});}
-   var vas=[[s*.64,-1.45,-.26],[s*.8,-1.0,-.34],[s*.58,-.4,-.14],[s*.4,.2,-.08],[s*.32,.8,-.1],[s*.3,1.2,-.3],[s*.26,1.4,-.5],[s*.16,1.3,-.38],[s*.06,1.15,-.12]];
-   tubeR(g,'deferente',curva(vas),0,1,function(t){return t<.78?.03:.03+.03*Math.sin((t-.78)/.22*Math.PI*.6);},0x6f9bd0,{pl:X,n:90});
-  });
-  /* pene, asse nel piano y z */
-  var ax=curva([[0,.45,.18],[0,.28,.95],[0,.02,1.75],[0,-.26,2.55]]);
-  var Rs=function(s){return s<.02?.25:.245;};
-  var P=function(s){return ax.getPointAt(s);},D=function(s){var T=ax.getTangentAt(s);return V3(0,T.z,-T.y);};
-  var skin=tubeR(g,'pene',ax,0,.9,function(s){return Rs(s);},0xeab8a2,{pl:X,n:40,seg:20});
-  /* prepuzio */
-  tubeR(g,'prepuzio',ax,.78,.97,function(s){var u=(s-.78)/.19;return .3*(1-.12*u*u)-.02*Math.pow(u,6);},0xf4cdb9,{pl:X,n:20,seg:20,op:.9});
-  /* glande */
-  var Rg=function(s){if(s<.86)return .0;var u=(s-.86)/.14;return .29*Math.sqrt(Math.max(0,1-Math.pow(Math.max(0,(u-.35)/.65),2)))*(u<.35?.85+.15*u/.35:1);};
-  tubeR(g,'glande',ax,.86,1,function(s){var u=(s-.86)/.14;return Math.max(.0004,.28*Math.sqrt(Math.max(0,1-Math.pow(u*1.0,2.4)))*(.9+.1*Math.sin(u*Math.PI)));},0xe0847f,{pl:X,n:20,seg:20});
-  var cor=new THREE.Mesh(new THREE.TorusGeometry(.275,.032,8,28),mat(0xd2706c,{pl:X}));var pc=P(.88),Tq=ax.getTangentAt(.88);cor.position.copy(pc);cor.quaternion.setFromUnitVectors(V3(0,0,1),Tq);add(g,'glande',cor,1);
-  /* corpi cavernosi, con le radici */
-  [-1,1].forEach(function(s){
-   var cp=[[s*.3,.78,-.38],[s*.2,.62,-.12]];for(var i=0;i<=8;i++){var t=i/8*.9,pp=P(t),dd=D(t);cp.push([s*.088,pp.y+dd.y*.07,pp.z+dd.z*.07]);}
-   tubeR(g,'cavernosi',curva(cp),0,1,function(t){return .13;},0xd99a98,{pl:X,n:50,seg:14});});
-  /* corpo spongioso con bulbo e uretra */
-  var sp=[];for(var i2=0;i2<=8;i2++){var t2=i2/8*.97,pp2=P(t2),dd2=D(t2);sp.push([0,pp2.y-dd2.y*.1,pp2.z-dd2.z*.1]);}
-  tubeR(g,'spongioso',curva(sp),0,1,function(t){return t>.93?.11+(t-.93)*1.2:.1;},0xc27b93,{pl:X,n:50,seg:14});
-  sfera(g,'spongioso',0xc27b93,0,.4,.03,.17,.15,.2,{pl:X});
-  tubeR(g,'uretra',curva([[0,.4,.02]].concat(sp.slice(1)).concat([[0,sp[8][1]-.02,sp[8][2]+.14]])),0,1,function(){return .034;},0xb64a45,{pl:X,n:60,seg:10});
-  tubeR(g,'uretra',curva([[0,1.65,-.05],[0,1.3,0],[0,.95,.04],[0,.62,.1],[0,.42,.03]]),0,1,function(){return .045;},0xb64a45,{pl:X,n:30,seg:10});
-  /* sezione del pene, nastro sul piano x=0 */
-  function band(s0,s1,o0f,o1f,color,order){
-   var N=40,pos=[],idx=[],i,col=new THREE.Color(color);
-   for(i=0;i<=N;i++){var s=s0+(s1-s0)*i/N,p=P(s),d=D(s),a=o0f(s),b=o1f(s);pos.push(0,p.y+d.y*a,p.z+d.z*a,0,p.y+d.y*b,p.z+d.z*b);}
-   for(i=0;i<N;i++){var q=i*2;idx.push(q,q+1,q+2,q+1,q+3,q+2);}
-   var gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));gg.setIndex(idx);gg.computeVertexNormals();
-   return gg;}
-  function bandMesh(id,s0,s1,o0f,o1f,color,z){var m=new THREE.Mesh(band(s0,s1,o0f,o1f,color),mat(color,{side:THREE.DoubleSide,r:.7}));m.position.x=-.0015*(z||0);return add(g,id,m,3+(z||0),true);}
-  var cst=function(v){return function(){return v;};};
-  bandMesh('pene',0,.9,cst(-.245),cst(.245),0xeab8a2,0);
-  bandMesh('pene',0,.9,cst(-.215),cst(.215),0xf3e3d6,1);
-  bandMesh('cavernosi',0,.9,cst(.0),cst(.2),0xd99a98,2);
-  bandMesh('spongioso',0,.9,cst(-.205),cst(-.01),0xc27b93,2);
-  bandMesh('uretra',0,.97,cst(-.134),cst(-.066),0xb64a45,3);
-  bandMesh('uretra',0,.97,cst(-.114),cst(-.086),0x6d2428,4);
-  bandMesh('glande',.88,1,function(s){return -Rg(s);},function(s){return Rg(s);},0xe0847f,2);
-  bandMesh('uretra',.88,1.0,cst(-.12),cst(-.08),0x6d2428,4);
-  bandMesh('prepuzio',.78,.97,function(s){return Rg(s)>.01?Rg(s):.245;},function(s){return (Rg(s)>.01?Rg(s):.245)+.045;},0xf4cdb9,3);
-  bandMesh('prepuzio',.78,.97,function(s){return -((Rg(s)>.01?Rg(s):.245)+.045);},function(s){return -(Rg(s)>.01?Rg(s):.245);},0xf4cdb9,3);
- })();
+  }).catch(function(){avviso.textContent='Il modello non si è caricato. Controlla la connessione e ricarica la pagina.';if(!avviso.parentNode)el.appendChild(avviso);});}
+ var IM='../immagini/anatomia/';
+ modello('f','modelli/femminile.bin',[IM+'femminile_taglio.webp'],function(n){return n==='leg'?{id:'ctx',op:.5,velo:true}:{id:n,pl:n==='vulva'?null:'z',lato:n==='tube'||n==='ovaie'?1:0};});
+ /* piano x taglia a metà il corpo, piano x2 taglia il testicolo destro nel suo centro */
+ modello('m','modelli/maschile.bin',[IM+'maschile_taglio.webp',IM+'maschile_taglio_testicolo.webp'],function(n){return {id:n,pl:n==='testicoli'||n==='epididimo'?'x2':'x',velato:n==='pene'||n==='scroto'};});
 
  /* ---------- stato: sezione, selezione, dimmer ---------- */
- var LIMITE={z:function(p){return p.z<=.002;},x:function(p){return p.x>=-.002;},x2:function(p){return p.x>=.418;}};
+ var LIMITE={z:function(p){return p.z<=.002;},x:function(p){return p.x<=.004;},x2:function(p){return p.x<=X2+.004;}};
  function applica(){
   regs.forEach(function(m){var pl=m.userData.plane;m.clippingPlanes=(sez&&pl)?[PL[pl]]:null;m.needsUpdate=true;});
   caps.forEach(function(c){c.visible=sez;});
   if(velo)velo.position.z=sez?-.3:0; /* in sezione il legamento sta dietro, così non copre le cavità aperte */
   Object.keys(parti).forEach(function(k){parti[k].forEach(function(o){
-   var m=o.material,on=sel===k,b=m.userData.o==null?1:m.userData.o,ctx=m.userData.ctx;
+   var m=o.material,on=sel===k,vel=m.userData.velato&&!sez,b=vel?(on?.8:.34):(m.userData.o==null?1:m.userData.o),ctx=m.userData.ctx;
    if(sel&&!on){m.opacity=ctx?b*.35:b*.13;m.transparent=true;m.depthWrite=false;}
-   else{m.opacity=b;m.transparent=!!m.userData.t;m.depthWrite=!m.userData.t;}
+   else{m.opacity=b;m.transparent=!!m.userData.t||vel;m.depthWrite=!m.transparent;}
    if(m.emissive)m.emissive.setHex(0);
    if(sel&&on&&!ctx&&m.color){if(!m.emissive)m.emissive=new THREE.Color(0);m.emissive.copy(m.color).multiplyScalar(m.userData.luce?.05:.28);}
    m.needsUpdate=true;});});
   dirty=true;}
  /* ---------- camera e puntatore ---------- */
- var VISTE={f:{th:.18,ph:1.46,rad:11.3,ty:-.35,tz:0},m:{th:-1.0,ph:1.42,rad:9.5,ty:.3,tz:.7}};
+ var VISTE={f:{th:.18,ph:1.46,rad:11.3,ty:-.35,tz:0},m:{th:.95,ph:1.44,rad:11.6,ty:-.05,tz:-.05}};
  var V=VISTE.f,th=V.th,ph=V.ph,rad=V.rad,fit=1,onPick=null,T={x:0,y:V.ty,z:0},va=null,tv=0;
  /* la camera scivola verso il punto scelto in T_VISTA millisecondi */
  var T_VISTA=700;
  function verso(x,y,z,r){va={a:[T.x,T.y,T.z,rad],b:[x,y,z,r],u:0};tv=performance.now();dirty=true;}
- function inquadra(id){if(modo!=='f')return;var c=id&&centri[id];if(c)verso(c.x,c.y,c.z,c.rad);else verso(0,V.ty,V.tz,V.rad);}
+ function inquadra(id){var c=id&&centri[id];if(c)verso(c.x,c.y,c.z,c.rad);else verso(0,V.ty,V.tz,V.rad);}
  function sposta(dx,dy){var k=rad*fit*.65/Math.max(200,el.clientHeight);T.x=clamp(T.x-dx*k*Math.cos(th),-3,3);T.z=clamp(T.z+dx*k*Math.sin(th),-3,3);T.y=clamp(T.y+dy*k*Math.sin(ph),-3.6,2.6);}
  var cv=R.domElement,ptr=new Map(),pd=0,mosso=0,t0=0;
  var dist=function(){var a=Array.from(ptr.values());return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);};
@@ -443,20 +390,20 @@ function Corpo(el){
   var hit=ray.intersectObjects(G[modo].children,true).filter(function(h){
    var o=h.object;if(!o.visible||!o.userData.id||o.userData.id==='ctx')return false;
    var pl=o.material&&o.material.userData.plane;if(sez&&pl&&!LIMITE[pl](h.point))return false;
-   if(sel&&o.material.opacity<.2&&o.userData.id!==sel)return false;return true;})[0];
+   if(sel&&o.material.opacity<.2&&o.userData.id!==sel)return false;if(o.material.userData.velato&&!sez&&sel!==o.userData.id)return false;return true;})[0];
   if(onPick)onPick(hit?hit.object.userData.id:null);}
  function resize(){var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit=Math.max(1,1.05/cam.aspect);dirty=true;}
  if(window.ResizeObserver)new ResizeObserver(resize).observe(el);else window.addEventListener('resize',resize);
  (function loop(){requestAnimationFrame(loop);if(!dirty||el.offsetParent===null)return;dirty=false;
   if(va){var u=reduce?1:clamp((performance.now()-tv)/T_VISTA,0,1),k=u*u*(3-2*u),m4=va.a.map(function(a,i){return a+(va.b[i]-a)*k;});T.x=m4[0];T.y=m4[1];T.z=m4[2];rad=m4[3];if(u>=1)va=null;dirty=!!va;}
-  var d=rad*fit;cam.position.set(T.x+d*Math.sin(ph)*Math.sin(th),T.y+d*Math.cos(ph),(modo==='m'?T.z-.7:T.z)+d*Math.sin(ph)*Math.cos(th));cam.lookAt(T.x,T.y,T.z);R.render(scene,cam);})();
+  var d=rad*fit;cam.position.set(T.x+d*Math.sin(ph)*Math.sin(th),T.y+d*Math.cos(ph),T.z+d*Math.sin(ph)*Math.cos(th));cam.lookAt(T.x,T.y,T.z);R.render(scene,cam);})();
  resize();applica();
  return {resize:resize,
-  setModo:function(m){modo=m;G.f.visible=m==='f';G.m.visible=m==='m';V=VISTE[m];th=(m==='m'&&sez)?-1.45:V.th;ph=V.ph;rad=V.rad;va=null;T={x:0,y:V.ty,z:V.tz};sel=null;applica();},
-  setSez:function(on){sez=!!on;if(modo==='f'&&sez&&Math.cos(th)<.5)th=V.th;if(modo==='m')th=sez?-1.45:VISTE.m.th;applica();},
+  setModo:function(m){modo=m;G.f.visible=m==='f';G.m.visible=m==='m';V=VISTE[m];th=(m==='m'&&sez)?1.5:V.th;ph=V.ph;rad=V.rad;va=null;T={x:0,y:V.ty,z:V.tz};sel=null;applica();},
+  setSez:function(on){sez=!!on;if(modo==='f'&&sez&&Math.cos(th)<.5)th=V.th;if(modo==='m')th=sez?1.5:VISTE.m.th;applica();},
   evid:function(id){sel=id;applica();inquadra(id);},
   onPick:function(f){onPick=f;},
-  reset:function(){th=(modo==='m'&&sez)?-1.45:V.th;ph=V.ph;verso(0,V.ty,V.tz,V.rad);},
+  reset:function(){th=(modo==='m'&&sez)?1.5:V.th;ph=V.ph;verso(0,V.ty,V.tz,V.rad);},
   zoom:function(f){va=null;rad=clamp(rad*f,2.6,22);dirty=true;}};
 }
 
@@ -474,15 +421,14 @@ var ORG={
  vescicole:{n:'Vescicole seminali',c:'#e0b04a',d:'Due ghiandole dietro la vescica. Producono molti dei componenti del liquido seminale.'},
  prostata:{n:'Prostata',c:'#d9a066',d:'Ghiandola sotto la vescica, attraversata dall\'uretra. Produce il liquido seminale che si unisce agli spermatozoi.'},
  uretra:{n:'Uretra',c:'#d4605a',d:'Il condotto interno al pene, usato per eliminare sia l\'urina sia il seme, mai nello stesso momento.'},
- pene:{n:'Pene',c:'#efb8a3',d:'Organo esterno fatto di tessuti erettili. La pelle copre due corpi cavernosi e un corpo spongioso, attraversato dall\'uretra da cui escono urina e seme, e finisce con il glande.'},
+ pene:{n:'Pene',c:'#efb8a3',d:'Organo esterno fatto di tessuti erettili. La pelle copre due corpi cavernosi e un corpo spongioso, attraversato dall\'uretra da cui escono urina e seme, e finisce con il glande. La pelle che copre in parte il glande è il prepuzio.'},
  cavernosi:{n:'Corpi cavernosi',c:'#d99a98',d:'Due cilindri di tessuto spugnoso, uno accanto all\'altro. Durante l\'erezione si riempiono di sangue e il pene diventa più rigido e più lungo. Le loro radici si ancorano all\'osso pubico.'},
  spongioso:{n:'Corpo spongioso',c:'#c27b93',d:'Cilindro di tessuto erettile sotto i corpi cavernosi, attraversato dall\'uretra. Alla base forma il bulbo, all\'estremità si allarga nel glande.'},
  funicolo:{n:'Funicolo spermatico',c:'#e3cfd6',d:'Il cordone che sospende il testicolo e lo collega all\'interno del corpo attraverso il canale inguinale. Contiene il dotto deferente, vasi sanguigni, nervi e vasi linfatici.'},
  bulbouretrale:{n:'Ghiandola bulbouretrale',c:'#e7c36b',d:'Due piccole ghiandole sotto la prostata. Versano nell\'uretra un liquido chiaro e lubrificante.'},
- glande:{n:'Glande',c:'#e0847f',d:'L\'estremità rigonfia del pene, ricca di terminazioni nervose. Alla punta si apre l\'uretra.'},
- prepuzio:{n:'Prepuzio',c:'#f4cdb9',d:'La piega di pelle che copre in parte il glande e che può scorrere all\'indietro.'}};
-var LISTA={f:['ovaie','tube','utero','cervice','vagina','vulva'],m:['testicoli','scroto','epididimo','funicolo','deferente','vescicole','prostata','bulbouretrale','uretra','pene','cavernosi','spongioso','glande','prepuzio']};
-var HINT1={f:'Utero e ovaie ricavati dai modelli dello Human Reference Atlas, le altre parti modellate. L\'apparato è disteso come in una tavola anatomica, il velo ai lati è il legamento largo. Due dita, oppure Maiusc e il mouse, spostano la vista.',m:'Modello 3D schematico, non in scala e senza texture. Con Sezione è tagliato a metà. La vescica in trasparenza serve solo per orientarsi, non fa parte dell\'apparato riproduttore.'};
+ glande:{n:'Glande',c:'#e0847f',d:'L\'estremità rigonfia del pene, ricca di terminazioni nervose. Alla punta si apre l\'uretra.'}};
+var LISTA={f:['ovaie','tube','utero','cervice','vagina','vulva'],m:['testicoli','scroto','epididimo','funicolo','deferente','vescicole','prostata','bulbouretrale','uretra','pene','cavernosi','spongioso','glande']};
+var HINT1={f:'Utero e ovaie ricavati dai modelli dello Human Reference Atlas, le altre parti modellate. L\'apparato è disteso come in una tavola anatomica, il velo ai lati è il legamento largo. Due dita, oppure Maiusc e il mouse, spostano la vista.',m:'Proporzioni ricavate dai modelli BodyParts3D, vene in blu e arterie in rosso. La pelle è velata per vedere gli organi interni. Vescica e ureteri servono solo per orientarsi, fanno parte dell\'apparato urinario.'};
 var S1={m:'f',sel:null,sez:false},corpo=null;
 function info1(){var p=S1.sel&&ORG[S1.sel];$('infoT1').textContent=p?p.n:(S1.m==='f'?'Apparato femminile':'Apparato maschile');
  $('infoD1').textContent=p?p.d:'Scegli una parte dall\'elenco o toccala nel modello. Le altre si attenuano e qui compaiono nome e funzione.';
