@@ -6,13 +6,13 @@
 <!-- © 2026 Prof. T. Tutti i diritti riservati. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Il tegumento (la pelle) - Scienza in Movimento</title>
-<meta name="description" content="La pelle in un blocco 3D (epidermide, derma, ipoderma, peli, ghiandole, vasi, nervi) e il ricambio dell'epidermide, dalla cellula che nasce alla scaglia che si stacca. Con un quiz.">
+<meta name="description" content="La pelle in 3D con epidermide, derma, ipoderma, peli e ghiandole, e il ricambio dell'epidermide, dalla cellula che nasce alla scaglia. Con quiz.">
 <link rel="canonical" href="https://scienzainmovimento.it/anatomia/tegumento.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scienza in Movimento">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Il tegumento (la pelle) - Scienza in Movimento">
-<meta property="og:description" content="La pelle in un blocco 3D (epidermide, derma, ipoderma, peli, ghiandole, vasi, nervi) e il ricambio dell'epidermide, dalla cellula che nasce alla scaglia che si stacca. Con un quiz.">
+<meta property="og:description" content="La pelle in 3D con epidermide, derma, ipoderma, peli e ghiandole, e il ricambio dell'epidermide, dalla cellula che nasce alla scaglia. Con quiz.">
 <meta property="og:url" content="https://scienzainmovimento.it/anatomia/tegumento.html">
 <meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
 <meta property="og:image:width" content="1200">
@@ -66,24 +66,78 @@ button{font-family:inherit}
 .card .chips{margin:0 0 8px}
 .card .chips:last-child{margin-bottom:0}
 .opzioni{margin-top:0}
-/* modalità console */
+#opz{margin-top:8px}
+/* modalità console, stesso schema delle altre pagine 3D (croce, colonne sinistra e destra, tasti della vista a destra) */
+.csel,.cpan,.cdesc{display:none}
+.aA,.aB{display:block}
+.freccia{width:44px;height:44px;border:0;border-radius:12px;background:#1a2333;color:#e6ecf5;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.freccia svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cnome{flex:1;text-align:center;font-size:16px;font-weight:700;color:#9be0b0;line-height:1.2}
+.barra{margin:0}
 #b3d .solo-intero{display:none}
-#b3d.intero{display:block!important;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
-#b3d.intero>div:first-child{display:contents}
+#b3d.intero{display:block!important;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--pan:#232b3b;--bordo:#2a3850}
+#b3d.intero>div:first-child,#b3d.intero aside,#b3d.intero .aA,#b3d.intero .aB,#b3d.intero .azioni{display:contents}
 #b3d.intero .solo-intero{display:flex}
-#b3d.intero .stage{position:absolute!important;left:var(--sl);right:var(--sr);top:var(--st,env(safe-area-inset-top,0px));bottom:calc(46% + var(--sb));height:auto!important;border:0;border-radius:0}
-#b3d.intero .cap{display:none}
-#b3d.intero aside{position:absolute;z-index:3;left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));height:calc(46% - 10px);overflow:auto;background:#232b3b;border:1px solid #2a3850;border-radius:16px;padding:10px 12px}
-#b3d.intero aside .card{background:none;border:0;padding:0;margin:0 0 8px}
-#b3d.intero aside .card h2{font-size:18px;margin-bottom:2px}
-#b3d.intero aside .card p{font-size:14px;line-height:1.35;margin:0}
-#b3d.intero aside .opzioni{margin-top:8px}
-#b3d.intero #mC{margin:0 0 8px;width:100%}
-#b3d.intero #mC button{flex:1}
+#b3d.intero .stage{position:absolute!important;inset:0;height:auto!important;border:0;border-radius:0;overflow:visible}
+#b3d.intero .cap,#b3d.intero .card:not(#ctrlR),#b3d.intero #pannello{display:none}
+#b3d.intero #ctrlR{display:contents;background:none;border:0;padding:0}
+#b3d.intero #ctrlR.hide{display:none!important}
+#b3d.intero .cpan{display:block;position:absolute;z-index:2;background:var(--pan);border:1px solid var(--bordo);border-radius:16px}
+#b3d.intero .csel{display:flex;align-items:center;justify-content:space-between;gap:6px;position:absolute;z-index:4}
+#b3d.intero .cdesc{display:block;position:absolute;z-index:4;margin:0;color:#c8d3e3;font-size:13px;line-height:1.35;overflow:auto}
+#b3d.intero .cdesc b{color:#9be0b0}
+#b3d.intero .modalita{position:absolute;z-index:4;margin:0;max-width:none}
+#b3d.intero #bPlay{position:absolute;z-index:4;width:60px;height:60px;border-radius:50%;padding:0!important;text-align:center;margin:0;font-size:12px;line-height:1.1;white-space:normal;box-shadow:0 0 0 4px rgba(111,208,140,.22),inset 0 -4px 0 rgba(0,0,0,.25);flex:none}
+#b3d.intero #bPlay:active{transform:scale(.94)}
+#b3d.intero .passo{position:absolute;z-index:4;margin:0;font-size:13px;color:#c8d3e3}
+#b3d.intero .barra{position:absolute;z-index:4}
+#b3d.intero .barra input{width:100%;margin:0;accent-color:var(--disciplina)}
+#b3d.intero .opzioni{position:absolute;z-index:5;margin:0;background:var(--pan);border-color:var(--bordo)}
+#b3d.intero .opzioni summary{padding:10px 14px;gap:8px}
+#b3d.intero .opzioni[open] summary::after{content:"\2715"}
+#b3d.intero .comando-console{top:calc(12px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#b3d.intero #bReset{top:calc(54px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#b3d.intero #bPiu{top:calc(96px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#b3d.intero #bMeno{top:calc(138px + var(--st))!important;right:calc(12px + var(--sr))!important}
+@media(orientation:portrait){
+ #b3d.intero .cpan.sx,#b3d.intero .cpan.dx{display:none}
+ #b3d.intero .modalita{top:calc(12px + var(--st));left:calc(12px + var(--sl));right:calc(60px + var(--sr))}
+ #b3d.intero .opzioni{left:calc(12px + var(--sl));top:calc(62px + var(--st));width:150px}
+ #b3d.intero .opzioni[open]{width:auto;right:calc(60px + var(--sr))}
+ #b3d.intero .cpan.basso{left:calc(12px + var(--sl));right:calc(12px + var(--sr));bottom:calc(12px + var(--sb));height:176px}
+ #b3d.intero .csel{left:calc(20px + var(--sl));right:calc(20px + var(--sr));bottom:calc(124px + var(--sb))}
+ #b3d.intero .cdesc{left:calc(26px + var(--sl));right:calc(26px + var(--sr));bottom:calc(22px + var(--sb));max-height:92px}
+ #b3d.intero .stage{bottom:calc(188px + var(--sb))}
+ #b3d[data-sc="1"].intero .cpan.basso{height:250px}
+ #b3d[data-sc="1"].intero .csel{bottom:calc(198px + var(--sb))}
+ #b3d[data-sc="1"].intero .cdesc{bottom:calc(98px + var(--sb));max-height:90px}
+ #b3d[data-sc="1"].intero .stage{bottom:calc(262px + var(--sb))}
+ #b3d.intero #bPlay{left:calc(24px + var(--sl));bottom:calc(20px + var(--sb))}
+ #b3d.intero .passo{left:calc(96px + var(--sl));bottom:calc(56px + var(--sb))}
+ #b3d.intero .barra{left:calc(96px + var(--sl));right:calc(26px + var(--sr));bottom:calc(22px + var(--sb))}}
 @media(orientation:landscape){
- #b3d.intero .stage{right:calc(340px + var(--sr));bottom:var(--sb)}
- #b3d.intero aside{left:auto;right:calc(10px + var(--sr));top:calc(10px + var(--st,env(safe-area-inset-top,0px)));bottom:calc(10px + var(--sb));width:320px;height:auto}
-}
+ /* la scena sta tra le due colonne; i tasti della vista, misurati dal bordo destro della scena, vanno nella colonna destra */
+ #b3d.intero .stage{left:calc(236px + var(--sl));right:calc(164px + var(--sr))}
+ #b3d.intero .cpan.sx{left:calc(12px + var(--sl));top:calc(12px + var(--st))!important;bottom:calc(12px + var(--sb));width:220px}
+ #b3d.intero .cpan.dx{right:calc(12px + var(--sr));top:calc(12px + var(--st))!important;bottom:calc(12px + var(--sb));width:148px}
+ #b3d.intero .cpan.basso{display:none}
+ #b3d.intero .modalita{left:calc(24px + var(--sl));width:196px;top:calc(22px + var(--st));flex-direction:column;border-radius:14px}
+ #b3d.intero .modalita button{padding:7px 10px;font-size:14px}
+ #b3d.intero .csel{flex-direction:column;left:calc(24px + var(--sl));width:196px;top:calc(110px + var(--st))}
+ #b3d.intero .csel .freccia svg{transform:rotate(90deg)}
+ #b3d.intero .cnome{flex:none;width:100%;font-size:15px}
+ #b3d.intero .cdesc{left:calc(26px + var(--sl));width:192px;top:calc(232px + var(--st));bottom:calc(22px + var(--sb))}
+ #b3d.intero .comando-console{right:-96px!important;top:calc(22px + var(--st))!important}
+ #b3d.intero #bReset{right:-138px!important;top:calc(22px + var(--st))!important}
+ #b3d.intero #bPiu{right:-96px!important;top:calc(64px + var(--st))!important}
+ #b3d.intero #bMeno{right:-138px!important;top:calc(64px + var(--st))!important}
+ #b3d.intero .opzioni{right:calc(20px + var(--sr));top:calc(112px + var(--st));width:132px}
+ #b3d.intero .opzioni[open]{width:260px}
+ #b3d[data-sc="1"].intero .cpan.basso{display:block;left:calc(244px + var(--sl));right:calc(172px + var(--sr));bottom:calc(12px + var(--sb));height:92px}
+ #b3d[data-sc="1"].intero .stage{bottom:calc(104px + var(--sb))}
+ #b3d.intero #bPlay{left:calc(256px + var(--sl));bottom:calc(24px + var(--sb))}
+ #b3d.intero .passo{left:calc(334px + var(--sl));bottom:calc(58px + var(--sb))}
+ #b3d.intero .barra{left:calc(334px + var(--sl));right:calc(190px + var(--sr));bottom:calc(24px + var(--sb))}}
 </style>
 <link rel="stylesheet" href="../animazioni.css">
 </head>
@@ -94,34 +148,41 @@ button{font-family:inherit}
 <p class="sub" id="sub"></p>
 
 <nav class="schede" role="tablist" aria-label="Schede">
- <button class="scheda" role="tab" aria-selected="true" data-p="0"><span class="num">01</span>Gli strati e le parti</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="1"><span class="num">02</span>Il ricambio dell'epidermide</button>
+ <button class="scheda" role="tab" aria-selected="true" data-p="0"><span class="num">01</span>Gli strati</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="1"><span class="num">02</span>Turnover cellulare</button>
  <button class="scheda" role="tab" aria-selected="false" data-p="quiz"><span class="num">03</span>Allenati</button>
 </nav>
 
 <section id="p-3d">
  <div class="layout" id="b3d" data-intero>
-  <div>
-   <div class="stage" id="stage">
+  <div class="cpan sx" aria-hidden="true"></div><div class="cpan dx" aria-hidden="true"></div><div class="cpan basso" aria-hidden="true"></div>
+  <div class="csel" id="pSel"><button class="freccia" data-d="-1" aria-label="Voce precedente" title="Voce precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="cnome" id="pNome"></span><button class="freccia" data-d="1" aria-label="Voce successiva" title="Voce successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <p class="cdesc" id="pDesc"></p>
+  <div class="scena-fissa-col">
+   <div class="stage scena-fissa" id="stage"><div id="carico" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5b6b82;font:15px Calibri,Carlito,sans-serif;pointer-events:none">Preparo il modello 3D&hellip;</div>
     <div class="cap">Modello stilizzato, non in scala</div>
     <button class="comando-scena" id="bIntero" style="right:8px;top:8px;z-index:3"></button>
     <button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
     <button class="comando-scena" id="bPiu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
     <button class="comando-scena" id="bMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
    </div>
-   <p class="hint solo-pagina" id="hint3d">Trascina per ruotare il blocco di pelle, pizzica o usa la rotella per avvicinarti, tocca una parte per leggerne la descrizione.</p>
-  </div>
-  <aside>
-   <div class="modalita solo-intero" id="mC" role="group" aria-label="Scheda"><button data-s="0" aria-pressed="true">Strati e parti</button><button data-s="1" aria-pressed="false">Il ricambio</button></div>
-   <div class="card" aria-live="polite"><h2 id="infoT"></h2><p id="infoD"></p></div>
-   <div class="card hide" id="ctrlR"><div class="azioni" style="margin-bottom:8px"><button class="azione primaria" id="bPlay" style="flex:none;padding:8px 22px">Riproduci</button></div><div class="passo"><span id="gLab">Giorno 0</span></div><input type="range" id="rgG" min="0" max="27.99" step="0.01" value="0" style="width:100%;accent-color:#5cc47f" aria-label="Giorni"></div>
-   <div class="card" id="pannello"></div>
-   <div class="proft solo-pagina"><img src="../immagini/prof_t/prof_t_biologo_vetrino_pensieroso.webp" alt="Prof. T biologo"><div class="fumetto" id="fumetto"></div></div>
-   <div class="anchor solo-pagina" id="ancora"></div>
-   <details class="opzioni">
+   <details class="opzioni" id="opz">
     <summary><b>Opzioni</b></summary>
     <button class="levetta" role="switch" id="oRot" aria-checked="false">Rotazione automatica</button>
    </details>
+   <p class="hint solo-pagina" id="hint3d">Trascina per ruotare il blocco di pelle, pizzica o usa la rotella per avvicinarti, tocca una parte per leggerne la descrizione.</p>
+  </div>
+  <aside>
+   <div class="aA">
+   <div class="modalita solo-intero" id="mC" role="group" aria-label="Scheda"><button data-s="0" aria-pressed="true">Gli strati</button><button data-s="1" aria-pressed="false">Turnover</button></div>
+   <div class="card" aria-live="polite"><h2 id="infoT"></h2><p id="infoD"></p></div>
+   </div>
+   <div class="aB">
+   <div class="card hide" id="ctrlR"><div class="azioni" style="margin-bottom:8px"><button class="azione primaria" id="bPlay" style="flex:none;padding:8px 22px">Riproduci</button></div><div class="passo"><span id="gLab">Giorno 0</span></div><div class="barra"><input type="range" id="rgG" min="0" max="27.99" step="0.01" value="0" style="width:100%;accent-color:#5cc47f" aria-label="Giorni"></div></div>
+   <div class="card" id="pannello"></div>
+   <div class="proft solo-pagina"><img src="../immagini/prof_t/prof_t_biologo_vetrino_pensieroso.webp" alt="Prof. T biologo"><div class="fumetto" id="fumetto"></div></div>
+   <div class="anchor solo-pagina" id="ancora"></div>
+   </div>
   </aside>
  </div>
 </section>
@@ -131,11 +192,12 @@ button{font-family:inherit}
 </section>
 </div>
 
-<script src="../lib/three/three_r187.min.js"></script>
-<script src="../lib/kit_luce.js"></script>
-<script src="../animazioni.js"></script>
+<script defer src="../lib/three/three_r187.min.js"></script>
+<script defer src="../lib/kit_luce.js"></script>
+<script defer src="../animazioni.js"></script>
 <script>
-(function(){
+/* gli script con defer partono dopo che la pagina è disegnata; questo parte subito dopo di loro */
+document.addEventListener('DOMContentLoaded',function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -221,7 +283,7 @@ function infoRicambio(forza){
  aggiornaInfo('Giorno '+Math.floor(S.day),'La cellula dorata è nata nello strato basale il giorno 0. Oggi è nello strato '+(fz.id==='desq'?'corneo e sta per staccarsi':fz.n.replace('Strato ',''))+'. Le altre cellule sono nate in momenti diversi, per questo in ogni strato ce ne sono molte.',false);}
 function aggPlay(){$('bPlay').textContent=S.play?'Pausa':'Riproduci';}
 function impostaScheda(sc){
- S.sc=sc;S.sel=null;S.fase=null;
+ S.sc=sc;S.sel=null;S.fase=null;$('b3d').dataset.sc=sc;
  $('sub').textContent=TESTI[sc].sub;$('fumetto').textContent=TESTI[sc].fum;$('ancora').textContent=TESTI[sc].anc;$('hint3d').textContent=TESTI[sc].hint;
  Array.prototype.forEach.call($('mC').children,function(b){b.setAttribute('aria-pressed',+b.dataset.s===sc);});
  $('ctrlR').classList.toggle('hide',sc!==1);
@@ -238,9 +300,9 @@ function Scena(el){
  R.setPixelRatio(Math.min(devicePixelRatio,2));el.insertBefore(R.domElement,el.firstChild);
  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);
  var gB=new THREE.Group(),gR=new THREE.Group();scene.add(gB);scene.add(gR);
- var kit=KitLuce(R,scene,{ambiente:.22,hemi:.3,key:.8,fill:.22,esposizione:.92});
+ var kit=KitLuce(R,scene,{ambiente:.22,hemi:.3,key:.8,fill:.22,esposizione:.92,mappa:1024,ombre:false});R.shadowMap.autoUpdate=false;
  var VISTE=[{th:-.62,ph:1.22,rad:9.4,ty:.05},{th:-.3,ph:1.38,rad:7.2,ty:.35}];
- var vi=0,V=VISTE[0],th=V.th,ph=V.ph,rad=V.rad,ty=V.ty,fit=1,dirty=true,auto=false;
+ var vi=0,V=VISTE[0],th=V.th,ph=V.ph,rad=V.rad,ty=V.ty,fit=1,dirty=true,sh=true,auto=false;
  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
  function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 
@@ -336,7 +398,9 @@ function Scena(el){
 
  /* ---------- materiali e utilità ---------- */
  function mat(c,o){o=o||{};var op=o.op==null?1:o.op;
-  var m=new THREE.MeshPhysicalMaterial({color:c,roughness:o.r==null?.55:o.r,metalness:o.m||0,transparent:op<1,opacity:op,side:o.side||THREE.FrontSide,depthWrite:op>=1,sheen:.4,sheenRoughness:.55,sheenColor:new THREE.Color(0xffd9cc),clearcoat:o.cc||0,clearcoatRoughness:.25});
+  var base={color:c,roughness:o.r==null?.55:o.r,metalness:o.m||0,transparent:op<1,opacity:op,side:o.side||THREE.FrontSide,depthWrite:op>=1};
+  /* sheen e clearcoat solo dove si vedono (superfici di pelle con texture o strati): gli altri materiali restano Standard, più leggeri da compilare */
+  var m=(o.map||o.fis)?new THREE.MeshPhysicalMaterial(Object.assign(base,{sheen:.4,sheenRoughness:.55,sheenColor:new THREE.Color(0xffd9cc),clearcoat:o.cc||0,clearcoatRoughness:.25})):new THREE.MeshStandardMaterial(base);
   if(o.map)m.map=o.map;m.userData.o=op;m.userData.t=op<1;return m;}
  function mats(m){return Array.isArray(m)?m:[m];}
  var parti={};
@@ -364,7 +428,7 @@ function Scena(el){
  var tEpiF=txt(texEpi(3192,250,3)),tEpiL=txt(texEpi(2432,250,5)),
      tDF=txt(texDerma(1596,521,7)),tDL=txt(texDerma(1216,521,9)),
      tIF=txt(texIpo(1596,380,11)),tIL=txt(texIpo(1216,380,13)),tTop=txt(texTop(1596,1216,17));
- var pl=mat(0xeab9a2,{r:.8}),plD=mat(0xe58f8b,{r:.8}),plI=mat(0xd9a8c6,{r:.8});
+ var pl=mat(0xeab9a2,{r:.8,fis:1}),plD=mat(0xe58f8b,{r:.8,fis:1}),plI=mat(0xd9a8c6,{r:.8,fis:1});
  function scatola(id,h,yc,mm){var m=new THREE.Mesh(new THREE.BoxGeometry(W,h,D),mm);m.position.y=yc;aggiungi(id,m,0);}
  var mEpiF=mat(0xffffff,{map:tEpiF,r:.7}),mEpiL=mat(0xffffff,{map:tEpiL,r:.7}),mTop=mat(0xffffff,{map:tTop,r:.5,cc:.25});
  scatola('epidermide',YT-YE,(YT+YE)/2,[mEpiL,mEpiL,mTop,pl,mEpiF,mEpiF]);
@@ -496,7 +560,7 @@ function Scena(el){
      dm.updateMatrix();nucMesh.setMatrixAt(nid,dm.matrix);
      for(var q=0;q<6;q++){var on=ac>=.38&&ac<.5&&!dimN&&f>.5;dm.position.set(xc+(((q*37)%11)/11-.5)*cw*.95,yc+(((q*53)%7)/7-.5)*h*.55,zc+sz*.5*f*.96);dm.rotation.set(0,0,0);dm.scale.setScalar(on?cw*.075:.0005);dm.updateMatrix();granMesh.setMatrixAt(nid*6+q,dm.matrix);}}
    }}
-  cellMesh.instanceMatrix.needsUpdate=true;cellMesh.instanceColor.needsUpdate=true;outMesh.instanceMatrix.needsUpdate=true;outMesh.instanceColor.needsUpdate=true;granMesh.instanceMatrix.needsUpdate=true;nucMesh.instanceMatrix.needsUpdate=true;dirty=true;}
+  cellMesh.instanceMatrix.needsUpdate=true;cellMesh.instanceColor.needsUpdate=true;outMesh.instanceMatrix.needsUpdate=true;outMesh.instanceColor.needsUpdate=true;granMesh.instanceMatrix.needsUpdate=true;nucMesh.instanceMatrix.needsUpdate=true;dirty=sh=true;}
  /* derma sotto lo spaccato */
  var dBase=new THREE.Mesh(new THREE.BoxGeometry(RN.W+.02,.55,RN.Dd+.02),[plD,plD,plD,plD,mat(0xffffff,{map:txt(texDerma(1300,210,31)),r:.7}),plD]);
  dBase.position.y=-.28;gR.add(dBase);
@@ -526,9 +590,9 @@ function Scena(el){
      else{mt.opacity=b;mt.transparent=t;mt.depthWrite=!t;}
      if(mt.emissive)mt.emissive.copy(mt.color).multiplyScalar(ids.length&&on&&!STRATI[k]?.4:0);
      mt.needsUpdate=true;});});});
-  dirty=true;}
+  dirty=sh=true;}
  function fase(id){faseSel=id?FASI.filter(function(f){return f.id===id;})[0]:null;giorno(giornoCorr);}
- function vista(n){vi=n;gB.visible=n===0;gR.visible=n===1;V=VISTE[n];th=V.th;ph=V.ph;rad=V.rad;ty=V.ty;dirty=true;}
+ function vista(n){vi=n;gB.visible=n===0;gR.visible=n===1;V=VISTE[n];th=V.th;ph=V.ph;rad=V.rad;ty=V.ty;dirty=sh=true;}
  vista(0);
 
  /* ---------- puntatore ---------- */
@@ -554,23 +618,50 @@ function Scena(el){
  if(window.ResizeObserver)new ResizeObserver(resize).observe(el);else window.addEventListener('resize',resize);
  var last=performance.now();
  kit.ombre(scene);
-(function loop(now){requestAnimationFrame(loop);
+/* precompila gli shader di tutte le scene (anche di quelle nascoste) senza bloccare la pagina, così il cambio di scheda è immediato */
+ (function(){var nasc=[];scene.traverse(function(o){if(!o.visible){nasc.push(o);o.visible=true;}});
+  var pr=null;try{pr=R.compileAsync(scene,cam);}catch(e){}
+  nasc.forEach(function(o){o.visible=false;});
+  /* il primo disegno parte a compilazione finita: nel frattempo la pagina resta libera (con compilazione parallela) e si vede il messaggio di attesa */
+  var partito=false;function parti(){if(partito)return;partito=true;last=performance.now();loop(last);}
+  if(pr&&pr.then)pr.then(parti,parti);else parti();
+  setTimeout(parti,8000);})();
+function loop(now){requestAnimationFrame(loop);
   var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
-  if(auto&&!reduce&&vi===0){th+=dt*.25;dirty=true;}
-  if(!dirty||el.offsetParent===null)return;dirty=false;
-  var d=rad*fit;cam.position.set(d*Math.sin(ph)*Math.sin(th),ty+d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.lookAt(0,ty,0);R.render(scene,cam);})(last);
+  if(auto&&!reduce){th+=dt*.25;dirty=true;}
+  if(!dirty||el.offsetParent===null)return;dirty=false;if(sh){R.shadowMap.needsUpdate=true;sh=false;}
+  var d=rad*fit;cam.position.set(d*Math.sin(ph)*Math.sin(th),ty+d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.lookAt(0,ty,0);R.render(scene,cam);var c=document.getElementById('carico');if(c)c.remove();}
  resize();
  return {evidenzia:evidenzia,fase:fase,vista:vista,giorno:giorno,resize:resize,
   reset:function(){th=V.th;ph=V.ph;rad=V.rad;dirty=true;},
   zoom:function(f){rad=clamp(rad*f,3.5,16);dirty=true;},
   ruota:function(on){auto=on;dirty=true;}};
 }
-var scena=Scena($('stage'));
+var scena=null;
+/* la scena 3D si costruisce dopo che testi e comandi sono già visibili */
+function avviaScena(){scena=Scena($('stage'));if(!scena)return;
+ scena.vista(S.sc);scena.evidenzia(S.sel?[S.sel]:[]);scena.fase(S.fase);scena.giorno(S.day);scena.ruota($('oRot').getAttribute('aria-checked')==='true');}
+requestAnimationFrame(function(){setTimeout(avviaScena,0);});
 $('bReset').onclick=function(){if(scena)scena.reset();};
 $('bPiu').onclick=function(){if(scena)scena.zoom(.8);};
 $('bMeno').onclick=function(){if(scena)scena.zoom(1.25);};
 $('oRot').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);if(scena)scena.ruota(on);};
 schermoIntero($('b3d'),$('bIntero'),function(){setTimeout(function(){if(scena)scena.resize();},30);});
+/* croce e descrizione della console: le frecce toccano il chip vicino, nome e testo si copiano dalla pagina */
+(function(){
+ var C=$('pannello');
+ function chips(){return Array.prototype.slice.call(C.querySelectorAll('.chip'));}
+ function agg(){
+  var a=C.querySelector('.chip.attivo');$('pNome').textContent=a?a.textContent.trim():(S.sc===0?'Scegli una parte':'Scegli uno strato');
+  var p=$('pDesc');p.textContent='';var t=$('infoT').textContent.trim();
+  if(t){var b=document.createElement('b');b.textContent=t+' ';p.appendChild(b);}
+  p.appendChild(document.createTextNode($('infoD').textContent));}
+ $('pSel').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;
+  var k=chips(),n=k.length;if(!n)return;var i=k.indexOf(C.querySelector('.chip.attivo')),d=+b.dataset.d;
+  k[i<0?(d>0?0:n-1):(i+d+n)%n].click();});
+ var mo=new MutationObserver(agg);
+ [C,$('infoT'),$('infoD')].forEach(function(x){mo.observe(x,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});});
+ agg();})();
 
 /* ---- tempo del ricambio ---- */
 var DPS=1.4;   /* giorni simulati per secondo reale, valore unico */
@@ -628,9 +719,10 @@ function fine(){
  $('quiz').innerHTML='<div class="qwrap"><div><p class="qq">Hai fatto '+Q.punti+' su '+Q.round.length+'.</p>'
   +'<div class="azioni"><button class="azione primaria" id="qAgain" style="flex:none;padding:10px 30px">↻ Ricomincia</button></div></div><img src="'+IMG.hi+'" alt="Prof. T"></div>';
  $('qAgain').onclick=avviaQuiz;}
-})();
+});
 </script>
 <p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">La struttura della pelle in un modello 3D (epidermide, derma, ipoderma, peli, ghiandole sebacee e sudoripare, vasi, nervi e melanociti) e il ricambio dell'epidermide. Le cellule nascono nello strato basale, salgono, si riempiono di cheratina, muoiono e si staccano.</p>
+<p class="riga-fb"><a class="link-fb" href="https://www.facebook.com/scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sulla Pagina Facebook del progetto" title="Novità sulla Pagina Facebook del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg></a> <a class="link-fb link-yt" href="https://www.youtube.com/@scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sul canale YouTube del progetto" title="Novità sul canale YouTube del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" transform="translate(1.2 1.2) scale(.9)" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.2V8.8l5.8 3.2z"/></svg></a></p>
 <div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Pelle di un adulto con superficie di 1,5-2 m², tre strati (epidermide, derma, ipoderma), epidermide senza vasi sanguigni. <a href="https://en.wikipedia.org/wiki/Human_skin" target="_blank" rel="noopener">Wikipedia, Human skin</a></li><li>Strati dell'epidermide (basale, spinoso, granuloso, corneo), circa due settimane dalla base alla cima dello strato granuloso e altre settimane nello strato corneo (il modello usa 14 più 14 giorni, semplificati). <a href="https://en.wikipedia.org/wiki/Epidermis" target="_blank" rel="noopener">Wikipedia, Epidermis</a></li><li>Cellule dell'epidermide che salgono in superficie in circa quattro settimane e muoiono. <a href="https://www.informedhealth.org/how-does-skin-work_99392.html" target="_blank" rel="noopener">InformedHealth.org, How does skin work?</a></li><li>Derma con fibre collagene ed elastiche, vasi, terminazioni nervose, follicoli e ghiandole. Ipoderma con tessuto adiposo che fa da cuscinetto e isolante. Sebo prodotto dalle ghiandole sebacee. Melanina prodotta dai melanociti. Strato corneo che trattiene l'acqua. <a href="https://en.wikipedia.org/wiki/Human_skin" target="_blank" rel="noopener">Wikipedia, Human skin</a></li><li>Sudore delle ghiandole eccrine che raffredda per evaporazione e dilatazione dei vasi cutanei con il caldo. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7838243" target="_blank" rel="noopener">PubMed Central, Skin thermoregulation and heat dissipation</a></li><li>Recettori del tatto, corpuscoli di Meissner vicino all'epidermide e di Pacini in profondità, con pressione e vibrazioni. <a href="https://openbooks.lib.msu.edu/neuroscience/chapter/touch-the-skin/" target="_blank" rel="noopener">Michigan State University, Touch the skin</a></li><li>Vitamina D3 prodotta nell'epidermide dai raggi UVB a partire dal 7-deidrocolesterolo. <a href="https://lpi.oregonstate.edu/mic/health-disease/skin-health/vitamin-D" target="_blank" rel="noopener">Oregon State University, Linus Pauling Institute, Vitamin D and Skin Health</a></li><li>Melanina che assorbe parte dei raggi UV e UVB che danneggiano il DNA. <a href="https://pubmed.ncbi.nlm.nih.gov/3030826/" target="_blank" rel="noopener">PubMed, Photosynthesis of vitamin D in the skin</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7839826" target="_blank" rel="noopener">PubMed Central, Vitamin D and UVB</a></li><li>Texture di epidermide e derma ricavate da una micrografia di pelle umana (colorazione ematossilina-eosina, 10 ingrandimenti), ritagliata, raddrizzata e ripetuta a specchio. Texture dell'ipoderma disegnata dal codice sul modello del tessuto adiposo in sezione istologica (adipociti, setti di collagene, capillari), non è una fotografia. <a href="https://commons.wikimedia.org/wiki/File:Normal_Epidermis_and_Dermis_with_Intradermal_Nevus_10x.JPG" target="_blank" rel="noopener">Wikimedia Commons, immagine di Kilbad, pubblico dominio</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Anatomia</a>

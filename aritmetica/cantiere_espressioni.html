@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Prof. T">
+<!-- © 2026 Prof. T. Tutti i diritti riservati. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Cantiere delle espressioni - Scienza in Movimento</title>
+<meta name="description" content="Espressioni animate passo per passo: ordine delle operazioni, parentesi tonde, quadre e graffe, potenze, frazioni, radici e numeri relativi, con esercizi.">
+<link rel="canonical" href="https://scienzainmovimento.it/aritmetica/cantiere_espressioni.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scienza in Movimento">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Il Cantiere delle espressioni - Scienza in Movimento">
+<meta property="og:description" content="Espressioni animate passo per passo: ordine delle operazioni, parentesi tonde, quadre e graffe, potenze, frazioni, radici e numeri relativi, con esercizi.">
+<meta property="og:url" content="https://scienzainmovimento.it/aritmetica/cantiere_espressioni.html">
+<meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prof. T - La Matematica e le Scienze in Movimento">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+/* ---- base della pagina (uguale in tutte le animazioni) ---- */
+:root{--bg:#0a0f1a;--panel:#111a2b;--line:#22304a;--txt:#e6ecf5;--mut:#8fa0b8;--warn:#FF8A80}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(106,165,255,.14),transparent 60%),linear-gradient(rgba(143,160,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,160,184,.05) 1px,transparent 1px),#0a0f1a;background-size:auto,36px 36px,36px 36px;color:var(--txt);font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
+.eyebrow{color:var(--disciplina);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px;color:#fff}
+.sub{color:var(--mut);margin:0 0 4px}
+button,input{font-family:inherit}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.layout>*{min-width:0}
+@media(max-width:760px){.layout{display:flex;flex-direction:column}.layout>section,.layout>aside{display:contents}.stage{order:1}#panel{order:2;margin-top:12px}.prof{order:3}.layout .opzioni{order:4}}
+.stage{position:relative;background:linear-gradient(#0d1628,#080d18);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.card .h{font:700 17px Cambria,Georgia,serif;color:var(--disciplina);margin-bottom:6px}
+.txt{font-size:16px;line-height:1.5}
+.anchor{background:rgba(255,180,84,.12);border-left:4px solid #ffb454;padding:10px 12px;border-radius:0 8px 8px 0;margin-bottom:12px;line-height:1.45}
+.prof{display:flex;gap:12px;align-items:flex-end;position:relative;margin-bottom:12px}
+.prof img{height:150px;width:auto;flex:none}
+@media(max-width:760px){.prof{margin-top:12px}.prof img{height:110px}}
+.prof img.pop{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.09) rotate(-2deg)}100%{transform:scale(1)}}
+.bubble{position:relative;flex:1;background:#17233a;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:16px;line-height:1.4;min-height:56px;margin-bottom:22px}
+.bubble::before{content:"";position:absolute;left:-8px;bottom:22px;border:8px solid transparent;border-left:0;border-right-color:#17233a}
+.confetto{position:absolute;top:-4px;width:8px;height:12px;border-radius:2px;animation:fall 1.2s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(200px) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.prof img.pop{animation:none}}
+.q{font-size:18px;margin:2px 0 10px;line-height:1.5}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ans input{background:#0d1524;color:var(--txt);border:1px solid #3a4d70;border-radius:8px;padding:8px 10px;font-size:18px;width:130px}
+.fb{margin-top:10px;font-size:16px;line-height:1.45;min-height:1.45em}
+.fb .ok{color:#8ee0a6;font-weight:700}
+.fb .no{color:var(--warn);font-weight:700}
+.stat{color:var(--mut);font-size:14px;margin-bottom:6px}
+/* ---- stili propri dell'animazione ---- */
+/* frazioni, potenze e radici scritte nel testo */
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15;font-size:.92em}
+.fr>span{display:block;padding:0 3px}.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.rad{white-space:nowrap}.rad>span{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+.f{white-space:nowrap}
+.k1{color:#c9aaff}.k2{color:#8ee0a6}.k0{color:#9cc5ff}
+/* ordine dei lavori */
+.ordine{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.ordine .t{font:700 15px Cambria,Georgia,serif;color:var(--mut);margin-bottom:6px}
+.ordine ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ordine li{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:8px;color:#6f819c;font-size:15px;border:1px solid transparent;transition:background .3s,color .3s}
+.ordine li b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #3a4d70;font-size:13px;flex:none}
+.ordine li.su{color:#0a0f1a;background:#ffb454;font-weight:700}.ordine li.su b{border-color:#0a0f1a}
+.ordine li.ctx{color:#e6ecf5;border-color:#ffb454}
+.ordine .nota{color:var(--mut);font-size:14px;margin-top:6px}
+</style>
+<link rel="stylesheet" href="../animazioni.css">
+</head>
+<body style="--area:#6aa5ff;--disciplina:#9cc5ff">
+<div class="wrap">
+<div class="eyebrow">Aritmetica</div>
+<h1>Il Cantiere delle espressioni</h1>
+<p class="sub" id="sub"></p>
+
+<nav class="schede" id="tabs" role="tablist" aria-label="Schede"></nav>
+<div class="modalita" id="modes" role="group" aria-label="Modalità">
+ <button data-m="esplora" aria-pressed="true">Esplora</button>
+ <button data-m="allenati" aria-pressed="false">Allenati</button>
+</div>
+
+<div class="layout">
+<section>
+ <div class="stage">
+  <svg id="svg" viewBox="0 0 560 400" role="img" aria-label="Un carroponte da cantiere solleva le operazioni dell'espressione una alla volta e cala il risultato al loro posto"></svg>
+ </div>
+ <details class="opzioni" style="margin-top:12px">
+  <summary><b>Opzioni</b></summary>
+  <button class="levetta" role="switch" id="oQuad" aria-checked="true">Quaderno con i passaggi</button>
+ </details>
+</section>
+<aside>
+ <div class="prof"><img id="profImg" alt="Prof. T"><div class="bubble" id="bubble"></div></div>
+ <div id="panel"></div>
+</aside>
+</div>
+</div>
+
+<script src="../animazioni.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Tempi uniformi (millisecondi): il carrello si sposta in T_MOVE, il carico sale in T_MOVE,
+   il risultato scende in T_SHOW. Indietro torna in T_BACK. */
+var T_MOVE=1400, T_SHOW=1200, T_BACK=500;
+var T_STEP=T_MOVE+T_MOVE+T_SHOW, U1=T_MOVE/T_STEP, U2=(2*T_MOVE)/T_STEP;
+
+/* Prof. T informatico: pose in immagini/prof_t/ */
+var P='../immagini/prof_t/prof_t_informatico_';
+var IMG={hi:P+'saluto.webp',idle:P+'braccia_conserte.webp',spiega:P+'diagramma.webp',ok:P+'occhiolino_indica.webp',ko:P+'falena.webp',fine:P+'interruttore.webp'};
+precarica(IMG);
+function say(testo,posa,festa){var img=$('profImg');img.src=IMG[posa||'idle'];$('bubble').innerHTML=testo;
+ if(festa&&!reduce){img.classList.remove('pop');void img.offsetWidth;img.classList.add('pop');coriandoli();}}
+function coriandoli(){var box=document.querySelector('.prof'),col=['#9cc5ff','#ffb454','#8ee0a6','#c9aaff','#FF8A80'];
+ for(var i=0;i<18;i++){var c=document.createElement('span');c.className='confetto';c.style.left=(10+Math.random()*80)+'%';
+  c.style.background=col[i%col.length];c.style.animationDelay=(Math.random()*.3)+'s';box.appendChild(c);
+  (function(c){setTimeout(function(){c.remove();},1600);})(c);}}
+
+/* =====================================================================
+   1. NUMERI: interi e frazioni (sempre ridotte, denominatore positivo)
+   ===================================================================== */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+function Fr(n,d){d=d===undefined?1:d;if(d<0){n=-n;d=-d;}var g=gcd(n,d);return {n:n/g,d:d/g};}
+function fAdd(a,b){return Fr(a.n*b.d+b.n*a.d,a.d*b.d);}
+function fSub(a,b){return Fr(a.n*b.d-b.n*a.d,a.d*b.d);}
+function fMul(a,b){return Fr(a.n*b.n,a.d*b.d);}
+function fDiv(a,b){return b.n===0?null:Fr(a.n*b.d,a.d*b.n);}
+function fPow(a,e){return Fr(Math.pow(a.n,e),Math.pow(a.d,e));}
+function isq(n){if(n<0)return -1;var r=Math.round(Math.sqrt(n));return r*r===n?r:-1;}
+function fSqrt(a){var p=isq(a.n),q=isq(a.d);return p<0||q<0?null:Fr(p,q);}
+function fEq(a,b){return a&&b&&a.n===b.n&&a.d===b.d;}
+function fOp(o,a,b){return o==='+'?fAdd(a,b):o==='-'?fSub(a,b):o==='*'?fMul(a,b):fDiv(a,b);}
+
+/* =====================================================================
+   2. ESPRESSIONI come alberi. Una sequenza (seq) è un elenco di termini con le operazioni
+   tra un termine e l'altro, come si legge su una riga. Termini possibili:
+   num (numero), grp (parentesi con dentro una seq), pow (potenza), root (radice quadrata).
+   Ogni pezzo ha un id che resta uguale da un passaggio all'altro: serve all'animazione.
+   ===================================================================== */
+var UID=0;function nid(){return 'u'+(++UID);}
+function num(v){return {t:'num',id:nid(),v:v};}
+function seq(terms,ops){return {t:'seq',terms:terms,ops:ops.map(function(o){return {id:nid(),o:o};})};}
+function grp(s){return {t:'grp',id:nid(),k:0,s:s};}
+function pw(b,e){return {t:'pow',id:nid(),b:b,e:e};}
+function rt(s){return {t:'root',id:nid(),k:0,s:s};}
+function clone(x){return JSON.parse(JSON.stringify(x));}
+
+/* tonde (0), quadre (1), graffe (2): il livello dipende da quante parentesi ci sono dentro */
+function livelli(node){
+ if(node.t==='seq'){var m=-1;node.terms.forEach(function(t){m=Math.max(m,livelli(t));});return m;}
+ if(node.t==='grp'){var k=livelli(node.s);node.k=Math.min(2,k+1);return node.k;}
+ if(node.t==='root'){var r=livelli(node.s);node.k=Math.max(0,r+1);return r;}
+ if(node.t==='pow')return livelli(node.b);
+ return -1;}
+
+function valSeq(s){
+ var v=s.terms.map(valNode);if(v.some(function(x){return x===null;}))return null;
+ var a=[v[0]],o=[];
+ for(var i=0;i<s.ops.length;i++){var op=s.ops[i].o;
+  if(op==='*'||op==='/'){var r=fOp(op,a[a.length-1],v[i+1]);if(!r)return null;a[a.length-1]=r;}else{o.push(op);a.push(v[i+1]);}}
+ var t=a[0];for(var j=0;j<o.length;j++)t=fOp(o[j],t,a[j+1]);return t;}
+function valNode(n){
+ if(n.t==='num')return n.v;
+ if(n.t==='grp')return valSeq(n.s);
+ if(n.t==='seq')return valSeq(n);
+ if(n.t==='pow'){var b=valNode(n.b);if(!b||(b.n===0&&n.e===0))return null;return fPow(b,n.e);}
+ if(n.t==='root'){var r=valSeq(n.s);return r?fSqrt(r):null;}
+ return null;}
+
+/* indice: per ogni id, dove si trova (seq che lo contiene, posizione, contenitore) */
+function indice(root){
+ var I={};
+ function walk(s,cont){
+  s.terms.forEach(function(t,i){I[t.id]={node:t,seq:s,i:i,cont:cont};sotto(t);});
+  s.ops.forEach(function(o,i){I[o.id]={op:o,seq:s,i:i,cont:cont};});}
+ function sotto(t){
+  if(t.t==='grp')walk(t.s,t);
+  else if(t.t==='root')walk(t.s,t);
+  else if(t.t==='pow'){I[t.b.id]={node:t.b,base:t};if(t.b.t==='grp')walk(t.b.s,t.b);}}
+ walk(root,null);return I;}
+
+function pronto(t){return t.t==='num';}
+function inSospeso(s){return s.terms.length>1||s.terms[0].t!=='num';}
+/* sotto-sequenze ancora da calcolare dentro un termine */
+function sottoSeq(t){
+ if(t.t==='grp')return [{s:t.s,c:t}];
+ if(t.t==='root')return [{s:t.s,c:t}];
+ if(t.t==='pow'&&t.b.t==='grp')return [{s:t.b.s,c:t.b}];
+ return [];}
+/* sequenze "foglia": da calcolare e senza parentesi in sospeso dentro */
+function foglie(root){
+ var out=[];
+ function visita(s,c){var dentro=false;
+  s.terms.forEach(function(t){sottoSeq(t).forEach(function(x){if(inSospeso(x.s)){dentro=true;visita(x.s,x.c);}});});
+  if(!dentro&&inSospeso(s))out.push({s:s,c:c});}
+ visita(root,null);return out;}
+function livelloOp(o){return o==='*'||o==='/'?2:1;}
+function livelloAz(a){return a.k==='bin'?livelloOp(a.o):3;}
+
+/* proprietà delle potenze: stessa base e moltiplicazione o divisione (scheda 03) */
+function coppiaProp(s,i){
+ var a=s.terms[i],b=s.terms[i+1],o=s.ops[i].o;
+ if(!a||!b||a.t!=='pow'||b.t!=='pow'||a.b.t!=='num'||b.b.t!=='num')return false;
+ if(!fEq(a.b.v,b.b.v)||(o!=='*'&&o!=='/'))return false;
+ if(i>0&&s.ops[i-1].o==='/')return false;          /* x : a^m · a^n non si raggruppa */
+ if(o==='/'&&a.e<b.e)return false;
+ if(a.b.v.n===0)return false;
+ return true;}
+function potDiPot(t){return t.t==='pow'&&t.b.t==='grp'&&t.b.s.terms.length===1&&t.b.s.terms[0].t==='pow'&&t.b.s.terms[0].b.t==='num';}
+
+/* la prossima operazione secondo l'ordine dei lavori */
+function prossima(root,props){
+ if(root.terms.length===1&&root.terms[0].t==='num')return null;
+ if(props){var I=indice(root);for(var id in I){var x=I[id];if(x.node&&x.node.t==='pow'&&potDiPot(x.node)&&x.seq)return azPP(x);}}
+ var F=foglie(root);if(!F.length)return null;
+ var w=F[0];F.forEach(function(f){if(kOf(f.c)<kOf(w.c))w=f;});
+ return azioneIn(w.s,w.c,props);}
+function kOf(c){return c?c.k:99;}
+function azPP(x){var t=x.node,inn=t.b.s.terms[0];return {k:'pp',id:t.id,node:t,seq:x.seq,i:x.i,cont:x.cont,b:inn.b.v,m:inn.e,n:t.e};}
+function azioneIn(s,c,props){
+ var i;
+ if(props)for(i=0;i<s.ops.length;i++)if(coppiaProp(s,i))return {k:'prop',id:s.ops[i].id,seq:s,i:i,cont:c,o:s.ops[i].o,b:s.terms[i].b.v,m:s.terms[i].e,n:s.terms[i+1].e};
+ for(i=0;i<s.terms.length;i++){var t=s.terms[i];
+  if(t.t==='pow'&&t.b.t==='num')return {k:'pow',id:t.id,seq:s,i:i,cont:c,b:t.b.v,e:t.e};
+  if(t.t==='root'&&t.s.terms.length===1&&t.s.terms[0].t==='num')return {k:'root',id:t.id,seq:s,i:i,cont:c,r:t.s.terms[0].v};}
+ for(var pass=2;pass>=1;pass--)for(i=0;i<s.ops.length;i++){var o=s.ops[i].o;
+  if(livelloOp(o)===pass&&pronto(s.terms[i])&&pronto(s.terms[i+1]))return {k:'bin',id:s.ops[i].id,seq:s,i:i,cont:c,o:o,a:s.terms[i].v,b:s.terms[i+1].v};}
+ return null;}
+/* risultato dell'azione: un numero (o l'esponente nuovo per le proprietà) */
+function risultato(a){
+ if(a.k==='bin')return fOp(a.o,a.a,a.b);
+ if(a.k==='pow')return (a.b.n===0&&a.e===0)?null:fPow(a.b,a.e);
+ if(a.k==='root')return fSqrt(a.r);
+ if(a.k==='prop')return Fr(a.o==='*'?a.m+a.n:a.m-a.n);
+ if(a.k==='pp')return Fr(a.m*a.n);}
+/* applica l'azione a una copia dell'albero; restituisce l'albero nuovo e l'id del risultato */
+function applica(root,az){
+ var T=clone(root),I=indice(T),x=I[az.id],s=x.seq,nuovo;
+ if(az.k==='bin'){nuovo=num(risultato(az));s.terms.splice(x.i,2,nuovo);s.ops.splice(x.i,1);}
+ else if(az.k==='pow'||az.k==='root'){nuovo=num(risultato(az));s.terms[x.i]=nuovo;}
+ else if(az.k==='prop'){nuovo=pw(num(az.b),risultato(az).n);s.terms.splice(x.i,2,nuovo);s.ops.splice(x.i,1);}
+ else if(az.k==='pp'){nuovo=pw(num(az.b),risultato(az).n);s.terms[x.i]=nuovo;}
+ var tolta=normalizza(T);
+ return {tree:T,nuovo:nuovo,tolta:tolta};}
+/* toglie le parentesi rimaste con un solo numero (o una sola potenza) */
+function normalizza(root){
+ var tolta=false;
+ function ns(s){
+  s.terms.forEach(function(t,i){
+   if(t.t==='grp'){ns(t.s);
+    if(t.s.terms.length===1){var u=t.s.terms[0];if(u.t==='num'||u.t==='pow'||u.t==='root'||u.t==='grp'){s.terms[i]=u;tolta=true;}}}
+   else if(t.t==='root')ns(t.s);
+   else if(t.t==='pow'&&t.b.t==='grp'){ns(t.b.s);if(t.b.s.terms.length===1&&t.b.s.terms[0].t==='num'){t.b=t.b.s.terms[0];tolta=true;}}});}
+ ns(root);return tolta;}
+/* tutti i passaggi fino al risultato */
+function risolvi(tree,props){
+ var st=[tree],az=[],info=[];
+ for(var g=0;g<40;g++){var a=prossima(st[st.length-1],props);if(!a)break;
+  var r=risultato(a);if(!r)return null;
+  var A=applica(st[st.length-1],a);az.push(a);info.push({nuovo:A.nuovo.id,tolta:A.tolta,r:r});st.push(A.tree);}
+ return {st:st,az:az,info:info};}
+
+/* =====================================================================
+   3. SCRITTURA nel testo (HTML) con frazioni, potenze e radici
+   ===================================================================== */
+var SIMB={'+':'+','-':'−','*':'·','/':':','=':'='};
+function hNum(v,primo,base){
+ var neg=v.n<0,a=Math.abs(v.n),s;
+ s=v.d===1?String(a):'<span class="fr"><span>'+a+'</span><span>'+v.d+'</span></span>';
+ if(neg)s='−'+s;
+ if((neg&&!primo)||(base&&(neg||v.d!==1)))s='('+s+')';
+ return '<span class="f">'+s+'</span>';}
+var PAR=[['(',')'],['[',']'],['{','}']];
+function hNode(t,primo,base){
+ if(t.t==='num')return hNum(t.v,primo,base);
+ if(t.t==='grp')return '<span class="k'+t.k+'">'+PAR[t.k][0]+'</span>'+hSeq(t.s)+'<span class="k'+t.k+'">'+PAR[t.k][1]+'</span>';
+ if(t.t==='pow')return '<span class="f">'+hNode(t.b,true,true)+'<sup>'+t.e+'</sup></span>';
+ if(t.t==='root')return '<span class="rad">√<span>'+hSeq(t.s)+'</span></span>';}
+function hSeq(s){var h=hNode(s.terms[0],true);for(var i=0;i<s.ops.length;i++)h+=' '+SIMB[s.ops[i].o]+' '+hNode(s.terms[i+1],false);return h;}
+function hV(v){return hNum(v,true,false);}
+function hP(b,e){return '<span class="f">'+hNum(b,true,true)+'<sup>'+e+'</sup></span>';}
+
+/* =====================================================================
+   4. IMPAGINAZIONE nel disegno SVG. Ogni pezzo diventa un "atomo" con posizione e misure;
+   le misure sono in unità della dimensione del carattere, poi si moltiplicano.
+   ===================================================================== */
+var CW=.52;               /* larghezza di una cifra */
+function txtW(s,k){return s.length*CW*(k||1);}
+function lNum(v,primo,base,key){
+ var neg=v.n<0,a=Math.abs(v.n),par=(neg&&!primo)||(base&&(neg||v.d!==1)),A;
+ if(v.d===1){var s=(neg?'−':'')+a;A={kind:'n',key:key,w:txtW(s)+(par?.62:0)+.04,a:.72,d:.14,data:{s:s,par:par}};}
+ else{var wn=Math.max(String(a).length,String(v.d).length)*CW*.78+.26;
+  A={kind:'q',key:key,w:wn+(neg?.5:0)+(par?.62:0)+.04,a:1.12,d:.62,data:{n:a,d:v.d,neg:neg,par:par,wn:wn}};}
+ return {w:A.w,a:A.a,d:A.d,atoms:[pos(A,0,0)]};}
+function pos(A,x,y){var B={};for(var k in A)B[k]=A[k];B.x=x;B.y=y;return B;}
+function sposta(L,dx,dy){return L.atoms.map(function(A){return pos(A,A.x+dx,A.y+(dy||0));});}
+function lNode(t,primo,base){
+ if(t.t==='num')return lNum(t.v,primo,base,t.id);
+ if(t.t==='grp'){var c=lSeq(t.s),pw_=.36,a=c.a+.1,d=c.d+.1;
+  var at=[pos({kind:'p',key:t.id+'(',w:pw_,a:a,d:d,data:{k:t.k,lato:0}},0,0)].concat(sposta(c,pw_+.04));
+  at.push(pos({kind:'p',key:t.id+')',w:pw_,a:a,d:d,data:{k:t.k,lato:1}},pw_+.08+c.w,0));
+  return {w:c.w+2*pw_+.08,a:a,d:d,atoms:at};}
+ if(t.t==='pow'){var b=lNode(t.b,true,true),es=String(t.e),ew=txtW(es,.62)+.06,ey=-Math.max(.52,b.a-.3);
+  var at2=b.atoms.slice();at2.push(pos({kind:'e',key:t.id+'^',w:ew,a:.45,d:.1,data:{s:es}},b.w+.02,ey));
+  return {w:b.w+ew+.04,a:Math.max(b.a,-ey+.46),d:b.d,atoms:at2};}
+ if(t.t==='root'){var r=lSeq(t.s),sw=.7,top=r.a+.14;
+  var at3=[pos({kind:'r',key:t.id+'√',w:sw+r.w+.12,a:top+.06,d:r.d+.08,data:{sw:sw,top:top}},0,0)].concat(sposta(r,sw));
+  return {w:sw+r.w+.14,a:top+.1,d:r.d+.1,atoms:at3};}}
+function lSeq(s,eq){
+ var x=0,a=0,d=0,at=[];
+ function metti(L){at=at.concat(sposta(L,x));x+=L.w;a=Math.max(a,L.a);d=Math.max(d,L.d);}
+ metti(lNode(s.terms[0],true));
+ for(var i=0;i<s.ops.length;i++){var o=s.ops[i];
+  metti({w:.86,a:.72,d:.14,atoms:[pos({kind:'o',key:o.id,w:.86,a:.72,d:.14,data:{s:SIMB[o.o]}},0,0)]});
+  metti(lNode(s.terms[i+1],false));}
+ return {w:x,a:a,d:d,atoms:at};}
+/* impagina un albero dentro un rettangolo: dimensione del carattere al massimo FMAX */
+function impagina(tree,cx,cy,maxW,maxH,FMAX){
+ var L=lSeq(tree),F=Math.min(FMAX,maxW/L.w,maxH/(L.a+L.d));
+ var x0=cx-L.w*F/2,base=cy+(L.a-L.d)*F/2,M={};
+ L.atoms.forEach(function(A){M[A.key]={kind:A.kind,key:A.key,data:A.data,F:F,x:x0+A.x*F,y:base+A.y*F,w:A.w*F,a:A.a*F,d:A.d*F};});
+ return {M:M,F:F,x0:x0,w:L.w*F,top:base-L.a*F,bot:base+L.d*F};}
+
+/* disegno di un atomo; col è il colore, op l'opacità */
+var COLP=['#9cc5ff','#c9aaff','#8ee0a6'];
+function r1(v){return Math.round(v*10)/10;}
+function txt(x,y,F,s,col,extra){return '<text x="'+r1(x)+'" y="'+r1(y)+'" font-size="'+r1(F)+'" fill="'+col+'" text-anchor="middle"'+(extra||'')+'>'+s+'</text>';}
+function parentesi(x,top,bot,w,F,k,lato,col){
+ var sw=r1(Math.max(1.4,F*.065)),h=bot-top,xi=lato?x+w*.25:x+w*.75,xo=lato?x+w*.75:x+w*.25,d;
+ if(k===0)d='M'+r1(xi)+' '+r1(top)+'Q'+r1(xo-(xi-xo)*.35)+' '+r1(top+h/2)+' '+r1(xi)+' '+r1(bot);
+ else if(k===1)d='M'+r1(xi)+' '+r1(top)+'H'+r1(xo)+'V'+r1(bot)+'H'+r1(xi);
+ else{var m=top+h/2,q=(xo-xi);d='M'+r1(xi)+' '+r1(top)+'Q'+r1(xi-q*.55)+' '+r1(top)+' '+r1(xi-q*.55)+' '+r1(top+h*.2)+'V'+r1(m-h*.1)+'Q'+r1(xi-q*.55)+' '+r1(m)+' '+r1(xo)+' '+r1(m)
+  +'Q'+r1(xi-q*.55)+' '+r1(m)+' '+r1(xi-q*.55)+' '+r1(m+h*.1)+'V'+r1(bot-h*.2)+'Q'+r1(xi-q*.55)+' '+r1(bot)+' '+r1(xi)+' '+r1(bot);}
+ return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round"/>';}
+function disegnaAtomo(A,col,op,pcol){
+ var F=A.F,h='',x=A.x,y=A.y,D=A.data;
+ if(A.kind==='n'){
+  if(D.par){var pw_=.3*F;h+=parentesi(x,y-.78*F,y+.2*F,pw_,F,0,0,col)+parentesi(x+A.w-pw_,y-.78*F,y+.2*F,pw_,F,0,1,col);}
+  h+=txt(x+A.w/2,y,F,D.s,col);}
+ else if(A.kind==='q'){
+  var xx=x,ax=y-.3*F;
+  if(D.par){var pq=.3*F;h+=parentesi(x,y-A.a+.05*F,y+A.d-.05*F,pq,F,0,0,col)+parentesi(x+A.w-pq,y-A.a+.05*F,y+A.d-.05*F,pq,F,0,1,col);xx+=.31*F;}
+  if(D.neg){h+='<line x1="'+r1(xx+.08*F)+'" y1="'+r1(ax)+'" x2="'+r1(xx+.4*F)+'" y2="'+r1(ax)+'" stroke="'+col+'" stroke-width="'+r1(F*.07)+'"/>';xx+=.5*F;}
+  var wn=D.wn*F,cx=xx+wn/2;
+  h+='<line x1="'+r1(xx+.04*F)+'" y1="'+r1(ax)+'" x2="'+r1(xx+wn-.04*F)+'" y2="'+r1(ax)+'" stroke="'+col+'" stroke-width="'+r1(Math.max(1.2,F*.055))+'"/>';
+  h+=txt(cx,ax-.14*F,F*.78,D.n,col)+txt(cx,ax+.66*F,F*.78,D.d,col);}
+ else if(A.kind==='o')h+=txt(x+A.w/2,y,F,D.s,pcol||'#9cc5ff');
+ else if(A.kind==='e')h+=txt(x+A.w/2,y,F*.62,D.s,col);
+ else if(A.kind==='p')h+=parentesi(x,y-A.a,y+A.d,A.w,F,D.k,D.lato,pcol||COLP[D.k]);
+ else if(A.kind==='r'){var t=y-D.top*F,sw2=D.sw*F;
+  h+='<path d="M'+r1(x+.02*F)+' '+r1(y-.3*F)+'L'+r1(x+.16*F)+' '+r1(y-.38*F)+'L'+r1(x+.32*F)+' '+r1(y+A.d-.06*F)+'L'+r1(x+sw2-.06*F)+' '+r1(t)+'H'+r1(x+A.w)+'" fill="none" stroke="'+col+'" stroke-width="'+r1(Math.max(1.4,F*.06))+'" stroke-linejoin="round" stroke-linecap="round"/>';}
+ return op<1?'<g opacity="'+r1(op*100)/100+'">'+h+'</g>':h;}
+function mix(a,b,u){return a+(b-a)*u;}
+function liscio(u){u=Math.max(0,Math.min(1,u));return u*u*(3-2*u);}
+function mixAtomo(A,B,u){var C={};for(var k in B)C[k]=B[k];['x','y','w','a','d','F'].forEach(function(k){C[k]=mix(A[k],B[k],u);});return C;}
+function chiavi(tree,id){   /* chiavi degli atomi di un termine o di un'operazione */
+ var I=indice(tree),x=I[id],L;
+ if(!x)return [];
+ if(x.op)return [id];
+ L=lNode(x.node,true);return L.atoms.map(function(A){return A.key;});}
+function chiaviAz(tree,az){
+ if(az.k==='bin'||az.k==='prop'){var s=az.seq,i=az.i;
+  return chiavi(tree,s.terms[i].id).concat([s.ops[i].id],chiavi(tree,s.terms[i+1].id));}
+ return chiavi(tree,az.id);}
+
+/* =====================================================================
+   5. LA SCENA: carroponte, espressione, quaderno
+   ===================================================================== */
+var RIPOSO=96, AMBRA='#ffb454', VERDE='#8ee0a6', BIANCO='#f2f6fc';
+var EXP={cx:280,cy:205,w:516,h:150,F:46};
+function carroponte(tx,hy,carico){
+ var h='<g>';
+ /* binario con strisce di sicurezza */
+ h+='<rect x="10" y="22" width="540" height="16" rx="3" fill="#1b2740" stroke="#3a4d70"/>';
+ for(var i=0;i<27;i++)h+='<path d="M'+(16+i*20)+' 37l10-14h7l-10 14z" fill="#e8c15a" opacity=".55"/>';
+ h+='<rect x="10" y="38" width="540" height="4" fill="#2b3a57"/>';
+ /* carrello, cavo e gancio */
+ h+='<rect x="'+r1(tx-22)+'" y="40" width="44" height="16" rx="3" fill="#2f4366" stroke="#6aa5ff" stroke-width="1.2"/>';
+ h+='<circle cx="'+r1(tx-12)+'" cy="40" r="4" fill="#0d1628" stroke="#6aa5ff"/><circle cx="'+r1(tx+12)+'" cy="40" r="4" fill="#0d1628" stroke="#6aa5ff"/>';
+ h+='<line x1="'+r1(tx)+'" y1="56" x2="'+r1(tx)+'" y2="'+r1(hy-12)+'" stroke="#8fa0b8" stroke-width="1.6"/>';
+ h+='<rect x="'+r1(tx-9)+'" y="'+r1(hy-14)+'" width="18" height="9" rx="2" fill="#e8c15a"/>';
+ h+='<path d="M'+r1(tx)+' '+r1(hy-5)+'v6a5 5 0 1 1 -8 3" fill="none" stroke="#e8c15a" stroke-width="2.4" stroke-linecap="round"/>';
+ if(carico)h+='<path d="M'+r1(carico[0])+' '+r1(carico[2])+'L'+r1(tx)+' '+r1(hy+4)+'L'+r1(carico[1])+' '+r1(carico[2])+'" fill="none" stroke="#8fa0b8" stroke-width="1" stroke-dasharray="3 3"/>';
+ return h+'</g>';}
+function quadernoSVG(righe,nuova){   /* righe: alberi dal primo all'ultimo; nuova: opacità dell'ultima */
+ if(!quadOn()||!righe.length)return '';
+ var h='<rect x="14" y="298" width="532" height="94" rx="10" fill="#0d1524" stroke="#22304a"/>';
+ h+='<text x="26" y="313" font-size="11" fill="#6f819c" letter-spacing="1">QUADERNO</text>';
+ var y=386,n=0;
+ for(var i=righe.length-1;i>=0&&n<3;i--,n++){
+  var L=lSeq(righe[i]),F=Math.min(22,470/(L.w+1.2),25/(L.a+L.d)),alt=(L.a+L.d)*F;
+  if(y-alt<319)break;
+  var base=y-L.d*F,x0=60,M=impaginaA(L,x0,base,F),op=(i===righe.length-1&&nuova!==undefined)?nuova:1,col=i===righe.length-1?BIANCO:'#8fa0b8';
+  var hh='';if(i>0)hh+=txt(42,base,F,'=',col);
+  M.forEach(function(A){hh+=disegnaAtomo(A,col,1,i===righe.length-1?null:'#6f819c');});
+  h+=op<1?'<g opacity="'+r1(op*100)/100+'">'+hh+'</g>':hh;
+  y-=alt+4;}
+ return h;}
+function impaginaA(L,x0,base,F){return L.atoms.map(function(A){return {kind:A.kind,key:A.key,data:A.data,F:F,x:x0+A.x*F,y:base+A.y*F,w:A.w*F,a:A.a*F,d:A.d*F};});}
+function quadOn(){return $('oQuad').getAttribute('aria-checked')==='true';}
+function bordi(M,keys){var l=1e9,r=-1e9,t=1e9,b=-1e9;keys.forEach(function(k){var A=M[k];if(!A)return;l=Math.min(l,A.x);r=Math.max(r,A.x+A.w);t=Math.min(t,A.y-A.a);b=Math.max(b,A.y+A.d);});return {l:l,r:r,t:t,b:b,c:(l+r)/2};}
+function cyEsp(){return quadOn()?175:200;}
+
+/* Scena ferma su un albero. evid: chiavi in ambra; verdi: chiavi in verde; tx: posizione del carrello;
+   gancio: altezza del gancio; tocchi: mappa chiave -> rettangolo da toccare; casella: testo della risposta */
+function scena(o){
+ var Lt=impagina(o.tree,EXP.cx,cyEsp(),EXP.w,quadOn()?130:EXP.h,EXP.F),M=Lt.M,h='';
+ var ev={},vd={};(o.evid||[]).forEach(function(k){ev[k]=1;});(o.verdi||[]).forEach(function(k){vd[k]=1;});
+ var B=o.evid&&o.evid.length?bordi(M,o.evid):null;
+ h+=carroponte(o.tx,o.gancio,null);
+ if(B)h+='<rect x="'+r1(B.l-8)+'" y="'+r1(B.t-8)+'" width="'+r1(B.r-B.l+16)+'" height="'+r1(B.b-B.t+16)+'" rx="9" fill="rgba(255,180,84,.13)" stroke="'+AMBRA+'" stroke-width="1.5"/>';
+ for(var k in M){var A=M[k],c=ev[k]?AMBRA:vd[k]?VERDE:BIANCO;h+=disegnaAtomo(A,c,1,ev[k]?AMBRA:vd[k]?VERDE:null);}
+ if(o.casella!==undefined&&B){var cw=Math.max(92,B.r-B.l+24),cy2=B.b+16;
+  if(cy2+40>(quadOn()?294:396))cy2=B.t-62;
+  h+='<rect x="'+r1(B.c-cw/2)+'" y="'+r1(cy2)+'" width="'+r1(cw)+'" height="40" rx="8" fill="#2a2412" stroke="'+AMBRA+'" stroke-width="2"/>';
+  h+=txt(B.c,cy2+28,24,(o.prefisso||'= ')+(o.casella||'?'),o.casella?'#fff':'#8f7a4f');}
+ if(o.tocchi){for(var t in M){var Q=M[t],act=o.tocchi(t);if(!act)continue;
+  var w=Math.max(Q.w+10,36),hh=Math.max(Q.a+Q.d+16,46);
+  h+='<rect data-tap="'+t+'" x="'+r1(Q.x+Q.w/2-w/2)+'" y="'+r1(Q.y-Q.a-8)+'" width="'+r1(w)+'" height="'+r1(hh)+'" fill="transparent" style="cursor:pointer"/>';}}
+ h+=quadernoSVG(o.righe||[o.tree]);
+ $('svg').innerHTML=h;
+ return {M:M,B:B};}
+
+/* Passaggio animato da A a B (u da 0 a 1): il carrello va sopra l'operazione, la solleva,
+   le altre parti si ricompongono, il risultato scende al suo posto */
+function scenaPassaggio(o){
+ var cy=cyEsp(),mh=quadOn()?130:EXP.h;
+ var LA=impagina(o.A,EXP.cx,cy,EXP.w,mh,EXP.F).M,LB=impagina(o.B,EXP.cx,cy,EXP.w,mh,EXP.F).M;
+ var inv=chiaviAz(o.A,o.az),isInv={};inv.forEach(function(k){isInv[k]=1;});
+ var nuovi=[];for(var k in LB)if(!LA[k])nuovi.push(k);
+ var BA=bordi(LA,inv),BB=nuovi.length?bordi(LB,nuovi):BA,u=o.u,h='';
+ var g1=Math.max(RIPOSO,BA.t-20),g3=Math.max(RIPOSO,BB.t-20),tx,gy,dy=0,dx=0,opI=1,opN=0,uS=0,colI=AMBRA;
+ if(u<U1){var p=u/U1,pm=liscio(p/.7);tx=mix(o.tx0,BA.c,pm);gy=p<.7?RIPOSO:mix(RIPOSO,g1,liscio((p-.7)/.3));colI=p<.5?BIANCO:AMBRA;}
+ else if(u<U2){var q=(u-U1)/(U2-U1),qm=liscio(q);tx=mix(BA.c,BB.c,qm);gy=mix(g1,RIPOSO-30,qm);dy=gy-g1;dx=tx-BA.c;opI=1-liscio(q*1.4);uS=qm;}
+ else{var w=(u-U2)/(1-U2),wm=liscio(w);tx=BB.c;gy=mix(RIPOSO-30,g3,wm);dy=gy-g3;opN=liscio(w*1.6);uS=1;opI=0;}
+ h+=carroponte(tx,gy,null);
+ if(u<U2){h+='<rect x="'+r1(BA.l-8+dx)+'" y="'+r1(BA.t-8+dy)+'" width="'+r1(BA.r-BA.l+16)+'" height="'+r1(BA.b-BA.t+16)+'" rx="9" fill="rgba(255,180,84,'+(u<U1?.13*liscio(u/U1*2-1):.13*opI)+')" stroke="'+AMBRA+'" stroke-width="1.5" opacity="'+r1((u<U1?liscio(u/U1*2-1):opI)*100)/100+'"/>';}
+ for(var a in LA){var X=LA[a];
+  if(isInv[a]){if(opI>0)h+=disegnaAtomo(pos(X,X.x+dx,X.y+dy),colI,opI,colI===AMBRA?AMBRA:null);}
+  else if(LB[a])h+=disegnaAtomo(mixAtomo(X,LB[a],uS),BIANCO,1);
+  else h+=disegnaAtomo(X,BIANCO,1-liscio(uS*1.5));}
+ if(opN>0)nuovi.forEach(function(k){var Y=LB[k];h+=disegnaAtomo(pos(Y,Y.x,Y.y+dy),VERDE,opN,VERDE);});
+ h+=quadernoSVG(o.righe.concat(u>=U2?[o.B]:[]),u>=U2?opN:undefined);
+ $('svg').innerHTML=h;
+ return {tx:tx};}
+
+/* =====================================================================
+   6. GENERATORE DI ESPRESSIONI (con controllo di tutti i passaggi)
+   ===================================================================== */
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(v){return v[Math.floor(Math.random()*v.length)];}
+function caso(p){return Math.random()<p;}
+function divisori(n,lo,hi){var r=[];n=Math.abs(n);for(var d=lo;d<=hi;d++)if(n%d===0&&d!==n)r.push(d);return r;}
+
+function foglia(C){
+ if(C.modo==='fr'){if(caso(.2))return Fr(rnd(2,4));var d=pick([2,3,4,5,6,8]),n=rnd(1,2*d-1);if(n===d)n=d-1;return Fr(n,d);}
+ if(C.modo==='rel'){var v=caso(.08)?1:rnd(2,C.max||9);return Fr(caso(.5)?-v:v);}
+ return Fr(rnd(C.min||2,C.max||10));}
+function fattore(C,prof){
+ var r=Math.random();
+ if(prof>0&&r<C.pGrp){
+  var g=somma(C,prof-1,rnd(2,C.tIn||2)),G=grp(g.node);
+  if(C.pPow&&caso(C.pGrpPow||0)){var av=Math.abs(g.v.n)/g.v.d,e=av<=3?pick([2,3]):2;if(av<=5&&g.v.n!==0)return {node:pw(G,e),v:fPow(g.v,e)};}
+  return {node:G,v:g.v};}
+ r=Math.random();
+ if(C.pPow&&r<C.pPow){
+  var b,e2=pick([2,2,3]);
+  if(C.modo==='fr')b=pick([Fr(1,2),Fr(2,3),Fr(3,2),Fr(1,3),Fr(3,4)]);
+  else if(C.modo==='rel')b=Fr(pick([-1,1])*rnd(2,4));
+  else{b=Fr(rnd(2,5));if(b.n>=4)e2=2;if(caso(.12)){b=Fr(10);e2=rnd(2,3);}}
+  if(C.esp01&&caso(.22))e2=pick([0,1]);
+  if(C.modo==='rel'&&Math.abs(b.n)===2&&caso(.3))e2=pick([3,4]);
+  return {node:pw(num(b),e2),v:fPow(b,e2)};}
+ if(C.pRoot&&r<(C.pPow||0)+C.pRoot){
+  var q=rnd(2,C.rMax||10),s=q*q,forma=C.rForma?pick(C.rForma):'n',S;
+  if(forma==='somma'&&s>3){var a1=rnd(1,s-1);S=seq([num(Fr(a1)),num(Fr(s-a1))],['+']);}
+  else if(forma==='diff'){var a2=rnd(1,30);S=seq([num(Fr(s+a2)),num(Fr(a2))],['-']);}
+  else if(forma==='prod'){var dv=divisori(s,2,12);if(dv.length){var d0=pick(dv);S=seq([num(Fr(d0)),num(Fr(s/d0))],['*']);}}
+  else if(forma==='frq'){var qq=pick([[1,4],[4,9],[9,16],[1,9],[25,36],[9,4],[16,9]]);S=seq([num(Fr(qq[0],qq[1]))],[]);
+   return {node:rt(S),v:fSqrt(Fr(qq[0],qq[1]))};}
+  if(!S)S=seq([num(Fr(s))],[]);
+  return {node:rt(S),v:Fr(q)};}
+ var f=foglia(C);return {node:num(f),v:f};}
+function prodotto(C,prof,nf){
+ var terms=[],ops=[],v;
+ if(C.props&&caso(C.pProp||0)){
+  var tipo=pick(['*','/','pp']),b=pick([2,2,3,10,5]),lim=b===2?6:b===3?4:b===5?3:4;
+  if(tipo==='pp'){var m=rnd(2,3),n=2;if(m*n>lim){m=2;}if(m*n<=lim){var P=pw(grp(seq([pw(num(Fr(b)),m)],[])),n);terms.push(P);v=Fr(Math.pow(b,m*n));}}
+  else{var m2=rnd(2,lim-1),n2=tipo==='*'?rnd(1,lim-m2):rnd(1,m2);if(tipo==='/'){m2=rnd(2,lim);n2=rnd(1,m2);}
+   if(tipo==='*'||m2-n2<=lim){terms.push(pw(num(Fr(b)),m2),pw(num(Fr(b)),n2));ops.push(tipo);v=Fr(Math.pow(b,tipo==='*'?m2+n2:m2-n2));}}
+  if(terms.length)nf--;}
+ if(!terms.length){var f0=fattore(C,prof);terms.push(f0.node);v=f0.v;nf--;}
+ for(var i=0;i<nf;i++){
+  if(C.div&&caso(C.pDiv||.45)){
+   if(C.modo==='fr'){var g=foglia(C);terms.push(num(g));ops.push('/');v=fDiv(v,g);continue;}
+   if(v.d===1&&v.n!==0){var dv=divisori(v.n,2,C.dMax||12);if(dv.length){var dd=Fr((C.modo==='rel'&&caso(.5)?-1:1)*pick(dv));terms.push(num(dd));ops.push('/');v=fDiv(v,dd);continue;}}}
+  var f=fattore(C,prof);terms.push(f.node);ops.push('*');v=fMul(v,f.v);}
+ return {node:seq(terms,ops),v:v};}
+/* una somma di prodotti; con naturali e frazioni le differenze restano positive */
+function somma(C,prof,nt){
+ var terms=[],ops=[],v=null;
+ for(var i=0;i<nt;i++){
+  var p=prodotto(C,prof,rnd(C.fMin||1,C.fMax||2)),o='+';
+  if(i>0){o=caso(C.pMeno||.45)?'-':'+';
+   if(o==='-'&&C.modo!=='rel'){for(var g=0;g<8&&fSub(v,p.v).n<0;g++)p=prodotto(C,prof,rnd(C.fMin||1,C.fMax||2));if(fSub(v,p.v).n<0)o='+';}}
+  var pn=p.node.terms.length===1?p.node.terms[0]:null,parti=pn?[pn]:p.node.terms,pops=pn?[]:p.node.ops;
+  if(i>0)ops.push({id:nid(),o:o});
+  parti.forEach(function(t,j){terms.push(t);if(j<pops.length)ops.push(pops[j]);});
+  v=i===0?p.v:fOp(o,v,p.v);}
+ return {node:{t:'seq',terms:terms,ops:ops},v:v};}
+
+/* controllo di un'espressione generata: tutti i passaggi devono essere "puliti" */
+function controlla(tree,C,req){
+ livelli(tree);
+ var R=risolvi(clone(tree),C.props);if(!R)return null;
+ var n=R.az.length;if(n<req.min||n>req.max)return null;
+ for(var i=0;i<R.info.length;i++){var r=R.info[i].r,a=R.az[i];
+  if(a.k==='prop'||a.k==='pp')continue;
+  if(C.modo!=='rel'&&r.n<0)return null;
+  if(C.modo!=='fr'&&r.d!==1&&!(a.k==='root'&&C.rForma&&C.rForma.indexOf('frq')>=0))return null;
+  if(Math.abs(r.n)>(C.vMax||300)||r.d>(C.dMaxF||36))return null;
+  if(a.k==='bin'&&a.o==='/'&&C.modo!=='fr'&&r.d!==1)return null;
+  if(a.k==='bin'&&a.o==='-'&&fEq(a.a,a.b))return null;
+  if(a.k==='bin'&&(a.o==='*'||a.o==='/')&&a.b.n===a.b.d&&C.modo==='fr')return null;}
+ var fin=valSeq(tree);if(!fin)return null;
+ if(Math.abs(fin.n)>(C.finMax||200))return null;
+ if(fin.n===0&&caso(.7))return null;
+ if(req.test&&!req.test(tree,R))return null;
+ return R;}
+/* cosa contiene un'espressione */
+function contiene(tree){
+ var c={hi:0,lo:0,grp:0,kmax:-1,pow:0,root:0,div:0,neg:0,fr:0,sx:0};
+ (function vs(s){s.ops.forEach(function(o,i){if(livelloOp(o.o)===2)c.hi++;else c.lo++;if(o.o==='/')c.div++;
+   if(i>0&&livelloOp(s.ops[i-1].o)===livelloOp(o.o)&&s.ops[i-1].o!==o.o)c.sx++;});
+  s.terms.forEach(function vt(t){if(t.t==='num'){if(t.v.n<0)c.neg++;if(t.v.d!==1)c.fr++;}
+   else if(t.t==='grp'){c.grp++;c.kmax=Math.max(c.kmax,t.k);vs(t.s);}
+   else if(t.t==='pow'){c.pow++;vt(t.b);}
+   else if(t.t==='root'){c.root++;vs(t.s);}});})(tree);
+ return c;}
+
+/* Le sei schede: impostazioni del generatore per i tre livelli e primo esempio fisso */
+function E(str){return analizza(str);}
+var SCHEDE=[
+ {id:'op',nome:'Le quattro operazioni',sub:'Prima moltiplicazioni e divisioni, poi addizioni e sottrazioni, sempre da sinistra verso destra.',righe:['md','as'],ancora:'Moltiplicazioni e divisioni vengono prima di addizioni e sottrazioni. A parità di livello, da sinistra verso destra.',
+  esempio:'18 - 12 / 3 * 2 + 5',
+  liv:[{C:{modo:'nat',fMin:1,fMax:2,div:1,max:10},req:{min:2,max:2,test:function(t){var c=contiene(t);return c.hi>=1&&c.lo>=1;}},nt:2},
+       {C:{modo:'nat',fMin:1,fMax:3,div:1,max:10},req:{min:3,max:5,test:function(t){var c=contiene(t);return c.hi>=2&&c.lo>=1&&c.div>=1;}},nt:[2,3]},
+       {C:{modo:'nat',fMin:1,fMax:3,div:1,max:12,pDiv:.55},req:{min:5,max:8,test:function(t){var c=contiene(t);return c.hi>=2&&c.lo>=2&&c.sx>=1;}},nt:3}]},
+ {id:'par',nome:'Le parentesi',sub:'Si comincia dalle parentesi tonde, poi le quadre, infine le graffe.',righe:['par','md','as'],ancora:'Prima le parentesi tonde, poi le quadre, infine le graffe. Dentro ogni parentesi vale lo stesso ordine delle operazioni.',
+  esempio:'40 - [ ( 3 + 5 ) * 4 - 2 * 7 ] / 6',
+  liv:[{C:{modo:'nat',fMin:1,fMax:2,div:1,max:9,pGrp:.5,tIn:2},prof:1,req:{min:3,max:5,test:function(t){var c=contiene(t);return c.grp>=1;}},nt:2},
+       {C:{modo:'nat',fMin:1,fMax:2,div:1,max:9,pGrp:.55,tIn:2},prof:2,req:{min:5,max:9,test:function(t){return contiene(t).kmax>=1;}},nt:2},
+       {C:{modo:'nat',fMin:1,fMax:2,div:1,max:9,pGrp:.6,tIn:2},prof:3,req:{min:6,max:12,test:function(t){return contiene(t).kmax>=2;}},nt:2}]},
+ {id:'pot',nome:'Le potenze',sub:'Le potenze si calcolano prima di moltiplicazioni e divisioni.',righe:['par','pot','md','as'],props:true,ancora:'Le potenze vengono prima di moltiplicazioni e divisioni. Con la stessa base si possono usare le proprietà delle potenze.',
+  esempio:'5^2 - ( 3 + 1 )^2 / 2^3 + 2^3 * 2^2',
+  liv:[{C:{modo:'nat',fMin:1,fMax:2,div:1,max:9,pPow:.45},req:{min:3,max:5,test:function(t){return contiene(t).pow>=1;}},nt:2},
+       {C:{modo:'nat',fMin:1,fMax:2,div:1,max:9,pPow:.4,pGrp:.3,pGrpPow:.5,props:true,pProp:.35},prof:1,req:{min:4,max:8,test:function(t){var c=contiene(t);return c.pow>=2;}},nt:[2,3]},
+       {C:{modo:'nat',fMin:1,fMax:3,div:1,max:9,pPow:.4,pGrp:.4,pGrpPow:.4,props:true,pProp:.5,esp01:true},prof:2,req:{min:6,max:11,test:function(t){var c=contiene(t);return c.pow>=2&&c.grp>=1;}},nt:[2,3]}]},
+ {id:'fr',nome:'Le frazioni',sub:'Con le frazioni l\'ordine delle operazioni non cambia.',righe:['par','pot','md','as'],ancora:'Con le frazioni l\'ordine è lo stesso. Per sommare e sottrarre serve il denominatore comune.',
+  esempio:'3/4 - 1/2 * ( 2/3 + 1/6 )',
+  liv:[{C:{modo:'fr',fMin:1,fMax:2,div:1,pDiv:.3,vMax:60,dMaxF:24,finMax:40},req:{min:2,max:2,test:function(t){var c=contiene(t);return c.hi>=1&&c.lo>=1&&c.fr>=2;}},nt:2},
+       {C:{modo:'fr',fMin:1,fMax:2,div:1,pDiv:.35,pGrp:.4,tIn:2,vMax:80,dMaxF:24,finMax:40},prof:1,req:{min:3,max:6,test:function(t){var c=contiene(t);return c.grp>=1&&c.fr>=2;}},nt:2},
+       {C:{modo:'fr',fMin:1,fMax:2,div:1,pDiv:.35,pGrp:.45,tIn:2,pPow:.3,vMax:80,dMaxF:36,finMax:40},prof:2,req:{min:5,max:9,test:function(t){var c=contiene(t);return c.grp>=1&&c.pow>=1&&c.fr>=2;}},nt:2}]},
+ {id:'rad',nome:'Le radici',sub:'Le radici si calcolano insieme alle potenze, dopo ciò che sta sotto il segno di radice.',righe:['par','potrad','md','as'],ancora:'Prima ciò che sta sotto il segno di radice, poi la radice, insieme alle potenze.',
+  esempio:'r(9 + 16) * 2 + r(36) / 3',
+  liv:[{C:{modo:'nat',fMin:1,fMax:2,div:1,max:9,pRoot:.45,rMax:10},req:{min:3,max:5,test:function(t){return contiene(t).root>=1;}},nt:2},
+       {C:{modo:'nat',fMin:1,fMax:2,div:1,max:9,pRoot:.45,rMax:9,rForma:['n','somma','prod','diff'],pPow:.15},req:{min:4,max:8,test:function(t){var c=contiene(t);return c.root>=2;}},nt:[2,3]},
+       {C:{modo:'nat',fMin:1,fMax:2,div:1,max:9,pRoot:.35,rMax:10,rForma:['somma','prod','diff','n','frq'],pPow:.2,pGrp:.35,tIn:2,dMaxF:16},prof:2,req:{min:6,max:11,test:function(t){var c=contiene(t);return c.root>=1&&c.grp>=1;}},nt:2}]},
+ {id:'rel',nome:'I numeri relativi',sub:'Ordine delle operazioni e regola dei segni insieme.',righe:['par','pot','md','as'],ancora:'L\'ordine delle operazioni non cambia. A ogni passaggio controlla il segno del risultato.',
+  esempio:'(-2)^3 - 4 * [ 3 - ( -5 + 2 ) * 2 ]',
+  liv:[{C:{modo:'rel',fMin:1,fMax:2,div:1,max:9,vMax:100,finMax:100},req:{min:2,max:3,test:function(t){var c=contiene(t);return c.neg>=1&&c.hi>=1&&c.lo>=1;}},nt:2},
+       {C:{modo:'rel',fMin:1,fMax:2,div:1,max:9,pGrp:.45,tIn:2,pPow:.25,vMax:150,finMax:150},prof:1,req:{min:4,max:7,test:function(t){var c=contiene(t);return c.neg>=2&&c.grp>=1;}},nt:2},
+       {C:{modo:'rel',fMin:1,fMax:2,div:1,max:9,pGrp:.5,tIn:2,pPow:.3,vMax:200,finMax:200},prof:2,req:{min:6,max:11,test:function(t){var c=contiene(t);return c.neg>=2&&c.kmax>=1&&c.pow>=1;}},nt:2}]}
+];
+/* lettura degli esempi fissi: numeri, + - * /, ^ esponente, ( ) [ ] { }, r( ) radice, a/b frazione nel modo fr */
+function analizza(str){
+ var tk=str.replace(/r\(/g,' R ').replace(/([()\[\]{}^*+])/g,' $1 ').replace(/ - /g,' MENO ').trim().split(/\s+/),p=0;
+ function leggiSeq(){var terms=[leggiTerm()],ops=[];
+  while(p<tk.length&&/^(\+|MENO|\*|\/)$/.test(tk[p])){var o=tk[p++];ops.push(o==='MENO'?'-':o);terms.push(leggiTerm());}
+  return seq(terms,ops);}
+ function leggiTerm(){var t=tk[p++],n;
+  if(t==='('||t==='['||t==='{'){n=grp(leggiSeq());p++;}
+  else if(t==='R'){n=rt(leggiSeq());p++;}
+  else{var m=t.split('/');n=num(m.length>1?Fr(+m[0],+m[1]):Fr(+m[0]));}
+  if(tk[p]==='^'){p++;n=pw(n,+tk[p++]);}
+  return n;}
+ var s=leggiSeq();normalizza(s);livelli(s);return s;}
+function genera(sch,L){
+ var lv=sch.liv[L-1],C=lv.C;
+ for(var g=0;g<400;g++){
+  var nt=Array.isArray(lv.nt)?rnd(lv.nt[0],lv.nt[1]):lv.nt,s=somma(C,lv.prof||0,nt).node;
+  if(s.terms.length===1&&s.terms[0].t==='grp')continue;
+  var R=controlla(s,C,lv.req);if(R)return s;}
+ FALL++;return analizza(sch.esempio);}
+var FALL=0;
+
+/* =====================================================================
+   7. TESTI: nomi dei livelli e spiegazione di ogni passaggio
+   ===================================================================== */
+var NOMEPAR=['parentesi tonda','parentesi quadra','parentesi graffa'];
+function contesto(az){var c=az.cont;if(!c)return '';
+ if(c.t==='root')return 'Sotto il segno di radice';
+ return 'Nella '+NOMEPAR[c.k];}
+function titoloAz(az){return {bin:az.o&&livelloOp(az.o)===2?'Moltiplicazioni e divisioni':'Addizioni e sottrazioni',pow:'Potenze',root:'Radici',prop:'Proprietà delle potenze',pp:'Potenza di potenza'}[az.k];}
+function calcolo(az,r){
+ if(az.k==='bin'){var a=az.a,b=az.b,base=hV(a)+' '+SIMB[az.o]+' '+hNum(b,false),mid='';
+  if((az.o==='+'||az.o==='-')&&(a.d!==1||b.d!==1)&&a.d!==b.d){var m=a.d*b.d/gcd(a.d,b.d);
+   mid=' = '+hFr(a.n*m/a.d,m)+' '+SIMB[az.o]+' '+hFr(b.n*m/b.d,m,true)+' = '+hFr(az.o==='+'?a.n*m/a.d+b.n*m/b.d:a.n*m/a.d-b.n*m/b.d,m);}
+  else if(az.o==='/'&&(a.d!==1||b.d!==1))mid=' = '+hV(a)+' · '+hNum(Fr(b.d,b.n),false);
+  var fin=hV(r);if(mid&&mid.slice(-fin.length)===fin)return base+mid;
+  return base+mid+' = '+fin;}
+ if(az.k==='pow'){var e=az.e,b2=az.b,h=hP(b2,e)+' = ';
+  if(e===0)return h+'1';
+  if(e===1)return h+hV(b2);
+  if(e<=4){var f=[];for(var i=0;i<e;i++)f.push(hNum(b2,i===0,true));h+=f.join(' · ')+' = ';}
+  return h+hV(r);}
+ if(az.k==='root')return '<span class="rad">√<span>'+hV(az.r)+'</span></span> = '+hV(r)+', perché '+hP(r,2)+' = '+hV(az.r);
+ if(az.k==='prop')return hP(az.b,az.m)+' '+SIMB[az.o]+' '+hP(az.b,az.n)+' = '+hP(az.b,r.n);
+ if(az.k==='pp')return '('+hP(az.b,az.m)+')<sup>'+az.n+'</sup> = '+hP(az.b,r.n);}
+function hFr(n,d,dopoOp){var v={n:n,d:d};return d===1?hNum(Fr(n),!dopoOp):'<span class="f">'+(n<0?(dopoOp?'(−':'−'):'')+'<span class="fr"><span>'+Math.abs(n)+'</span><span>'+d+'</span></span>'+(n<0&&dopoOp?')':'')+'</span>';}
+function perche(az){
+ var s=az.seq,c=contesto(az),pre=c?c+' ':'';
+ if(az.k==='pow')return (c?pre+'si':'Si')+' calcolano prima le potenze.';
+ if(az.k==='root')return (c?pre+'si':'Si')+' calcolano prima le radici, insieme alle potenze.';
+ if(az.k==='prop')return 'Due potenze con la stessa base, '+(az.o==='*'?'nella moltiplicazione gli esponenti si sommano.':'nella divisione gli esponenti si sottraggono.');
+ if(az.k==='pp')return 'Potenza di una potenza, gli esponenti si moltiplicano.';
+ var lv=livelloOp(az.o),altri=s.ops.some(function(o,j){return j>az.i&&livelloOp(o.o)===lv;});
+ if(lv===2)return (c?pre+'vengono':'Vengono')+' prima moltiplicazioni e divisioni'+(altri?', da sinistra verso destra.':'.');
+ var restano=s.ops.length>1;
+ return (c?pre+(restano?'restano':'c\'è solo'):(restano?'Restano':'Rimane'))+(restano?' addizioni e sottrazioni, da sinistra verso destra.':' '+(az.o==='+'?'un\'addizione.':'una sottrazione.'));}
+var PROF_PASSO={pow:'Le potenze hanno la precedenza.',root:'Prima calcolo ciò che sta sotto la radice, poi la radice.',prop:'Con le proprietà delle potenze si fa prima.',pp:'Con le proprietà delle potenze si fa prima.',
+ md:'Moltiplicazioni e divisioni hanno lo stesso livello. Si va da sinistra.',as:'Ultime addizioni e sottrazioni, da sinistra verso destra.',par:'Si lavora dentro le parentesi, come in un sottoprogramma.'};
+/* riquadro "ordine dei lavori" con la riga del passaggio accesa */
+var RIGHE={par:'Parentesi, dalle tonde alle graffe',pot:'Potenze',potrad:'Potenze e radici',md:'Moltiplicazioni e divisioni',as:'Addizioni e sottrazioni'};
+function ordineHTML(sch,az){
+ var su='',ctx=false;
+ if(az){var lv=livelloAz(az);su=lv===3?(sch.righe.indexOf('potrad')>=0?'potrad':'pot'):lv===2?'md':'as';ctx=!!az.cont;}
+ return '<div class="ordine"><div class="t">Ordine dei lavori</div><ol>'+sch.righe.map(function(k,i){
+  var cl=k===su?' class="su"':(k==='par'&&ctx)?' class="ctx"':'';return '<li'+cl+'><b>'+(i+1)+'</b>'+RIGHE[k]+'</li>';}).join('')
+  +'</ol><div class="nota">Allo stesso livello si va da sinistra verso destra.</div></div>';}
+
+/* =====================================================================
+   8. STATO, SCHEDE E MODALITÀ
+   ===================================================================== */
+var S={sc:0,modo:'esplora',passo:0,p:0,tx:60,ex:{},al:{},visto:{}};
+function sch(){return SCHEDE[S.sc];}
+function esempio(nuovo){
+ var k=sch().id;
+ if(!S.ex[k]||nuovo){var t=nuovo?genera(sch(),2):analizza(sch().esempio),R=risolvi(t,!!sch().props);
+  if(!R){t=analizza(sch().esempio);R=risolvi(t,!!sch().props);}S.ex[k]=R;}
+ return S.ex[k];}
+function disegnaSchede(){
+ var nav=$('tabs'),x0=nav.scrollLeft;
+ nav.innerHTML=SCHEDE.map(function(s,i){var on=i===S.sc;
+  return '<button class="scheda'+(on?' attiva':'')+'" role="tab" aria-selected="'+on+'" data-s="'+i+'"><span class="num">0'+(i+1)+'</span>'+s.nome+'</button>';}).join('');
+ nav.scrollLeft=x0;centraScheda(nav);
+ $('sub').textContent=sch().sub;}
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b||+b.dataset.s===S.sc)return;
+ ferma();S.sc=+b.dataset.s;S.passo=0;S.p=0;S.tx=60;mostra(true);});
+$('modes').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b||b.dataset.m===S.modo)return;ferma();S.modo=b.dataset.m;
+ Array.prototype.forEach.call($('modes').children,function(x){x.setAttribute('aria-pressed',x===b);});mostra(true);});
+$('oQuad').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);ridisegna();};
+
+/* animazione con progresso sempre tra 0 e 1 e intervallo mai negativo */
+var raf=0;
+function ferma(){cancelAnimationFrame(raf);raf=0;}
+function tween(dur,cb,fine){
+ ferma();var last=performance.now(),u=0;
+ if(reduce||dur<=0){cb(1);if(fine)fine();return;}
+ (function frame(now){var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+  u=Math.max(0,Math.min(1,u+dt*1000/dur));cb(u);
+  if(u<1)raf=requestAnimationFrame(frame);else{raf=0;if(fine)fine();}})(last);}
+
+/* ---- Esplora ---- */
+function disegnaEsplora(){
+ var R=esempio(),p=S.p,k=Math.floor(p+1e-9),u=p-k;
+ if(k>=R.st.length-1){k=R.st.length-1;u=0;}
+ if(u>1e-6){var o=scenaPassaggio({A:R.st[k],B:R.st[k+1],az:R.az[k],u:u,tx0:S.tx,righe:R.st.slice(0,k+1)});return o;}
+ var verdi=k>0?chiaviNuove(R,k):[];
+ var B=scena({tree:R.st[k],tx:S.txFermo!==undefined?S.txFermo:60,gancio:RIPOSO,verdi:verdi,righe:R.st.slice(0,k+1)});
+ return B;}
+function chiaviNuove(R,k){var M=lSeq(R.st[k]).atoms.map(function(A){return A.key;}),P={};
+ lSeq(R.st[k-1]).atoms.forEach(function(A){P[A.key]=1;});return M.filter(function(x){return !P[x];});}
+function pannelloEsplora(){
+ var R=esempio(),n=R.st.length,i=S.passo,az=i>0?R.az[i-1]:null,h,t;
+ if(i===0){h='L\'espressione';var ops=R.az.length;
+  t='Prima di calcolare leggi tutta l\'espressione e cerca da dove cominciare. Servono <b>'+ops+'</b> passaggi, un\'operazione alla volta.';}
+ else{h=titoloAz(az);t=perche(az)+'<div style="margin-top:6px;font-size:18px">'+calcolo(az,R.info[i-1].r)+'</div>';
+  if(R.info[i-1].tolta)t+='<div class="stat" style="margin-top:6px">La parentesi contiene ormai un solo numero e si toglie.</div>';
+  if(i===n-1)t+='<div style="margin-top:8px">Il risultato è <b style="color:#8ee0a6;font-size:18px">'+hV(R.info[i-1].r)+'</b>.</div>';}
+ $('panel').innerHTML='<div class="card"><div class="h">'+h+'</div><div class="txt">'+t+'</div>'
+  +passoHTML(i,n)+azioniHTML(i===0,i===n-1,'Nuova espressione')+'</div>'+ordineHTML(sch(),az)
+  +'<div class="anchor">'+sch().ancora+'</div>';
+ $('bPrev').onclick=function(){vai(S.passo-1);};
+ $('bNext').onclick=function(){vai(S.passo+1);};
+ $('bNew').onclick=function(){ferma();esempio(true);S.passo=0;S.p=0;S.txFermo=60;S.tx=60;pannelloEsplora();disegnaEsplora();
+  say('Ecco una nuova espressione. Tocca <b>Avanti</b> e segui il carroponte.','spiega');};
+ fumettoEsplora();}
+function fumettoEsplora(){
+ var R=esempio(),i=S.passo,n=R.st.length;
+ if(i===0){if(!S.visto.primo){S.visto.primo=1;say('Ciao, sono Prof. T! In questo cantiere le operazioni si fanno in un ordine preciso, come le istruzioni di un programma. Tocca <b>Avanti</b>.','hi');}
+  else say('Prima di cominciare guarda l\'<b>ordine dei lavori</b>. Poi tocca <b>Avanti</b>.','spiega');return;}
+ if(i===n-1){say('Lavori finiti! Ora prova tu in <b>Allenati</b>.','fine',true);return;}
+ var az=R.az[i-1],k=az.k==='bin'?(livelloOp(az.o)===2?'md':'as'):az.k;
+ say(az.cont&&az.cont.t==='grp'&&k!=='pow'?PROF_PASSO.par:PROF_PASSO[k],i%2?'spiega':'idle');}
+function vai(i){
+ var R=esempio(),n=R.st.length;i=Math.max(0,Math.min(n-1,i));if(i===S.passo)return;
+ var da=S.p,av=i>S.passo;
+ if(!av){S.passo=i;pannelloEsplora();tween(T_BACK,function(u){S.p=da+(i-da)*u;disegnaEsplora();},function(){S.p=i;S.txFermo=txRiposo(R,i);S.tx=S.txFermo;disegnaEsplora();});return;}
+ /* in avanti un passaggio alla volta */
+ S.passo=i;pannelloEsplora();
+ var k0=Math.floor(da+1e-9);
+ (function un(k){
+  if(k>=i){S.p=i;disegnaEsplora();return;}
+  S.tx=S.txFermo!==undefined?S.txFermo:60;
+  tween(T_STEP*(k===i-1?1:.5),function(u){S.p=k+u;var o=disegnaEsplora();if(o&&o.tx!==undefined)S.txUlt=o.tx;},
+   function(){S.p=k+1;S.txFermo=S.txUlt!==undefined?S.txUlt:S.tx;un(k+1);});})(k0);}
+function txRiposo(R,k){if(k===0)return 60;var ch=chiaviNuove(R,k),L=impagina(R.st[k],EXP.cx,cyEsp(),EXP.w,quadOn()?130:EXP.h,EXP.F).M;return ch.length?bordi(L,ch).c:60;}
+
+/* ---- Allenati ---- */
+function liv(){var a=S.al[sch().id];return Math.min(3,1+Math.floor(a.fatti/3));}
+function nuovoEs(){
+ var k=sch().id;if(!S.al[k])S.al[k]={fatti:0};
+ var A=S.al[k],t=genera(sch(),liv());livelli(t);
+ A.es={tree:t,righe:[t],fase:'scegli',az:null,err:0,errTot:0,tx:60,tocErr:0,risp:''};}
+function esA(){var k=sch().id;if(!S.al[k]||!S.al[k].es)nuovoEs();return S.al[k].es;}
+/* da una chiave toccata all'azione corrispondente */
+function azioneDaTocco(tree,key){
+ var I=indice(tree),props=!!sch().props,base=key.replace(/[\^√()]$/,''),x=I[base];
+ if(!x)return null;
+ if(x.op){var s=x.seq,i=x.i;
+  if(props&&coppiaProp(s,i))return {k:'prop',id:x.op.id,seq:s,i:i,cont:x.cont,o:x.op.o,b:s.terms[i].b.v,m:s.terms[i].e,n:s.terms[i+1].e};
+  return {k:'bin',id:x.op.id,seq:s,i:i,cont:x.cont,o:x.op.o,a:s.terms[i].v,b:s.terms[i+1].v,pronto:pronto(s.terms[i])&&pronto(s.terms[i+1]),vicini:[s.terms[i],s.terms[i+1]]};}
+ if(x.base)x=I[x.base.id];
+ if(x.node&&x.node.t==='pow'){var t=x.node;
+  if(props&&potDiPot(t))return azPP(x);
+  return {k:'pow',id:t.id,seq:x.seq,i:x.i,cont:x.cont,b:t.b.t==='num'?t.b.v:null,e:t.e,pronto:t.b.t==='num',vicini:[t.b]};}
+ if(x.node&&x.node.t==='root'){var r=x.node,ok=r.s.terms.length===1&&r.s.terms[0].t==='num';
+  return {k:'root',id:r.id,seq:x.seq,i:x.i,cont:x.cont,r:ok?r.s.terms[0].v:null,pronto:ok,vicini:[]};}
+ if(x.node&&x.node.t==='grp')return {k:'grp'};
+ if(x.node&&x.node.t==='num'&&x.base){return azioneDaTocco(tree,x.base.id+'^');}
+ return {k:'numero'};}
+function tappabile(tree,key){
+ var I=indice(tree),b=key.replace(/[\^√]$/,'');
+ if(/[()]$/.test(key))return false;
+ var x=I[b];if(!x)return false;
+ if(x.op)return true;
+ if(x.base)return true;
+ return x.node&&(x.node.t==='pow'||x.node.t==='root');}
+function stessaAz(a,b){return a&&b&&a.k===b.k&&a.id===b.id;}
+/* un'operazione scelta in un ordine diverso è accettata se il risultato finale non cambia
+   e se nessuna operazione vicina ha la precedenza */
+function valutaScelta(tree,T,Eaz){
+ if(T.k==='numero')return {msg:'Tocca il segno di un\'operazione, per esempio · oppure +.'};
+ if(T.k==='grp')return {msg:'Tocca un segno di operazione, non la parentesi.'};
+ if(T.pronto===false){
+  var v=T.vicini||[],par=v.some(function(t){return t.t==='grp';}),pot=v.some(function(t){return t.t==='pow';}),rad=v.some(function(t){return t.t==='root';});
+  if(T.k==='pow')return {msg:'Prima si calcola ciò che sta nella parentesi, poi la potenza.'};
+  if(T.k==='root')return {msg:'Prima si calcola ciò che sta sotto il segno di radice, poi la radice.'};
+  return {msg:par?'Questo segno deve aspettare. Prima si calcola la parentesi che ha accanto.':pot?'Questo segno deve aspettare. Prima si calcola la potenza che ha accanto.':rad?'Questo segno deve aspettare. Prima si calcola la radice che ha accanto.':'Questo segno deve aspettare.'};}
+ if(T.k==='bin'){var s=T.seq,lv=livelloOp(T.o),sx=T.i>0?livelloOp(s.ops[T.i-1].o):0,dx=T.i<s.ops.length-1?livelloOp(s.ops[T.i+1].o):0;
+  if(sx>lv||dx>lv)return {msg:'Prima moltiplicazioni e divisioni, poi addizioni e sottrazioni.'};}
+ var fin=valSeq(tree),dopo=applica(tree,T).tree,v2=valSeq(dopo);
+ if(!fEq(fin,v2)){
+  if(T.k==='bin')return {msg:'Allo stesso livello si va da sinistra verso destra.'};
+  return {msg:'Non ancora, cerca l\'operazione che viene prima.'};}
+ var nota;
+ if(Eaz.k==='prop'||Eaz.k==='pp')nota='Va bene. Con la proprietà delle potenze però potevi fare prima.';
+ else if(Eaz.seq!==T.seq&&!stessoSeq(tree,Eaz,T))nota='Va bene, il risultato non cambia. Di solito però si comincia '+(Eaz.cont&&Eaz.cont.t==='root'?'da ciò che sta sotto il segno di radice.':'dalle parentesi.');
+ else if(livelloAz(Eaz)>livelloAz(T))nota='Va bene, questa operazione non dipende dalle altre. Di solito però si fanno prima '+(livelloAz(Eaz)===3?'potenze e radici.':'moltiplicazioni e divisioni.');
+ else nota='Va bene anche così, il risultato non cambia. Di solito si procede da sinistra verso destra.';
+ return {ok:true,nota:nota};}
+function stessoSeq(tree,a,b){var I=indice(tree);return I[a.id]&&I[b.id]&&I[a.id].seq===I[b.id].seq;}
+
+function scenaAllenati(){
+ var Ex=esA(),o={tree:Ex.tree,tx:Ex.tx,gancio:RIPOSO,righe:Ex.righe};
+ if(Ex.fase==='scegli')o.tocchi=function(k){return tappabile(Ex.tree,k);};
+ if(Ex.fase==='calcola'){o.evid=chiaviAz(Ex.tree,Ex.az);var B=bordi(impagina(Ex.tree,EXP.cx,cyEsp(),EXP.w,quadOn()?130:EXP.h,EXP.F).M,o.evid);
+  o.tx=B.c;o.gancio=Math.max(RIPOSO,B.t-20);o.casella=Ex.risp;
+  if(Ex.az.k==='prop'||Ex.az.k==='pp')o.prefisso='esponente ';}
+ if(Ex.fase==='fine')o.verdi=Ex.verdi||[];
+ scena(o);}
+$('svg').addEventListener('click',function(e){
+ if(S.modo!=='allenati')return;var r=e.target.closest('[data-tap]');if(!r)return;
+ var Ex=esA();if(Ex.fase!=='scegli')return;
+ var T=azioneDaTocco(Ex.tree,r.getAttribute('data-tap')),Eaz=prossima(Ex.tree,!!sch().props);
+ if(!T)return;
+ if(stessaAz(T,Eaz)){scegli(T,null);return;}
+ var V=valutaScelta(Ex.tree,T,Eaz);
+ if(V.ok){scegli(T,V.nota);return;}
+ Ex.tocErr++;Ex.errTot++;
+ if(Ex.tocErr>=2){scegli(Eaz,'<span class="no">Ecco l\'operazione da fare.</span> '+V.msg);say('Nessun problema, ti mostro da dove si comincia.','ko');return;}
+ $('fb').innerHTML='<span class="no">Non ancora.</span> '+V.msg;say('Un piccolo bug. Guarda bene l\'<b>ordine dei lavori</b>.','ko');});
+function scegli(az,nota){
+ var Ex=esA();Ex.az=az;Ex.fase='calcola';Ex.err=0;Ex.tocErr=0;Ex.risp='';
+ var da=Ex.tx,L=impagina(Ex.tree,EXP.cx,cyEsp(),EXP.w,quadOn()?130:EXP.h,EXP.F).M,B=bordi(L,chiaviAz(Ex.tree,az));
+ pannelloAllenati(nota);
+ tween(T_MOVE,function(u){var o={A:Ex.tree,B:applica(Ex.tree,az).tree,az:az,u:u*U1,tx0:da,righe:Ex.righe};
+  /* solo la prima fase: il carrello va sopra l'operazione */
+  scenaPassaggio(o);},function(){Ex.tx=B.c;scenaAllenati();var c=$('inA');if(c&&!TOUCH)c.focus();});}
+function domanda(az){
+ if(az.k==='bin')return 'Quanto fa '+hV(az.a)+' '+SIMB[az.o]+' '+hNum(az.b,false)+'?';
+ if(az.k==='pow')return 'Quanto fa '+hP(az.b,az.e)+'?';
+ if(az.k==='root')return 'Quanto fa <span class="rad">√<span>'+hV(az.r)+'</span></span>?';
+ if(az.k==='prop')return hP(az.b,az.m)+' '+SIMB[az.o]+' '+hP(az.b,az.n)+' è una potenza di '+hV(az.b)+'. Qual è il nuovo esponente?';
+ if(az.k==='pp')return '('+hP(az.b,az.m)+')<sup>'+az.n+'</sup> è una potenza di '+hV(az.b)+'. Qual è il nuovo esponente?';}
+function pannelloAllenati(nota){
+ var Ex=esA(),A=S.al[sch().id],h='<div class="card"><div class="stat">Espressioni completate '+A.fatti+' · livello '+liv()+' di 3</div>';
+ if(Ex.fase==='scegli'||Ex.fase==='anim'){
+  h+='<div class="q">Tocca nel disegno il segno dell\'operazione da fare <b>per prima</b>.</div><div class="fb" id="fb">'+(nota||'')+'</div>';}
+ else if(Ex.fase==='calcola'){var fr=sch().id==='fr'||Ex.az.k==='root'&&Ex.az.r&&Ex.az.r.d!==1,mn=sch().id==='rel';
+  h+='<div class="q">'+domanda(Ex.az)+'</div>'
+   +'<div class="ans"><input id="inA" inputmode="'+(fr||mn?'text':'numeric')+'" autocomplete="off" aria-label="Risposta" placeholder="'+(fr?'es. 3/4':'')+'">'
+   +(TOUCH?'':'<button class="azione primaria" id="bOk">Verifica</button>')+'</div>'
+   +(TOUCH?padHTML(fr,mn):'')
+   +'<div class="fb" id="fb">'+(nota||'')+'</div>';
+  if(fr&&!TOUCH)h+='<div class="stat">Per una frazione scrivi numeratore / denominatore.</div>';}
+ else if(Ex.fase==='fine'){h+='<div class="q">Il risultato è <b style="color:#8ee0a6">'+hV(valSeq(Ex.righe[0]))+'</b>.</div><div class="fb" id="fb">'+(Ex.errTot?'Completata, con '+Ex.errTot+(Ex.errTot===1?' errore.':' errori.'):'<span class="ok">Perfetta, nessun errore!</span>')+'</div>';}
+ h+='<div class="azioni"><button class="azione'+(Ex.fase==='fine'?' primaria':' link')+'" id="bNx">↻ Nuova espressione</button></div></div>';
+ h+=ordineHTML(sch(),Ex.fase==='calcola'?Ex.az:null);
+ $('panel').innerHTML=h;
+ $('bNx').onclick=function(){ferma();nuovoEs();pannelloAllenati();scenaAllenati();
+  say('Tocca il segno dell\'operazione da fare per prima.','idle');};
+ if(Ex.fase==='calcola'){var inp=$('inA');
+  inp.oninput=function(){Ex.risp=inp.value.replace(/-/g,'−');scenaAllenati();};
+  inp.onkeydown=function(e){if(e.key==='Enter')verifica();};
+  if($('bOk'))$('bOk').onclick=verifica;
+  if(TOUCH)tastierinaCollega($('pad'),inp,{max:9,alVerifica:verifica});}}
+/* tastierina con il meno e la barra di frazione quando servono */
+function padHTML(fr,mn){
+ if(!fr&&!mn)return tastierinaHTML({meno:false});
+ var h='<div class="tastierina" id="pad" aria-label="Tastierina">';
+ for(var i=1;i<=9;i++)h+='<button type="button" data-k="'+i+'">'+i+'</button>';
+ h+='<button type="button" data-k="0">0</button>';
+ var n=0;
+ if(mn){h+='<button type="button" data-k="-" aria-label="segno meno">−</button>';n++;}
+ if(fr){h+='<button type="button" data-k="/" aria-label="linea di frazione">/</button>';n++;}
+ var del=n===2?1:2;
+ h+='<button type="button" class="del" data-k="del" style="grid-column:span '+del+'">Cancella</button>';
+ h+='<button type="button" class="ok" data-k="ok" style="grid-column:span '+(5-n-del)+'">Verifica</button>';
+ return h+'</div>';}
+function leggi(s){
+ s=String(s).replace(/−/g,'-').replace(/\s+/g,'').replace(',','.');
+ var m=s.match(/^(-?)\(?(-?\d+)\)?(?:\/(\d+))?$/);if(!m)return null;
+ var n=+m[2];if(m[1])n=-n;var d=m[3]?+m[3]:1;if(d===0)return null;return Fr(n,d);}
+function diagnosi(az,g,r){
+ var mn=sch().id==='rel';
+ if(az.k==='pow'){var b=az.b,e=az.e;
+  if(e===0)return 'Ogni numero diverso da zero elevato a zero dà 1.';
+  if(e===1)return 'Con esponente 1 la potenza è uguale alla base.';
+  if(fEq(g,fMul(b,Fr(e))))return 'La potenza non è base per esponente. '+hP(b,e)+' vuol dire '+(e<=4?Array(e+1).join('x').split('').map(function(_,i){return hNum(b,i===0,true);}).join(' · '):'moltiplicare la base per sé stessa '+e+' volte')+'.';
+  if(b.n<0&&fEq(g,Fr(-r.n,r.d)))return e%2?'Esponente dispari, il segno meno resta.':'Esponente pari, il risultato è positivo.';
+  if(b.d!==1&&(fEq(g,Fr(Math.pow(b.n,e),b.d))||fEq(g,Fr(b.n,Math.pow(b.d,e)))))return 'Si elevano a potenza sia il numeratore sia il denominatore.';
+  return 'Moltiplica la base per sé stessa tante volte quante dice l\'esponente.';}
+ if(az.k==='root'){if(fEq(fMul(g,Fr(2)),az.r))return 'La radice quadrata non è la metà. Cerca il numero che moltiplicato per sé stesso dà '+hV(az.r)+'.';
+  return 'Cerca il numero che moltiplicato per sé stesso dà '+hV(az.r)+'.';}
+ if(az.k==='prop'){if(g.n===(az.o==='*'?az.m*az.n:Math.round(az.m/az.n)))return az.o==='*'?'Nel prodotto di potenze con la stessa base gli esponenti si sommano, non si moltiplicano.':'Nel quoziente di potenze con la stessa base gli esponenti si sottraggono, non si dividono.';
+  return az.o==='*'?'Stessa base e moltiplicazione, gli esponenti si sommano.':'Stessa base e divisione, gli esponenti si sottraggono.';}
+ if(az.k==='pp'){if(g.n===az.m+az.n)return 'Nella potenza di una potenza gli esponenti si moltiplicano, non si sommano.';return 'Nella potenza di una potenza gli esponenti si moltiplicano.';}
+ var a=az.a,b2=az.b,o=az.o;
+ if(a.d!==1||b2.d!==1){
+  if((o==='+'||o==='-')&&fEq(g,Fr(o==='+'?a.n+b2.n:a.n-b2.n,o==='+'?a.d+b2.d:Math.abs(a.d-b2.d)||1)))return 'Non si sommano numeratori e denominatori. Serve il denominatore comune, il m.c.m. dei denominatori.';
+  if(o==='/'&&fEq(g,fMul(a,b2)))return 'Per dividere si moltiplica la prima frazione per l\'inversa della seconda.';
+  if(o==='*'&&fEq(g,fDiv(a,b2)))return 'Nella moltiplicazione si moltiplicano i numeratori tra loro e i denominatori tra loro.';
+  if(o==='+'||o==='-')return 'Trasforma le frazioni con il denominatore comune, poi '+(o==='+'?'somma':'sottrai')+' i numeratori.';
+  if(o==='*')return 'Moltiplica i numeratori tra loro e i denominatori tra loro, poi riduci.';
+  return 'Moltiplica la prima frazione per l\'inversa della seconda.';}
+ if(mn||a.n<0||b2.n<0){
+  if(Math.abs(g.n)===Math.abs(r.n)&&g.d===r.d&&g.n!==r.n){
+   if(o==='*'||o==='/')return 'Controlla il segno. Segni uguali danno +, segni diversi danno −.';
+   return 'Controlla il segno del risultato.';}
+  if(o==='-'&&b2.n<0)return 'Sottrarre un numero negativo è come sommare il suo opposto. '+hV(a)+' − '+hNum(b2,false)+' = '+hV(a)+' + '+hV(Fr(-b2.n))+'.';
+  if(o==='+'&&(a.n<0)!==(b2.n<0))return 'Numeri con segni diversi. Si sottraggono i valori assoluti e si tiene il segno di quello più grande.';
+  if(o==='+'||o==='-')return 'Rifai il calcolo con calma, aiutati con la retta dei numeri.';}
+ if(o==='*'&&fEq(g,fAdd(a,b2)))return 'Hai sommato invece di moltiplicare.';
+ if(o==='+'&&fEq(g,fMul(a,b2)))return 'Hai moltiplicato invece di sommare.';
+ if(o==='/'&&fEq(g,fMul(a,b2)))return 'Hai moltiplicato invece di dividere.';
+ if(o==='/')return 'Ripassa la divisione. Che numero moltiplicato per '+hNum(b2,true)+' dà '+hV(a)+'?';
+ return 'Rifai il calcolo con calma.';}
+function verifica(){
+ var Ex=esA();if(Ex.fase!=='calcola')return;
+ var inp=$('inA'),v=inp.value.trim();if(v==='')return;
+ var g=leggi(v),r=risultato(Ex.az),nota='';
+ if(!g){$('fb').innerHTML='<span class="no">Scrivi un numero'+(sch().id==='fr'?' o una frazione come 3/4':'')+'.</span>';return;}
+ var giusto=fEq(g,r);
+ if(giusto&&v.indexOf('/')>=0){var m=String(v).replace(/−/g,'-').match(/(\d+)\s*\/\s*(\d+)/);if(m&&(+m[2])!==r.d&&r.d!==1)nota=' Ridotta ai minimi termini è '+hV(r)+'.';else if(m&&r.d===1)nota=' Si scrive semplicemente '+hV(r)+'.';}
+ if(giusto){$('fb').innerHTML='<span class="ok">Esatto.</span>'+nota;esegui();return;}
+ Ex.err++;Ex.errTot++;
+ if(Ex.err>=2){$('fb').innerHTML='<span class="no">La risposta è '+hV(r)+'.</span> '+diagnosi(Ex.az,g,r);say('Nessun problema, il carroponte va avanti lo stesso.','ko');
+  setTimeout(function(){if(Ex===esA()&&Ex.fase==='calcola'){Ex.risp=(Ex.az.k==='prop'||Ex.az.k==='pp')?String(r.n):testoV(r);esegui(true);}},1600);return;}
+ $('fb').innerHTML='<span class="no">Non ancora.</span> '+diagnosi(Ex.az,g,r);
+ say('Trovato un piccolo bug. Rileggi il suggerimento e riprova.','ko');}
+function testoV(v){return (v.n<0?'−':'')+Math.abs(v.n)+(v.d!==1?'/'+v.d:'');}
+function esegui(mostrata){
+ var Ex=esA(),az=Ex.az,A=applica(Ex.tree,az),da=Ex.tx;Ex.fase='anim';
+ if(!mostrata)say(Ex.err?'Corretto! Il carroponte cala il risultato.':pick(['Esatto!','Perfetto!','Ottimo calcolo!']),'ok');
+ var dis=$('inA');if(dis)dis.disabled=true;var ok=$('bOk');if(ok)ok.disabled=true;
+ tween(T_STEP*(1-U1),function(u){var o=scenaPassaggio({A:Ex.tree,B:A.tree,az:az,u:U1+(1-U1)*u,tx0:da,righe:Ex.righe});Ex.txU=o.tx;},
+  function(){Ex.tree=A.tree;Ex.righe.push(A.tree);Ex.tx=Ex.txU;Ex.az=null;
+   if(A.tree.terms.length===1&&A.tree.terms[0].t==='num'){Ex.fase='fine';Ex.verdi=[A.nuovo.id];var Al=S.al[sch().id],l0=liv();Al.fatti++;
+    pannelloAllenati();scenaAllenati();
+    var su=liv()>l0;
+    say(Ex.errTot?'Espressione completata! '+(su?'Si sale di livello.':'Prova con un\'altra.'):'Lavori finiti senza errori!'+(su?' Si sale di livello.':''),'fine',!Ex.errTot);
+    if(!S.visto['liv'+sch().id]&&Al.fatti===1){S.visto['liv'+sch().id]=1;setTimeout(function(){if(S.modo==='allenati')say('Gli esercizi diventano più difficili man mano che li risolvi.','spiega');},2600);}}
+   else{Ex.fase='scegli';pannelloAllenati();scenaAllenati();}});}
+
+function ridisegna(){if(S.modo==='esplora'){if(!raf)disegnaEsplora();}else if(!raf)scenaAllenati();}
+function mostra(cambio){
+ disegnaSchede();
+ if(S.modo==='esplora'){S.p=S.passo;S.txFermo=txRiposo(esempio(),S.passo);pannelloEsplora();disegnaEsplora();}
+ else{esA();var Ex=esA();if(Ex.fase==='anim')Ex.fase='scegli';pannelloAllenati();scenaAllenati();
+  if(!S.visto['al'+sch().id]){S.visto['al'+sch().id]=1;say('Tocca nel disegno il segno dell\'operazione da fare per prima, poi scrivi il risultato. Il carroponte farà il resto.','spiega');}
+  else say('Tocca il segno dell\'operazione da fare per prima.','idle');}}
+window.addEventListener('resize',function(){centraScheda($('tabs'));});
+mostra();
+/* per le prove automatiche */
+window.__cantiere={SCHEDE:SCHEDE,genera:genera,risolvi:risolvi,analizza:analizza,valSeq:valSeq,controlla:controlla,livelli:livelli,S:S,fall:function(){return FALL;},hSeq:hSeq,prossima:prossima,risultato:risultato};
+})();
+</script>
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">L'ordine delle operazioni nelle espressioni, un passaggio alla volta: moltiplicazioni e divisioni prima di addizioni e sottrazioni, parentesi tonde, quadre e graffe, potenze e loro proprietà, frazioni, radici quadrate e numeri relativi, con esercizi a difficoltà crescente.</p>
+<p class="riga-fb"><a class="link-fb" href="https://www.facebook.com/scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sulla Pagina Facebook del progetto" title="Novità sulla Pagina Facebook del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg></a> <a class="link-fb link-yt" href="https://www.youtube.com/@scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sul canale YouTube del progetto" title="Novità sul canale YouTube del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" transform="translate(1.2 1.2) scale(.9)" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.2V8.8l5.8 3.2z"/></svg></a></p>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Materiali. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6aa5ff!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(106,165,255,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
+<a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Aritmetica</a>
+<script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

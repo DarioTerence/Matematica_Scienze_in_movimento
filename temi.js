@@ -556,3 +556,23 @@
     return s;
   }
 })();
+
+/* Segnale NEW sulle card (dal 20 dic 2026): ogni card con data-new="AAAA-MM-GG" (data di pubblicazione)
+   mostra una scintilla con la scritta NEW nel titolo per GIORNI giorni, poi torna normale da sola.
+   Usa la data del dispositivo; senza JavaScript non compare nulla. Regole in style.css (.nuovo). */
+(function () {
+  var GIORNI = 7;
+  var adesso = new Date();
+  var card = document.querySelectorAll('[data-new]');
+  for (var i = 0; i < card.length; i++) {
+    var p = card[i].getAttribute('data-new').split('-');
+    var inizio = new Date(+p[0], +p[1] - 1, +p[2]);
+    var fine = new Date(+p[0], +p[1] - 1, +p[2] + GIORNI);
+    if (isNaN(inizio) || adesso >= fine) continue;
+    var dove = card[i].querySelector('h3') || card[i];
+    var s = document.createElement('span');
+    s.className = 'nuovo';
+    s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg>NEW<span class="solo-lettori"> (novità)</span>';
+    dove.appendChild(s);
+  }
+})();

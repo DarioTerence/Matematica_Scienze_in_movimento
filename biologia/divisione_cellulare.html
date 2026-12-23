@@ -6,13 +6,13 @@
 <!-- © 2026 Prof. T. Tutti i diritti riservati. -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La divisione cellulare - Scienza in Movimento</title>
-<meta name="description" content="Dal DNA ai cromosomi, il ciclo cellulare, la mitosi e la meiosi in 3D, con l'RNA e un allenamento con spiegazioni.">
+<meta name="description" content="Dal DNA ai cromosomi, il ciclo cellulare, mitosi e meiosi in 3D, la gemmazione del lievito e la scissione binaria dei batteri. Con un quiz.">
 <link rel="canonical" href="https://scienzainmovimento.it/biologia/divisione_cellulare.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scienza in Movimento">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="La divisione cellulare - Scienza in Movimento">
-<meta property="og:description" content="Dal DNA ai cromosomi, il ciclo cellulare, la mitosi e la meiosi in 3D, con l'RNA e un allenamento con spiegazioni.">
+<meta property="og:description" content="Dal DNA ai cromosomi, il ciclo cellulare, mitosi e meiosi in 3D, la gemmazione del lievito e la scissione binaria dei batteri. Con un quiz.">
 <meta property="og:url" content="https://scienzainmovimento.it/biologia/divisione_cellulare.html">
 <meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
 <meta property="og:image:width" content="1200">
@@ -30,6 +30,7 @@ body{background:radial-gradient(ellipse at 50% -10%,rgba(106,165,255,.14),transp
 .eyebrow{color:var(--disciplina);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px;color:#fff}
 .sub{color:var(--mut);margin:0 0 4px}
+.tipo{display:inline-block;margin-right:6px;padding:1px 9px;border:1px solid var(--disciplina);border-radius:999px;color:var(--disciplina);font-size:13.5px;font-weight:700}
 button{font-family:inherit}
 .hide{display:none!important}
 .layout{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
@@ -86,12 +87,13 @@ button{font-family:inherit}
 .ciclo .arco:focus-visible .bordo{opacity:1}
 .ciclo text{font:700 15px Calibri,Carlito,sans-serif;fill:#0a0f1a;pointer-events:none}
 .ciclo text.fuori{fill:#8fa0b8;font-size:12px;font-weight:400;letter-spacing:.06em}
-/* chip divisa a metà dentro la scena: cellula animale o cellula delle piante */
+/* chip divisa in tre dentro la scena: animale, pianta o lievito */
 .duo{position:absolute;left:8px;top:8px;z-index:3;display:flex;border-radius:999px;overflow:hidden;border:1px solid #3a4d70;background:rgba(17,26,43,.9);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .duo button{border:0;background:none;color:#c8d3e3;font-size:14px;padding:7px 12px;cursor:pointer;white-space:nowrap}
 .duo button+button{border-left:1px solid #3a4d70}
 .duo button[data-t=ani].attivo{background:#E8935A;color:#1a1208;font-weight:700}
 .duo button[data-t=veg].attivo{background:#6fd08c;color:#0a1a10;font-weight:700}
+.duo button[data-t=lie].attivo{background:#E3B94F;color:#1a1408;font-weight:700}
 .duo button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 @media(max-width:400px){.duo button{font-size:13px;padding:6px 9px}}
 /* schermo intero della mitosi, stile console: la scena occupa tutto, i comandi stanno su pannelli scuri sopra il bianco.
@@ -128,6 +130,7 @@ button{font-family:inherit}
  .layout.intero .duo{top:auto;bottom:calc(24px + var(--sb));left:calc(20px + var(--sl));width:116px;flex-direction:column;border-radius:12px}
  .layout.intero .duo button{font-size:13px;padding:7px 6px}
  .layout.intero .duo button+button{border-left:0;border-top:1px solid #3a4d70}
+ #iMitosi.intero .selettore{padding-bottom:124px;gap:8px}
  .layout.intero .pannello-d{left:auto;width:84px;top:calc(12px + var(--st));height:auto}
  .layout.intero .comando-console{top:calc(22px + var(--st))!important;right:calc(36px + var(--sr))!important}
  .layout.intero [data-v=reset]{top:calc(64px + var(--st))!important;right:calc(36px + var(--sr))!important}
@@ -167,18 +170,19 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
 <p class="sub" id="sub"></p>
 
 <nav class="schede" role="tablist" aria-label="Schede">
- <button class="scheda attiva" role="tab" aria-selected="true" data-p="dna"><span class="num">01</span>Dal DNA ai cromosomi</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="ciclo"><span class="num">02</span>Il ciclo cellulare</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="mitosi"><span class="num">03</span>La mitosi</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="meiosi"><span class="num">04</span>La meiosi</button>
- <button class="scheda" role="tab" aria-selected="false" data-p="quiz"><span class="num">05</span>Allenati</button>
+ <button class="scheda attiva" role="tab" id="t-dna" aria-controls="p-dna" aria-selected="true" data-p="dna"><span class="num">01</span>Dal DNA ai cromosomi</button>
+ <button class="scheda" role="tab" id="t-ciclo" aria-controls="p-ciclo" aria-selected="false" data-p="ciclo"><span class="num">02</span>Il ciclo cellulare</button>
+ <button class="scheda" role="tab" id="t-mitosi" aria-controls="p-mitosi" aria-selected="false" data-p="mitosi"><span class="num">03</span>La mitosi</button>
+ <button class="scheda" role="tab" id="t-meiosi" aria-controls="p-meiosi" aria-selected="false" data-p="meiosi"><span class="num">04</span>La meiosi</button>
+ <button class="scheda" role="tab" id="t-scissione" aria-controls="p-scissione" aria-selected="false" data-p="scissione"><span class="num">05</span>La scissione binaria</button>
+ <button class="scheda" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" data-p="quiz"><span class="num">06</span>Allenati</button>
 </nav>
 
 <!-- 01 dal DNA ai cromosomi -->
-<section id="p-dna">
+<section id="p-dna" role="tabpanel" aria-labelledby="t-dna">
  <div class="layout senza-tempo" data-intero id="iDna">
-  <div>
-   <div class="stage" id="st-dna">
+  <div class="scena-fissa-col">
+   <div class="stage scena-fissa" id="st-dna">
     <div class="cap solo-pagina">Modello stilizzato, non in scala, con pochi cromosomi</div>
     <button class="comando-scena" id="dIntero" style="right:8px;top:8px;z-index:3"></button>
     <button class="comando-scena" data-v="reset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
@@ -200,10 +204,10 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
 </section>
 
 <!-- 02 il ciclo cellulare -->
-<section id="p-ciclo" class="hide">
+<section id="p-ciclo" class="hide" role="tabpanel" aria-labelledby="t-ciclo">
  <div class="layout senza-tempo con-anello" data-intero id="iCiclo">
-  <div>
-   <div class="stage" id="st-ciclo">
+  <div class="scena-fissa-col">
+   <div class="stage scena-fissa" id="st-ciclo">
     <div class="cap solo-pagina">Modello stilizzato con 4 cromosomi</div>
     <button class="comando-scena" id="cIntero" style="right:8px;top:8px;z-index:3"></button>
     <button class="comando-scena" data-v="reset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
@@ -212,7 +216,7 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
    </div>
    <div class="selettore" id="cSel"><button class="freccia" data-d="-1" aria-label="Indietro" title="Indietro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="nome-fase" id="cNome"></span><button class="freccia" data-d="1" aria-label="Avanti" title="Avanti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
    <div class="pannello-d" aria-hidden="true"></div>
-   <div class="azioni solo-pagina"><button class="azione primaria" id="cAvanti">Fase successiva ›</button><button class="azione link hide" id="cMitosi">Guarda la mitosi ›</button></div>
+   <div class="azioni solo-pagina scena-fissa-bar"><button class="azione primaria" id="cAvanti">Fase successiva ›</button><button class="azione link hide" id="cMitosi">Guarda la mitosi ›</button></div>
   </div>
   <aside>
    <div class="proft solo-pagina"><img id="pf-ciclo" src="../immagini/prof_t/prof_t_biologo_microscopio.webp" alt="Prof. T biologo"><div class="fumetto">Tocca una fase nel cerchio oppure Fase successiva. Prova anche la modalità console, in alto a destra nella scena.</div></div>
@@ -224,12 +228,12 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
 </section>
 
 <!-- 03 la mitosi -->
-<section id="p-mitosi" class="hide">
+<section id="p-mitosi" class="hide" role="tabpanel" aria-labelledby="t-mitosi">
  <div class="layout" data-intero id="iMitosi">
-  <div>
-   <div class="stage" id="st-mitosi">
+  <div class="scena-fissa-col">
+   <div class="stage scena-fissa" id="st-mitosi">
     <div class="cap solo-pagina">Modello stilizzato con 4 cromosomi</div>
-    <div class="duo" id="mTipo" role="group" aria-label="Tipo di cellula"><button class="attivo" data-t="ani" aria-pressed="true">Cellula animale</button><button data-t="veg" aria-pressed="false">Cellula piante</button></div>
+    <div class="duo" id="mTipo" role="group" aria-label="Tipo di cellula"><button class="attivo" data-t="ani" aria-pressed="true">Animale</button><button data-t="veg" aria-pressed="false">Pianta</button><button data-t="lie" aria-pressed="false">Lievito</button></div>
     <button class="comando-scena" id="mIntero" style="right:8px;top:8px;z-index:3"></button>
     <button class="comando-scena" data-v="reset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
     <button class="comando-scena" data-v="piu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
@@ -237,7 +241,7 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
    </div>
    <div class="selettore" id="mSel"><button class="freccia" data-d="-1" aria-label="Fase precedente" title="Fase precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="nome-fase" id="mNome"></span><button class="freccia" data-d="1" aria-label="Fase successiva" title="Fase successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
    <div class="pannello-d" aria-hidden="true"></div>
-   <div class="tempo">
+   <div class="tempo scena-fissa-bar">
     <button class="play" id="mPlay"></button>
     <div class="barra">
      <input type="range" id="mTempo" min="0" max="1000" value="0" aria-label="Scorri nel tempo">
@@ -250,15 +254,16 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
    <div class="proft solo-pagina"><img id="pf-mitosi" src="../immagini/prof_t/prof_t_biologo_cromosomi.webp" alt="Prof. T biologo"><div class="fumetto" id="fu-mitosi">Premi il pulsante rotondo e guarda la cellula dividersi. Prova anche la modalità console, in alto a destra nella scena.</div></div>
    <div class="card solo-pagina"><div class="sect">Le fasi</div><div class="fasi chips" id="mFasi" style="margin:0"></div></div>
    <div class="anchor solo-pagina">Con la mitosi da una cellula nascono due cellule figlie identiche, con lo stesso numero di cromosomi.</div>
+   <p class="hint solo-pagina">I batteri non hanno il nucleo e non fanno la mitosi. Si dividono per <a href="#scissione" style="color:#8ee0a6">scissione binaria</a>, nella scheda 05.</p>
   </aside>
  </div>
 </section>
 
 <!-- 04 la meiosi -->
-<section id="p-meiosi" class="hide">
+<section id="p-meiosi" class="hide" role="tabpanel" aria-labelledby="t-meiosi">
  <div class="layout" data-intero id="iMeiosi">
-  <div>
-   <div class="stage" id="st-meiosi">
+  <div class="scena-fissa-col">
+   <div class="stage scena-fissa" id="st-meiosi">
     <div class="cap solo-pagina">Modello stilizzato con 2 coppie di cromosomi</div>
     <button class="comando-scena" id="sIntero" style="right:8px;top:8px;z-index:3"></button>
     <button class="comando-scena" data-v="reset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
@@ -267,7 +272,7 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
    </div>
    <div class="selettore" id="sSel"><button class="freccia" data-d="-1" aria-label="Fase precedente" title="Fase precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="nome-fase" id="sNome"></span><button class="freccia" data-d="1" aria-label="Fase successiva" title="Fase successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
    <div class="pannello-d" aria-hidden="true"></div>
-   <div class="tempo">
+   <div class="tempo scena-fissa-bar">
     <button class="play" id="sPlay"></button>
     <div class="barra">
      <input type="range" id="sTempo" min="0" max="1000" value="0" aria-label="Scorri nel tempo">
@@ -292,8 +297,45 @@ table.conf thead th{border-top:0;color:var(--disciplina);font-weight:700}
  </div>
 </section>
 
-<!-- 05 allenati -->
-<section id="p-quiz" class="hide">
+<!-- 05 la scissione binaria -->
+<section id="p-scissione" class="hide" role="tabpanel" aria-labelledby="t-scissione">
+ <div class="layout" data-intero id="iScissione">
+  <div class="scena-fissa-col">
+   <div class="stage scena-fissa" id="st-scissione">
+    <div class="cap solo-pagina">Modello stilizzato, senza flagello e pili</div>
+    <button class="comando-scena" id="bIntero" style="right:8px;top:8px;z-index:3"></button>
+    <button class="comando-scena" data-v="reset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
+    <button class="comando-scena" data-v="piu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
+    <button class="comando-scena" data-v="meno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
+   </div>
+   <div class="selettore" id="bSel"><button class="freccia" data-d="-1" aria-label="Fase precedente" title="Fase precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="nome-fase" id="bNome"></span><button class="freccia" data-d="1" aria-label="Fase successiva" title="Fase successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   <div class="pannello-d" aria-hidden="true"></div>
+   <div class="tempo scena-fissa-bar">
+    <button class="play" id="bPlay"></button>
+    <div class="barra">
+     <input type="range" id="bTempo" min="0" max="1000" value="0" aria-label="Scorri nel tempo">
+     <div class="estremi"><span>un batterio</span><span>due batteri</span></div>
+    </div>
+   </div>
+   <p class="fase solo-pagina" id="bFase" aria-live="polite"></p>
+  </div>
+  <aside>
+   <div class="proft solo-pagina"><img id="pf-scissione" src="../immagini/prof_t/prof_t_biologo_cromosomi.webp" alt="Prof. T biologo"><div class="fumetto" id="fu-scissione">Premi il pulsante rotondo e guarda il batterio che diventa due. Prova anche la modalità console, in alto a destra nella scena.</div></div>
+   <div class="card solo-pagina"><div class="sect">Le fasi</div><div class="fasi chips" id="bFasi" style="margin:0"></div></div>
+   <div class="card solo-pagina"><div class="sect">Scissione e mitosi a confronto</div>
+    <table class="conf"><thead><tr><th></th><th>Scissione</th><th>Mitosi</th></tr></thead><tbody>
+     <tr><th>Cellule</th><td>procarioti, senza nucleo</td><td>eucarioti, con il nucleo</td></tr>
+     <tr><th>DNA</th><td>un cromosoma ad anello</td><td>più cromosomi, nel nucleo</td></tr>
+     <tr><th>Fuso</th><td>no</td><td>sì</td></tr>
+     <tr><th>Cellule prodotte</th><td>2, identiche</td><td>2, identiche</td></tr>
+    </tbody></table></div>
+   <div class="anchor solo-pagina">La scissione binaria non è una mitosi, perché il batterio non ha un nucleo da dividere. Come è fatto un batterio lo vedi in <a href="batteri_virus.html" style="color:#8ee0a6">Batteri e virus</a>.</div>
+  </aside>
+ </div>
+</section>
+
+<!-- 06 allenati -->
+<section id="p-quiz" class="hide" role="tabpanel" aria-labelledby="t-quiz">
  <div class="card quiz" id="quiz"></div>
 </section>
 </div>
@@ -313,7 +355,7 @@ var T_VOLO=2.4;    /* secondi per spostare la vista da un livello all'altro (sch
 /* ---- colori fissi ---- */
 var COL={mat:'#D94F6A',pat:'#3F7FD9',memb:'#E8935A',nuc:'#9C7CC9',fuso:'#6FA89A',centr:'#D4A62A',cro:'#56677D',
  A:'#E8574E',T:'#F2C14E',C:'#4F86D9',G:'#4FB35A',U:'#B36AE2',zuc:'#e2d3b0',zucR:'#f0e4c4',fos:'#f08a24',asta:'#a9b2bd',
- parete:'#5E9E4A',piastra:'#9BD17F',actina:'#ff7a9c',miosina:'#ffd23f'};
+ parete:'#5E9E4A',piastra:'#9BD17F',lievito:'#E3B94F',mtoc:'#2E9C8C',actina:'#ff7a9c',miosina:'#ffd23f'};
 /* colori di basi, zuccheri e fosfati uguali a quelli della scheda sugli acidi nucleici di Le biomolecole */
 var BASI=[['A','adenina'],['T','timina'],['C','citosina'],['G','guanina'],['U','uracile, solo nell\'RNA']];
 $('basi').innerHTML=BASI.map(function(b){return '<span><i style="background:'+COL[b[0]]+'"></i><b style="color:#e6ecf5">'+b[0]+'</b> '+b[1]+'</span>';}).join('')
@@ -325,16 +367,19 @@ var IMG={hi:'../immagini/prof_t/prof_t_biologo_saluto.webp',spiega:'../immagini/
  idle:'../immagini/prof_t/prof_t_biologo_braccia_conserte.webp',fine:'../immagini/prof_t/prof_t_biologo_provetta_trionfo.webp'};
 precarica(IMG);
 
+/* di quali cellule parla la scheda: compare all'inizio del sottotitolo */
+var EU='Eucarioti, cellule con il nucleo',TIPO={dna:EU,ciclo:EU,mitosi:EU,meiosi:EU,scissione:'Procarioti, cellule senza nucleo'};
 var SUB={dna:'Dalla cellula alla doppia elica del DNA, e l\'RNA che ne copia un tratto.',
  ciclo:'Le fasi della vita di una cellula, dalla crescita alla divisione.',
  mitosi:'Una cellula si divide in due cellule figlie identiche.',
  meiosi:'Due divisioni, quattro cellule con metà dei cromosomi.',
+ scissione:'Un batterio copia il suo DNA e si divide in due.',
  quiz:'Otto domande per giro, sempre un po\' più difficili.'};
 
 /* ================= MOTORE 3D: un solo renderer che passa da una scheda all'altra ================= */
 var OK3D=typeof THREE!=='undefined',R=null,cur=null,VISTE={};
 if(OK3D){try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));}catch(e){R=null;}}
-function avviso(t){['st-dna','st-ciclo','st-mitosi','st-meiosi'].forEach(function(id){$(id).insertAdjacentHTML('beforeend','<div class="fail">'+t+'</div>');});}
+function avviso(t){['st-dna','st-ciclo','st-mitosi','st-meiosi','st-scissione'].forEach(function(id){$(id).insertAdjacentHTML('beforeend','<div class="fail">'+t+'</div>');});}
 if(!OK3D)avviso('Il modello 3D richiede la connessione a internet. Riprova più tardi.');
 else if(!R)avviso('Questo browser non supporta il 3D (WebGL).');
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
@@ -547,6 +592,13 @@ function Divisione(v,K,colori,cellePadre,nNuclei){
  /* centrioli ai poli */
  var poli=[],II=cellePadre.length===3;   /* II: modello della meiosi, con tre membrane */
  for(i=0;i<4;i++){var pc=Centrioli();root.add(pc);poli.push(pc);}
+ /* piante: niente centrioli, ma centri di organizzazione dei microtubuli (MTOC) diffusi, granuli che partono dalla membrana del nucleo e si raccolgono ai poli */
+ var NM=56,mtoc=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),new THREE.MeshStandardMaterial({color:COL.mtoc,roughness:.5}),NM),mt=[],mx=new THREE.Matrix4();mtoc.frustumCulled=false;mtoc.visible=false;root.add(mtoc);
+ (function(){var se=7,rn=function(){se=(se*9301+49297)%233280;return se/233280;};
+  for(var i=0;i<NM;i++){var sg=i%2?1:-1,a=rn()*2*Math.PI,r=.36*Math.sqrt(rn()),cx=.15+.85*rn(),b=rn()*2*Math.PI,q=Math.sqrt(1-cx*cx);
+   mt.push({n:[sg*.76*cx,.76*q*Math.cos(b),.76*q*Math.sin(b)],p:[sg*(1.5-r*r*.6+.07*rn()),r*Math.cos(a),r*Math.sin(a)],s:.03+.018*rn()});}})();
+ function formaMtoc(T){var v=liscio((T-.4)/.5)*(1-liscio((T-4)/.8)),g=liscio((T-1)/.9);mtoc.visible=veg&&v>.01;if(!mtoc.visible)return;
+  mt.forEach(function(m,i){var k=m.s*v;mx.makeScale(k,k,k);mx.setPosition(m.n[0]+(m.p[0]-m.n[0])*g,m.n[1]+(m.p[1]-m.n[1])*g,m.n[2]+(m.p[2]-m.n[2])*g);mtoc.setMatrixAt(i,mx);});mtoc.instanceMatrix.needsUpdate=true;}
  /* fibre del fuso */
  var fp=new Float32Array(16*6),fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(fp,3));
  var fm=new THREE.LineBasicMaterial({color:COL.fuso,transparent:true,opacity:0}),fl=new THREE.LineSegments(fg,fm);root.add(fl);
@@ -569,10 +621,148 @@ function Divisione(v,K,colori,cellePadre,nNuclei){
    var dy=II?clamp((Math.abs(p[1])-.1)/.7,0,1)*.1*(p[1]<0?-1:1):0;
    g.position.set(p[0],p[1]-dy,p[2]);g.scale.setScalar(II?.8:1.15);g.rotation.x=II?Math.PI*clamp((-p[1]-.2)/.6,0,1):0;});
   /* fibre dal polo al centromero di ogni cromatidio */
-  S.cr.forEach(function(x,i){fp.set(x.q,i*6);fp.set(x.p,i*6+3);k++;});
+  formaMtoc(u*6);
+  /* nelle piante il fuso è a botte: le fibre partono da punti diversi dei MTOC */
+  S.cr.forEach(function(x,i){fp.set(veg?[x.q[0],x.q[1]+clamp(x.p[1]*.32,-.3,.3),x.q[2]+clamp(x.p[2]*1.5,-.2,.2)]:x.q,i*6);fp.set(x.p,i*6+3);k++;});
   fg.attributes.position.needsUpdate=true;fg.setDrawRange(0,k*2);fm.opacity=.85*S.fib;fl.visible=S.fib>.02;
   return st;}
- return {mostra:mostra,cr:cr,n:n,vegetale:function(x){veg=!!x;}};}
+ return {root:root,mostra:mostra,cr:cr,n:n,vegetale:function(x){veg=!!x;}};}
+
+/* ---- lievito: mitosi chiusa e gemmazione. Il fuso sta dentro il nucleo, la cui membrana non si dissolve;
+   la gemma cresce dall'interfase e il nucleo si allunga attraverso il collo. Asse della divisione lungo x ---- */
+/* solido di rotazione con due lobi (centri cL e cR, raggi rL e rR) uniti da un collo di raggio n; xs è il punto del collo */
+var NR=44,NG=48;
+function Bilobo(mat){var g=new THREE.BufferGeometry(),idx=[],i,j,nr=2*NR+2;
+ g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(nr*(NG+1)*3),3));
+ for(i=0;i<nr-1;i++)for(j=0;j<NG;j++){var a=i*(NG+1)+j,b=a+NG+1;idx.push(a,a+1,b,b,a+1,b+1);}
+ g.setIndex(idx);var me=new THREE.Mesh(g,mat);me.frustumCulled=false;return me;}
+function formaBilobo(me,cL,rL,cR,rR,n,xs,al){
+ var P=me.geometry.attributes.position,A=P.array,k=0,x0=cL-rL*al,x1=cR+rR*al,lib=n<.004,eL=lib?Math.min(xs,cL+rL*al):xs,eR=lib?Math.max(xs,cR-rR*al):xs,D=cR-cL;
+ for(var i=0;i<2*NR+2;i++){var h=i<=NR,t=h?i/NR:(i-NR-1)/NR,w=(1-Math.cos(Math.PI*t))/2,x=h?x0+(eL-x0)*w:eR+(x1-eR)*w;
+  var a=(x-cL)/(rL*al),b=(x-cR)/(rR*al),sa=rL*Math.sqrt(Math.max(0,1-a*a)),sb=rR*Math.sqrt(Math.max(0,1-b*b)),ro=Math.max(sa,sb);
+  if(!lib&&x>cL&&x<cR){var q=liscio(Math.min(x-cL,cR-x)/Math.min(.25,D/2)),kk=.3*n*q*Math.min(1,D/.6);ro=.5*(ro+n+Math.sqrt((ro-n)*(ro-n)+kk*kk));}
+  if(i===0||i===2*NR+1||(lib&&(i===NR||i===NR+1)))ro=0;
+  for(var j=0;j<=NG;j++){var f=j*2*Math.PI/NG;A[k++]=x;A[k++]=ro*Math.sin(f);A[k++]=ro*Math.cos(f);}}
+ P.needsUpdate=true;me.geometry.computeVertexNormals();
+ var N=me.geometry.attributes.normal.array,W=(NG+1)*3;
+ if(!lib)for(i=0;i<W;i++){var e=N[NR*W+i]+N[(NR+1)*W+i];N[NR*W+i]=N[(NR+1)*W+i]=e/2;}   /* i due anelli del collo coincidono */
+ /* cucitura: stessa normale sul primo e sull'ultimo spicchio */
+ for(i=0;i<2*NR+2;i++){var u=i*(NG+1)*3,z=u+NG*3,m=0,c;for(c=0;c<3;c++){N[u+c]+=N[z+c];m+=N[u+c]*N[u+c];}m=Math.sqrt(m)||1;for(c=0;c<3;c++)N[z+c]=N[u+c]=N[u+c]/m;}}
+function Lievito(v,colori){
+ var root=new THREE.Group();root.visible=false;root.position.x=-.1;v.scene.add(root);
+ var SC=.5,gc=new THREE.Group(),cr=[],L=[.36,.22],j,s;gc.scale.setScalar(SC);root.add(gc);
+ for(j=0;j<4;j++)for(s=0;s<2;s++){var c=Cromatidio(L[j>>1],colori[j],s===1,j*2+s+1);gc.add(c.g);cr.push(c);}
+ var par=Bilobo(new THREE.MeshStandardMaterial({color:COL.lievito,transparent:true,opacity:.36,depthWrite:false,roughness:.75}));par.renderOrder=4;root.add(par);
+ var mem=Bilobo(new THREE.MeshStandardMaterial({color:'#fbe9bd',transparent:true,opacity:.3,depthWrite:false,side:THREE.BackSide,roughness:.9}));mem.renderOrder=1;root.add(mem);
+ var nuc=Bilobo(new THREE.MeshStandardMaterial({color:COL.nuc,transparent:true,opacity:.42,depthWrite:false,roughness:.7}));nuc.renderOrder=3;root.add(nuc);
+ var an=new THREE.Mesh(new THREE.TorusGeometry(1,.16,12,48),new THREE.MeshStandardMaterial({color:COL.actina,roughness:.5}));an.rotation.y=Math.PI/2;root.add(an);
+ /* corpi polari: due dischetti inseriti nella membrana del nucleo, da cui parte il fuso */
+ var mP=new THREE.MeshStandardMaterial({color:COL.centr,roughness:.45}),pol=[0,1].map(function(){var m=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.05,20),mP);root.add(m);return m;});
+ var fp=new Float32Array(11*6),fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(fp,3));
+ var fm=new THREE.LineBasicMaterial({color:COL.fuso,transparent:true,opacity:0}),fl=new THREE.LineSegments(fg,fm);fl.frustumCulled=false;root.add(fl);
+ var AL=1.08,cM=-.95,rM=1.35,bordo=cM+rM*AL,UP=new THREE.Vector3(0,1,0),V=new THREE.Vector3();
+ var mix=function(a,b,t){return a+(b-a)*t;};
+ function mostra(u){
+  var T=clamp(u,0,1)*6,S=function(a,b){return liscio((T-a)/(b-a));};
+  /* cellula madre e gemma */
+  var rb=.02+.3*S(.2,1)+.22*S(1,2)+.16*S(2,3)+.1*S(3,4.3),chiude=S(5,5.7),sep=.2*S(5.7,6),n=Math.min(.41,rb*.82)*(1-chiude);
+  var xm=cM+AL*Math.sqrt(rM*rM-n*n),col=.07*Math.min(1,rb/.3),cB=xm+col+AL*Math.sqrt(rb*rb-n*n)+sep,xs=xm+col/2;
+  formaBilobo(par,cM,rM,cB,rb,n,xs,AL);formaBilobo(mem,cM,rM-.07,cB,Math.max(.005,rb-.07),Math.max(0,n-.05),xs,AL);
+  var ra=n+.02,va=1-S(5.45,5.7);an.visible=rb>.12&&va>.01;   /* l'anello si stringe con il collo e sparisce prima che la gemma si stacchi */an.position.x=xm+col/2;an.scale.setScalar(ra*S(.4,1)*va+.001);
+  /* nucleo: va verso il collo, si allunga nella gemma e solo alla fine si divide */
+  var e=S(3,4),cN=mix(cM+.1,bordo-.62,S(1,2)),cL=mix(cN,cM-.1,e),cR=mix(cN,cB,e),rL=mix(.6,.5,e),
+   rR=mix(.6,.4,e)-.12*Math.exp(-Math.pow((cR-bordo)/.42,2))*Math.min(1,e*8),nn=mix(.6,.17,Math.min(1,e*2.2))*(1-S(4,4.7));
+  nn=Math.min(nn,rL,rR);if(cR-cL<.01)nn=rL;
+  formaBilobo(nuc,cL,rL,cR,rR,nn,(cL+cR)/2,1);
+  /* corpi polari */
+  var a=mix(.12*S(.4,1),Math.PI/2,S(1,2));
+  [[-1,cL,rL],[1,cR,rR]].forEach(function(q,k){var m=pol[k];V.set(q[0]*Math.sin(a),Math.cos(a),0);m.position.copy(V).multiplyScalar(q[2]);m.position.x+=q[1];m.quaternion.setFromUnitVectors(UP,V);});
+  /* cromosomi */
+  var dup=S(.3,1),con=S(1,2)*(1-S(4,5)),me=S(2,3),td=S(4,5),k=0;
+  for(j=0;j<4;j++)for(s=0;s<2;s++){var sg=s?-1:1,rz=mix(mix(RZ[j],RZ[j]*.5,S(1,2)),0,me),w=mix(.045,R_BR,S(1,2))*dup*sg*(1-e);
+   var P=PN[j],x=mix(P[0]*1.2,0,me),y=mix(P[1]*1.5,YM[j]*.82,me),z=mix(P[2]*1.2,j%2?.1:-.1,me);
+   x=cN/SC+x;x=mix(x,(s?cL:cR)/SC,e);y=mix(y,YM[j]*.3,e);
+   x+=TD[j][0]*1.4*td;y=mix(y,TD[j][1]*1.2,td);
+   var p=[x+Math.cos(rz)*w,y+Math.sin(rz)*w,z];
+   cr[j*2+s].set({p:p,rz:mix(rz,RZ[j]*.6,td),c:con,lean:mix(mix(.08,.22,S(1,2)),mix(-.75,.05,td),e),g:s?dup:1});
+   var po=pol[s?0:1].position;fp.set([po.x,po.y,po.z,p[0]*SC,p[1]*SC,p[2]*SC],k*6);k++;}
+  /* fibre che vanno da un polo all'altro */
+  for(j=0;j<3;j++){var A0=pol[0].position,B0=pol[1].position,o=(j-1)*.05;fp.set([A0.x,A0.y+o,A0.z,B0.x,B0.y+o,B0.z],k*6);k++;}
+  fg.attributes.position.needsUpdate=true;fm.opacity=.9*S(1.4,2)*(1-S(4,4.6));fl.visible=fm.opacity>.02;}
+ return {root:root,mostra:mostra};}
+
+/* ---- batterio che si divide per scissione binaria (scheda 05). Asse lungo x ---- */
+function Batterio(v){
+ var g6=new THREE.Group();v.scene.add(g6);
+ var PI=Math.PI,C6={NC:48,NA:56,dna:[],pl:[],rb:[]},Q4=new THREE.Quaternion(),V0=new THREE.Vector3(),SC=new THREE.Vector3(),MX=new THREE.Matrix4();
+ var ease=liscio,seg=function(t,a,b){return clamp((t-a)/(b-a),0,1);};
+ function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+ function M(c,o){return new THREE.MeshStandardMaterial({color:c,roughness:o.r||.5,metalness:0,transparent:(o.op||1)<1,opacity:o.op||1,depthWrite:!o.op,map:o.map||null});}
+ /* maglia del peptidoglicano dipinta sulla parete, come in Batteri e virus */
+ var LAT=(function(){var c=document.createElement('canvas'),x,i,j;c.width=c.height=256;x=c.getContext('2d');x.fillStyle='#e2c08a';x.fillRect(0,0,256,256);
+  x.strokeStyle='#b5843f';x.lineWidth=7;for(j=0;j<8;j++){x.beginPath();x.moveTo(0,j*32+16);x.lineTo(256,j*32+16);x.stroke();}
+  x.strokeStyle='#c99a55';x.lineWidth=4;for(j=0;j<8;j++)for(i=0;i<8;i++){var ox=(j%2)*16;x.beginPath();x.moveTo(i*32+ox+8,j*32+16);x.lineTo(i*32+ox+8,j*32+48);x.stroke();}
+  x.fillStyle='#a87634';for(j=0;j<8;j++)for(i=0;i<16;i++){x.beginPath();x.arc(i*16+8,j*32+16,3.2,0,7);x.fill();}
+  return c;})();
+ function maglia(){var t=new THREE.CanvasTexture(LAT);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
+ function anelloCurva(r,tw,a){a=a||.025;var p=[];for(var i=0;i<28;i++){var t=i/28*PI*2;p.push(new THREE.Vector3(Math.cos(t)*(r+a*Math.sin(3*t)),a*1.2*Math.sin(2*t+tw),Math.sin(t)*(r+a*Math.cos(3*t))));}return new THREE.CatmullRomCurve3(p,true);}
+ (function(){
+  var i,k,rr=mulberry(61);
+  /* una metà del batterio, ricalcolata a ogni fotogramma; l'altra è la stessa ruotata di mezzo giro */
+  function meta(){var g=new THREE.BufferGeometry(),nr=C6.NC+1,na=C6.NA+1,ix=[];
+   g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(nr*na*3),3));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(nr*na*2),2));
+   for(var i=0;i<nr-1;i++)for(var j=0;j<na-1;j++){var a=i*na+j,b=a+na;ix.push(a,a+1,b,b,a+1,b+1);}g.setIndex(ix);return g;}
+  function doppio(mat,ro){var g=meta(),a=new THREE.Mesh(g,mat),b=new THREE.Mesh(g,mat);b.rotation.z=PI;[a,b].forEach(function(m){m.frustumCulled=false;m.renderOrder=ro;g6.add(m);});return {g:g,a:a,b:b};}
+  C6.par=doppio(M(0xe2c08a,{op:.42,map:maglia(1,1),r:.55,cc:.25,dw:false}),6);
+  C6.mem=doppio(M(0xe98a6e,{op:.26,r:.42,cc:.45,dw:false}),5);
+  /* cromosoma ad anello ripiegato, e la sua copia che cresce da un punto nelle due direzioni */
+  var p=[],N=80;for(i=0;i<N;i++){var s=i/N,x=.78*Math.sin(2*PI*s)+.13*Math.sin(2*PI*s*7),a=2*PI*s*3+1.2*Math.sin(2*PI*s*4),r=.16+.36*(.5+.5*Math.sin(2*PI*s*8+1));p.push(new THREE.Vector3(x,r*Math.sin(a),r*Math.cos(a)));}
+  var cu=new THREE.CatmullRomCurve3(p,true,'centripetal');C6.TS=720;C6.RS=6;
+  [0x3d6fd8,0x8fb8ff].forEach(function(c){var m=new THREE.Mesh(new THREE.TubeGeometry(cu,C6.TS,.034,C6.RS,true),M(c,{r:.32,cc:.7}));m.frustumCulled=false;g6.add(m);C6.dna.push(m);});
+  /* la copia comincia a metà del tubo: i triangoli disegnati si allargano dal centro verso i due capi */
+  var mPl=M(0xd6457a,{r:.32,cc:.7});for(k=0;k<4;k++){var q=new THREE.Mesh(new THREE.TubeGeometry(anelloCurva(.12,k),60,.02,6,true),mPl);g6.add(q);C6.pl.push(q);}
+  C6.nR=460;C6.rib=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.036,1),M(0x8a4fa0,{r:.45,cc:.3}),C6.nR);C6.rib.frustumCulled=false;g6.add(C6.rib);
+  for(k=0;k<C6.nR;k++)C6.rb.push({s:k%2?1:-1,u:.03+.95*rr(),r:Math.sqrt(rr())*.88,a:rr()*2*PI,n:k<C6.nR/2?0:.2+rr()*.75});
+  /* anello di proteine al centro */
+  C6.an=new THREE.Mesh(new THREE.TorusGeometry(1,.05,10,64),M(0x19a38a,{r:.38,cc:.6}));C6.an.rotation.y=PI/2;g6.add(C6.an);
+ })();
+ /* raggio alla distanza d dal centro: Lh mezza lunghezza, k strozzatura, m chiusura rotonda dell'estremità interna */
+ function rag6(d,Lh,k,m,R){
+  var e=Lh-d,ro=e<R?Math.sqrt(Math.max(0,2*e*R-e*e)):R,W=.42,r1=ro*(1-k*Math.exp(-(d/W)*(d/W))),r2=d<R?Math.sqrt(Math.max(0,2*d*R-d*d)):R;
+  return Math.min(ro,(1-m)*r1+m*Math.min(ro,r2));}
+ function forma6(D,Lh,k,m,R){
+  var P=D.g.attributes.position.array,U=D.g.attributes.uv.array,n=0,q=0,NC=C6.NC,NA=C6.NA;
+  for(var i=0;i<=NC;i++){var d=Lh*(1-Math.cos(PI*i/NC))/2,r=i===NC?0:rag6(d,Lh,k,m,R);
+   for(var j=0;j<=NA;j++){var f=j/NA*2*PI;P[n++]=d;P[n++]=r*Math.sin(f);P[n++]=r*Math.cos(f);U[q++]=j/NA*4;U[q++]=d*.62;}}
+  D.g.attributes.position.needsUpdate=true;D.g.attributes.uv.needsUpdate=true;D.g.computeVertexNormals();
+  /* cucitura: stessa normale sul primo e sull'ultimo spicchio; al centro, prima della separazione, normale senza componente lungo l'asse */
+  var N=D.g.attributes.normal.array,w=(NA+1)*3;
+  for(i=0;i<=NC;i++){var a=i*w,b=a+NA*3,x=N[a]+N[b],y=N[a+1]+N[b+1],z=N[a+2]+N[b+2],l=Math.hypot(x,y,z)||1;N[a]=N[b]=x/l;N[a+1]=N[b+1]=y/l;N[a+2]=N[b+2]=z/l;}
+  if(m<.02)for(j=0;j<=NA;j++){f=j/NA*2*PI;N[j*3]=0;N[j*3+1]=Math.sin(f);N[j*3+2]=Math.cos(f);}}
+ function tempo6(t){
+  var gr=ease(seg(t,.2,.6)),Lh=1.95+1.35*gr,k=ease(seg(t,.54,.8)),m=ease(seg(t,.78,.88)),d=.32*ease(seg(t,.84,1)),R=.98,i,q;
+  forma6(C6.par,Lh,k,m,R);forma6(C6.mem,Lh-.07,k,m,R-.07);
+  C6.par.a.position.x=C6.mem.a.position.x=d;C6.par.b.position.x=C6.mem.b.position.x=-d;
+  /* DNA */
+  var cp=ease(seg(t,.02,.25)),sg=ease(seg(t,.24,.56)),dx=sg*(Lh*.5)+d,mz=C6.TS/2,h=Math.round(cp*mz),A=C6.dna[0],B=C6.dna[1];
+  A.position.x=-dx;B.position.set(dx,.09*(1-sg),.09*(1-sg));B.rotation.x=sg*1.3;
+  B.visible=h>0;B.geometry.setDrawRange((mz-h)*C6.RS*6,2*h*C6.RS*6);
+  /* plasmidi: due all'inizio, poi copiati, uno per tipo in ogni metà */
+  var pc=ease(seg(t,.3,.42)),ps=ease(seg(t,.36,.58));
+  [[-1,1.35,.5,.35],[1,1.2,-.5,.3]].forEach(function(o,i){var x0=o[0]*o[1],xf=Lh*.72;
+   var a=C6.pl[i*2],b=C6.pl[i*2+1];a.position.set(o[0]*(Math.abs(x0)+(xf-Math.abs(x0))*ps+d),o[2],o[3]);
+   b.position.set(x0+(-o[0]*(xf+d)-x0)*ps,o[2]*.9+.1*(1-ps),o[3]);b.scale.setScalar(Math.max(.001,pc));b.visible=pc>.01;a.rotation.set(i,i*2,.4);b.rotation.copy(a.rotation);});
+  /* ribosomi: restano dentro il profilo e raddoppiano mentre il batterio cresce */
+  for(i=0;i<C6.nR;i++){q=C6.rb[i];var x=q.u*(Lh-.12),rg=rag6(x,Lh,k,m,R),rr=q.r*Math.max(0,rg-.13),z=(q.n?ease(seg(gr,q.n-.15,q.n+.05)):1)*seg(rg,.12,.3);
+   MX.compose(V0.set(q.s*(x+d),rr*Math.sin(q.a),rr*Math.cos(q.a)),Q4.identity(),SC.setScalar(Math.max(.001,z)));C6.rib.setMatrixAt(i,MX);}
+  C6.rib.instanceMatrix.needsUpdate=true;
+  /* anello */
+  var av=ease(seg(t,.46,.54)),rc=Math.max(.03,rag6(0,Lh,k,0,R)-.1);C6.an.visible=av>.01&&k<.985;C6.an.scale.set(rc,rc,Math.max(.01,av)*(.4+.6*rc));}
+
+
+ /* il film ha quattro fasi della stessa durata, il modello no */
+ var FF=[0,.27,.52,.82,1];
+ return {mostra:function(u){var x=clamp(u,0,1)*4,i=Math.min(3,Math.floor(x));tempo6(FF[i]+(FF[i+1]-FF[i])*(x-i));}};}
 
 /* ================= 01 DAL DNA AI CROMOSOMI ================= */
 var LIV=[
@@ -655,12 +845,12 @@ function livello(i,auto){
 
 /* ================= CHIAVI DELLA MITOSI ================= */
 /* cromosomi j 0..3, coppia j>>1; ogni chiave elenca 8 cromatidi */
-var PN=[[-.22,.16,.08],[.2,-.18,-.08],[.06,.28,-.12],[-.1,-.26,.16]],RZ=[.6,-.4,1.2,-1],YM=[.9,.05,-.6,-1.1],TD=[[-.14,.22],[.12,-.08],[-.04,-.22],[.16,.1]];
+var PN=[[-.22,.16,.08],[.2,-.18,-.08],[.06,.28,-.12],[-.1,-.26,.16]],RZ=[.6,-.4,1.2,-1],YM=[.9,.05,-.6,-1.1],TD=[[-.11,.18],[.1,-.07],[-.03,-.18],[.13,.09]];
 var POLO=[1.45,0,0];
 function chiaviMitosi(){
  /* membrana: d avanzamento della citodieresi (0 una cellula, 1 due cellule); pl piastra della cellula vegetale */
  var K=[],cel2=function(d,r0){return [{p:[0,0,0],a:0,r0:r0||1.6,R:1.15,D:1.25,d:d}];};
- var nuc=function(o,od){return [{p:[0,0,0],r:.72,o:o},{p:[-1.25,0,0],r:.55,o:od},{p:[1.25,0,0],r:.55,o:od}];};
+ var nuc=function(o,od){return [{p:[0,0,0],r:.72,o:o},{p:[-1.25,0,0],r:.62,o:od},{p:[1.25,0,0],r:.62,o:od}];};
  var qp=[POLO[0],0,0],qm=[-POLO[0],0,0];
  function crs(f){var a=[];for(var j=0;j<4;j++)a=a.concat(f(j));return a;}
  var cen=[[0,1,0],[0,1,0]];
@@ -669,21 +859,35 @@ function chiaviMitosi(){
  K.push({cr:crs(function(j){var P=PN[j].map(function(x){return x*1.7;});return X(P,RZ[j]*.5,1,.22,R_BR,1,qp,qm);}),cel:cel2(0),pl:0,nuc:nuc(0,0),poli:[[-1.45,0,0],[1.45,0,0]],fib:.5});
  K.push({cr:crs(function(j){var P=[0,YM[j],(j%2?.1:-.1)];return X(P,0,1,.22,R_BR,1,qp,qm);}),cel:cel2(0),pl:0,nuc:nuc(0,0),poli:[[-1.45,0,0],[1.45,0,0]],fib:1});
  K.push({cr:crs(function(j){var y=YM[j]*.55,z=(j%2?.05:-.05);return [{p:[1.1,y,z],rz:0,c:1,lean:-.6,g:1,q:qp},{p:[-1.1,y,z],rz:0,c:1,lean:-.6,g:1,q:qm}];}),cel:cel2(.3),pl:0,nuc:nuc(0,0),poli:[[-1.45,0,0],[1.45,0,0]],fib:1});
- K.push({cr:crs(function(j){var y=TD[j][1],z=(j%2?.08:-.08),x=TD[j][0];return [{p:[1.25+x,y,z],rz:RZ[j]*.6,c:.3,lean:.05,g:1,q:qp},{p:[-1.25+x,y,z],rz:RZ[j]*.6,c:.3,lean:.05,g:1,q:qm}];}),cel:cel2(.62),pl:.04,nuc:nuc(0,1),poli:[[-1.25,.85,0],[1.25,.85,0]],fib:0});
+ K.push({cr:crs(function(j){var y=TD[j][1],z=(j%2?.08:-.08),x=TD[j][0];return [{p:[1.25+x,y,z],rz:RZ[j]*.6,c:0,lean:.05,g:1,q:qp},{p:[-1.25+x,y,z],rz:RZ[j]*.6,c:0,lean:.05,g:1,q:qm}];}),cel:cel2(.62),pl:.04,nuc:nuc(0,1),poli:[[-1.25,.85,0],[1.25,.85,0]],fib:0});
  var u=JSON.parse(JSON.stringify(K[5]));u.cel=cel2(1);u.pl=1;K.push(u);
  /* poli: la chiave ne ha 2 */
  return K;}
-var FASI_M=[
- {n:'Interfase',d:'La cellula cresce. Il DNA, disteso nel nucleo come cromatina, si duplica.'},
- {n:'Profase',d:''},
- {n:'Metafase',d:'I cromosomi si allineano al centro della cellula, agganciati alle fibre del fuso.'},
- {n:'Anafase',d:'I cromatidi fratelli si separano e sono tirati verso i poli opposti.'},
- {n:'Telofase',d:'Ai due poli si formano due nuovi nuclei e i cromosomi tornano a distendersi in cromatina.'},
- {n:'Citodieresi',d:''}];
-var TESTI_M={ani:{pro:'La cromatina si condensa in cromosomi a X, due cromatidi fratelli uniti nel centromero. La membrana del nucleo scompare e si forma il fuso. I centrioli vanno ai poli.',cit:'La membrana si allunga e un anello di actina e miosina si stringe al centro: i filamenti scorrono uno sull\'altro e la cellula si strozza, finché si separa in due.'},
- veg:{pro:'La cromatina si condensa in cromosomi a X, due cromatidi fratelli uniti nel centromero. La membrana del nucleo scompare e si forma il fuso, senza centrioli.',cit:'La parete rigida non si può stringere. Al centro si forma la piastra cellulare, che cresce verso l\'esterno e diventa la nuova parete.'}};
-FASI_M[1].d=TESTI_M.ani.pro;FASI_M[5].d=TESTI_M.ani.cit;
+/* testi delle fasi per tipo di cellula: animale, vegetale, lievito */
+var TESTI_M={ani:[
+ 'La cellula cresce. Il DNA, disteso nel nucleo come cromatina, si duplica.',
+ 'La cromatina si condensa in cromosomi a X, due cromatidi fratelli uniti nel centromero. La membrana del nucleo scompare e si forma il fuso. I centrioli vanno ai poli.',
+ 'I cromosomi si allineano al centro della cellula, agganciati alle fibre del fuso.',
+ 'I cromatidi fratelli si separano e sono tirati verso i poli opposti.',
+ 'Ai due poli si formano due nuovi nuclei e i cromosomi tornano a distendersi in cromatina.',
+ 'La membrana si allunga e un anello di actina e miosina si stringe al centro: i filamenti scorrono uno sull\'altro e la cellula si strozza, finché si separa in due.'],
+ lie:[
+ 'Il DNA si duplica. Sulla cellula madre spunta già una gemma, che crescerà fino alla fine della divisione.',
+ 'I cromosomi si condensano (qui a X, per riconoscerli). La membrana del nucleo non scompare e il fuso si forma dentro il nucleo, che si sposta verso la gemma.',
+ 'I cromosomi si allineano, sempre dentro il nucleo. Al posto dei centrioli ci sono due corpi polari, inseriti nella membrana del nucleo, da cui partono le fibre del fuso.',
+ 'I cromatidi fratelli si separano. Il nucleo si allunga e passa in parte nella gemma, attraverso il collo.',
+ 'Il nucleo si divide in due, uno resta nella madre e uno va nella gemma. I cromosomi tornano a distendersi.',
+ 'Un anello si stringe nel collo e una nuova parete separa la gemma. La figlia è più piccola della madre.']};
+TESTI_M.veg=TESTI_M.ani.slice();
+TESTI_M.veg[1]='La cromatina si condensa in cromosomi a X, due cromatidi fratelli uniti nel centromero. La membrana del nucleo scompare e si forma il fuso. Non ci sono centrioli, i microtubuli partono dai MTOC, centri di organizzazione diffusi (i granuli verdi) che si raccolgono ai poli.';
+TESTI_M.veg[5]='La parete rigida non si può stringere. Al centro si forma la piastra cellulare, che cresce verso l\'esterno e diventa la nuova parete.';
+var FASI_M=['Interfase','Profase','Metafase','Anafase','Telofase','Citodieresi'].map(function(n,i){return {n:n,d:TESTI_M.ani[i]};});
 var FINE_M='<b>Fine.</b> Due cellule figlie identiche, ciascuna con 4 cromosomi come la cellula madre. Nell\'uomo sono 46.';
+var FINE_L='<b>Fine.</b> Due cellule con gli stessi 4 cromosomi della cellula di partenza. La figlia è più piccola e dovrà crescere prima di fare una gemma a sua volta.';
+/* fumetto di Prof. T per tipo di cellula: a riposo e a fine divisione */
+var FUM_M={ani:['La cellula animale non ha una parete rigida, quindi può strozzarsi al centro.','Due cellule identiche alla madre. Così crescono i tessuti e si sostituiscono le cellule vecchie.'],
+ veg:['La cellula delle piante ha la parete rigida. Guarda come fa a dividersi senza strozzarsi.','Due cellule identiche alla madre, separate da una parete nuova. Così crescono radici, fusti e foglie.'],
+ lie:['Il lievito è un fungo, come il porcino e le muffe, ma è fatto di una sola cellula. Quello del pane si moltiplica per gemmazione. Guarda la gemma che cresce sulla cellula madre.','La gemma è diventata una nuova cellula. Per un fungo di una sola cellula dividersi vuol dire riprodursi.']};
 
 /* ================= CHIAVI DELLA MEIOSI ================= */
 /* j 0 e 1 coppia lunga (madre, padre), j 2 e 3 coppia corta; lato del materno nella tetrade, coppia 0 a sinistra, coppia 1 a destra */
@@ -693,7 +897,7 @@ function chiaviMeiosi(){
  function crs(f){var a=[];for(var j=0;j<4;j++)a=a.concat(f(j));return a;}
  /* membrane: la prima si divide in due (meiosi I), poi ognuna delle due figlie si divide in verticale (meiosi II) */
  var CM=function(d0,d1,r0){return [{p:[0,0,0],a:0,r0:r0||1.6,R:1.15,D:1.3,d:d0},{p:[1.3,0,0],a:Math.PI/2,r0:1.15,R:.75,D:.8,d:d1},{p:[-1.3,0,0],a:Math.PI/2,r0:1.15,R:.75,D:.8,d:d1}];};
- var NU=function(o,od){return [{p:[0,0,0],r:.72,o:o},{p:[1.3,.8,0],r:.45,o:od},{p:[-1.3,.8,0],r:.45,o:od},{p:[1.3,-.8,0],r:.45,o:od},{p:[-1.3,-.8,0],r:.45,o:od}];};
+ var NU=function(o,od){return [{p:[0,0,0],r:.72,o:o},{p:[1.3,.8,0],r:.52,o:od},{p:[-1.3,.8,0],r:.52,o:od},{p:[1.3,-.8,0],r:.52,o:od},{p:[-1.3,-.8,0],r:.52,o:od}];};
  var PI1=[[1.45,0,0],[-1.45,0,0],[1.45,0,0],[-1.45,0,0]];
  var PI2=[[1.3,.95,0],[-1.3,.95,0],[1.3,-.95,0],[-1.3,-.95,0]];
  var PI2a=[[1.3,.95,0],[-1.3,.95,0],[1.3,.95,0],[-1.3,.95,0]];
@@ -711,7 +915,7 @@ function chiaviMeiosi(){
  K.push({cr:crs(function(j){return X([cx(j),YT[j]*.6,0],0,.8,.22,R_BR,1);}),cel:CM(1,0),nuc:NU(0,0),poli:PI2a,fib:0});
  K.push({cr:crs(function(j){var P=[cx(j)+dxII(j),0,0];return X(P,Math.PI/2,1,.22,R_BR,1,[cx(j),.95,0],[cx(j),-.95,0]);}),cel:CM(1,0),nuc:NU(0,0),poli:PI2,fib:1});
  K.push({cr:crs(function(j){var x=cx(j)+dxII(j)*.8;return [{p:[x,.68,0],rz:Math.PI/2,c:1,lean:-.6,g:1,q:[cx(j),.95,0]},{p:[x,-.68,0],rz:Math.PI/2,c:1,lean:-.6,g:1,q:[cx(j),-.95,0]}];}),cel:CM(1,.3),nuc:NU(0,0),poli:PI2,fib:1});
- K.push({cr:crs(function(j){var x=cx(j),o=j<2?.13:-.13;return [{p:[x,.8+o,0],rz:Math.PI/2,c:.4,lean:.05,g:1,q:[x,.95,0]},{p:[x,-.8+o,0],rz:Math.PI/2,c:.4,lean:.05,g:1,q:[x,-.95,0]}];}),cel:CM(1,1),nuc:NU(0,1),poli:[[1.3,1.12,0],[-1.3,1.12,0],[1.3,-1.12,0],[-1.3,-1.12,0]],fib:0});
+ K.push({cr:crs(function(j){var x=cx(j),o=j<2?.1:-.1;return [{p:[x,.8+o,0],rz:Math.PI/2,c:0,lean:.05,g:1,q:[x,.95,0]},{p:[x,-.8+o,0],rz:Math.PI/2,c:0,lean:.05,g:1,q:[x,-.95,0]}];}),cel:CM(1,1),nuc:NU(0,1),poli:[[1.3,1.27,.5],[-1.3,1.27,.5],[1.3,-1.27,.5],[-1.3,-1.27,.5]],fib:0});
  return K;}
 var FASI_S=[
  {n:'Interfase',d:'Il DNA, disteso come cromatina, si duplica.'},
@@ -754,16 +958,21 @@ function Film(o){
 
 /* ---- 03 mitosi ---- */
 var vM=R?Vista('st-mitosi',{th:-.25,ph:1.35,rad:7.4,rmin:1.8,rmax:14}):null;
-var modM=vM?Divisione(vM,chiaviMitosi(),[COL.mat,COL.pat,COL.mat,COL.pat],[-1],3):null;
-var filmM=Film({fasi:FASI_M,fine:FINE_M,mod:modM,vista:vM,range:'mTempo',play:'mPlay',fase:'mFase',nome:'mNome',chips:'mFasi',img:'pf-mitosi',fum:'fu-mitosi',
- fumFine:'Due cellule identiche alla madre. Così crescono i tessuti e si sostituiscono le cellule vecchie.'});
+var cellM=vM?Divisione(vM,chiaviMitosi(),[COL.mat,COL.pat,COL.mat,COL.pat],[-1],3):null;
+var lievM=vM?Lievito(vM,[COL.mat,COL.pat,COL.mat,COL.pat]):null,tipoM='ani';
+var modM=vM?{mostra:function(u){return (tipoM==='lie'?lievM:cellM).mostra(u);}}:null;
+var optM={fasi:FASI_M,fine:FINE_M,mod:modM,vista:vM,range:'mTempo',play:'mPlay',fase:'mFase',nome:'mNome',chips:'mFasi',img:'pf-mitosi',fum:'fu-mitosi',
+ fumFine:FUM_M.ani[1]};
+var filmM=Film(optM);
 filmM.agg();
 function selettore(id,nome,film){$(id).addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(b)film.vai(+$(nome).dataset.f+(+b.dataset.d));});}
 selettore('mSel','mNome',filmM);
 schermoIntero($('iMitosi'),$('mIntero'),function(){if(R&&cur===vM){ridimensiona();requestAnimationFrame(ridimensiona);}});
 $('mTipo').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;var t=b.dataset.t;
  Array.prototype.forEach.call(this.children,function(x){var on=x===b;x.classList.toggle('attivo',on);x.setAttribute('aria-pressed',on);});
- FASI_M[1].d=TESTI_M[t].pro;FASI_M[5].d=TESTI_M[t].cit;if(modM)modM.vegetale(t==='veg');filmM.agg();});
+ tipoM=t;FASI_M.forEach(function(f,i){f.d=TESTI_M[t][i];});optM.fine=t==='lie'?FINE_L:FINE_M;optM.fumFine=FUM_M[t][1];
+ $('pf-mitosi').src=IMG.spiega;$('fu-mitosi').textContent=FUM_M[t][0];
+ if(cellM){cellM.vegetale(t==='veg');cellM.root.visible=t!=='lie';lievM.root.visible=t==='lie';}filmM.agg();});
 
 /* ---- 04 meiosi ---- */
 var vS=R?Vista('st-meiosi',{th:-.2,ph:1.4,rad:8.4,rmin:1.8,rmax:15}):null;
@@ -821,9 +1030,9 @@ var nav=document.querySelector('.schede');
 function vaiScheda(p){
  document.querySelectorAll('.scheda').forEach(function(x){var on=x.dataset.p===p;x.setAttribute('aria-selected',on);x.classList.toggle('attiva',on);
   var pan=$('p-'+x.dataset.p);if(pan)pan.classList.toggle('hide',!on);});
- centraScheda(nav);$('sub').textContent=SUB[p];
- var v={dna:vDNA,ciclo:vC,mitosi:vM,meiosi:vS}[p];if(v)attiva(v);
- if(p==='meiosi')filmS.agg();if(p==='mitosi')filmM.agg();
+ centraScheda(nav);$('sub').innerHTML=(TIPO[p]?'<b class="tipo">'+TIPO[p]+'</b> ':'')+SUB[p];
+ var v={dna:vDNA,ciclo:vC,mitosi:vM,meiosi:vS,scissione:vB}[p];if(v)attiva(v);
+ if(p==='meiosi')filmS.agg();if(p==='mitosi')filmM.agg();if(p==='scissione')filmB.agg();
  if(p==='quiz'&&!Q.round)avviaQuiz();}
 document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){vaiScheda(t.dataset.p);});});
 
@@ -845,6 +1054,13 @@ var DOMANDE=[
  {l:2,q:'A che cosa serve la mitosi in un organismo?',o:['A crescere e a sostituire le cellule vecchie o danneggiate','A formare i gameti','A dimezzare il numero dei cromosomi','A scambiare tratti di DNA tra omologhi'],d:['','I gameti si formano con la meiosi.','La mitosi conserva il numero dei cromosomi. Li dimezza la meiosi.','Lo scambio tra omologhi è il crossing-over della meiosi.']},
  {l:2,q:'Come si chiama la divisione del citoplasma alla fine della mitosi?',o:['Citodieresi','Telofase','Interfase','Crossing-over'],d:['','La telofase forma i due nuclei. Poi il citoplasma si divide con la citodieresi.','L\'interfase è il periodo tra una divisione e l\'altra.','Il crossing-over è lo scambio di DNA tra omologhi nella meiosi.']},
  {l:2,q:'Quanti cromosomi ha un gamete umano?',o:['23','46','92','2'],d:['','46 sono quelli delle altre cellule del corpo. Il gamete ne ha la metà.','Il gamete ne ha la metà di 46, cioè 23.','Il gamete ne ha 23, uno per ogni coppia.']},
+ {l:2,q:'Che cos\'è il lievito?',o:['Un fungo fatto di una sola cellula','Un batterio','Una pianta microscopica','Un virus'],d:['','Il lievito ha il nucleo, i batteri no.','Il lievito non fa la fotosintesi. È un fungo.','Il lievito è una cellula completa, un virus no.']},
+ {l:2,q:'Come si moltiplica il lievito del pane?',o:['Per gemmazione, dalla madre spunta una figlia più piccola','Per scissione binaria, senza nucleo','Con una piastra cellulare al centro','Con la meiosi'],d:['','La scissione binaria è dei batteri. Il lievito ha il nucleo e fa la mitosi.','La piastra cellulare si forma nelle cellule vegetali.','La gemmazione avviene con la mitosi, le due cellule hanno lo stesso DNA.']},
+ {l:1,q:'Come si moltiplica un batterio?',o:['Per scissione binaria, si divide in due','Con la mitosi','Con la meiosi','Per gemmazione'],d:['','La mitosi è la divisione del nucleo, e il batterio non ha nucleo.','La meiosi avviene negli eucarioti e forma i gameti.','Per gemmazione si moltiplica il lievito, che è un fungo.']},
+ {l:2,q:'Che cosa succede per prima cosa nella scissione binaria?',o:['Il DNA ad anello si copia','Il nucleo si divide','La cellula si strozza al centro','Si forma il fuso'],d:['','Il batterio non ha nucleo, il suo DNA è libero nel citoplasma.','La strozzatura arriva dopo, quando i due cromosomi si sono allontanati.','Nella scissione binaria il fuso non c\'è.']},
+ {l:3,q:'Un batterio si divide ogni 20 minuti. Quanti batteri ci sono dopo un\'ora?',o:['8','6','3','4'],d:['','A ogni divisione il numero raddoppia, 2, poi 4, poi 8.','In un\'ora ci sono 3 divisioni, e ogni volta i batteri raddoppiano.','4 sono i batteri dopo 40 minuti.']},
+ {l:3,q:'Da dove partono i microtubuli del fuso nelle cellule delle piante?',o:['Da centri di organizzazione diffusi, i MTOC','Dai centrioli','Dalla parete cellulare','Dai ribosomi'],d:['','Le cellule delle piante con fiori non hanno centrioli.','La parete sta fuori dalla membrana e non organizza il fuso.','I ribosomi costruiscono le proteine.']},
+ {l:3,q:'Che cosa ha di speciale la mitosi del lievito?',o:['La membrana del nucleo non scompare','I cromosomi non si duplicano','Non si forma il fuso','Nascono quattro cellule'],d:['','Il DNA si duplica anche nel lievito, prima della mitosi.','Il fuso c\'è, ma si forma dentro il nucleo.','Quattro cellule nascono dalla meiosi. Qui sono due, la madre e la figlia.']},
  {l:3,q:'Che cosa avviene nel crossing-over?',o:['Due cromosomi omologhi si scambiano tratti di DNA','I cromatidi fratelli si separano','Il DNA si duplica','La cellula si divide in due'],d:['','I cromatidi fratelli si separano in anafase II o nell\'anafase della mitosi.','Il DNA si duplica nella fase S dell\'interfase.','La divisione della cellula è la citodieresi.']},
  {l:3,q:'Una cellula con 4 cromosomi fa la meiosi. Quanti cromosomi ha ogni cellula prodotta?',o:['2','4','8','1'],d:['','4 sarebbero con la mitosi. La meiosi dimezza i cromosomi.','La meiosi dimezza i cromosomi, non li raddoppia.','Ogni cellula riceve un cromosoma per coppia. Le coppie sono 2.']},
  {l:3,q:'Una cellula con 4 cromosomi fa la mitosi. Quanti cromosomi ha ogni cellula figlia?',o:['4','2','8','1'],d:['','2 sarebbero con la meiosi. La mitosi conserva il numero dei cromosomi.','Il DNA si duplica prima, ma poi si divide in due. Ogni figlia ne ha 4.','Le figlie sono identiche alla madre, con 4 cromosomi.']},
@@ -879,12 +1095,31 @@ function fine(){
   +'<div class="azioni"><button class="azione primaria" id="qAgain" style="flex:none;padding:10px 30px">↻ Nuovo giro</button></div></div><img src="'+IMG.fine+'" alt="Prof. T"></div>';
  $('qAgain').onclick=avviaQuiz;}
 
+/* ---- 05 scissione binaria ---- */
+var FASI_B=[
+ {n:'Copia del DNA',d:'Il cromosoma ad anello si copia. La copia comincia da un punto e avanza nelle due direzioni, finché gli anelli sono due e identici. Qui la copia è più chiara solo per riconoscerla.'},
+ {n:'Allungamento',d:'Il batterio si allunga costruendo nuova parete e nuova membrana. I due cromosomi si allontanano verso le estremità, senza fuso. Aumentano anche i ribosomi (in viola) e si copiano i plasmidi (in rosa).'},
+ {n:'Strozzatura',d:'Al centro si forma un anello di proteine, che si stringe e guida la costruzione di una nuova parete tra le due metà.'},
+ {n:'Separazione',d:'I due batteri si separano, ognuno con il suo cromosoma.'}];
+var FINE_B='<b>Fine.</b> Due batteri con lo stesso DNA, pronti a dividersi di nuovo. In condizioni ideali Escherichia coli lo fa in circa 20 minuti, così da un batterio ne nascono 8 in un\'ora.';
+var vB=R?Vista('st-scissione',{th:-.28,ph:1.2,rad:11.5,rmin:4,rmax:22}):null;
+var filmB=Film({fasi:FASI_B,fine:FINE_B,mod:vB?Batterio(vB):null,vista:vB,range:'bTempo',play:'bPlay',fase:'bFase',nome:'bNome',chips:'bFasi',img:'pf-scissione',fum:'fu-scissione',
+ fumFine:'Due batteri uguali. Per un batterio dividersi vuol dire riprodursi.'});
+filmB.agg();
+selettore('bSel','bNome',filmB);
+schermoIntero($('iScissione'),$('bIntero'),function(){if(R&&cur===vB){ridimensiona();requestAnimationFrame(ridimensiona);}});
+
 /* avvio */
 livello(0,true);filmS.agg();vaiScheda('dna');
+/* indirizzi con #mitosi, #meiosi, #scissione: aprono direttamente la scheda; valgono anche per i rimandi dentro la pagina */
+function daHash(){var h=location.hash.slice(1);if(SUB[h])vaiScheda(h);}
+daHash();window.addEventListener('hashchange',daHash);
+document.querySelectorAll('.wrap a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();vaiScheda(a.getAttribute('href').slice(1));window.scrollTo(0,0);});});
 })();
 </script>
-<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Dal DNA ai cromosomi, con le basi appaiate della doppia elica e l'RNA, il ciclo cellulare con la cromatina e le fasi G1, S, G2 e M, la mitosi in tre dimensioni nella cellula animale e in quella vegetale, con la piastra cellulare, e la meiosi, con l'appaiamento degli omologhi e il crossing-over. Il DNA è un acido nucleico, una delle quattro famiglie della pagina <a href="biomolecole.html" style="color:#8ee0a6">Le biomolecole</a>.</p>
-<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Cellula umana con 46 cromosomi in 23 coppie, gameti con un solo cromosoma per coppia. <a href="https://www.genome.gov/about-genomics/fact-sheets/Chromosomes-Fact-Sheet" target="_blank" rel="noopener">NHGRI, Chromosomes Fact Sheet</a></li><li>Doppia elica, scheletro di zucchero e fosfato, basi A, T, C, G appaiate A con T e C con G da ponti a idrogeno. <a href="https://www.genome.gov/genetics-glossary/Base-Pair" target="_blank" rel="noopener">NHGRI, Base Pair</a></li><li>Nell'RNA l'uracile (U) al posto della timina. <a href="https://www.genome.gov/genetics-glossary/Uracil" target="_blank" rel="noopener">NHGRI, Uracil</a></li><li>L'RNA messaggero porta le istruzioni dal DNA ai ribosomi, che costruiscono le proteine. <a href="https://www.genome.gov/genetics-glossary/messenger-RNA" target="_blank" rel="noopener">NHGRI, Messenger RNA</a></li><li>Ciclo cellulare con le fasi G1, S, G2 e M, duplicazione del DNA nella fase S. <a href="https://www.genome.gov/genetics-glossary/Cell-Cycle" target="_blank" rel="noopener">NHGRI, Cell Cycle</a></li><li>Mitosi, due nuclei identici e poi divisione del citoplasma in due cellule figlie. <a href="https://www.genome.gov/genetics-glossary/Mitosis" target="_blank" rel="noopener">NHGRI, Mitosis</a></li><li>Centrioli nelle cellule animali, vicino al nucleo, organizzano i microtubuli. <a href="https://www.genome.gov/genetics-glossary/Centriole" target="_blank" rel="noopener">NHGRI, Centriole</a></li><li>Meiosi, due divisioni e quattro cellule con metà dei cromosomi, i gameti. <a href="https://www.genome.gov/genetics-glossary/Meiosis" target="_blank" rel="noopener">NHGRI, Meiosis</a></li><li>Crossing-over, scambio di DNA tra cromosomi omologhi durante la meiosi. <a href="https://www.genome.gov/genetics-glossary/Crossing-Over" target="_blank" rel="noopener">NHGRI, Crossing Over</a></li><li>Cromatina, il DNA con le sue proteine disteso nel nucleo, che si condensa nei cromosomi quando la cellula si divide. <a href="https://www.genome.gov/genetics-glossary/Chromatin" target="_blank" rel="noopener">NHGRI, Chromatin</a></li><li>Centriolo fatto di un anello di nove triplette di microtubuli. <a href="https://fibroblast.crbs.ucsd.edu/images/7724" target="_blank" rel="noopener">Cell Image Library, CIL 7724, Centriole</a></li><li>Citodieresi, nelle cellule animali la cellula si stringe al centro, nelle cellule vegetali si forma la piastra cellulare che diventa la nuova parete. <a href="https://www.britannica.com/science/cytokinesis" target="_blank" rel="noopener">Encyclopaedia Britannica, Cytokinesis</a></li><li>Cellule vegetali senza centrioli, il fuso si forma lo stesso. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3266115" target="_blank" rel="noopener">PubMed Central, articolo PMC3266115 sui fusi senza centrosomi</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Dal DNA ai cromosomi, con le basi appaiate della doppia elica e l'RNA, il ciclo cellulare con la cromatina e le fasi G1, S, G2 e M, la mitosi in tre dimensioni nella cellula animale, in quella delle piante, con la piastra cellulare, e nel lievito, un fungo che si moltiplica per gemmazione, e la meiosi, con l'appaiamento degli omologhi e il crossing-over. Poi i procarioti, con la scissione binaria dei batteri. Il DNA è un acido nucleico, una delle quattro famiglie della pagina <a href="biomolecole.html" style="color:#8ee0a6">Le biomolecole</a>. La struttura dei batteri è in <a href="batteri_virus.html" style="color:#8ee0a6">Batteri e virus</a>.</p>
+<p class="riga-fb"><a class="link-fb" href="https://www.facebook.com/scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sulla Pagina Facebook del progetto" title="Novità sulla Pagina Facebook del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg></a> <a class="link-fb link-yt" href="https://www.youtube.com/@scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sul canale YouTube del progetto" title="Novità sul canale YouTube del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" transform="translate(1.2 1.2) scale(.9)" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.2V8.8l5.8 3.2z"/></svg></a></p>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Cellula umana con 46 cromosomi in 23 coppie, gameti con un solo cromosoma per coppia. <a href="https://www.genome.gov/about-genomics/fact-sheets/Chromosomes-Fact-Sheet" target="_blank" rel="noopener">NHGRI, Chromosomes Fact Sheet</a></li><li>Doppia elica, scheletro di zucchero e fosfato, basi A, T, C, G appaiate A con T e C con G da ponti a idrogeno. <a href="https://www.genome.gov/genetics-glossary/Base-Pair" target="_blank" rel="noopener">NHGRI, Base Pair</a></li><li>Nell'RNA l'uracile (U) al posto della timina. <a href="https://www.genome.gov/genetics-glossary/Uracil" target="_blank" rel="noopener">NHGRI, Uracil</a></li><li>L'RNA messaggero porta le istruzioni dal DNA ai ribosomi, che costruiscono le proteine. <a href="https://www.genome.gov/genetics-glossary/messenger-RNA" target="_blank" rel="noopener">NHGRI, Messenger RNA</a></li><li>Ciclo cellulare con le fasi G1, S, G2 e M, duplicazione del DNA nella fase S. <a href="https://www.genome.gov/genetics-glossary/Cell-Cycle" target="_blank" rel="noopener">NHGRI, Cell Cycle</a></li><li>Mitosi, due nuclei identici e poi divisione del citoplasma in due cellule figlie. <a href="https://www.genome.gov/genetics-glossary/Mitosis" target="_blank" rel="noopener">NHGRI, Mitosis</a></li><li>Centrioli nelle cellule animali, vicino al nucleo, organizzano i microtubuli. <a href="https://www.genome.gov/genetics-glossary/Centriole" target="_blank" rel="noopener">NHGRI, Centriole</a></li><li>Meiosi, due divisioni e quattro cellule con metà dei cromosomi, i gameti. <a href="https://www.genome.gov/genetics-glossary/Meiosis" target="_blank" rel="noopener">NHGRI, Meiosis</a></li><li>Crossing-over, scambio di DNA tra cromosomi omologhi durante la meiosi. <a href="https://www.genome.gov/genetics-glossary/Crossing-Over" target="_blank" rel="noopener">NHGRI, Crossing Over</a></li><li>Cromatina, il DNA con le sue proteine disteso nel nucleo, che si condensa nei cromosomi quando la cellula si divide. <a href="https://www.genome.gov/genetics-glossary/Chromatin" target="_blank" rel="noopener">NHGRI, Chromatin</a></li><li>Centriolo fatto di un anello di nove triplette di microtubuli. <a href="https://fibroblast.crbs.ucsd.edu/images/7724" target="_blank" rel="noopener">Cell Image Library, CIL 7724, Centriole</a></li><li>Citodieresi, nelle cellule animali la cellula si stringe al centro, nelle cellule vegetali si forma la piastra cellulare che diventa la nuova parete. <a href="https://www.britannica.com/science/cytokinesis" target="_blank" rel="noopener">Encyclopaedia Britannica, Cytokinesis</a></li><li>Cellule vegetali senza centrioli, il fuso si forma lo stesso. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3266115" target="_blank" rel="noopener">PubMed Central, articolo PMC3266115 sui fusi senza centrosomi</a></li><li>Piante, fuso senza centrosomi; i microtubuli partono da centri di organizzazione (MTOC) flessibili, prima sulla membrana del nucleo e poi ai poli. <a href="https://par.nsf.gov/biblio/10353724-spindle-assembly-mitosis-plants" target="_blank" rel="noopener">NSF PAR, Spindle Assembly and Mitosis in Plants</a></li><li>Lievito, fungo fatto di una sola cellula; quello del pane, Saccharomyces cerevisiae, si riproduce per gemmazione. <a href="https://en.wikipedia.org/wiki/Yeast" target="_blank" rel="noopener">Wikipedia, Yeast</a></li><li>Nella mitosi del lievito la membrana del nucleo resta intera, con i corpi polari del fuso inseriti nella membrana; la cellula figlia è più piccola della madre. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3810332" target="_blank" rel="noopener">PubMed Central, PMC3810332</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3384416" target="_blank" rel="noopener">PMC3384416</a></li><li>Scissione binaria, il cromosoma ad anello si copia da un punto nelle due direzioni, la cellula si allunga, un anello di proteine (FtsZ) guida la nuova parete; niente nucleo né fuso. <a href="https://open.lib.umn.edu/introbio/chapter/mitosiscelldivision/" target="_blank" rel="noopener">University of Minnesota, Prokaryotic Cell Division</a></li><li>Escherichia coli in condizioni favorevoli si divide in circa 20 minuti. <a href="https://en.wikipedia.org/wiki/Escherichia_coli" target="_blank" rel="noopener">Wikipedia, Escherichia coli</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Biologia</a>
 <script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

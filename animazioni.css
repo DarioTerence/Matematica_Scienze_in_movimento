@@ -347,6 +347,17 @@ input[readonly][inputmode="none"] { caret-color: transparent; }
 .fonti a:hover,
 .fonti a:focus-visible { color: #c6d4ea; text-decoration-color: currentColor; }
 
+/* Link alla Pagina Facebook (dal 15 dic 2026): riga propria sotto il paragrafo "di cosa parla", lontana dalla riga Fonti.
+   Solo l'icona "f" in un cerchio (nome accessibile in aria-label e title); area di tocco di almeno 40 px. */
+.riga-fb { max-width: 640px; margin: 6px auto 0; padding: 0 16px; text-align: center; font: 13px/1.55 Calibri, Carlito, 'Segoe UI', sans-serif; }
+.riga-fb a.link-fb { display: inline-flex; align-items: center; gap: .5em; justify-content: center; min-width: 40px; min-height: 40px; color: #9cc5ff; text-decoration: none; transition: color .2s ease; }
+.riga-fb a.link-fb svg { width: 1.9em; height: 1.9em; flex: none; padding: 0.35em; box-sizing: border-box; border: 1px solid currentColor; border-radius: 50%; fill: currentColor; transition: box-shadow .2s ease; }
+.riga-fb a.link-yt:not(.link-fb-testo) { margin-left: 1.4em; }
+.riga-fb a.link-fb:hover,
+.riga-fb a.link-fb:focus-visible { color: #c6dcff; }
+.riga-fb a.link-fb:hover svg,
+.riga-fb a.link-fb:focus-visible svg { box-shadow: 0 0 8px rgba(106, 165, 255, .6); }
+
 /* ---------- Schermo intero di una scheda (dal 24 nov 2026) ---------- */
 /* Il blocco della scheda porta data-intero; il pulsante e la logica sono in schermoIntero()
    di animazioni.js. A schermo intero il blocco riempie la finestra: dentro restano la scena
@@ -456,11 +467,27 @@ html.in-intero .torna-sito { display: none !important; }
 }
 
 /* Leva a scatti della modalità console (Dario, 25 nov 2026): scelte brevi tra 2-5 voci (forme di un modello, punti da evidenziare).
-   Pulsanti copiati da quelli della pagina; la voce attiva si accende nel colore della disciplina (--leva). */
-.leva { display: flex; flex-wrap: wrap; gap: 3px; padding: 3px; background: #16233a; border: 1px solid #34476b; border-radius: 12px; }
+   Pulsanti copiati da quelli della pagina; la voce attiva si accende nel colore della disciplina (--leva).
+   Dal 16 dic 2026 ogni voce ha bordo e fondo propri, perché si capisca che è un tasto anche con molte voci. */
+.leva { display: flex; flex-wrap: wrap; gap: 5px; padding: 5px; background: #16233a; border: 1px solid #34476b; border-radius: 12px; }
 .leva.griglia { display: grid; grid-template-columns: 1fr 1fr; }
-.leva > button { flex: 1 1 0; min-width: 0; min-height: 34px; border: 0; border-radius: 9px; background: transparent; color: #c8d3e3; font: inherit; font-size: 13px; line-height: 1.15; padding: 4px 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.leva > button.attivo { background: var(--leva, #8ee0a6); color: #0a0f1a; font-weight: 700; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2); }
+.leva > button { flex: 1 1 0; min-width: 0; min-height: 34px; border: 1px solid #3d5278; border-radius: 9px; background: #1b2a44; color: #c8d3e3; font: inherit; font-size: 13px; line-height: 1.15; padding: 4px 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.leva > button.attivo { border-color: transparent; background: var(--leva, #8ee0a6); color: #0a0f1a; font-weight: 700; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2); }
 .leva > button:active { transform: translateY(1px); }
 /* la leva esiste solo nella console: fuori resta nascosta */
 [data-intero]:not(.intero) .leva { display: none !important; }
+
+/* ---- Scena fissa (15 dic 2026): su telefono in verticale la scena resta ferma in alto mentre si scorre il testo sotto.
+   Sul contenitore della colonna della scena `scena-fissa-col` (diventa display:contents, così la scena è figlia diretta della
+   griglia della scheda e resta ferma per tutta la scheda), sulla scena `scena-fissa`, sulla barra dei comandi subito sotto
+   (tempo, azioni) `scena-fissa-bar`, che si ferma sotto la scena. Altezza della scena nella variabile --sf-h (con `sf-nat` resta quella naturale).
+   Non vale in orizzontale né nella modalità console (`.intero`). ---- */
+@media (max-width: 760px) and (orientation: portrait) {
+  :root { --sf-h: max(36vh, 230px); }
+  .scena-fissa-col { display: contents; }
+  .stage.scena-fissa, #stage.scena-fissa { position: sticky; top: 4px; z-index: 6; height: var(--sf-h); min-height: 0; }
+  .stage.scena-fissa.sf-nat { height: auto; }
+  .scena-fissa-bar { position: sticky; top: calc(var(--sf-h) + 8px); z-index: 6; background: var(--bg, #0a0f1a); padding-top: 4px; padding-bottom: 4px; }
+  .intero .stage.scena-fissa, .intero #stage.scena-fissa { position: absolute; top: 0; z-index: auto; height: auto; }
+  .intero .scena-fissa-bar { position: static; z-index: auto; background: none; padding: 0; }
+}
