@@ -13,13 +13,13 @@
 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>L'apparato riproduttore - Scienza in Movimento</title>
-<meta name="description" content="Gli apparati riproduttori femminile e maschile in sezione schematica, la fecondazione e lo sviluppo fino all'impianto in un film 3D, il ciclo mestruale e le tappe fino alla nascita. Con un quiz per allenarti.">
+<meta name="description" content="Apparati riproduttori femminile e maschile in 3D, fecondazione e impianto, ciclo mestruale giorno per giorno, gravidanza e parto.">
 <link rel="canonical" href="https://scienzainmovimento.it/anatomia/apparato_riproduttore.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Scienza in Movimento">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="L'apparato riproduttore - Scienza in Movimento">
-<meta property="og:description" content="Gli apparati riproduttori femminile e maschile in sezione schematica, la fecondazione e lo sviluppo fino all'impianto in un film 3D, il ciclo mestruale e le tappe fino alla nascita. Con un quiz per allenarti.">
+<meta property="og:description" content="Apparati riproduttori femminile e maschile in 3D, fecondazione e impianto, ciclo mestruale giorno per giorno, gravidanza e parto.">
 <meta property="og:url" content="https://scienzainmovimento.it/anatomia/apparato_riproduttore.html">
 <meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
 <meta property="og:image:width" content="1200">
@@ -147,9 +147,10 @@ svg .gr{font-size:13px;font-weight:700}
 .ciclo figure canvas{position:absolute;inset:0;width:100%;height:100%}
 .ciclo figcaption{position:absolute;left:10px;top:8px;font-size:14px;font-weight:700;color:#cfe0ff;background:rgba(10,15,26,.7);border-radius:999px;padding:2px 10px}
 .ciclo figure p{position:absolute;left:10px;right:10px;bottom:4px;margin:0;font-size:13.5px;line-height:1.25;color:#c6d3e8;text-align:center}
-.ciclo #svgC{flex:0 0 auto;display:block;width:100%;height:200px;touch-action:none;cursor:ew-resize}
-@media(max-width:560px){.stage.ciclo{height:500px}.ciclo #svgC{height:190px}.ciclo figure p{font-size:12px}}
-.con.intero .ciclo #svgC{height:min(200px,38%)}
+.ciclo .bxC{position:relative;flex:0 0 200px}.ciclo #svgC{display:block;width:100%;height:100%;touch-action:none;cursor:ew-resize}
+@media(max-width:560px){.stage.ciclo{height:500px}.ciclo .bxC{flex-basis:190px}.ciclo:not(.x) figcaption{top:52px}#svgG{overflow:visible!important;margin-bottom:22px}.scorri:has(#svgG){overflow:visible}#svgG text{font-size:27px!important}#svgG .tk{transform:translateY(10px)}#svgG .tt{transform:translateY(30px)}.ciclo figure p{font-size:12px}}
+.con.intero .ciclo .bxC{flex-basis:clamp(130px,38%,200px)}
+@media(max-width:560px){#tabP td:first-child,#tabP th{white-space:normal}#tabP td,#tabP th{padding-left:5px;padding-right:5px}#tabF thead{display:none}#tabF tr,#tabF td{display:block}#tabF tr{padding:8px;border-bottom:1px solid var(--line)}#tabF td{border:0;padding:3px 0}#tabF td::before{content:attr(data-t);display:inline-block;width:76px;color:var(--mut);font-weight:700}#tabF td:not(:first-child){padding-left:76px;text-indent:-76px}#tabF td::before{text-indent:0}#tabF td:first-child::before{display:none}}
 .con.intero .stage.ciclo{padding-top:44px}
 @media(orientation:landscape){.con.intero .stage.ciclo{padding-top:0}}
 .livelli{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:center;font-size:14.5px;margin-top:8px}
@@ -218,42 +219,60 @@ svg .gr{font-size:13px;font-weight:700}
   <aside>
    <div class="card" aria-live="polite"><h2 id="infoT3"></h2><p id="infoD3"></p></div>
    <div class="card"><div class="azioni" style="margin-bottom:8px"><button class="azione primaria" id="bPlayF" style="flex:none;padding:8px 22px">Riproduci</button></div><input type="range" id="rgF" min="0" max="120" step="0.05" value="0" style="width:100%;accent-color:#5cc47f" aria-label="Tempo del film"><div class="sect" style="margin-top:10px">Tappe</div><div class="chips" id="chips3"></div></div>
+   <div class="card solo-pagina"><div class="sect">Dove succede</div><div class="mappa"><img src="../immagini/anatomia/mappa_tuba.webp" width="920" height="680" alt="Utero, tuba uterina e ovaia in sezione"><svg id="svgM" viewBox="0 0 920 680" role="group" aria-label="Il viaggio dall'ovaia all'utero"></svg></div><p class="nota">Tocca un punto del percorso per andare a quel momento.</p></div>
    <div class="anchor solo-pagina">I gameti hanno metà dei cromosomi delle altre cellule. Unendosi, ricostruiscono il numero completo.</div>
   </aside>
  </div>
+ <div class="card sotto"><h2>Rimetti in ordine le tappe</h2><p class="hint" style="margin:0 0 10px">Tocca le immagini dalla prima all'ultima.</p><div class="tess" id="tess"></div><div class="riga-az" style="margin-top:10px"><button class="azione link" id="bTess">Mescola di nuovo</button><span class="fb1" id="fbTess" style="margin:0" aria-live="polite"></span></div></div>
 </section>
 
 <!-- 04 Il ciclo -->
 <section id="p-04" class="hide">
- <div class="layout">
+ <div class="layout con" id="bC" data-intero>
   <div>
-   <div class="stage"><svg id="svg4" viewBox="0 0 420 440" role="img" aria-label="Il ciclo mestruale giorno per giorno"></svg></div>
-   <div class="ctrl">
-    <button class="azione primaria" id="bPlay4" style="flex:none;padding:10px 24px">Riproduci</button>
-    <input type="range" id="rg4" min="1" max="28" value="1" step="1" aria-label="Giorno del ciclo">
+   <div class="stage ciclo" id="stage4">
+    <button class="comando-scena" id="bInteroC" style="right:8px;top:8px;z-index:3"></button>
+    <div class="figure"><figure><canvas id="cvO" role="img" aria-label="Ovaia in sezione"></canvas><figcaption>Ovaia</figcaption><p id="capO"></p></figure><figure><canvas id="cvE" role="img" aria-label="Endometrio in sezione"></canvas><figcaption>Endometrio</figcaption><p id="capE"></p></figure></div>
+    <svg id="svgC" class="scuro" viewBox="0 0 640 200" preserveAspectRatio="none" role="slider" tabindex="0" aria-label="Giorno del ciclo" aria-valuemin="1" aria-valuemax="28"></svg>
    </div>
-   <p class="passo-testo">Un ciclo tipico di 28 giorni. Nella realtà i cicli variano da persona a persona e da un mese all'altro, e le curve sono schematiche.</p>
+   <p class="hint solo-pagina">Trascina il dito sul grafico per cambiare giorno. Ciclo tipico di 28 giorni, le curve mostrano l'andamento e non le quantità. Ovaia ed endometrio sono ingranditi in modo diverso.</p>
   </div>
   <aside>
-   <div class="card" aria-live="polite"><h2 id="infoT4"></h2><p id="infoD4"></p></div>
-   <div class="anchor">Il ciclo è un doppio ritmo. Nell'ovaio matura un ovocita, nell'utero la parete si prepara. Se non c'è gravidanza, la parete si sfalda.</div>
+   <div class="card" aria-live="polite"><h2 id="infoT4"></h2><p id="infoD4"></p><div class="livelli" id="livelli"></div></div>
+   <div class="card"><div class="riga-az"><button class="azione icona" id="bC0" aria-label="Giorno precedente">‹</button><button class="azione primaria" id="bPlay4">Riproduci</button><button class="azione icona" id="bC1" aria-label="Giorno successivo">›</button></div>
+    <button class="levetta" id="lvG" role="switch" aria-checked="false" style="margin-top:10px">Se inizia una gravidanza</button></div>
+   <div class="card"><div class="sect">Trova il giorno</div><p id="sfC" style="margin:0 0 8px"></p><div class="riga-az"><button class="azione primaria" id="bSfC">Comincia la sfida</button></div><p class="fb1" id="fbC" aria-live="polite"></p></div>
   </aside>
  </div>
+ <div class="card sotto"><h2>Le fasi a confronto</h2><div class="scorri"><table class="tab" id="tabF"><thead><tr><th>Fase</th><th>Giorni</th><th>Nell'ovaia</th><th>Nell'utero</th><th>Ormoni</th></tr></thead><tbody></tbody></table></div><p class="nota">Tocca una riga per andare a quella fase. La fase follicolare comincia il primo giorno, insieme alla mestruazione. Nella realtà la durata cambia da persona a persona e da un mese all'altro. Di solito cambia la fase follicolare, mentre la luteale resta vicina ai 14 giorni.</p></div>
+ <div class="card sotto"><h2>Quanto ormone c'è nel sangue</h2><div class="scorri"><table class="tab"><thead><tr><th>Giorni</th><th class="n">Estradiolo (pg/mL)</th><th class="n">Progesterone (ng/mL)</th></tr></thead><tbody><tr><td>3-9</td><td class="n">48</td><td class="n">1,3</td></tr><tr><td>10-16</td><td class="n">118</td><td class="n">2,0</td></tr><tr><td>17-23</td><td class="n">121</td><td class="n">8,5</td></tr><tr><td>24-28</td><td class="n">95</td><td class="n">6,1</td></tr></tbody></table></div><p class="nota">Valori medi misurati in un gruppo di donne. L'estradiolo è il principale degli estrogeni. Un picogrammo è mille volte più piccolo di un nanogrammo.</p></div>
 </section>
 
 <!-- INIZIO SCHEDA 05 (pannello) -->
 <section id="p-05" class="hide">
- <div class="layout">
+ <div class="layout con" id="bG" data-intero>
   <div>
-   <div class="stage"><svg id="svg5" viewBox="0 0 420 330" role="img" aria-label="Le tappe dalla fecondazione alla nascita"></svg></div>
-   <div id="pas5"></div>
-   <div class="azioni" id="az5"></div>
+   <div class="stage film" id="stage5">
+    <button class="comando-scena" id="bInteroG" style="right:8px;top:8px;z-index:3"></button>
+    <button class="comando-scena" id="bResetG" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
+    <button class="comando-scena" id="bPiuG" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
+    <button class="comando-scena" id="bMenoG" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
+    <div class="film-clock" id="clkG"></div><div class="riga-cm" id="righello"><span></span></div>
+   </div>
+   <p class="hint solo-pagina" id="hintG"></p>
   </div>
   <aside>
-   <div class="card" aria-live="polite"><h2 id="infoT5"></h2><p id="infoD5"></p></div>
-   <div class="anchor">Le settimane di gravidanza si contano dal primo giorno dell'ultima mestruazione, per questo la fecondazione cade verso la seconda settimana.</div>
+   <div class="card"><div class="modalita" id="mGr" role="group" aria-label="Che cosa guardare" style="margin-bottom:10px"><button data-m="g" aria-pressed="true">Gravidanza</button><button data-m="p" aria-pressed="false">Parto</button></div>
+    <div class="barra"><input type="range" id="rgG" min="6" max="40" step="1" value="6" style="width:100%;accent-color:#5cc47f" aria-label="Settimana di gravidanza"></div>
+    <button class="levetta" id="lvS" role="switch" aria-checked="false" style="margin-top:8px">Sempre alla stessa scala</button></div>
+   <div class="card" aria-live="polite" id="cardG"><h2 id="infoT5"></h2><p id="infoD5"></p><div class="misure" id="misG"></div></div>
+   <div class="card" id="cardSf"><div class="sect">Che settimana è?</div><p id="sfG" style="margin:0 0 8px">Guarda la scena e la riga graduata, poi scegli.</p><div class="opts" id="opG"></div><div class="riga-az"><button class="azione primaria" id="bSfG">Comincia la sfida</button></div><p class="fb1" id="fbG" aria-live="polite"></p></div>
   </aside>
  </div>
+ <div id="sottoG">
+ <div class="card sotto"><h2>Quanto cresce</h2><div class="scorri"><svg id="svgG" class="scuro" viewBox="0 0 720 270" style="display:block;width:100%;height:auto;cursor:pointer" role="img" aria-label="Lunghezza e peso settimana per settimana"></svg></div><p class="nota">Tocca il grafico per scegliere la settimana. Fino alla tredicesima la lunghezza si misura dalla testa al sedere, dalla quattordicesima dalla testa ai talloni, per questo la linea fa un salto.</p></div>
+ <div class="card sotto"><h2>Le tappe in tabella</h2><div class="scorri"><table class="tab" id="tabG"><thead><tr><th>Settimana</th><th class="n">Lunghezza</th><th class="n">Peso</th><th>Che cosa succede</th></tr></thead><tbody></tbody></table></div><p class="nota">Le settimane si contano dal primo giorno dell'ultima mestruazione, quindi la fecondazione cade verso la fine della seconda. Sono valori medi.</p></div></div>
+ <div class="card sotto hide" id="sottoP"><h2>Il parto in tre fasi</h2><div class="scorri"><table class="tab" id="tabP"><thead><tr><th>Fase</th><th>Che cosa succede</th><th>Quanto dura</th></tr></thead><tbody></tbody></table></div><p class="nota">Le durate cambiano molto da una donna all'altra e di solito sono più lunghe al primo figlio. Quando serve, il bambino nasce con il taglio cesareo, un'operazione che apre l'addome e l'utero.</p></div>
 </section>
 <!-- FINE SCHEDA 05 (pannello) -->
 
@@ -272,7 +291,7 @@ var $=function(id){return document.getElementById(id);};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- schede ---- */
-var SUB={'01':'Due apparati in 3D, interi o in sezione. Scegli una parte per leggerne la funzione.','03':'Dalla fecondazione alla blastocisti, un film in 3D da guardare scorrendo il tempo.','04':'Giorno per giorno, nell\'ovaio e nell\'utero.','05':'Le tappe di una gravidanza, passo dopo passo.','07':'Alcune domande per verificare quello che hai imparato.'};
+var SUB={'01':'Due apparati in 3D, interi o in sezione. Scegli una parte per leggerne la funzione.','03':'Dalla fecondazione all\'impianto, una scena 3D da esplorare scorrendo il tempo.','04':'Scegli un giorno e guarda che cosa cambia nell\'ovaia, nell\'utero e negli ormoni.','05':'Scegli una settimana e guarda come cresce, poi segui le tre fasi del parto.','07':'Alcune domande per verificare quello che hai imparato.'};
 function vaiScheda(p){
  document.querySelectorAll('.scheda').forEach(function(x){x.setAttribute('aria-selected',x.dataset.p===p);});
  document.querySelectorAll('section[id^="p-"]').forEach(function(s){s.classList.toggle('hide',s.id!=='p-'+p);});
@@ -281,6 +300,10 @@ function vaiScheda(p){
  if(p!=='04')ferma4();
  if(p!=='03'&&film){Fx.play=false;aggFilm();}
  if(p==='03'){iniFilm();if(film){film.resize();aggFilm();}}
+ if(p==='04')iniCiclo();
+ if(p==='05'&&typeof iniGrav==='function')iniGrav();
+ if(p!=='05'&&typeof Gv==='object')Gv.play=false;
+ if(p==='03'&&!Tg.ord.length)nuoveTappe();
  if(p==='01'){iniCorpo();if(corpo)corpo.resize();}
  if(p==='07'&&!Q.round)avviaQuiz();}
 document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){vaiScheda(t.dataset.p);});});
@@ -419,7 +442,7 @@ var ORG={
  epididimo:{n:'Epididimo',c:'#a3708a',d:'Un tubicino avvolto contro ciascun testicolo. Durante il passaggio nell\'epididimo gli spermatozoi maturano.'},
  deferente:{n:'Dotto deferente',c:'#7aa7d8',d:'Il condotto che porta gli spermatozoi dall\'epididimo al dotto eiaculatore, passando dietro la vescica.'},
  vescicole:{n:'Vescicole seminali',c:'#e0b04a',d:'Due ghiandole dietro la vescica. Producono molti dei componenti del liquido seminale.'},
- prostata:{n:'Prostata',c:'#d9a066',d:'Ghiandola sotto la vescica, attraversata dall\'uretra. Produce il liquido seminale che si unisce agli spermatozoi.'},
+ prostata:{n:'Prostata',c:'#d9a066',d:'Ghiandola sotto la vescica, attraversata dall\'uretra. Produce una parte del liquido seminale, che si unisce agli spermatozoi.'},
  uretra:{n:'Uretra',c:'#d4605a',d:'Il condotto interno al pene, usato per eliminare sia l\'urina sia il seme, mai nello stesso momento.'},
  pene:{n:'Pene',c:'#efb8a3',d:'Organo esterno fatto di tessuti erettili. La pelle copre due corpi cavernosi e un corpo spongioso, attraversato dall\'uretra da cui escono urina e seme, e finisce con il glande. La pelle che copre in parte il glande è il prepuzio.'},
  cavernosi:{n:'Corpi cavernosi',c:'#d99a98',d:'Due cilindri di tessuto spugnoso, uno accanto all\'altro. Durante l\'erezione si riempiono di sangue e il pene diventa più rigido e più lungo. Le loro radici si ancorano all\'osso pubico.'},
@@ -509,14 +532,14 @@ function Film(el){
  /* ---------- zona pellucida, citoplasma, corona ---------- */
  var zc=cnv(512,256),zg=zc.getContext('2d');zg.fillStyle='rgba(255,255,255,.55)';zg.fillRect(0,0,512,256);
  zg.lineCap='round';for(var zi=0;zi<900;zi++){zg.strokeStyle='rgba('+(zi%3?'255,255,255':'140,170,215')+','+(.25+rnd()*.45)+')';zg.lineWidth=.8+rnd()*1.2;var zx=rnd()*512,zy=rnd()*256,za=rnd()*6.28,zl=10+rnd()*26;zg.beginPath();zg.moveTo(zx,zy);zg.quadraticCurveTo(zx+Math.cos(za)*zl*.5+rnd()*8,zy+Math.sin(za)*zl*.5+rnd()*8,zx+Math.cos(za)*zl,zy+Math.sin(za)*zl);zg.stroke();}
- var zonaMat=new THREE.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.12,color:0xa9c4e6,map:tex(zc),transparent:true,opacity:.36,side:THREE.DoubleSide,depthWrite:false,roughness:.4});
+ var zonaMat=new THREE.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.12,color:0xd9d2e4,map:tex(zc),transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false,roughness:.4});
  var zonaO=mesh(new THREE.SphereGeometry(1.22,56,36),zonaMat,G1,6);
- var zonaI=mesh(new THREE.SphereGeometry(.98,44,30),new THREE.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.15,color:0xd0e1f6,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}),G1,5);
+ var zonaI=mesh(new THREE.SphereGeometry(.98,44,30),new THREE.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.15,color:0xeadfee,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false}),G1,5);
  var RC=.86;
- var cytoMat=mat(0xf6b3bd,{op:.5,side:THREE.DoubleSide,tr:true,r:.55});
+ var cytoMat=mat(0xf4ae98,{op:.56,side:THREE.DoubleSide,tr:true,r:.5,cc:.4});
  var cyto=mesh(new THREE.SphereGeometry(RC,48,32),cytoMat,G1,3);
  /* granuli e granuli corticali */
- var NG=150,gran=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.02,0),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6}),NG);
+ var NG=150,gran=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.017,2),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6}),NG);
  var gpos=[],gc=new THREE.Color();
  for(var gi=0;gi<NG;gi++){var gv;do{gv=V3(rnd()*2-1,rnd()*2-1,rnd()*2-1);}while(gv.length()>1||gv.length()<.15);gv.multiplyScalar(.78);gpos.push(gv);
   gc.setHSL(.9+rnd()*.06,.35+rnd()*.25,.62+rnd()*.15);gran.setColorAt(gi,gc);}
@@ -525,23 +548,23 @@ function Film(el){
  for(var ci=0;ci<NCG;ci++){var cv=V3(rnd()*2-1,rnd()*2-1,rnd()*2-1).normalize();cgDir.push(cv);}
  G1.add(cg);
  /* corona radiata: cellule grandi e chiare in un unico strato, con filamenti verso la zona */
- var NCO=330,corona=new THREE.InstancedMesh(new THREE.SphereGeometry(1,18,12),new THREE.MeshStandardMaterial({color:0xeadfc6,roughness:.5,transparent:true,opacity:.96}),NCO),cpos=[],cs=[],crot=[],cl=0,tries=0;
- while(cl<NCO&&tries<12000){tries++;var cd=V3(rnd()*2-1,rnd()*2-1,rnd()*2-1).normalize();if(cd.x<-.8&&Math.abs(cd.y)<.45&&Math.abs(cd.z)<.45)continue;
-  var cp=cd.clone().multiplyScalar(1.52+rnd()*.04),ok=true;for(var cj=0;cj<cl;cj++)if(cpos[cj].distanceTo(cp)<.27){ok=false;break;}
-  if(ok){cpos.push(cp);cs.push(.85+rnd()*.3);crot.push(rnd()*6.28);cl++;}}
+ var NCO=760,corona=new THREE.InstancedMesh(new THREE.SphereGeometry(1,16,12),(function(){var m=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.42,clearcoat:.5,clearcoatRoughness:.3,sheen:.5,sheenColor:new THREE.Color(0xffd9c0)});TESSUTO(m,.5,.3);return m;})(),NCO),cpos=[],cs=[],crot=[],cl=0,tries=0;
+ while(cl<NCO&&tries<26000){tries++;var cd=V3(rnd()*2-1,rnd()*2-1,rnd()*2-1).normalize();if(cd.x<-.8&&Math.abs(cd.y)<.45&&Math.abs(cd.z)<.45)continue;
+  var cp=cd.clone().multiplyScalar(1.47+rnd()*.12),ok=true;for(var cj=0;cj<cl;cj++)if(cpos[cj].distanceTo(cp)<.178){ok=false;break;}
+  if(ok){cpos.push(cp);cs.push(.85+rnd()*.3);crot.push(rnd()*6.28);corona.setColorAt(cl,new THREE.Color().setHSL(.045+rnd()*.035,.55+rnd()*.2,.70+rnd()*.1));cl++;}}
  var coronaN=new THREE.InstancedMesh(new THREE.SphereGeometry(1,6,4),new THREE.MeshStandardMaterial({color:0x9c5a78}),1);coronaN.count=0;coronaN.visible=false;G1.add(coronaN);
- var FPC=7,fibB=[],fibT=[],fibP=new Float32Array(cpos.length*FPC*6),fibGeo=new THREE.BufferGeometry();
+ var FPC=4,fibB=[],fibT=[],fibP=new Float32Array(cpos.length*FPC*6),fibGeo=new THREE.BufferGeometry();
  for(var fi2=0;fi2<cpos.length;fi2++)for(var fk=0;fk<FPC;fk++){var fd=cpos[fi2].clone().normalize().add(V3(rnd()-.5,rnd()-.5,rnd()-.5).multiplyScalar(.4)).normalize();fibB.push(fd.clone().multiplyScalar(1.225));fibT.push(fd.clone().multiplyScalar(1.38+rnd()*.05));}
  fibGeo.setAttribute('position',new THREE.BufferAttribute(fibP,3));
- var fibs=new THREE.LineSegments(fibGeo,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.6,depthWrite:false}));fibs.frustumCulled=false;fibs.renderOrder=4;G1.add(fibs);
+ var fibs=new THREE.LineSegments(fibGeo,new THREE.LineBasicMaterial({color:0xffe2cc,transparent:true,opacity:.35,depthWrite:false}));fibs.frustumCulled=false;fibs.renderOrder=4;G1.add(fibs);
  function coronaUp(t){var zc=lerp(1.9,.2,sm(4,9,t)),zb=lerp(-2,-.5,sm(4,9,t)),dis=sm(36,46,t),i,k;
   for(i=0;i<cpos.length;i++){var p=cpos[i],f=clamp((zc-p.z)/.25,0,1)*clamp((p.z-zb)/.25,0,1)*(1-.5*dis);
-   dm.position.copy(p);dm.lookAt(0,0,0);dm.rotateZ(crot[i]);var sc=.13*cs[i]*f+.0001;dm.scale.set(sc*1.25,sc,sc*.85);dm.updateMatrix();corona.setMatrixAt(i,dm.matrix);
+   dm.position.copy(p);dm.lookAt(0,0,0);dm.rotateZ(crot[i]);var sc=.094*cs[i]*f+.0001;dm.scale.set(sc*1.15,sc,sc*1.05);dm.updateMatrix();corona.setMatrixAt(i,dm.matrix);
    for(k=0;k<FPC;k++){var q=(i*FPC+k)*6,b=fibB[i*FPC+k],tp=fibT[i*FPC+k];fibP[q]=b.x;fibP[q+1]=b.y;fibP[q+2]=b.z;fibP[q+3]=lerp(b.x,tp.x,f);fibP[q+4]=lerp(b.y,tp.y,f);fibP[q+5]=lerp(b.z,tp.z,f);}}
   corona.instanceMatrix.needsUpdate=true;fibGeo.attributes.position.needsUpdate=true;}
  corona.count=cl;G1.add(corona);
  /* globuli polari */
- var pbMat=mat(0xf6b3bd,{op:.62,tr:true,r:.55});
+ var pbMat=mat(0xf4ae98,{op:.62,tr:true,r:.55});
  var d1=V3(.25,.97,0).normalize().multiplyScalar(.93),d2=V3(-.22,.97,.06).normalize().multiplyScalar(.93);
  var pb1=mesh(new THREE.SphereGeometry(.055,16,12),pbMat,G1,3);pb1.position.copy(d1);
  var pb2=mesh(new THREE.SphereGeometry(1,20,14),pbMat,G1,3);pb2.position.copy(d2);pb2.scale.setScalar(.001);
@@ -585,7 +608,7 @@ function Film(el){
  var NX=44,NF=30,zgGeo=new THREE.BufferGeometry(),zgPos=new Float32Array((NX+1)*NF*3),zgIdx=[];
  for(var xi=0;xi<NX;xi++)for(var fi=0;fi<NF;fi++){var a=xi*NF+fi,b=xi*NF+(fi+1)%NF,c=(xi+1)*NF+fi,d=(xi+1)*NF+(fi+1)%NF;zgIdx.push(a,c,b,b,c,d);}
  zgGeo.setAttribute('position',new THREE.BufferAttribute(zgPos,3));zgGeo.setIndex(zgIdx);
- var zygMat=mat(0xf6b3bd,{op:.5,side:THREE.DoubleSide,tr:true,r:.55}),zC1=new THREE.Color(0xf6b3bd),zC2=new THREE.Color(0xf4a9b6);
+ var zygMat=mat(0xf4ae98,{op:.56,side:THREE.DoubleSide,tr:true,r:.5,cc:.4}),zC1=new THREE.Color(0xf4ae98),zC2=new THREE.Color(0xf2a596);
  var zyg=new THREE.Mesh(zgGeo,zygMat);zyg.renderOrder=3;zyg.frustumCulled=false;zyg.visible=false;G1.add(zyg);
  var ring=mesh(new THREE.TorusGeometry(1,.035,10,48),mat(0xff9a2e,{em:0xff7a00,ei:.5}),G1,2);ring.rotation.y=Math.PI/2;ring.visible=false;
  var zyP=0;
@@ -659,10 +682,10 @@ function Film(el){
   for(var i=0;i<n/2;i++){var ax=k<2?axes[k].clone():V3(pr()-.5,pr()-.5,pr()-.5).normalize();P.push(prev[i].clone().addScaledVector(ax,-rho*.9),prev[i].clone().addScaledVector(ax,rho*.9));}
   PB[n]=relaxar(P,rho);});
  var cellGeo=new THREE.SphereGeometry(1,24,16),cells=[],necks=[];
- for(var cj2=0;cj2<32;cj2++){var cm=mat(0xf4a9b6,{op:.62,tr:true,r:.5,side:THREE.DoubleSide});var cmesh=mesh(cellGeo,cm,G1,3);cmesh.visible=false;
+ for(var cj2=0;cj2<32;cj2++){var cm=mat(0xf2a596,{op:.7,cc:.5,tr:true,r:.5,side:THREE.DoubleSide});var cmesh=mesh(cellGeo,cm,G1,3);cmesh.visible=false;
   var nmesh=mesh(new THREE.SphereGeometry(1,14,10),mat(0x8a4f9e,{r:.5}),G1,2);nmesh.visible=false;cells.push({m:cmesh,n:nmesh});}
  var neckGeo=new THREE.CylinderGeometry(1,1,1,12,1);
- for(var nj=0;nj<16;nj++){var nk=mesh(neckGeo,mat(0xf4a9b6,{op:.62,tr:true}),G1,3);nk.visible=false;necks.push(nk);}
+ for(var nj=0;nj<16;nj++){var nk=mesh(neckGeo,mat(0xf2a596,{op:.7,cc:.5,tr:true}),G1,3);nk.visible=false;necks.push(nk);}
  var DIV=[[72,75],[75,78],[78,81],[81,83.5]];
  /* blastocisti, costruibile piu volte */
  function Blasto(par){
@@ -723,16 +746,23 @@ function Film(el){
  var NS=110,sfGeo=new THREE.BufferGeometry(),sfP=new Float32Array((NS+1)*2*3),sfU=new Float32Array((NS+1)*2*2),sfI=[];
  for(var si=0;si<=NS;si++){sfU[si*4]=si/NS;sfU[si*4+2]=si/NS;sfU[si*4+3]=0;if(si<NS){var q=si*2;sfI.push(q,q+1,q+2,q+1,q+3,q+2);}}
  sfGeo.setAttribute('position',new THREE.BufferAttribute(sfP,3));sfGeo.setAttribute('uv',new THREE.BufferAttribute(sfU,2));var sfN=new Float32Array((NS+1)*6);for(var sn=0;sn<=NS*2+1;sn++)sfN[sn*3+2]=1;sfGeo.setAttribute('normal',new THREE.BufferAttribute(sfN,3));sfGeo.setIndex(sfI);
- var sface=mesh(sfGeo,new THREE.MeshStandardMaterial({color:0xffffff,map:fTex,roughness:.65,side:THREE.DoubleSide}),G2,1);sface.frustumCulled=false;
+ var sface=mesh(sfGeo,(function(){var m=new THREE.MeshPhysicalMaterial({color:0xe2a3ab,map:fTex,roughness:.5,clearcoat:.3,clearcoatRoughness:.35,side:THREE.DoubleSide});new THREE.TextureLoader().load('../immagini/anatomia/endometrio_sezione.webp',function(t){t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.MirroredRepeatWrapping;t.repeat.set(3.4,1);t.anisotropy=8;m.map=t;m.needsUpdate=true;dirty=true;});return m;})(),G2,1);sface.frustumCulled=false;
  R.localClippingEnabled=true;var cutPl=new THREE.Plane(V3(0,0,-1),EZ);
  eMat.clippingPlanes=[cutPl];slM.clippingPlanes=[cutPl];
  var lid=mesh(new THREE.SphereGeometry(1,36,14,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xc39896,roughness:.7,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,clippingPlanes:[cutPl]}),G2,8);lid.scale.set(1.5,.16,1.5);lid.visible=false;
- var tend=[];
- (function(){var rr=mulberry(9);for(var i=0;i<30;i++){var a=rr()*6.28,e=.2+rr()*1.15;var dir=V3(Math.cos(a)*Math.sin(e),Math.cos(e),Math.sin(a)*Math.sin(e));
-   var pts=[dir.clone().multiplyScalar(.95),dir.clone().multiplyScalar(1.25).add(V3((rr()-.5)*.25,(rr()-.5)*.25,(rr()-.5)*.25)),dir.clone().multiplyScalar(1.6+rr()*.5).add(V3((rr()-.5)*.4,(rr()-.5)*.4,(rr()-.5)*.4)),dir.clone().multiplyScalar(1.75+rr()*.6).add(V3((rr()-.5)*.5,(rr()-.5)*.5,(rr()-.5)*.5))];
-   var tg=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,.045,6,false),tm=new THREE.Mesh(tg,mat(0xe58aa6,{r:.5,em:0xc84a72,ei:.3,op:.9}));tm.material.depthTest=false;tm.renderOrder=9;tm.userData.total=tg.index.count;bl2.g.add(tm);tend.push(tm);}})();
+ /* trofoblasto che invade, una sola massa a lobi morbidi con molti nuclei (sincizio) */
+ var tfG=new THREE.SphereGeometry(1,120,72,0,Math.PI*2,0,1.62),tfD=new Float32Array(tfG.attributes.position.array),tfR=new Float32Array(tfG.attributes.position.count),tfU=-1;
+ (function(){var rr=mulberry(9),L=[],i,k;for(i=0;i<46;i++){var a=rr()*6.283,e=Math.sqrt(rr())*1.35;L.push([Math.cos(a)*Math.sin(e),Math.cos(e),Math.sin(a)*Math.sin(e),.12+rr()*.3,40+rr()*50]);}
+  for(k=0;k<tfR.length;k++){var x=tfD[k*3],y=tfD[k*3+1],z=tfD[k*3+2],h=0;for(i=0;i<L.length;i++){var l=L[i];h+=l[3]*Math.exp((x*l[0]+y*l[1]+z*l[2]-1)*l[4]);}
+   tfR[k]=(.2+.62*(1-Math.exp(-1.5*h)))*(1-sm(1.0,1.6,Math.acos(clamp(y,-1,1))));}})();
+ var tfC=cnv(1024,512),tfg=tfC.getContext('2d');(function(){var rr=mulberry(4),i;tfg.fillStyle='#cf8f98';tfg.fillRect(0,0,1024,512);
+  for(i=0;i<500;i++){tfg.fillStyle=rr()<.5?'rgba(235,190,190,.10)':'rgba(160,80,105,.10)';tfg.beginPath();tfg.arc(rr()*1024,rr()*512,10+rr()*30,0,6.283);tfg.fill();}
+  for(i=0;i<900;i++){var y=40+rr()*472,st=1/Math.max(.12,Math.sin(y/512*1.62));tfg.fillStyle='rgba(105,50,95,.5)';tfg.beginPath();tfg.ellipse(rr()*1024,y,3.2*st,4.6,0,0,6.283);tfg.fill();}})();
+ var tfM=mat(0xffffff,{r:.5,cc:.35});tfM.map=tex(tfC);var tf=new THREE.Mesh(tfG,tfM);tf.frustumCulled=false;tf.visible=false;bl2.g.add(tf);
+ function crescita(u){if(Math.abs(u-tfU)<.002)return;tfU=u;tf.visible=u>.01;var P=tfG.attributes.position;for(var k=0;k<tfR.length;k++){var q=.93+tfR[k]*u;P.setXYZ(k,tfD[k*3]*q,tfD[k*3+1]*q,tfD[k*3+2]*q);}P.needsUpdate=true;tfG.computeVertexNormals();
+  var N=tfG.attributes.normal,w=121,r,n;for(r=0;r<=72;r++){var i0=r*w,i1=i0+120;n=V3(N.getX(i0)+N.getX(i1),N.getY(i0)+N.getY(i1),N.getZ(i0)+N.getZ(i1)).normalize();N.setXYZ(i0,n.x,n.y,n.z);N.setXYZ(i1,n.x,n.y,n.z);}for(r=0;r<w;r++)N.setXYZ(r,0,1,0);}
 
- [bl2.tr.material,bl2.icm.material,bl2.fl.material].concat(tend.map(function(m){return m.material;})).forEach(function(m){m.side=THREE.DoubleSide;});
+ [bl2.tr.material,bl2.icm.material,bl2.fl.material].concat([tfM]).forEach(function(m){m.side=THREE.DoubleSide;});
  /* ---------- etichette ---------- */
  var labEl=document.createElement('div');labEl.className='film-labs';el.appendChild(labEl);
  var LABS=[
@@ -740,9 +770,9 @@ function Film(el){
   {a:.8,b:9.5,t:'Zona pellucida',p:function(){return V3(.95,-.72,0);}},
   {a:.8,b:9.5,t:'Ovocita',p:function(){return V3(.1,-.15,0);}},
   {a:1.5,b:9.8,t:'Spermatozoo',p:function(t){return heroPos(t).clone().add(V3(0,.12,0));}},
-  {a:11,b:21.5,t:'Acrosoma',p:function(t){return heroPos(t).clone().add(V3(.05,.08,0));}},
+  {a:9.5,b:12.6,t:'Acrosoma',p:function(t){return heroPos(t).clone().add(V3(.05,.08,0));}},
   {a:11,b:21.5,t:'Zona pellucida',p:function(){return V3(-1.08,-.36,0);}},
-  {a:13,b:21.5,t:'Enzimi dell\'acrosoma',p:function(){return V3(-1.18,.2,0);}},
+  {a:11,b:16.5,t:'Enzimi dell\'acrosoma',p:function(){return V3(-1.18,.2,0);}},
   {a:22.5,b:33.5,t:'Membrana dell\'ovocita',p:function(){return V3(-.82,-.32,.1);}},
   {a:2,b:33.5,t:'Granuli corticali',p:function(){return V3(.2,-.78,.2);}},
   {a:35,b:51.5,t:'Pronucleo maschile',p:function(t){return Mp(t).clone().add(V3(0,-.2,0));}},
@@ -756,7 +786,7 @@ function Film(el){
   {a:85.5,b:89,t:'Blastocele',p:function(){return V3(0,-.2,.3);}},
   {a:70.5,b:81,t:'Zona pellucida',p:function(){return V3(.9,-.72,.1);}},
   {a:93,b:119,t:'Endometrio',p:function(){return V3(40+3.4,-.35,0);}},
-  {a:99,b:119,t:'Trofoblasto che invade',p:function(){return V3(40+.95,-.95,0);}},
+  {a:99,b:119,t:'Trofoblasto che invade',p:function(){return V3(40+.1,bl2.g.position.y-.75,.7);}},
   {a:93,b:105,t:'Massa cellulare interna',p:function(){return V3(40,bl2.g.position.y-.35,0);}}];
  LABS.forEach(function(L){var d=document.createElement('div');d.className='film-lab';d.textContent=L.t;labEl.appendChild(d);L.el=d;});
 
@@ -827,10 +857,10 @@ function Film(el){
   clockEl.textContent=giornoTesto(t);capEl.textContent=CAP[capDi(t)].n;
   if(!inG2){
    /* zona, citoplasma */
-   var zOp=t<86?1:1-sm(86,89,t);zonaMat.opacity=.36*zOp*(1+.35*sm(28,34,t));zonaI.material.opacity=.16*zOp;
+   var zOp=t<86?1:1-sm(86,89,t);zonaMat.opacity=.3*zOp*(1+.35*sm(28,34,t));zonaI.material.opacity=.16*zOp;
    var zs=lerp(1,1.1,sm(86,89.5,t));zonaO.scale.setScalar(zs);zonaI.scale.setScalar(zs);
-   zonaMat.color.setHex(t<34?0xa9c4e6:0xc3b8ec);
-   zonaMat.color.lerpColors(new THREE.Color(0xa9c4e6),new THREE.Color(0xc9b8ee),sm(26,34,t));
+   
+   zonaMat.color.lerpColors(new THREE.Color(0xdcd3e2),new THREE.Color(0xd2bfe6),sm(26,34,t));
    cyto.visible=t<50;zyg.visible=t>=50&&t<68;zygMat.opacity=lerp(.5,.62,sm(50,66,t));zygMat.color.lerpColors(zC1,zC2,sm(50,66,t));
    var showEmb=t>=68;
    corona.visible=fibs.visible=t<86;if(t<86)coronaUp(t);
@@ -853,7 +883,7 @@ function Film(el){
    if(rv){var tt2=(t-10.2)/5.3;for(i=0;i<50;i++){var rp=HC.clone().add(V3(.03,0,0)).addScaledVector(rayDir[i],.2+tt2*.9);dm.position.copy(rp);dm.rotation.set(0,0,0);dm.scale.setScalar(Math.max(.001,1-sm(.5,1,tt2)));dm.updateMatrix();rays.setMatrixAt(i,dm.matrix);}rays.instanceMatrix.needsUpdate=true;rays.material.opacity=.9*(1-sm(.6,1,tt2));}
    var cx0=-1.22,hx=hp.x;chan.visible=t>=13&&t<40;
    if(chan.visible){var len=Math.max(.001,hx-cx0+.05);chan.scale.set(1,1,1);chan.position.set((cx0+hx)/2,0,0);chan.scale.y=len;chan.material.opacity=.4*(1-sm(32,36,t));}
-   var wv=(t>=24&&t<34);wave.visible=wv;
+   var wv=false;wave.visible=wv;
    if(wv){var phi=sm(24,33,t)*Math.PI,rr=.88;wave.position.set(-Math.cos(phi)*rr,0,0);var rsc=Math.max(.04,rr*Math.sin(phi));wave.scale.setScalar(rsc);wave.material.opacity=.3*(1-sm(31,34,t));}
    /* granuli e corticali */
    var phiF=sm(24,33,t)*Math.PI;
@@ -909,7 +939,7 @@ function Film(el){
    bl2.g.visible=true;bl2.g.scale.setScalar(.62);bl2.g.position.set(0,by,0);
    var rotx=lerp(.4,Math.PI,sm(2.5,6.5,tt));bl2.g.rotation.set(rotx,tt*.2*(1-sm(6,8,tt)),lerp(.3,0,sm(2.5,6.5,tt)));
    var gr=sm(8,22,tt);
-   tend.forEach(function(tm,idx){var g2=clamp(gr*1.15-idx*.012,0,1);tm.geometry.setDrawRange(0,Math.floor(tm.userData.total*g2/3)*3);tm.visible=g2>0;});
+   crescita(clamp(gr*1.15,0,1));
    lid.visible=LidA>0;lid.material.opacity=.96*LidA;lid.position.y=-.03;
    bl2.fl.material.opacity=.22;
   }
@@ -968,10 +998,31 @@ function Film(el){
   reset:function(){uTh=0;uPh=0;uZ=1;dirty=true;},zoom:function(f){uZ=clamp(uZ*f,.45,2.2);dirty=true;}};
 }
 
+/* ---- mappa del viaggio, coordinate in pixel dell'immagine mappa_tuba.webp (920x680) ---- */
+var VIA=[[718,122],[690,104],[647,91],[610,98],[571,108],[540,116],[503,130],[470,156],[441,179],[405,197],[372,210],[335,221],[299,230],[262,243],[225,262],[170,300],[120,350],[118,392],[150,416]];
+var VIAT=[0,70,71,73,74.5,75.5,76.5,77.3,78,79,80,81.5,83,84.5,86,88.5,92,97,104];
+var SOSTE=[[2,'Fecondazione'],[71,'2 cellule'],[74.6,'4 cellule'],[77.6,'8 cellule'],[82.5,'Morula'],[88,'Blastocisti'],[112,'Impianto']];
+function doveT(t){for(var i=1;i<VIAT.length;i++)if(t<=VIAT[i]){var u=(t-VIAT[i-1])/(VIAT[i]-VIAT[i-1]);return [VIA[i-1][0]+(VIA[i][0]-VIA[i-1][0])*u,VIA[i-1][1]+(VIA[i][1]-VIA[i-1][1])*u];}return VIA[VIA.length-1];}
+function mappaF(){var h='<path d="M'+VIA.map(function(p){return p.join(' ');}).join(' L')+'" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round" opacity=".9"/>';
+ var qui=0;SOSTE.forEach(function(q,i){if(Fx.t>=q[0]-1.9)qui=i;});
+ SOSTE.forEach(function(q,i){var p=doveT(q[0]);h+='<g data-c="'+q[0]+'" role="button" aria-label="'+q[1]+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="34" fill="transparent"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="13" fill="'+(i===qui?'#5cc47f':'#0a0f1a')+'" stroke="#fff" stroke-width="4"/></g>';});
+ var p=doveT(Fx.t),n=SOSTE[qui][1],w=n.length*19+34,x=Math.min(910-w,Math.max(10,p[0]-w/2)),y=p[1]>330?p[1]+34:p[1]-82;if(y<8)y=p[1]+34;
+ h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="21" fill="none" stroke="#ffd27a" stroke-width="6"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="48" rx="24" fill="#0a0f1a" opacity=".86"/><text x="'+(x+w/2)+'" y="'+(y+34)+'" text-anchor="middle" style="font-size:33px;font-weight:700;fill:#fff">'+n+'</text>';
+ $('svgM').innerHTML=h;}
+$('svgM').addEventListener('click',function(e){var g=e.target.closest('[data-c]');if(!g||!film)return;Fx.play=false;film.setT(+g.dataset.c);aggFilm();});
+/* ---- gioco, le tappe in ordine (immagini in tappe_impianto.webp, da sinistra a destra) ---- */
+var TAPPE=['Gli spermatozoi arrivano','I due pronuclei','Due cellule','Quattro cellule','Blastocisti','Impianto'],Tg={ord:[],n:0,err:0};
+function nuoveTappe(){do{Tg.ord=mescola([0,1,2,3,4,5]);}while(Tg.ord[0]===0);Tg.n=0;Tg.err=0;$('fbTess').textContent='';
+ $('tess').innerHTML=Tg.ord.map(function(k){return '<button data-k="'+k+'" aria-label="Immagine da ordinare"><span class="im" style="background-position:'+(k*20)+'% 0"></span><b></b><i>'+TAPPE[k]+'</i></button>';}).join('');}
+$('tess').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;var k=+b.dataset.k;
+ if(k===Tg.n){b.classList.add('ok');b.querySelector('b').textContent=k+1;b.setAttribute('aria-label',(k+1)+', '+TAPPE[k]);Tg.n++;$('fbTess').innerHTML=Tg.n===6?'<b class="si">Ordine completato</b>'+(Tg.err?' con '+Tg.err+(Tg.err===1?' errore.':' errori.'):' senza errori.'):'';}
+ else{Tg.err++;b.classList.remove('ko');void b.offsetWidth;b.classList.add('ko');$('fbTess').innerHTML='<b class="no">Non ancora.</b> Prima di questa manca un\'altra tappa.';}});
+$('bTess').onclick=nuoveTappe;
+
 var CORTI=['Arrivo','Zona pellucida','Fusione','Il DNA','Prima divisione','Blastocisti','Impianto'];
 var lastCap=-1,film=null;
 function aggFilm(){var c=capDi(Fx.t);
- $('rgF').value=Fx.t;$('bPlayF').textContent=Fx.play?'Pausa':(Fx.t>=TT?'Ricomincia':'Riproduci');
+ $('rgF').value=Fx.t;mappaF();$('bPlayF').textContent=Fx.play?'Pausa':(Fx.t>=TT?'Ricomincia':'Riproduci');
  if(c!==lastCap){lastCap=c;$('infoT3').textContent=CAP[c].n;$('infoD3').textContent=CAP[c].d;
   $('chips3').innerHTML=chipsHTML(CORTI.map(function(n,i){return {id:String(i),n:n,c:'#5cc47f'};}),String(c));}}
 function iniFilm(){if(film)return;film=Film($('stage3'));if(!film)return;
@@ -982,107 +1033,278 @@ $('chips3').addEventListener('click',function(e){var b=e.target.closest('[data-k
 $('bPlayF').addEventListener('click',function(){if(!film)return;if(Fx.play){Fx.play=false;}else{if(Fx.t>=TT)film.setT(0);Fx.play=true;}aggFilm();});
 $('rgF').addEventListener('input',function(){if(!film)return;Fx.play=false;film.setT(+this.value);aggFilm();});
 
-/* ================= 04 IL CICLO ================= */
-var GIORNO_MS=420;     /* durata di un giorno nella riproduzione, valore unico */
-var g=function(d,c,s){return Math.exp(-(d-c)*(d-c)/(2*s*s));};
-var EST=function(d){return Math.min(1,.15+.85*g(d,12.5,2.6)+.45*g(d,21,3.2));};
-var PRO=function(d){return .04+.96*g(d,21,3.4);};
-var LH=function(d){return .12+.88*g(d,13.5,.9);};
-var ENDO=function(d){var P=[[1,.8],[3,.4],[5,.15],[14,.65],[22,1],[28,.95]];for(var i=1;i<P.length;i++)if(d<=P[i][0]){var a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(d-a[0])/(b[0]-a[0]);}return .95;};
-var FASI=[{a:1,b:5,n:'Mestruazione',c:'#e58f9a'},{a:6,b:13,n:'Fase follicolare',c:'#f0b36a'},{a:14,b:14,n:'Ovulazione',c:'#8ee0a6'},{a:15,b:28,n:'Fase luteale',c:'#c9aaff'}];
-var TESTO4={
- 1:['Mestruazione','L\'endometrio, la parete interna dell\'utero, si sfalda ed esce con il sangue mestruale, di solito per 4-8 giorni. Il primo giorno di mestruazione è il giorno 1 del ciclo. Intanto l\'ipofisi aumenta un poco la produzione di FSH.'],
- 6:['Fase follicolare','L\'FSH fa crescere alcuni follicoli, ognuno con un ovocita. Poi continua a crescere solo il follicolo dominante, che produce estrogeni. Gli estrogeni fanno ispessire di nuovo l\'endometrio.'],
- 14:['Ovulazione','Quando gli estrogeni sono alti arriva un picco di LH. Il follicolo dominante si rompe e libera l\'ovocita, che entra nella tuba. L\'ovocita può essere fecondato solo per circa 12 ore.'],
- 15:['Fase luteale','Dopo l\'ovulazione i resti del follicolo formano il corpo luteo. Il livello di progesterone aumenta e l\'endometrio si prepara ad accogliere un embrione. Questa fase dura circa 14 giorni.'],
- 27:['Fine del ciclo','Se l\'ovocita non è stato fecondato, o l\'embrione non si è impiantato, il corpo luteo degenera dopo circa 14 giorni. Estrogeni e progesterone scendono e comincia un nuovo ciclo.']};
+/* ================= 04 IL CICLO =================
+   Ovaia ed endometrio sono 28 immagini ciascuno (una per giorno) nei file ciclo_ovaia.webp e ciclo_endometrio.webp,
+   7 colonne per 4 righe, ricavate da modelli 3D. Il grafico è anche il comando, si trascina per cambiare giorno. */
+var GIORNO_MS=520;     /* durata di un giorno nella riproduzione, valore unico */
+var gau=function(d,c,s){return Math.exp(-(d-c)*(d-c)/(2*s*s));};
+var spez=function(d,P){for(var i=1;i<P.length;i++)if(d<=P[i][0]){var a=P[i-1],b=P[i],u=(d-a[0])/(b[0]-a[0]);u=u*u*(3-2*u);return a[1]+(b[1]-a[1])*u;}return P[P.length-1][1];};
+var EST=function(d){return spez(d,[[1,.12],[5,.17],[9,.42],[12.6,.96],[14.6,.42],[21,.62],[25,.42],[28,.13]]);};
+var PRO=function(d){return spez(d,[[1,.05],[13,.05],[15,.16],[21.5,.98],[24.5,.72],[28,.07]]);};
+var LH=function(d){return .1+.05*gau(d,8,4)+.82*gau(d,13.1,.75);};
+var FSH=function(d){return spez(d,[[1,.24],[4,.3],[10,.17],[11.8,.18],[13.1,.46],[14.6,.2],[20,.1],[25,.1],[28,.22]]);};
+var ENDO=function(d){return spez(d,[[1,8.2],[2,5.6],[3,4.6],[5,4.4],[10,7.6],[14,10.4],[22,12.4],[26,11.4],[28,10.2]]);};
+/* se inizia una gravidanza, dal giorno 21 il corpo luteo resta attivo */
+var gravi=function(d,v,f){return S4.gr&&d>21?v+(f-v)*Math.min(1,(d-21)/2.5):v;};
+var HCG=function(d){return d<22?0:.5*Math.pow((d-22)/6,1.7);};
+var ORM=[
+ {id:'e',n:'Estrogeni',c:'#f2796f',f:function(d){return gravi(d,EST(d),.68);}},
+ {id:'p',n:'Progesterone',c:'#7fa8f5',f:function(d){return gravi(d,PRO(d),1);}},
+ {id:'l',n:'LH',c:'#74d196',f:LH},
+ {id:'f',n:'FSH',c:'#e6bd5a',f:function(d){return gravi(d,FSH(d),.08);}}];
+var OHCG={id:'h',n:'hCG',c:'#d79bf0',f:HCG};
+var FASI=[
+ {n:'Mestruazione',a:1,b:5,v:3,c:'#e2696d',g:'1-5',o:'Alcuni follicoli cominciano a crescere',u:'Lo strato superficiale dell\'endometrio si sfalda ed esce con il sangue',h:'Estrogeni e progesterone bassi'},
+ {n:'Follicolare',a:6,b:13,v:10,c:'#f0b36a',g:'1-13',o:'Un follicolo diventa dominante e matura',u:'L\'endometrio si ricostruisce e si ispessisce',h:'Estrogeni in aumento, poi picco di LH'},
+ {n:'Ovulazione',a:14,b:14,v:14,c:'#6fd08c',g:'14',o:'Il follicolo si apre e libera l\'ovocita',u:'L\'endometrio è già spesso',h:'Avviene poco dopo il picco di LH'},
+ {n:'Luteale',a:15,b:28,v:21,c:'#8fb4ff',g:'15-28',o:'Il follicolo vuoto diventa corpo luteo, poi regredisce',u:'Ghiandole e arterie si avvolgono, l\'endometrio è pronto ad accogliere un embrione',h:'Progesterone alto, cala alla fine'}];
+var S4={d:1,play:false,gr:false,pronto:false,sf:null,vis:1};
 function faseDi(d){return FASI.filter(function(f){return d>=f.a&&d<=f.b;})[0];}
-function testoDi(d){var k=d>=27?27:(d>=15?15:(d>=14?14:(d>=6?6:1)));return TESTO4[k];}
-var S4={d:1,play:false,acc:0};
-var XD=function(d){return 30+(d-1)/27*360;};
-function disegna4(){
- var d=S4.d,f=faseDi(d),h='';
- /* ovaio */
- h+='<text class="gr" x="14" y="18">Ovaio</text><ellipse cx="110" cy="80" rx="82" ry="48" fill="#f0b36a"/><ellipse cx="110" cy="80" rx="70" ry="38" fill="#f7c98f"/>';
- var seg=function(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';};
- if(d<=5){[[70,70],[100,95],[130,66],[150,90],[90,62]].forEach(function(p){h+=seg(p[0],p[1],6,'#fbe3b8');});}
- else if(d<=13){var r=8+(d-5)*3.2;h+=seg(150,80,r,'#fbe3b8')+seg(150,80,r*.32,'#f0b36a');[[70,70],[100,95],[90,62]].forEach(function(p){h+=seg(p[0],p[1],5,'#fbe3b8');});}
- else if(d===14){h+=seg(172,64,22,'#fbe3b8')+'<circle cx="214" cy="40" r="9" fill="#ee9aa2" stroke="#c97a86" stroke-width="2"/><path d="M185 56 L204 44" stroke="#6d7b8c" stroke-width="2" stroke-dasharray="3 3"/>';}
- else{var lut=d<=26?1:(1-(d-26)*.3);h+=seg(150,80,20*lut+4,'#e6b52e')+seg(150,80,9*lut,'#d19a1c');}
- /* endometrio */
- h+='<text class="gr" x="236" y="18">Parete dell\'utero</text><rect x="236" y="30" width="170" height="96" rx="8" fill="#f2c4c9"/>';
- var e=ENDO(d);h+='<rect x="236" y="'+(126-96*.15-70*e)+'" width="170" height="'+(70*e+96*.15)+'" rx="8" fill="#c0505f" opacity=".85"/><rect x="236" y="30" width="170" height="'+(96-70*e-96*.15)+'" rx="8" fill="#fbe6e8"/>';
- h+='<text class="pic" x="321" y="144" text-anchor="middle">Endometrio più o meno spesso</text>';
- /* fasi */
- h+='<text class="gr" x="14" y="172">Giorni del ciclo</text>';
- FASI.forEach(function(p){h+='<rect x="'+(XD(p.a)-(p.a===p.b?5:6))+'" y="180" width="'+(XD(p.b)-XD(p.a)+(p.a===p.b?10:12))+'" height="16" fill="'+p.c+'" opacity="'+(p===f?1:.45)+'"/>';});
- h+='<text class="pic" x="'+XD(3)+'" y="212" text-anchor="middle">mestruazione</text><text class="pic" x="'+XD(9.5)+'" y="226" text-anchor="middle">follicolare</text><text class="pic" x="'+XD(14)+'" y="212" text-anchor="middle">ovul.</text><text class="pic" x="'+XD(21.5)+'" y="226" text-anchor="middle">luteale</text>';
- /* curve */
- var y0=410,H=150,curve=function(fn,c){var p='';for(var i=1;i<=28;i++)p+=(i===1?'M':'L')+XD(i).toFixed(1)+' '+(y0-H*fn(i)).toFixed(1)+' ';return '<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-linejoin="round"/>';};
- h+='<path d="M30 '+y0+' H390 M30 '+(y0-H-8)+' V'+y0+'" stroke="#9aa6b5" stroke-width="1.5"/>'
-  +curve(EST,'#e0605a')+curve(PRO,'#6a8fd8')+curve(LH,'#3fa862');
- h+='<path d="M'+XD(d)+' 262 V'+y0+'" stroke="#26323f" stroke-width="2" stroke-dasharray="5 4"/><circle cx="'+XD(d)+'" cy="'+(y0-H*EST(d))+'" r="4" fill="#e0605a"/><circle cx="'+XD(d)+'" cy="'+(y0-H*PRO(d))+'" r="4" fill="#6a8fd8"/><circle cx="'+XD(d)+'" cy="'+(y0-H*LH(d))+'" r="4" fill="#3fa862"/>';
- h+='<text class="pic" x="30" y="'+(y0+16)+'">1</text><text class="pic" x="'+XD(14)+'" y="'+(y0+16)+'" text-anchor="middle">14</text><text class="pic" x="390" y="'+(y0+16)+'" text-anchor="end">28</text>';
- h+='<text class="pic" x="36" y="252" style="fill:#e0605a;font-weight:700">Estrogeni</text><text class="pic" x="104" y="252" style="fill:#4a6fc0;font-weight:700">Progesterone</text><text class="pic" x="190" y="252" style="fill:#2f8f52;font-weight:700">LH</text>';
- $('svg4').innerHTML=h;
- var t=testoDi(d);$('infoT4').innerHTML='Giorno '+d+' <span class="fase-badge" style="background:'+f.c+'">'+f.n+'</span>';
- $('infoD4').textContent=t[1];$('rg4').value=d;}
-function ferma4(){S4.play=false;$('bPlay4').textContent='Riproduci';}
-$('rg4').addEventListener('input',function(){ferma4();S4.d=+this.value;disegna4();});
-$('bPlay4').addEventListener('click',function(){if(S4.play){ferma4();return;}S4.play=true;S4.acc=0;this.textContent='Pausa';});
+function testoDi(d){
+ if(S4.gr&&d>=21)return d<24?'L\'embrione si sta impiantando. Produce l\'ormone hCG, che tiene in vita il corpo luteo.':'Il corpo luteo continua a produrre progesterone. L\'endometrio non si sfalda e la mestruazione non arriva.';
+ if(d<=5)return 'Comincia un nuovo ciclo. Lo strato superficiale dell\'endometrio si sfalda. Nell\'ovaia alcuni follicoli iniziano a crescere sotto l\'azione dell\'FSH.';
+ if(d<=8)return 'Uno dei follicoli, quando misura circa 10 mm, prende il sopravvento. È il follicolo dominante, gli altri si fermano.';
+ if(d<=12)return 'Il follicolo dominante cresce e produce estrogeni, che fanno ispessire l\'endometrio.';
+ if(d===13)return 'Gli estrogeni alti provocano il picco di LH, il segnale che farà aprire il follicolo.';
+ if(d===14)return 'Il follicolo si apre e l\'ovocita esce, circondato dalle sue cellule. Lo raccoglie la tuba uterina.';
+ if(d<=17)return 'Quello che resta del follicolo si trasforma nel corpo luteo, che comincia a produrre progesterone.';
+ if(d<=23)return 'Il corpo luteo è al massimo. Il progesterone fa avvolgere ghiandole e arterie, così l\'endometrio può accogliere un embrione.';
+ if(d<=26)return 'Se non c\'è stata fecondazione il corpo luteo regredisce e gli ormoni calano.';
+ return 'Senza progesterone le arterie si chiudono e l\'endometrio sta per sfaldarsi. Il ciclo ricomincia.';}
+function capOv(d){return d<=5?'I follicoli crescono':d<=13?'Follicolo dominante, dentro si vede l\'ovocita':d===14?'L\'ovocita esce dal follicolo':(d<=23||S4.gr)?'Corpo luteo':'Il corpo luteo regredisce';}
+function capEn(d){return (d<=2?'Si sfalda':d<=5?'Resta lo strato profondo':d<=14?'Si ispessisce, ghiandole dritte':(d<=26||S4.gr)?'Ghiandole avvolte, arterie a spirale':'Sta per sfaldarsi')+', circa '+Math.round(ENDO(S4.gr?Math.min(d,22):d))+' mm';}
+var imO=new Image(),imE=new Image();
+function figC(cv,im,d){var w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2);if(!w||!h||!im.naturalWidth)return;
+ if(cv.width!==Math.round(w*k)||cv.height!==Math.round(h*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k);}
+ var c=cv.getContext('2d'),W=im.naturalWidth/7,H=im.naturalHeight/4,z=Math.min(cv.width/(W*.9),(cv.height-34*k)/(H*.9)),dw=W*z,dh=H*z,x=(cv.width-dw)/2,y=(cv.height-dh)/2-2*k,a=Math.floor(d),f=d-a;
+ c.clearRect(0,0,cv.width,cv.height);
+ var met=function(g,o){g=Math.min(28,Math.max(1,g))-1;c.globalAlpha=o;c.drawImage(im,(g%7)*W,Math.floor(g/7)*H,W,H,x,y,dw,dh);};
+ if(f<.02)met(a,1);else{met(a,1);met(a+1,f);}c.globalAlpha=1;}
+var XG=function(d){return 14+(d-1)/27*612;},YG=function(v){return 166-v*126;};
+function graficoC(){var d=S4.d,h='',i,sf=S4.sf&&!S4.sf.ok;
+ FASI.forEach(function(f){var x0=f.a===1?0:XG(f.a-.5),x1=f.b===28?640:XG(f.b+.5);h+='<rect x="'+x0+'" y="172" width="'+(x1-x0)+'" height="28" fill="'+f.c+'" opacity="'+(d>=f.a&&d<=f.b?.95:.3)+'"/>';});
+ for(i=1;i<=28;i++)if(i%7===0||i===1)h+='<path d="M'+XG(i)+' 34 V172" stroke="#fff" opacity=".08" vector-effect="non-scaling-stroke"/>';
+ var L=S4.gr?ORM.concat(OHCG):ORM;
+ L.forEach(function(o){var q='';for(i=1;i<=28.01;i+=.25)q+=(q?' L':'M')+XG(i).toFixed(1)+' '+YG(o.f(i)).toFixed(1);h+='<path d="'+q+'" fill="none" stroke="'+o.c+'" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>';});
+ h+='<rect x="'+(XG(d)-1.5)+'" y="30" width="3" height="170" fill="#fff"/>';
+ $('svgC').innerHTML=h;$('svgC').setAttribute('aria-valuenow',d);$('svgC').setAttribute('aria-valuetext','Giorno '+d+(sf?'':', '+faseDi(d).n));
+ /* testi e punti stanno fuori dal disegno, così non si deformano con la larghezza */
+ var t='<span style="position:absolute;left:10px;top:4px;right:10px;font-size:13.5px;font-weight:700">'+L.map(function(o){return '<span style="color:'+o.c+';margin-right:12px;white-space:nowrap">'+o.n+'</span>';}).join('')+'</span>';
+ L.forEach(function(o){t+='<i style="position:absolute;width:11px;height:11px;border-radius:50%;border:2px solid #0a0f1a;background:'+o.c+';left:'+(XG(d)/6.4)+'%;top:'+(YG(o.f(d))/2)+'%;transform:translate(-50%,-50%)"></i>';});
+ [1,7,14,21,28].forEach(function(g){t+='<span style="position:absolute;left:'+(XG(g)/6.4)+'%;bottom:4px;transform:translateX('+(g===1?'-30%':g===28?'-70%':'-50%')+');font-size:13.5px;font-weight:700;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000">'+g+'</span>';});
+ $('sopraC').innerHTML=t;}
+function disegna4(){var d=S4.d,f=faseDi(d),gr=S4.gr&&d>=21,sf=S4.sf&&!S4.sf.ok;
+ var g=S4.gr?Math.min(S4.vis,22):S4.vis;figC($('cvO'),imO,g);figC($('cvE'),imE,g);graficoC();
+ $('capO').textContent=sf?'':capOv(d);$('capE').textContent=sf?'':capEn(d);
+ $('infoT4').innerHTML='Giorno '+d+(sf?'':' <span class="fase-badge" style="background:'+(gr?'#d79bf0':f.c)+'">'+(gr?'Inizio gravidanza':f.n)+'</span>');
+ $('infoD4').textContent=sf?'Durante la sfida le spiegazioni sono nascoste. Guarda le immagini e le curve.':testoDi(d);
+ $('livelli').innerHTML=(S4.gr?ORM.concat(OHCG):ORM).map(function(o){return '<span>'+o.n+'</span><div><i style="width:'+Math.round(Math.max(.02,Math.min(1,o.f(d)))*100)+'%;background:'+o.c+'"></i></div>';}).join('');
+ document.querySelectorAll('#tabF tbody tr').forEach(function(t,i){t.classList.toggle('qui',!sf&&FASI[i]===f&&!gr);});}
+function vaiG(d,fermo){if(fermo!==false)ferma4();S4.d=Math.min(28,Math.max(1,Math.round(d)));S4.vis=S4.d;disegna4();}
+function ferma4(){S4.play=false;if($('bPlay4'))$('bPlay4').textContent='Riproduci';}
+function iniCiclo(){if(S4.pronto){requestAnimationFrame(disegna4);return;}S4.pronto=true;
+ var s=$('svgC'),box=document.createElement('div');box.className='bxC';s.parentNode.insertBefore(box,s);box.appendChild(s);
+ var so=document.createElement('div');so.id='sopraC';so.style.cssText='position:absolute;inset:0;pointer-events:none';box.appendChild(so);
+ imO.onload=imE.onload=function(){disegna4();};imO.src='../immagini/anatomia/ciclo_ovaia.webp';imE.src='../immagini/anatomia/ciclo_endometrio.webp';
+ $('tabF').querySelector('tbody').innerHTML=FASI.map(function(f,i){return '<tr data-v="'+f.v+'"><td><span class="fase-badge" style="background:'+f.c+'">'+f.n+'</span></td><td data-t="Giorni">'+f.g+'</td><td data-t="Ovaia">'+f.o+'</td><td data-t="Utero">'+f.u+'</td><td data-t="Ormoni">'+f.h+'</td></tr>';}).join('');
+ $('tabF').addEventListener('click',function(e){var t=e.target.closest('[data-v]');if(t)vaiG(+t.dataset.v);});
+ var giu=false,da=function(e){var r=s.getBoundingClientRect();vaiG(1+((e.clientX-r.left)/r.width*640-14)/612*27);};
+ s.addEventListener('pointerdown',function(e){giu=true;s.setPointerCapture(e.pointerId);da(e);});s.addEventListener('pointermove',function(e){if(giu)da(e);});
+ ['pointerup','pointercancel'].forEach(function(n){s.addEventListener(n,function(){giu=false;});});
+ s.addEventListener('keydown',function(e){var k={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(k){e.preventDefault();vaiG(S4.d+k);}});
+ $('bC0').onclick=function(){vaiG(S4.d>1?S4.d-1:28);};$('bC1').onclick=function(){vaiG(S4.d<28?S4.d+1:1);};
+ $('bPlay4').onclick=function(){if(S4.play){vaiG(S4.d);return;}if(S4.d>=28)S4.vis=S4.d=1;S4.play=true;this.textContent='Pausa';ultimo=performance.now();};
+ $('lvG').onclick=function(){S4.gr=!S4.gr;this.setAttribute('aria-checked',S4.gr);if(S4.gr&&S4.d<21&&!S4.play)vaiG(24);else disegna4();};
+ $('bSfC').onclick=sfidaC;
+ schermoIntero($('bC'),$('bInteroC'),function(){setTimeout(disegna4,40);});
+ if(window.ResizeObserver)new ResizeObserver(function(){disegna4();}).observe($('stage4'));else window.addEventListener('resize',disegna4);
+ vaiG(1);}
 var ultimo=performance.now();
 (function giro(now){requestAnimationFrame(giro);
- var dt=Math.max(0,Math.min(.1,(now-ultimo)/1000));ultimo=now;
- if(!S4.play||reduce&&false)return;
- S4.acc+=dt*1000;
- while(S4.acc>=GIORNO_MS){S4.acc-=GIORNO_MS;S4.d=S4.d>=28?1:S4.d+1;disegna4();}})(ultimo);
+ var dt=Math.max(0,Math.min(.1,(now-ultimo)/1000));ultimo=now;if(!S4.play)return;
+ S4.vis=Math.min(28,S4.vis+dt*1000/GIORNO_MS);S4.d=Math.min(28,Math.floor(S4.vis+.001));if(reduce)S4.vis=S4.vis;
+ disegna4();if(S4.vis>=28)ferma4();})(ultimo);
+/* ---- sfida, trova il giorno ---- */
+var SFC=[
+ {q:'Porta il cursore sul giorno in cui l\'ovocita esce dal follicolo.',a:14,b:14,m:'Guarda l\'ovaia e cerca il follicolo che si apre.'},
+ {q:'Porta il cursore su un giorno in cui l\'endometrio si sta sfaldando.',a:1,b:5,m:'Lo strato superficiale si sfalda all\'inizio del ciclo.'},
+ {q:'Porta il cursore sul picco di LH.',a:13,b:13,m:'La curva verde ha un solo picco alto e stretto.'},
+ {q:'Porta il cursore dove il progesterone è al massimo.',a:21,b:22,m:'Segui la curva azzurra nella seconda metà del ciclo.'},
+ {q:'Porta il cursore dove gli estrogeni raggiungono il picco più alto.',a:12,b:13,m:'La curva rossa ha due rialzi, il primo è più alto.'},
+ {q:'Porta il cursore su un giorno in cui il follicolo dominante cresce, prima dell\'ovulazione.',a:6,b:13,m:'Deve esserci un follicolo grande e ancora chiuso.'},
+ {q:'Porta il cursore su un giorno in cui il corpo luteo sta regredendo.',a:24,b:28,m:'Il corpo giallo si rimpicciolisce e schiarisce alla fine del ciclo.'}];
+var coda=[],puntiC=[0,0];
+function sfidaC(){var b=$('bSfC');
+ if(!S4.sf||S4.sf.ok){if(!coda.length)coda=mescola(SFC);S4.sf=Object.assign({ok:false,n:0},coda.pop());if(S4.gr){S4.gr=false;$('lvG').setAttribute('aria-checked','false');}
+  $('sfC').textContent=S4.sf.q;b.textContent='Verifica';$('fbC').textContent='';vaiG(S4.sf.a>7?1:18);return;}
+ ferma4();var q=S4.sf,ok=S4.d>=q.a&&S4.d<=q.b;q.n++;
+ if(ok||q.n>=3){q.ok=true;puntiC[1]++;if(ok)puntiC[0]++;var g=q.a===q.b?'il giorno '+q.a:'i giorni dal '+q.a+' al '+q.b;$('fbC').innerHTML=(ok?'<b class="si">Esatto.</b> ':'<b class="no">Non proprio.</b> Andava bene '+(q.a===q.b?'':'uno tra ')+g+'. ')+'Risolte '+puntiC[0]+' su '+puntiC[1]+'.';b.textContent='Un\'altra';if(!ok)vaiG(q.a);else disegna4();}
+ else $('fbC').innerHTML='<b class="no">Non ancora.</b> '+q.m;}
 
 /* INIZIO SCHEDA 05 (script) ------------------------------------------------------------ */
-var T5=[
- {t:'La fecondazione',w:2,d:'Un ovocita e uno spermatozoo, di solito nella tuba uterina, si uniscono e formano lo zigote, la prima cellula del nuovo individuo, con 46 cromosomi. Nello schema si vede soltanto il risultato.'},
- {t:'Le prime divisioni',w:2,d:'Lo zigote si divide molte volte mentre scende lungo la tuba verso l\'utero, che raggiunge in 3-5 giorni. Prima diventa una palla piena di cellule, poi una palla cava.'},
- {t:'L\'impianto',w:3,d:'La palla cava si chiama blastocisti. Circa 6 giorni dopo la fecondazione si attacca alla parete dell\'utero, l\'endometrio, e l\'impianto è completo al nono o decimo giorno. Le cellule interne formeranno l\'embrione, quelle esterne la placenta e le membrane.'},
- {t:'L\'embrione e la placenta',w:8,d:'Il cuore e i grandi vasi si formano presto e il cuore comincia a pompare verso la quinta settimana di gravidanza. La placenta porta ossigeno e nutrimento dalla madre e porta via i rifiuti. A 8 settimane gli organi principali hanno iniziato a formarsi.'},
- {t:'Il feto',w:12,d:'Dalla fine della decima settimana si parla di feto. Il feto cresce, i suoi organi si sviluppano e maturano, protetto dal liquido amniotico.'},
- {t:'La nascita',w:40,d:'La gravidanza dura in media 40 settimane contate dal primo giorno dell\'ultima mestruazione. Travaglio e parto sono il processo con cui feto e placenta lasciano l\'utero, per via vaginale o con il taglio cesareo.'}];
-var S5={i:0};
-var XW=function(w){return 20+w/42*380;};
-function draw5(i){
- var parete='<path d="M0 220 Q210 175 420 220 V250 H0 Z" fill="#f2c4c9"/><path d="M0 220 Q210 175 420 220" fill="none" stroke="#c0505f" stroke-width="6"/>';
- var cell=function(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#f6dede" stroke="#c97a86" stroke-width="2.5"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.3)+'" fill="#e7a9b2"/>';};
- var sac=function(r,ex,ey){return '<path d="M210 205 C205 170 215 150 210 140" fill="none" stroke="#d9777f" stroke-width="3"/><ellipse cx="210" cy="212" rx="'+(r+14)+'" ry="14" fill="#c0505f"/><circle cx="210" cy="'+(205-r)+'" r="'+r+'" fill="#dcecf8" stroke="#9cbfe0" stroke-width="3"/><path d="M210 205 C206 '+(190-r*.2)+' 212 '+(170-r*.4)+' 210 '+(160-r*.5)+'" fill="none" stroke="#d9777f" stroke-width="3"/><ellipse cx="210" cy="'+(205-r-4)+'" rx="'+ex+'" ry="'+ey+'" fill="#f4b78f" stroke="#d58b64" stroke-width="2"/>';};
- var h='';
- if(i===0)h=cell(210,100,52)+'<text class="gr" x="210" y="190" text-anchor="middle">Zigote, 46 cromosomi</text>';
- else if(i===1){h=cell(60,100,24)+cell(96,100,24)+cell(190,84,20)+cell(230,84,20)+cell(190,124,20)+cell(230,124,20);
-  [[330,86],[360,86],[390,86],[315,112],[345,112],[375,112],[330,138],[360,138],[390,138]].forEach(function(p){h+='<circle cx="'+(p[0]-10)+'" cy="'+p[1]+'" r="13" fill="#f6dede" stroke="#c97a86" stroke-width="2"/>';});
-  h+='<path d="M124 100 h20 M258 100 h20" stroke="#6d7b8c" stroke-width="2"/><path d="M144 100 l-7 -5 v10z M278 100 l-7 -5 v10z" fill="#6d7b8c"/><text class="pic" x="78" y="164" text-anchor="middle">2 cellule</text><text class="pic" x="210" y="164" text-anchor="middle">4 cellule</text><text class="pic" x="345" y="164" text-anchor="middle">palla di cellule</text>';}
- else if(i===2)h=parete+'<circle cx="210" cy="168" r="48" fill="#fff" stroke="#7aa7d8" stroke-width="9"/><circle cx="190" cy="160" r="20" fill="#e7a9b2"/><text class="pic" x="190" y="164" text-anchor="middle">interne</text><text class="gr" x="210" y="92" text-anchor="middle">Blastocisti, impianto</text><text class="pic" x="330" y="190">endometrio</text><text class="pic" x="268" y="150">cellule esterne</text>';
- else if(i===3)h=parete+sac(60,15,10)+'<text class="pic" x="290" y="215">placenta</text><text class="pic" x="282" y="120">liquido amniotico</text><text class="pic" x="236" y="100">embrione</text><text class="pic" x="226" y="170">cordone</text>';
- else h=parete+sac(80,26,18)+'<text class="pic" x="304" y="215">placenta</text><text class="pic" x="296" y="110">liquido amniotico</text><text class="pic" x="246" y="86">feto</text>';
- if(i>=3)h=h.replace(/<text class="pic" x="236" y="100">embrione<\/text>/,i===3?'<text class="pic" x="236" y="100">embrione</text>':'');
- /* linea del tempo */
- var tm='<text class="gr" x="14" y="272">Settimane di gravidanza</text>'
-  +'<rect x="'+XW(0)+'" y="282" width="'+(XW(14)-XW(0))+'" height="14" fill="#f0b36a"/><rect x="'+XW(14)+'" y="282" width="'+(XW(28)-XW(14))+'" height="14" fill="#8ee0a6"/><rect x="'+XW(28)+'" y="282" width="'+(XW(42)-XW(28))+'" height="14" fill="#c9aaff"/>'
-  +'<text class="pic" x="'+XW(7)+'" y="310" text-anchor="middle">1° trimestre</text><text class="pic" x="'+XW(21)+'" y="310" text-anchor="middle">2° trimestre</text><text class="pic" x="'+XW(35)+'" y="310" text-anchor="middle">3° trimestre</text>'
-  +'<path d="M'+XW(T5[i].w)+' 280 l-6 -9 h12z" fill="#26323f"/><text class="pic" x="'+Math.min(380,Math.max(30,XW(T5[i].w)))+'" y="268" text-anchor="middle" style="font-weight:700">settimana '+T5[i].w+'</text>';
- tm=tm.replace('<text class="gr" x="14" y="272">Settimane di gravidanza</text>','');
- $('svg5').innerHTML=h+tm;}
-function mostra5(){var i=S5.i;draw5(i);$('infoT5').textContent=(i+1)+'. '+T5[i].t;$('infoD5').textContent=T5[i].d;
- $('pas5').innerHTML=passoHTML(i,T5.length);
- var ult=i===T5.length-1;
- $('az5').innerHTML='<button class="azione icona" id="b5p" aria-label="Indietro"'+(i===0?' disabled':'')+'>‹</button>'+(ult?'<button class="azione primaria" id="b5r">Ricomincia</button>':'<button class="azione primaria" id="b5n">Avanti</button>');
- var p=$('b5p'),n=$('b5n'),r=$('b5r');
- if(p)p.onclick=function(){S5.i--;mostra5();};
- if(n)n.onclick=function(){S5.i++;mostra5();};
- if(r)r.onclick=function(){S5.i=0;mostra5();};}
+/* Embrioni veri della collezione Carnegie (settimane 6-10) e feto ricavato dal modello MakeHuman, che cambia proporzioni
+   tra tre forme (settimane 12, 24, 40). Lunghezze e pesi medi, settimana [cm, g]. */
+var CRE={6:[.5],7:[.95],8:[1.6],9:[2.3],10:[3.1,35],11:[4.1,45],12:[5.4,58],13:[6.7,73],14:[14.7,93],15:[16.7,117],16:[18.6,146],17:[20.4,181],18:[22.2,223],19:[24,273],20:[25.7,331],21:[27.4,399],22:[29,478],23:[30.6,568],24:[32.2,670],25:[33.7,785],26:[35.1,913],27:[36.6,1055],28:[37.9,1210],29:[39.2,1379],30:[40.5,1559],31:[41.8,1751],32:[43,1953],33:[44,2162],34:[45.2,2377],35:[46.3,2595],36:[47.3,2813],37:[48.3,3028],38:[49.2,3236],39:[50.1,3435],40:[51,3619]};
+/* altezza della figura raccolta, in cm, solo per il disegno e la riga graduata */
+var RACC=function(w){return spezL(w,[[6,.5],[7,.95],[8,1.6],[9,2.3],[10,3.1],[11,4.1],[12,5.4],[13,6.7],[16,11.6],[20,16.4],[24,21],[28,25],[32,29],[36,32.5],[40,35.5]]);};
+function spezL(d,P){for(var i=1;i<P.length;i++)if(d<=P[i][0]){var a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*Math.max(0,(d-a[0])/(b[0]-a[0]));}return P[P.length-1][1];}
+var NOTE=[
+ [6,7,'L\'embrione è curvo come una C. Spuntano gli abbozzi di braccia e gambe, il cervello si divide in regioni e il cuore batte con ritmo regolare.','Abbozzi di braccia e gambe, il cuore batte regolare'],
+ [8,8,'Braccia e gambe si allungano, mani e piedi sembrano palette. Cominciano a formarsi i polmoni.','Mani e piedi a paletta, iniziano i polmoni'],
+ [9,9,'Si formano i gomiti e si vedono le dita dei piedi. Crescono tutti gli organi principali.','Gomiti e dita dei piedi, organi in crescita'],
+ [10,10,'Si formano le palpebre e l\'orecchio esterno. Dalla fine di questa settimana non si parla più di embrione, ma di feto.','Palpebre e orecchie, da qui si chiama feto'],
+ [11,14,'Il viso è ben formato e la testa è circa metà del corpo. Compaiono le unghie. Il feto può chiudere la mano a pugno.','Viso formato, la testa è circa metà del corpo'],
+ [15,18,'La pelle è quasi trasparente e si copre di una peluria sottile, la lanugine. Le ossa si induriscono e il feto si muove.','Pelle quasi trasparente, ossa più dure, movimenti'],
+ [19,21,'Il feto sente i suoni, è più attivo e impara a deglutire. La madre può cominciare a sentire i movimenti.','Sente i suoni, la madre avverte i movimenti'],
+ [22,22,'La lanugine copre tutto il corpo. Compaiono sopracciglia e ciglia e i muscoli si sviluppano.','Sopracciglia e ciglia, muscoli in sviluppo'],
+ [23,25,'Il midollo osseo comincia a produrre le cellule del sangue. Si sviluppano le vie aeree e il feto inizia ad accumulare grasso.','Il midollo produce sangue, inizia il grasso'],
+ [26,26,'Gli occhi sono completi. Un rumore forte può farlo sobbalzare. Si formano gli alveoli, ma i polmoni non sono ancora pronti.','Occhi completi, reagisce ai rumori'],
+ [27,30,'Il cervello cresce in fretta. Le palpebre si aprono e si chiudono. I polmoni producono il surfattante, che li aiuterà a riempirsi d\'aria.','Apre gli occhi, i polmoni si preparano'],
+ [31,34,'Il feto aumenta rapidamente di peso e di grasso. Le ossa sono formate ma ancora morbide. Di solito si dispone a testa in giù.','Aumenta di peso, ossa ancora morbide'],
+ [35,37,'La pelle è meno rugosa e il sonno ha ritmi regolari. Cuore e vasi sanguigni sono completi.','Cuore e vasi completi, ritmi di sonno'],
+ [38,40,'La lanugine è quasi scomparsa e i capelli sono più robusti. La nascita può avvenire in qualsiasi giorno.','Pronto per la nascita']];
+var RIGHE=[6,8,9,10,12,16,20,22,24,26,28,32,36,40];
+var PARTO=[
+ {n:'Dilatazione',t:'Le contrazioni accorciano la cervice e la aprono fino a circa 10 cm. Il sacco amniotico si rompe e il liquido esce.',r:'Cervice aperta fino a 10 cm',q:'È la più lunga, anche molte ore'},
+ {n:'Nascita',t:'Con le contrazioni e le spinte il bambino attraversa la cervice e la vagina, di solito con la testa in avanti. Poi si taglia il cordone ombelicale.',r:'Il bambino esce, di solito di testa',q:'Da 20 minuti ad alcune ore'},
+ {n:'Espulsione della placenta',t:'La placenta si stacca dalla parete dell\'utero ed esce. L\'utero si contrae e comincia a tornare piccolo.',r:'La placenta si stacca ed esce',q:'Di solito meno di 30 minuti'}];
+var Gv={w:6,vis:6,p:0,modo:'g',scala:false,sf:null,play:false},grav=null;
+var notaDi=function(w){return NOTE.filter(function(n){return w>=n[0]&&w<=n[1];})[0];};
+var num=function(x){return String(x).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,x>=1000?'.':'');};
+var misL=function(w){var l=CRE[w][0];return l<1?num(Math.round(l*100)/10)+' mm':num(l)+' cm';},misP=function(w){var g=CRE[w][1];return g==null?'meno di 35 g':g<1000?g+' g':num((g/1000).toFixed(1))+' kg';};
+function Grav(el){
+ if(typeof THREE==='undefined')return null;
+ var R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){el.insertAdjacentHTML('beforeend','<div class="fail" style="color:#e6ecf5">Questo browser non supporta il 3D (WebGL).</div>');return null;}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));el.insertBefore(R.domElement,el.firstChild);
+ var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.05,60),root=new THREE.Group(),dirty=true;scene.add(root);
+ KitLuce(R,scene,{ambiente:.32,hemi:.3,key:.85,fill:.32,esposizione:1,ombre:false});
+ var V3=function(x,y,z){return new THREE.Vector3(x,y,z);},cl=function(v,a,b){return Math.max(a,Math.min(b,v));},ss=function(a,b,x){x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x);},mx=function(a,b,k){return a+(b-a)*k;};
+ function pelle(c,o){o=o||{};var m=new THREE.MeshPhysicalMaterial({color:c,vertexColors:!!o.vc,roughness:o.r||.48,sheen:.45,sheenRoughness:.5,sheenColor:new THREE.Color(0xffd0c4),clearcoat:o.cc==null?.35:o.cc,clearcoatRoughness:.3,side:o.side||THREE.FrontSide,transparent:o.op<1,opacity:o.op||1,depthWrite:!(o.op<1)});if(!o.liscio)TESSUTO(m,o.sc||2.2,o.f==null?.4:o.f);return m;}
+ var emb=[],feto=null,plac=null,K=[],pronto=false;
+ var avviso=document.createElement('div');avviso.className='film-cap';avviso.textContent='Carico i modelli…';el.appendChild(avviso);
+ fetch('modelli/gravidanza.bin').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(buf){
+  var nj=new DataView(buf).getUint32(0,true),M=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,nj))),o=4+nj,q4=function(n){return (n+3)&~3;};
+  function pos(n){var a=new Int16Array(buf,o,n*3),b=new Float32Array(n*3);o+=q4(n*6);for(var i=0;i<n*3;i++)b[i]=a[i]/32767*1.6;return b;}
+  function nor(n){var a=new Int8Array(buf,o,n*3),b=new Float32Array(n*3);o+=q4(n*3);for(var i=0;i<n*3;i++)b[i]=a[i]/127;return b;}
+  function col(n){var a=new Uint8Array(buf,o,n*3),b=new Float32Array(n*3);o+=q4(n*3);for(var i=0;i<n*3;i++)b[i]=LINEARE[a[i]];return b;}
+  function idx(n){var a=new Uint16Array(buf,o,n);o+=q4(n*2);return a;}
+  function geo(P,N,C,I){var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));if(N)g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));g.setIndex(new THREE.BufferAttribute(I,1));return g;}
+  M.emb.forEach(function(e){var P=pos(e.nv),N=nor(e.nv),C=col(e.nv),m=new THREE.Mesh(geo(P,N,C,idx(e.ni)),pelle(0xffffff,{vc:true,cc:.6,r:.38}));m.visible=false;root.add(m);emb.push({w:e.w,m:m});});
+  M.feto.k.forEach(function(k){K.push({w:k[0],o:k[1],P:pos(M.feto.nv),C:col(M.feto.nv)});});
+  feto=new THREE.Mesh(geo(new Float32Array(K[0].P),new Float32Array(M.feto.nv*3),new Float32Array(K[0].C),idx(M.feto.ni)),pelle(0xffffff,{vc:true,cc:.3,r:.5,op:1}));feto.frustumCulled=false;fg.add(feto);
+  plac=new THREE.Group();M.plac.forEach(function(e){var P=pos(e.nv),N=nor(e.nv),C=col(e.nv);plac.add(new THREE.Mesh(geo(P,N,C,idx(e.ni)),pelle(0xffffff,{vc:true,cc:.6,r:.4,side:THREE.DoubleSide,op:1})));});ut.add(plac);
+  avviso.remove();pronto=true;dirty=true;}).catch(function(){avviso.textContent='I modelli non si sono caricati. Controlla la connessione e ricarica la pagina.';});
+ /* utero aperto davanti, unità uguale all'altezza del feto raccolto */
+ var ut=new THREE.Group(),fg=new THREE.Group();root.add(ut);ut.add(fg);
+ var mEst=pelle(0xc4626a,{side:THREE.DoubleSide}),mInt=pelle(0xd9858a,{side:THREE.DoubleSide,cc:.6}),mTag=pelle(0xc9707a,{side:THREE.DoubleSide,r:.6,cc:.2,sc:3.2,f:.8}),mDec=pelle(0xe8a6a4,{side:THREE.DoubleSide,r:.6,cc:.2,sc:3.2});
+ var sac=new THREE.MeshPhysicalMaterial({color:0xd5e4f7,transparent:true,opacity:.13,roughness:.15,clearcoat:1,clearcoatRoughness:.1,side:THREE.DoubleSide,depthWrite:false});
+ var amn=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),sac);amn.renderOrder=5;root.add(amn);
+ var gus=new THREE.Group();ut.add(gus);
+ function profilo(sp,ap,basso){ /* mezzo contorno, dall'alto al basso; sp spessore, ap apertura della cervice */
+  var P=[],i,a;for(i=0;i<=44;i++){a=i/44*2.52;P.push([(.63+sp)*Math.sin(a),(.75+sp)*Math.cos(a)]);}
+  var u=P[P.length-1],col=ap+(sp?.15:0),y1=-1.02+basso;for(i=1;i<=16;i++){var k=i/16,s=k*k*(3-2*k);P.push([mx(u[0],col,Math.min(1,s*1.25)),mx(u[1],y1,k)]);}return P;}
+ function libera(g){while(g.children.length){var c=g.children.pop();c.geometry.dispose();}}
+ var chiave='';
+ function guscio(sp,ap){var k=sp.toFixed(3)+ap.toFixed(3);if(k===chiave)return;chiave=k;libera(gus);
+  var bs=ap*.9,I=profilo(0,ap,bs),E=profilo(sp,ap,bs),D=I.map(function(p,i){return [mx(p[0],E[i][0],.22),mx(p[1],E[i][1],.22)];});
+  var lat=function(P,m){gus.add(new THREE.Mesh(new THREE.LatheGeometry(P.map(function(p){return new THREE.Vector2(Math.max(.0005,p[0]),p[1]);}),56,Math.PI/2,Math.PI),m));};lat(E,mEst);lat(I,mInt);
+  var fac=function(A,B,m,z){[1,-1].forEach(function(s){var sh=new THREE.Shape(),i;A.forEach(function(p,j){sh[j?'lineTo':'moveTo'](s*p[0],p[1]);});for(i=B.length-1;i>=0;i--)sh.lineTo(s*B[i][0],B[i][1]);var f=new THREE.Mesh(new THREE.ShapeGeometry(sh),m);f.position.z=z;gus.add(f);});};
+  fac(D,E,mTag,0);fac(I,D,mDec,.001);}
+ /* cordone: gelatina chiara con due arterie e una vena avvolte */
+ var cor=new THREE.Group();ut.add(cor);var mGel=pelle(0xe9d3cf,{op:.5,cc:.9,r:.25,liscio:true}),mArt=pelle(0xc8434c,{liscio:true}),mVen=pelle(0x5a72b8,{liscio:true});
+ function cordone(a,b,r){libera(cor);var P=[a,a.clone().add(V3(.10,-.03,.10)),V3(Math.max(.40,a.x+.24),mx(a.y,b.y,.12)-.10,.20),V3(.53,mx(a.y,b.y,.45),.10),V3(.47,mx(a.y,b.y,.78),-.14),b.clone().add(V3(0,-.05,.09)),b],c=new THREE.CatmullRomCurve3(P),n=150,fr=c.computeFrenetFrames(n,false);
+  cor.add(new THREE.Mesh(new THREE.TubeGeometry(c,n,r,14,false),mGel));cor.children[0].renderOrder=3;
+  [[0,mArt,.30],[2.2,mArt,.30],[4.3,mVen,.40]].forEach(function(q){var pt=[];for(var i=0;i<=n;i++){var an=q[0]+i/n*30,p=c.getPointAt(i/n);p.addScaledVector(fr.normals[i],Math.cos(an)*r*.55).addScaledVector(fr.binormals[i],Math.sin(an)*r*.55);pt.push(p);}cor.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pt),n*2,r*q[2],8,false),q[1]));});}
+ var gr0=1,ultW=-1,omb=V3(0,0,0);
+ function forma(w){if(Math.abs(w-ultW)<.01)return;ultW=w;var a=K[0],b=K[1],i;if(w>K[1].w){a=K[1];b=K[2];}var u=cl((w-a.w)/(b.w-a.w),0,1),P=feto.geometry.attributes.position.array,C=feto.geometry.attributes.color.array;
+  for(i=0;i<P.length;i++){P[i]=a.P[i]+(b.P[i]-a.P[i])*u;C[i]=a.C[i]+(b.C[i]-a.C[i])*u;}
+  feto.geometry.attributes.position.needsUpdate=true;feto.geometry.attributes.color.needsUpdate=true;feto.geometry.computeVertexNormals();omb.set(mx(a.o[0],b.o[0],u)-.015,mx(a.o[1],b.o[1],u),mx(a.o[2],b.o[2],u));}
+ var th=.22,ph=1.5,rad=1,fit=1,un=1;
+ function update(){
+  var w=Gv.vis,parto=Gv.modo==='p',p=parto?Gv.p:0,picc=!parto&&w<10.5;if(parto)w=40;
+  emb.forEach(function(e){e.m.visible=picc&&Math.round(w)===e.w;});ut.visible=!picc;
+  un=2.1;                               /* unità di scena per una figura */
+  var sc=Gv.scala&&!parto?RACC(w)/RACC(40):1;root.scale.setScalar(un*sc);
+  if(picc){amn.visible=true;amn.scale.set(.78,.78,.78);amn.position.set(0,0,0);un*=1;return;}
+  if(!pronto)return;
+  forma(w);
+  var dil=ss(.02,.5,p),giu=ss(.5,.8,p),fuo=ss(.86,1,p),con=ss(.7,1,p)*.16;
+  guscio(mx(.13,.055,ss(12,34,w))+con*.45,mx(.012,.30,dil)*(1-ss(.84,1,p)*.6));gus.scale.set(1-con,1-con,1-con);
+  var g=Math.PI*ss(28,34,w);var fs=mx(.96,1.2,ss(14,38,w));fg.scale.setScalar(fs);gr0=fs;fg.rotation.set(g,0,0);fg.position.set(-.02,mx(.0,-.02,g/Math.PI)-giu*1.9,0);
+  feto.material.transparent=giu>.001;feto.material.opacity=1-ss(.76,.84,p);feto.visible=feto.material.opacity>.01;feto.material.depthWrite=true;
+  amn.visible=p<.45;amn.scale.set(.6,.72,.5);sac.opacity=.13*(1-ss(.3,.45,p));
+  var n=V3(.42,.66,-.62).normalize(),d=mx(.86,.62,ss(12,36,w)),b=V3(n.x*.60,n.y*.72,n.z*.60);
+  plac.position.copy(b).multiplyScalar(.97-con).add(V3(-fuo*.5,-fuo*1.9,fuo*.35));plac.scale.setScalar(d);plac.quaternion.setFromUnitVectors(V3(0,0,1),n.clone().negate());plac.visible=p<.995;
+  cor.visible=p<.72;if(cor.visible){fg.updateMatrix();cordone(omb.clone().applyMatrix4(fg.matrix),b.clone().multiplyScalar(.90),mx(.034,.022,ss(12,30,w)));}}
+ function resize(){var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit=Math.max(1,.86/cam.aspect);dirty=true;}
+ if(window.ResizeObserver)new ResizeObserver(resize).observe(el);
+ var cv=R.domElement,ptr=new Map(),pd=0;
+ cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);});
+ cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY];if(ptr.size===1){th-=(n[0]-o[0])*.008;ph=cl(ph-(n[1]-o[1])*.008,.35,2.6);}ptr.set(e.pointerId,n);
+  if(ptr.size===2){var a=Array.from(ptr.values()),d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd)rad=cl(rad*pd/d,.35,1.8);pd=d;}dirty=true;});
+ var su=function(e){ptr.delete(e.pointerId);pd=0;};cv.addEventListener('pointerup',su);cv.addEventListener('pointercancel',su);
+ cv.addEventListener('wheel',function(e){e.preventDefault();rad=cl(rad*(1+e.deltaY*.001),.35,1.8);dirty=true;},{passive:false});
+ function righello(D){var w=Gv.modo==='p'?40:Gv.vis,pxcm=el.clientHeight/2/Math.tan(16*Math.PI/180)/D*(un*root.scale.x/un)*(ut.visible?gr0:1)/RACC(w),L=[.1,.2,.5,1,2,5,10,20],best=L[0];L.forEach(function(l){if(l*pxcm<=Math.min(150,el.clientHeight*.32))best=l;});
+  var r=$('righello');r.style.height=(best*pxcm).toFixed(1)+'px';r.firstChild.textContent=best<1?best*10+' mm':best+' cm';}
+ var T_SETT=140,last=performance.now();   /* millisecondi per passare da una settimana alla successiva */
+ (function loop(now){requestAnimationFrame(loop);var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+  if(Gv.vis!==Gv.w){var k=dt*1000/T_SETT*Math.max(1,Math.abs(Gv.w-Gv.vis)/5),d=Gv.w-Gv.vis;Gv.vis=reduce||Math.abs(d)<=k?Gv.w:Gv.vis+Math.sign(d)*k;dirty=true;}
+  if(!dirty||el.offsetParent===null)return;dirty=false;update();
+  var picc=ut.visible===false,D=(picc?4.6:7.0)*fit*rad,cy=picc?0:-.05;if(Gv.modo==='p'){var gi=ss(.45,.8,Gv.p);cy=-.35-.75*gi;D*=1.05+.14*gi;}
+  cam.position.set(D*Math.sin(ph)*Math.sin(th),cy+D*Math.cos(ph),D*Math.sin(ph)*Math.cos(th));cam.lookAt(0,cy,0);R.render(scene,cam);righello(D);})(last);
+ resize();
+ return {resize:resize,ridisegna:function(){dirty=true;},reset:function(){th=.22;ph=1.5;rad=1;dirty=true;},zoom:function(f){rad=cl(rad*f,.35,1.8);dirty=true;}};
+}
+/* ---- grafico di lunghezza e peso ---- */
+function graficoG(){var X=function(w){return 58+(w-6)/34*600;},YL=function(l){return 226-l/55*196;},YP=function(g){return 226-g/4000*196;},h='',i,w=Gv.w,sf=Gv.sf&&!Gv.sf.ok;
+ [[6,13.5,'#f0b36a','1° trimestre'],[13.5,27.5,'#8ee0a6','2° trimestre'],[27.5,40,'#c9aaff','3° trimestre']].forEach(function(t){h+='<rect x="'+X(t[0])+'" y="232" width="'+(X(t[1])-X(t[0]))+'" height="7" fill="'+t[2]+'"/><text x="'+(X(t[0])+X(t[1]))/2+'" y="266" class="tt" text-anchor="middle" style="font-size:13px;fill:'+t[2]+'">'+t[3]+'</text>';});
+ for(i=0;i<=50;i+=10)h+='<path d="M58 '+YL(i)+' H658" stroke="#fff" opacity=".08"/><text x="50" y="'+(YL(i)+4)+'" text-anchor="end" style="font-size:13px;fill:#7fd0ff">'+i+'</text>';
+ for(i=0;i<=4;i++)h+='<text x="666" y="'+(YP(i*1000)+4)+'" style="font-size:13px;fill:#ffc27a">'+i+'</text>';
+ h+='<text x="58" y="18" style="font-size:14px;font-weight:700;fill:#7fd0ff">Lunghezza (cm)</text><text x="658" y="18" text-anchor="end" style="font-size:14px;font-weight:700;fill:#ffc27a">Peso (kg)</text>';
+ var a='',b='',c='';for(i=6;i<=40;i++){if(i<14)a+=(a?' L':'M')+X(i)+' '+YL(CRE[i][0]);else b+=(b?' L':'M')+X(i)+' '+YL(CRE[i][0]);if(CRE[i][1])c+=(c?' L':'M')+X(i)+' '+YP(CRE[i][1]);}
+ h+='<path d="'+a+'" fill="none" stroke="#7fd0ff" stroke-width="3"/><path d="'+b+'" fill="none" stroke="#7fd0ff" stroke-width="3"/><path d="'+c+'" fill="none" stroke="#ffc27a" stroke-width="3"/>';
+ [6,10,14,20,28,36,40].forEach(function(k){h+='<text x="'+X(k)+'" y="252" class="tk" text-anchor="middle" style="font-size:13px">'+k+'</text>';});
+ if(!sf){h+='<path d="M'+X(w)+' 28 V232" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><circle cx="'+X(w)+'" cy="'+YL(CRE[w][0])+'" r="6" fill="#7fd0ff" stroke="#0a0f1a" stroke-width="2"/>'+(CRE[w][1]?'<circle cx="'+X(w)+'" cy="'+YP(CRE[w][1])+'" r="6" fill="#ffc27a" stroke="#0a0f1a" stroke-width="2"/>':'');}
+ $('svgG').innerHTML=h;}
+function mostra5(){var p=Gv.modo==='p',sf=Gv.sf&&!Gv.sf.ok,w=Gv.w;
+ $('sottoG').classList.toggle('hide',p);$('sottoP').classList.toggle('hide',!p);$('cardSf').classList.toggle('hide',p);$('lvS').classList.toggle('hide',p);
+ $('cardG').classList.toggle('hide',!p&&!!sf);var r=$('rgG');
+ if(p){r.min=0;r.max=100;r.value=Math.round(Gv.p*100);r.setAttribute('aria-label','Avanzamento del parto');var f=Gv.p<.5?0:Gv.p<.84?1:2,cm=Math.round(Math.min(1,Gv.p/.48)*10);
+  $('infoT5').textContent=(f+1)+'. '+PARTO[f].n;$('infoD5').textContent=PARTO[f].t;$('misG').innerHTML='<div>Apertura della cervice<b>'+(f===0?cm+' cm':f===1?'10 cm':'si richiude')+'</b></div><div>Durata<b style="font-size:15px">'+PARTO[f].q+'</b></div>';
+  $('clkG').textContent=PARTO[f].n;$('hintG').textContent='Trascina la barra per seguire le tre fasi. L\'utero è aperto davanti per vedere dentro, la vagina non è disegnata.';
+  document.querySelectorAll('#tabP tbody tr').forEach(function(t,i){t.classList.toggle('qui',i===f);});}
+ else{r.min=6;r.max=40;r.value=w;r.setAttribute('aria-label','Settimana di gravidanza');var n=notaDi(w);
+  $('infoT5').innerHTML='Settimana '+w+' <span class="fase-badge" style="background:'+(w<14?'#f0b36a':w<28?'#8ee0a6':'#c9aaff')+'">'+(w<14?'1°':w<28?'2°':'3°')+' trimestre</span>';$('infoD5').textContent=n[2];
+  $('misG').innerHTML='<div>Lunghezza, '+(w<14?'testa-sedere':'testa-talloni')+'<b>'+misL(w)+'</b></div><div>Peso<b'+(CRE[w][1]?'':' style="font-size:16px"')+'>'+misP(w)+'</b></div>';
+  $('clkG').textContent=sf?'Che settimana è?':'Settimana '+w+' · '+(w<=10?'embrione':'feto');
+  $('hintG').textContent=w<=10?'Embrione vero della collezione Carnegie, ricostruito in 3D, molto ingrandito. Il tubo tagliato davanti alla pancia è l\'inizio del cordone ombelicale. Intorno il sacco amniotico.':'L\'utero è aperto davanti. La placenta è attaccata alla parete e il cordone la collega al feto. Forma del feto e posizione sono indicative.';
+  document.querySelectorAll('#tabG tbody tr').forEach(function(t){t.classList.toggle('qui',!sf&&+t.dataset.v===w);});graficoG();}
+ r.disabled=!!sf&&!p;if(grav)grav.ridisegna();}
+function vaiW(w){Gv.w=Math.min(40,Math.max(6,Math.round(w)));mostra5();}
+function sfidaG(){if(Gv.sf&&!Gv.sf.ok)return;var L=[6,7,8,10,12,16,20,28,36].filter(function(x){return x!==Gv.w;}),w=L[Math.floor(Math.random()*L.length)],C=[6,8,10,12,16,20,24,28,32,36,40].filter(function(x){return Math.abs(x-w)>=(w<=8?2:w<=12?3:w<=20?6:8);});
+ var o=mescola(C).slice(0,3).concat(w).sort(function(a,b){return a-b;});Gv.sf={w:w,ok:false};if(Gv.scala){Gv.scala=false;$('lvS').setAttribute('aria-checked','false');}
+ $('opG').innerHTML=o.map(function(x){return '<button class="opt" data-k="'+x+'">Settimana '+x+'</button>';}).join('');$('fbG').textContent='';$('bSfG').classList.add('hide');Gv.w=Gv.vis=w;mostra5();}
+function iniGrav(){if(grav){grav.resize();return;}
+ grav=Grav($('stage5'));
+ $('tabG').querySelector('tbody').innerHTML='<tr><td>3</td><td class="n">0,1 mm</td><td class="n"></td><td>Fecondazione, zigote e blastocisti (scheda 02)</td></tr><tr><td>4</td><td class="n"></td><td class="n"></td><td>La blastocisti si impianta nell\'endometrio</td></tr><tr><td>5</td><td class="n"></td><td class="n"></td><td>Comincia l\'embrione, si formano cervello, midollo spinale e cuore</td></tr>'
+  +RIGHE.map(function(w){return '<tr data-v="'+w+'"><td>'+w+'</td><td class="n">'+misL(w)+'</td><td class="n">'+(CRE[w][1]?misP(w):'')+'</td><td>'+notaDi(w)[3]+'</td></tr>';}).join('');
+ $('tabP').querySelector('tbody').innerHTML=PARTO.map(function(f,i){return '<tr data-v="'+[.25,.62,.92][i]+'"><td>'+(i+1)+'. '+f.n+'</td><td>'+f.r+'</td><td>'+f.q+'</td></tr>';}).join('');
+ $('tabG').addEventListener('click',function(e){var t=e.target.closest('[data-v]');if(t&&!(Gv.sf&&!Gv.sf.ok))vaiW(+t.dataset.v);});
+ $('tabP').addEventListener('click',function(e){var t=e.target.closest('[data-v]');if(t){Gv.p=+t.dataset.v;mostra5();}});
+ $('svgG').addEventListener('click',function(e){if(Gv.sf&&!Gv.sf.ok)return;var r=this.getBoundingClientRect();vaiW(6+((e.clientX-r.left)/r.width*720-58)/600*34);});
+ $('rgG').addEventListener('input',function(){if(Gv.modo==='p'){Gv.p=+this.value/100;mostra5();}else vaiW(+this.value);});
+ $('mGr').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;Gv.modo=b.dataset.m;if(Gv.sf&&!Gv.sf.ok){Gv.sf=null;$('opG').innerHTML='';$('bSfG').classList.remove('hide');}Array.prototype.forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b);});mostra5();});
+ $('lvS').onclick=function(){Gv.scala=!Gv.scala;this.setAttribute('aria-checked',Gv.scala);mostra5();};
+ $('bSfG').onclick=sfidaG;
+ $('opG').addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b||!Gv.sf||Gv.sf.ok)return;var k=+b.dataset.k,w=Gv.sf.w,ok=k===w;Gv.sf.ok=true;this.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(+x.dataset.k===w)x.classList.add('ok');});if(!ok)b.classList.add('ko');
+  $('fbG').innerHTML=(ok?'<b class="si">Esatto.</b> ':'<b class="no">Non proprio.</b> ')+'Alla settimana '+w+' è lungo '+misL(w)+'.';$('bSfG').textContent='Un\'altra';$('bSfG').classList.remove('hide');mostra5();});
+ if(grav){schermoIntero($('bG'),$('bInteroG'),function(){setTimeout(function(){grav.resize();},30);});
+  $('bResetG').onclick=function(){grav.reset();};$('bPiuG').onclick=function(){grav.zoom(.8);};$('bMenoG').onclick=function(){grav.zoom(1.25);};}
+ mostra5();}
 /* FINE SCHEDA 05 (script) -------------------------------------------------------------- */
 
 /* ---- avvio, con controllo che le schede staccabili esistano ---- */
-$('chips3').parentNode;
-if($('p-05')){}
 disegna1();iniCorpo();
-disegna4();
-if($('p-05'))mostra5();
 $('sub').textContent=SUB['01'];
 
 /* ---- quiz ---- */
@@ -1093,7 +1315,7 @@ precarica(IMG);
 var DOMANDE=[   /* s = scheda di riferimento; q = domanda; o = risposte, la prima è la giusta; d = perché le altre sono sbagliate */
  {s:'01',q:'Dove avviene di solito la fecondazione?',o:['Nella tuba uterina','Nella vagina','Nella cervice'],d:['','La vagina è il canale che porta all\'esterno.','La cervice è la parte inferiore dell\'utero.']},
  {s:'01',q:'Che cosa producono i testicoli?',o:['Spermatozoi e testosterone','Il liquido seminale e gli estrogeni','Solo il liquido seminale'],d:['','Gli estrogeni sono ormoni prevalentemente femminili e il liquido seminale viene da vescicole e prostata.','Il liquido seminale viene soprattutto da vescicole seminali e prostata.']},
- {s:'01',q:'Che cos\'è l\'endometrio?',o:['La parete interna dell\'utero','Il collo dell\'utero','Lo strato esterno dell\'ovaio'],d:['','Il collo dell\'utero è la cervice.','L\'endometrio è dentro l\'utero, non nell\'ovaio.']},
+ {s:'01',q:'Che cos\'è l\'endometrio?',o:['Il rivestimento interno dell\'utero','Il collo dell\'utero','Lo strato esterno dell\'ovaia'],d:['','Il collo dell\'utero è la cervice.','L\'endometrio è dentro l\'utero, non nell\'ovaia.']},
  {s:'01',q:'Che cosa porta gli spermatozoi dall\'epididimo verso l\'uretra?',o:['Il dotto deferente','La tuba uterina','Il dotto della prostata'],d:['','La tuba uterina fa parte dell\'apparato femminile.','La prostata aggiunge liquido ma non porta gli spermatozoi dall\'epididimo.']},
  {s:'03',q:'Quanti cromosomi ha un gamete umano?',o:['23','46','92'],d:['','46 è il numero delle altre cellule del corpo e dello zigote.','92 è il doppio del normale.']},
  {s:'03',q:'Quale gamete è molto più grande?',o:['L\'ovocita','Lo spermatozoo','Hanno la stessa grandezza'],d:['','Lo spermatozoo è molto più piccolo, circa 50 µm.','Differiscono molto, l\'ovocita è circa 0,1 mm.']},
@@ -1104,8 +1326,17 @@ var DOMANDE=[   /* s = scheda di riferimento; q = domanda; o = risposte, la prim
  {s:'03',q:'Quale parte della blastocisti darà origine all\'embrione?',o:['La massa cellulare interna','Il trofoblasto','La zona pellucida'],d:['','Il trofoblasto forma placenta e membrane.','La zona pellucida è l\'involucro e viene abbandonata.']},
  {s:'04',q:'Che cosa provoca l\'ovulazione?',o:['Un picco di LH','La fine della mestruazione','L\'arrivo del progesterone'],d:['','La mestruazione è all\'inizio del ciclo, non provoca l\'ovulazione.','Il progesterone aumenta dopo l\'ovulazione.']},
  {s:'04',q:'Quanto dura circa la fase luteale?',o:['14 giorni','3 giorni','40 giorni'],d:['','3 giorni sarebbero pochissimi.','Un ciclo intero dura circa un mese.']},
- {s:'04',q:'Che cosa succede all\'endometrio se non c\'è gravidanza?',o:['Si sfalda e viene eliminato','Diventa sempre più spesso','Si trasforma nell\'ovaio'],d:['','Si ispessisce nella fase luteale, ma poi si sfalda.','L\'endometrio resta parte dell\'utero.']},
+ {s:'04',q:'Che cosa succede all\'endometrio se non c\'è gravidanza?',o:['Si sfalda e viene eliminato','Diventa sempre più spesso','Si trasforma nell\'ovaia'],d:['','Si ispessisce nella fase luteale, ma poi si sfalda.','L\'endometrio resta parte dell\'utero.']},
+ {s:'01',q:'Dove maturano gli spermatozoi prima di uscire?',o:['Nell\'epididimo','Nella prostata','Nella vescica'],d:['','La prostata produce una parte del liquido seminale.','La vescica raccoglie l\'urina.']},
+ {s:'01',q:'Perché i testicoli stanno nello scroto, fuori dall\'addome?',o:['Perché serve una temperatura un po\' più bassa','Perché dentro non c\'è spazio','Per stare vicino alla vescica'],d:['','Non è una questione di spazio, conta la temperatura.','La vicinanza alla vescica non ha un ruolo.']},
+ {s:'04',q:'Quale parte del follicolo resta nell\'ovaia dopo l\'ovulazione?',o:['Il corpo luteo','L\'ovocita','L\'endometrio'],d:['','L\'ovocita è uscito dal follicolo.','L\'endometrio è nell\'utero.']},
+ {s:'04',q:'Quale ormone domina nella fase luteale?',o:['Il progesterone','L\'FSH','L\'LH'],d:['','L\'FSH è più importante all\'inizio del ciclo, quando crescono i follicoli.','L\'LH ha il suo picco poco prima dell\'ovulazione.']},
+ {s:'04',q:'Se inizia una gravidanza, che cosa mantiene attivo il corpo luteo?',o:['L\'ormone hCG prodotto dal trofoblasto','Un nuovo picco di LH','La mestruazione'],d:['','Non c\'è un secondo picco di LH, il segnale arriva dall\'embrione.','Se inizia una gravidanza la mestruazione non arriva.']},
+ {s:'04',q:'Nei cicli più lunghi o più corti di 28 giorni, quale fase cambia di più?',o:['La follicolare','La luteale','Cambiano sempre allo stesso modo'],d:['','La luteale resta vicina ai 14 giorni.','La luteale è più costante, la follicolare varia di più.']},
  /* INIZIO SCHEDA 05 (domande) */
+ {s:'05',q:'Che cosa passa dalla placenta al feto?',o:['Ossigeno e sostanze nutritive','Il cibo già masticato','Aria'],d:['','Il feto non riceve cibo, ma sostanze nutritive sciolte nel sangue.','I polmoni del feto non respirano aria, l\'ossigeno arriva con il sangue.']},
+ {s:'05',q:'Che cosa collega il feto alla placenta?',o:['Il cordone ombelicale','La tuba uterina','La cervice'],d:['','La tuba uterina collega la zona dell\'ovaia all\'utero.','La cervice è la parte bassa dell\'utero.']},
+ {s:'05',q:'Qual è l\'ordine delle tre fasi del parto?',o:['Dilatazione, nascita, espulsione della placenta','Nascita, dilatazione, espulsione della placenta','Espulsione della placenta, dilatazione, nascita'],d:['','Prima della nascita la cervice deve aprirsi.','La placenta esce per ultima.']},
  {s:'05',q:'Circa quanti giorni dopo la fecondazione la blastocisti si attacca all\'utero?',o:['Circa 6','Circa 1','Circa 40'],d:['','Dopo un solo giorno lo zigote è ancora nella tuba.','Quaranta sono le settimane di una gravidanza, non i giorni.']},
  {s:'05',q:'Da quando si parla di feto?',o:['Dalla fine della decima settimana','Dal primo giorno','Dal momento della nascita'],d:['','Nei primi giorni si parla di zigote e poi di embrione.','Alla nascita il feto è già nato, si parla di neonato.']},
  {s:'05',q:'Quanto dura in media una gravidanza, contando dall\'ultima mestruazione?',o:['40 settimane','20 settimane','60 settimane'],d:['','Venti settimane sono circa la metà.','Sessanta settimane sono troppe.']}
@@ -1134,8 +1365,8 @@ function fine(){
  $('qAgain').onclick=avviaQuiz;}
 })();
 </script>
-<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Gli apparati riproduttori femminile e maschile in sezione schematica, la fecondazione e lo sviluppo fino all'impianto in un film 3D, il ciclo mestruale e le tappe fino alla nascita.</p>
-<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Ovaie che producono cellule uovo e ormoni, tube uterine dove spesso avviene la fecondazione, utero muscolare a forma di pera con endometrio, cervice come collo dell'utero, vagina, vulva come organi genitali esterni. <a href="https://en.wikipedia.org/wiki/Female_reproductive_system" target="_blank" rel="noopener">Wikipedia, Female reproductive system</a></li><li>Testicoli che producono spermatozoi e testosterone, scroto, epididimo dove gli spermatozoi maturano, dotto deferente, vescicole seminali, prostata, uretra per seme e urina. <a href="https://en.wikipedia.org/wiki/Male_reproductive_system" target="_blank" rel="noopener">Wikipedia, Male reproductive system</a></li><li>Ovaie che producono estrogeni e progesterone sotto l'azione degli ormoni dell'ipofisi, fasi del ciclo, mestruazione di 4-8 giorni, ovulazione dopo il picco di LH, ovocita fecondabile per circa 12 ore, spermatozoi vitali 3-5 giorni, fase luteale di circa 14 giorni, corpo luteo che degenera. <a href="https://www.merckmanuals.com/home/women-s-health-issues/biology-of-the-female-reproductive-system/menstrual-cycle" target="_blank" rel="noopener">MSD Manual, Menstrual cycle</a></li><li>Ovocita di circa 0,1 mm di diametro. <a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111184" target="_blank" rel="noopener">BioNumbers, Egg diameter</a></li><li>Spermatozoo lungo circa 50 µm, con testa, tratto intermedio e coda. <a href="https://embryology.med.unsw.edu.au/embryology/index.php/BGDA_Practical_3_-_Gametogenesis" target="_blank" rel="noopener">UNSW Embryology, Gametogenesis</a></li><li>Gameti con 23 cromosomi e zigote con 46. <a href="https://www.embryology.ch/old/anglais/cgametogen/objectgametogen01.html" target="_blank" rel="noopener">Embryology.ch, Gametogenesis</a></li><li>Acrosoma con enzimi che digeriscono la zona pellucida, fusione delle membrane, granuli corticali che impediscono l'ingresso di altri spermatozoi, seconda divisione meiotica completata con il secondo globulo polare, pronuclei maschile e femminile. <a href="https://en.wikipedia.org/wiki/Fertilisation" target="_blank" rel="noopener">Wikipedia, Fertilisation</a>; <a href="https://embryology.med.unsw.edu.au/embryology/index.php/Fertilization" target="_blank" rel="noopener">UNSW Embryology, Fertilization</a></li><li>Zigote che si divide senza crescere, morula, blastocisti con massa cellulare interna, trofoblasto e blastocele, uscita dalla zona pellucida, tempi indicativi. <a href="https://en.wikipedia.org/wiki/Blastocyst" target="_blank" rel="noopener">Wikipedia, Blastocyst</a></li><li>Impianto che comincia intorno al giorno 6-7 e si completa in circa dieci giorni, con il trofoblasto che penetra nell'endometrio. <a href="https://en.wikipedia.org/wiki/Implantation_(embryology)" target="_blank" rel="noopener">Wikipedia, Implantation</a></li><!-- INIZIO SCHEDA 05 (fonti) --><li>Zigote che raggiunge l'utero in 3-5 giorni, blastocisti che si impianta dopo circa 6 giorni, impianto completo al nono o decimo giorno, cuore che pompa verso la quinta settimana, organi principali iniziati a 8 settimane, placenta, fase fetale dalla fine della decima settimana. <a href="https://www.merckmanuals.com/home/women-s-health-issues/normal-pregnancy/stages-of-development-of-the-fetus" target="_blank" rel="noopener">MSD Manual, Stages of development of the fetus</a></li><li>Gravidanza di circa 40 settimane dall'ultimo ciclo e trimestri. <a href="https://nichd.nih.gov/health/topics/pregnancy/conditioninfo" target="_blank" rel="noopener">NICHD, About pregnancy</a>; <a href="https://www.msdmanuals.com/home/multimedia/table/pregnancy-week-by-week" target="_blank" rel="noopener">MSD Manual, Pregnancy week by week</a></li><li>Travaglio e parto per via vaginale o con taglio cesareo. <a href="https://www.nichd.nih.gov/health/topics/pregnancy" target="_blank" rel="noopener">NICHD, Pregnancy</a></li><!-- FINE SCHEDA 05 (fonti) --><li>Utero di solito piegato in avanti, sopra la vescica. <a href="https://en.wikipedia.org/wiki/Uterus" target="_blank" rel="noopener">Wikipedia, Uterus</a></li><li>Forma dell'utero e delle ovaie, dai modelli 3D dello Human Reference Atlas (HuBMAP), modificati. <a href="https://3d.nih.gov/entries/3DPX-020996" target="_blank" rel="noopener">NIH 3D, Uterus</a>; <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">Human Reference Atlas</a>, licenza <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Gli apparati riproduttori femminile e maschile in 3D da ruotare e aprire, la fecondazione e lo sviluppo fino all'impianto, il ciclo mestruale con ovaia, endometrio e ormoni giorno per giorno, la gravidanza settimana per settimana e le tre fasi del parto.</p>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Ovaie che producono cellule uovo e ormoni, tube uterine dove spesso avviene la fecondazione, utero muscolare a forma di pera con endometrio, cervice come collo dell'utero, vagina, vulva come organi genitali esterni. <a href="https://en.wikipedia.org/wiki/Female_reproductive_system" target="_blank" rel="noopener">Wikipedia, Female reproductive system</a></li><li>Testicoli che producono spermatozoi e testosterone, scroto, epididimo dove gli spermatozoi maturano, dotto deferente, vescicole seminali, prostata, uretra per seme e urina. <a href="https://en.wikipedia.org/wiki/Male_reproductive_system" target="_blank" rel="noopener">Wikipedia, Male reproductive system</a></li><li>Ovaie che producono estrogeni e progesterone sotto l'azione degli ormoni dell'ipofisi, fasi del ciclo, mestruazione di 4-8 giorni, ovulazione dopo il picco di LH, ovocita fecondabile per circa 12 ore, spermatozoi vitali 3-5 giorni, fase luteale di circa 14 giorni, corpo luteo che degenera. <a href="https://www.merckmanuals.com/home/women-s-health-issues/biology-of-the-female-reproductive-system/menstrual-cycle" target="_blank" rel="noopener">MSD Manual, Menstrual cycle</a></li><li>Ovocita di circa 0,1 mm di diametro. <a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111184" target="_blank" rel="noopener">BioNumbers, Egg diameter</a></li><li>Spermatozoo lungo circa 50 µm, con testa, tratto intermedio e coda. <a href="https://embryology.med.unsw.edu.au/embryology/index.php/BGDA_Practical_3_-_Gametogenesis" target="_blank" rel="noopener">UNSW Embryology, Gametogenesis</a></li><li>Gameti con 23 cromosomi e zigote con 46. <a href="https://www.embryology.ch/old/anglais/cgametogen/objectgametogen01.html" target="_blank" rel="noopener">Embryology.ch, Gametogenesis</a></li><li>Acrosoma con enzimi che digeriscono la zona pellucida, fusione delle membrane, granuli corticali che impediscono l'ingresso di altri spermatozoi, seconda divisione meiotica completata con il secondo globulo polare, pronuclei maschile e femminile. <a href="https://en.wikipedia.org/wiki/Fertilisation" target="_blank" rel="noopener">Wikipedia, Fertilisation</a>; <a href="https://embryology.med.unsw.edu.au/embryology/index.php/Fertilization" target="_blank" rel="noopener">UNSW Embryology, Fertilization</a></li><li>Zigote che si divide senza crescere, morula, blastocisti con massa cellulare interna, trofoblasto e blastocele, uscita dalla zona pellucida, tempi indicativi. <a href="https://en.wikipedia.org/wiki/Blastocyst" target="_blank" rel="noopener">Wikipedia, Blastocyst</a></li><li>Impianto che comincia intorno al giorno 6-7 e si completa in circa dieci giorni, con il trofoblasto che penetra nell'endometrio. <a href="https://en.wikipedia.org/wiki/Implantation_(embryology)" target="_blank" rel="noopener">Wikipedia, Implantation</a></li><li>Estradiolo medio 48, 118, 121 e 95 pg/mL e progesterone medio 1,3, 2,0, 8,5 e 6,1 ng/mL in quattro momenti del ciclo. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4153833/table/T2" target="_blank" rel="noopener">PMC4153833, tabella 2</a></li><li>Follicolo dominante scelto a circa 10 mm, endometrio di circa 4 mm dopo la mestruazione e 10 mm all'ovulazione (valori precisi 4,4 e 10,4 mm). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2891966/" target="_blank" rel="noopener">PMC2891966</a></li><li>Endometrio fino a 16 mm nella fase secretiva. <a href="https://radiopaedia.org/articles/endometrium" target="_blank" rel="noopener">Radiopaedia, Endometrium</a></li><li>Fase luteale vicina ai 14 giorni e fase follicolare più variabile. <a href="https://www.ncbi.nlm.nih.gov/books/NBK279054/" target="_blank" rel="noopener">Endotext, The normal menstrual cycle</a></li><li>Ormone hCG prodotto dal trofoblasto, che mantiene il corpo luteo e il progesterone. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3208730/" target="_blank" rel="noopener">PMC3208730</a></li><!-- INIZIO SCHEDA 05 (fonti) --><li>Lunghezza e peso per settimana, valori medi. <a href="https://perinatology.com/Reference/Fetal%20development.htm" target="_blank" rel="noopener">Perinatology, Fetal development</a></li><li>Che cosa si forma settimana per settimana. <a href="https://medlineplus.gov/ency/article/002398.htm" target="_blank" rel="noopener">MedlinePlus, Fetal development</a></li><li>Cervice aperta fino a 10 cm, nascita da 20 minuti ad alcune ore, placenta di solito entro 30 minuti. <a href="https://www.nichd.nih.gov/health/topics/labor-delivery/topicinfo/stages" target="_blank" rel="noopener">NICHD, Stages of labor</a></li><li>Embrioni dalla sesta alla decima settimana, modelli 3D Carnegie Human Embryo di kbrowne, modificati. <a href="https://3d.nih.gov/entries/16955" target="_blank" rel="noopener">stadio 12</a>, <a href="https://3d.nih.gov/entries/16954" target="_blank" rel="noopener">stadio 14</a>, <a href="https://3d.nih.gov/entries/16953" target="_blank" rel="noopener">stadio 16</a>, <a href="https://3d.nih.gov/entries/16952" target="_blank" rel="noopener">stadio 18</a>, <a href="https://3d.nih.gov/entries/16951" target="_blank" rel="noopener">stadio 20</a>, <a href="https://3d.nih.gov/entries/16950" target="_blank" rel="noopener">stadio 23</a>, NIH 3D, licenza CC BY</li><li>Feto, dal modello libero MakeHuman messo in posa e modificato. <a href="https://github.com/makehumancommunity/makehuman" target="_blank" rel="noopener">MakeHuman</a>, licenza CC0</li><li>Zigote che raggiunge l'utero in 3-5 giorni, blastocisti che si impianta dopo circa 6 giorni, impianto completo al nono o decimo giorno, cuore che pompa verso la quinta settimana, organi principali iniziati a 8 settimane, placenta, fase fetale dalla fine della decima settimana. <a href="https://www.merckmanuals.com/home/women-s-health-issues/normal-pregnancy/stages-of-development-of-the-fetus" target="_blank" rel="noopener">MSD Manual, Stages of development of the fetus</a></li><li>Gravidanza di circa 40 settimane dall'ultimo ciclo e trimestri. <a href="https://nichd.nih.gov/health/topics/pregnancy/conditioninfo" target="_blank" rel="noopener">NICHD, About pregnancy</a>; <a href="https://www.msdmanuals.com/home/multimedia/table/pregnancy-week-by-week" target="_blank" rel="noopener">MSD Manual, Pregnancy week by week</a></li><li>Travaglio e parto per via vaginale o con taglio cesareo. <a href="https://www.nichd.nih.gov/health/topics/pregnancy" target="_blank" rel="noopener">NICHD, Pregnancy</a></li><!-- FINE SCHEDA 05 (fonti) --><li>Utero di solito piegato in avanti, sopra la vescica. <a href="https://en.wikipedia.org/wiki/Uterus" target="_blank" rel="noopener">Wikipedia, Uterus</a></li><li>Forma dell'utero, delle ovaie e della placenta, dai modelli 3D dello Human Reference Atlas (HuBMAP), modificati. <a href="https://3d.nih.gov/entries/3DPX-020996" target="_blank" rel="noopener">NIH 3D, Uterus</a>; <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">Human Reference Atlas</a>, licenza <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Organi maschili e parti vicine, modificati, da BodyParts3D, © The Database Center for Life Science, licenza CC Attribution 4.0 International. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Anatomia</a>
 <script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
