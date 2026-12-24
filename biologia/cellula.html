@@ -100,7 +100,7 @@ button{font-family:inherit;cursor:pointer}
 /* ---- 02 L'osmosi: modalità console (24 nov 2026) ----
    Le due vasche occupano lo schermo (in verticale una alla volta, con Animali e Piante in alto);
    concentrazione, Ipotonica, Isotonica, Ipertonica e Reset su pannelli; legenda e testi solo nella pagina.
-   Il pulsante della modalità sta nel riquadro dei comandi, accanto a Reset: vale per tutte e due le vasche. */
+   Il pulsante della modalità sta dentro ogni vasca, come nelle altre scene; in console resta solo #oIntero, per uscire. */
 .pannello-o{display:none}
 #p-osmosi.intero{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--pan:#232b3b;--bordo:#2a3850}
 #p-osmosi.intero .pannello-o{display:block;position:absolute;z-index:2;background:var(--pan);border:1px solid var(--bordo);border-radius:16px}
@@ -118,12 +118,15 @@ button{font-family:inherit;cursor:pointer}
 #p-osmosi.intero .ctrl .chip::before{display:none}
 #p-osmosi.intero .ctrl .chip{background:var(--chip);color:#1a2333;border-color:rgba(0,0,0,.25);font-weight:700}
 #p-osmosi.intero .ctrl .chip:active{transform:translateY(1px);box-shadow:none}
-#p-osmosi.intero #resetBtn{width:46px;height:46px;border-radius:50%;padding:0;font-size:0;background:#1a2333;border:1px solid #34476b;color:#e6ecf5;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
-#p-osmosi.intero #resetBtn::before{content:"\21BB";font-size:22px;line-height:1}
+#p-osmosi.intero #resetBtn{width:56px;height:56px;min-width:0;border-radius:50%;padding:0;font-size:12px;line-height:1.05;text-align:center;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(111,208,140,.2),inset 0 -4px 0 rgba(0,0,0,.25)}
+/* cellula danneggiata: Reset pulsa, è l'unico modo per ricominciare */
+@keyframes richiamo{50%{box-shadow:0 0 0 7px rgba(111,208,140,.45)}}
+#p-osmosi #resetBtn.richiama{animation:richiamo 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#p-osmosi #resetBtn.richiama{animation:none;outline:3px solid #fff}}
 #p-osmosi.intero .bar input::-webkit-slider-thumb{width:30px;height:30px;margin-top:-2px}
 #p-osmosi.intero .bar input::-moz-range-thumb{width:24px;height:24px}
-/* il pulsante della modalità sta nel riquadro dei comandi, che vale per tutte e due le vasche */
-#oIntero{position:static}
+/* fuori dalla console il pulsante è dentro le vasche, in console c'è solo quello per uscire */
+#p-osmosi:not(.intero) #oIntero,#p-osmosi.intero .oConsole{display:none!important}
 #p-osmosi.intero #oIntero{position:absolute;z-index:5}
 /* verticale: una vasca alla volta */
 @media(orientation:portrait){
@@ -136,7 +139,7 @@ button{font-family:inherit;cursor:pointer}
  #p-osmosi.intero .pannello-o{left:calc(12px + var(--sl));right:calc(12px + var(--sr));bottom:calc(12px + var(--sb));height:146px}
  #p-osmosi.intero .pannello-o.barra-o{display:none}
  #p-osmosi.intero #zoneLbl{left:calc(26px + var(--sl));bottom:calc(122px + var(--sb))}
- #p-osmosi.intero #resetBtn{right:calc(22px + var(--sr));bottom:calc(104px + var(--sb))}
+ #p-osmosi.intero #resetBtn{right:calc(20px + var(--sr));bottom:calc(88px + var(--sb))}
  #p-osmosi.intero .ctrl .chips{left:calc(22px + var(--sl));right:calc(22px + var(--sr));bottom:calc(60px + var(--sb));justify-content:center;flex-wrap:nowrap}
  #p-osmosi.intero .bar{left:calc(34px + var(--sl));right:calc(34px + var(--sr));bottom:calc(30px + var(--sb))}}
 /* orizzontale (telefono, desktop, LIM): colonna sinistra con soluzione e comandi, due vasche affiancate, barra in basso */
@@ -148,7 +151,7 @@ button{font-family:inherit;cursor:pointer}
  #p-osmosi.intero .pannello-o.barra-o{left:calc(220px + var(--sl));right:calc(12px + var(--sr));top:auto;width:auto;height:56px}
  #p-osmosi.intero #zoneLbl{left:calc(24px + var(--sl));top:calc(26px + var(--st));width:172px}
  #p-osmosi.intero .ctrl .chips{left:calc(22px + var(--sl));top:calc(70px + var(--st));width:180px;flex-direction:row;justify-content:space-between}
- #p-osmosi.intero .ctrl .chip{width:56px;height:56px}
+ #p-osmosi.intero .ctrl .chip{width:54px;height:54px;font-size:10.5px}
  #p-osmosi.intero #resetBtn{left:calc(84px + var(--sl));top:calc(150px + var(--st))}
  #p-osmosi.intero #oIntero{left:calc(24px + var(--sl));bottom:calc(24px + var(--sb))}
  #p-osmosi.intero .bar{left:calc(244px + var(--sl));right:calc(36px + var(--sr));bottom:calc(32px + var(--sb))}}
@@ -241,7 +244,7 @@ button{font-family:inherit;cursor:pointer}
  #p-osmosi.intero #oIntero,#p-osmosi.intero .vista-o{left:auto;bottom:auto;right:calc(28px + var(--sr))}
  #p-osmosi.intero #oIntero{top:calc(26px + var(--st))}
  #p-osmosi.intero #oVista{top:calc(72px + var(--st))}#p-osmosi.intero #oPiu{top:calc(118px + var(--st))}#p-osmosi.intero #oMeno{top:calc(164px + var(--st))}
- #p-osmosi.intero #resetBtn{left:auto;top:auto;right:calc(23px + var(--sr));bottom:calc(26px + var(--sb))}}
+ #p-osmosi.intero #resetBtn{left:auto;top:auto;right:calc(18px + var(--sr));bottom:calc(26px + var(--sb))}}
 </style>
 <link rel="stylesheet" href="../animazioni.css">
 </head>
@@ -299,7 +302,7 @@ button{font-family:inherit;cursor:pointer}
           <button class="chip" data-c="50" style="--chip:#EDEDED">Isotonica</button>
           <button class="chip" data-c="85" style="--chip:#F5D6D6">Ipertonica</button>
         </div>
-        <button class="azione link" id="resetBtn">↻ Reset</button>
+        <button class="azione primaria" id="resetBtn">↻ Reset</button>
         <button class="comando-scena" id="oIntero"></button><button class="comando-scena vista-o" id="oVista" aria-label="Reset vista" title="Reset vista"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button><button class="comando-scena vista-o" id="oPiu" aria-label="Avvicina" title="Avvicina">+</button><button class="comando-scena vista-o" id="oMeno" aria-label="Allontana" title="Allontana">−</button>
       </div>
     </div>
@@ -317,11 +320,11 @@ button{font-family:inherit;cursor:pointer}
     <button data-v="P" aria-pressed="false"><span class="pt" style="background:#E2F0D9"></span>Piante</button>
   </div>
   <div class="duo" id="duo" data-show="A">
-    <div class="card" id="cardA"><h3>Animali</h3><div class="chips" id="tipoA" role="group" aria-label="Cellula animale da osservare" style="margin:0 0 10px"><button class="chip attivo" data-a="cell" aria-pressed="true" style="--chip:#FCE4D6">Cellula animale</button><button class="chip" data-a="rbc" aria-pressed="false" style="--chip:#C0392B">Globulo rosso</button></div><div class="view" id="vA"><div class="tint"></div><button class="comando-scena resetvista" aria-label="Reset vista" title="Reset vista" style="right:8px;top:8px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div><div class="status" id="stA"></div></div>
-    <div class="card" id="cardP"><h3>Piante</h3><div class="chips spaziatore" aria-hidden="true" style="margin:0 0 10px;visibility:hidden"><button class="chip" tabindex="-1" disabled>Cellula vegetale</button></div><div class="view" id="vP"><div class="tint"></div><button class="comando-scena resetvista" aria-label="Reset vista" title="Reset vista" style="right:8px;top:8px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div><div class="status" id="stP"></div></div>
+    <div class="card" id="cardA"><h3>Animali</h3><div class="chips" id="tipoA" role="group" aria-label="Cellula animale da osservare" style="margin:0 0 10px"><button class="chip attivo" data-a="cell" aria-pressed="true" style="--chip:#FCE4D6">Cellula animale</button><button class="chip" data-a="rbc" aria-pressed="false" style="--chip:#C0392B">Globulo rosso</button></div><div class="view" id="vA"><div class="tint"></div><button class="comando-scena oConsole" style="right:8px;top:8px;z-index:3"></button><button class="comando-scena resetvista" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div><div class="status" id="stA"></div></div>
+    <div class="card" id="cardP"><h3>Piante</h3><div class="chips spaziatore" aria-hidden="true" style="margin:0 0 10px;visibility:hidden"><button class="chip" tabindex="-1" disabled>Cellula vegetale</button></div><div class="view" id="vP"><div class="tint"></div><button class="comando-scena oConsole" style="right:8px;top:8px;z-index:3"></button><button class="comando-scena resetvista" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div><div class="status" id="stP"></div></div>
   </div>
   <div class="small solo-pagina">Trascina sulla vasca per ruotarla (animale e pianta ruotano insieme); pizzica o usa la rotella per ingrandire.</div>
-  <div class="proft solo-pagina"><img src="../immagini/prof_t/prof_t_biologo_microscopio.webp" alt="Prof. T biologo"><div class="fumetto">Sposta il cursore o tocca Ipotonica e Ipertonica, poi guarda da che parte vanno le gocce d'acqua. Prova anche la modalità console, in alto a destra nella vasca.</div></div>
+  <div class="proft solo-pagina"><img src="../immagini/prof_t/prof_t_biologo_microscopio.webp" alt="Prof. T biologo"><div class="fumetto">Sposta il cursore o tocca Ipotonica e Ipertonica, poi guarda da che parte vanno le gocce d'acqua. Prova anche la modalità console, in alto a destra in ogni vasca.</div></div>
   <div class="anchor solo-pagina">L'acqua si muove dove c'è meno acqua libera, cioè dove c'è più soluto.</div>
   </section>
 
@@ -990,7 +993,7 @@ function attachControls(cv){
 }
 document.querySelectorAll('.resetvista,#oVista').forEach(b=>b.onclick=()=>{CAM.th=-.65;CAM.ph=1.2;CAM.rad=10.5;dirty=1;});
 [['#oPiu',.85],['#oMeno',1.18]].forEach(([k,f])=>$(k).onclick=()=>{CAM.rad=clamp(CAM.rad*f,6.5,15);dirty=1;});
-schermoIntero(document.getElementById('p-osmosi'),document.getElementById('oIntero'),()=>{dirty=1;});
+schermoIntero(document.getElementById('p-osmosi'),document.querySelectorAll('.oConsole,#oIntero'),()=>{dirty=1;});
 
 // ---------- stato e animazione (le cellule inseguono la barra con un po' di ritardo) ----------
 if(!R3){document.querySelectorAll('.view').forEach(v=>v.innerHTML='<p style="padding:16px;color:#5c6572">'+MSG_3D+'</p>');return;}
@@ -1006,6 +1009,7 @@ function refresh(){
  if(S.A==='cren')ta="<span class='warn'>Crenatura irreversibile.</span> La disidratazione è stata troppo forte e la cellula non si riprende. Premi Reset per una nuova cellula.";
  if(stA.dataset.t!==ta){stA.innerHTML=ta;stA.dataset.t=ta;}
  const tp=z==='iper'&&S.xp>.35?TEXT.plasmo:TEXT.vegetale[z];if(stP.dataset.t!==tp){stP.innerHTML=tp;stP.dataset.t=tp;}
+ $('#resetBtn').classList.toggle('richiama',S.A!=='ok');
  zoneLbl.textContent=ZN[z];dirty=1;}
 function step(now){
  const dt=Math.max(0,Math.min(.05,(now-S.last)/1000||.016)),f=1-Math.exp(-dt/.35);S.last=now;S.xp+=(S.xt-S.xp)*f;
