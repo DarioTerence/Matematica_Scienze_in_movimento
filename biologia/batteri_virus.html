@@ -593,8 +593,8 @@ function Scena(el){
   var EX=[[10,0],[5.6,7.4],[-5.4,7.8],[-10,.6],[-5.8,-7.2],[5.2,-7.6]];
   function prisma(pts,h,bv){var sh=new THREE.Shape();pts.forEach(function(q,k){k?sh.lineTo(q[0],q[1]):sh.moveTo(q[0],q[1]);});sh.closePath();
    var ge=new THREE.ExtrudeGeometry(sh,{depth:h-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:6,curveSegments:4});ge.rotateX(-PI/2);ge.translate(0,bv,0);ge.computeVertexNormals();return ge;}
-  var mPa=M(0x3f7f2b,{r:.72,cc:.12,sh:.35,shc:0x9fce74,g:'fibre',gs:1.5,gf:.45,gt:1});mPa.sheenRoughness=.5;
-  var mLa=M(0x5d9440,{r:.75,cc:.1,sh:.3,shc:0xb4d98c,g:'fibre',gs:1.5,gf:.45,gt:1});
+  var mPa=M(0x2c651f,{r:.72,cc:.12,sh:.35,shc:0x7fae58,g:'fibre',gs:1.5,gf:.45,gt:1});mPa.sheenRoughness=.5;
+  var mLa=M(0x3b7a2b,{r:.75,cc:.1,sh:.3,shc:0x8fc06a,g:'fibre',gs:1.5,gf:.45,gt:1});
   gc.add(new THREE.Mesh(BK.prismaMorbido(EX,Hc-.5,.03),mPa));
   /* lamelle: dal vertice verso l'esterno, nella direzione media dei due lati, alte quanto la cellula */
   EX.forEach(function(q,k){var v=new THREE.Vector2(q[0],q[1]).normalize(),L=3.2,w=.55,px=-v.y*w,py=v.x*w;
