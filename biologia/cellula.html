@@ -100,7 +100,7 @@ button{font-family:inherit;cursor:pointer}
 /* ---- 02 L'osmosi: modalità console (24 nov 2026) ----
    Le due vasche occupano lo schermo (in verticale una alla volta, con Animali e Piante in alto);
    concentrazione, Ipotonica, Isotonica, Ipertonica e Reset su pannelli; legenda e testi solo nella pagina.
-   Il pulsante della modalità sta nel riquadro dei comandi, accanto a Reset: vale per tutte e due le vasche. */
+   Il pulsante della modalità sta dentro ogni vasca, come nelle altre scene; in console resta solo #oIntero, per uscire. */
 .pannello-o{display:none}
 #p-osmosi.intero{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--pan:#232b3b;--bordo:#2a3850}
 #p-osmosi.intero .pannello-o{display:block;position:absolute;z-index:2;background:var(--pan);border:1px solid var(--bordo);border-radius:16px}
@@ -118,12 +118,15 @@ button{font-family:inherit;cursor:pointer}
 #p-osmosi.intero .ctrl .chip::before{display:none}
 #p-osmosi.intero .ctrl .chip{background:var(--chip);color:#1a2333;border-color:rgba(0,0,0,.25);font-weight:700}
 #p-osmosi.intero .ctrl .chip:active{transform:translateY(1px);box-shadow:none}
-#p-osmosi.intero #resetBtn{width:46px;height:46px;border-radius:50%;padding:0;font-size:0;background:#1a2333;border:1px solid #34476b;color:#e6ecf5;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
-#p-osmosi.intero #resetBtn::before{content:"\21BB";font-size:22px;line-height:1}
+#p-osmosi.intero #resetBtn{width:56px;height:56px;min-width:0;border-radius:50%;padding:0;font-size:12px;line-height:1.05;text-align:center;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(111,208,140,.2),inset 0 -4px 0 rgba(0,0,0,.25)}
+/* cellula danneggiata: Reset pulsa, è l'unico modo per ricominciare */
+@keyframes richiamo{50%{box-shadow:0 0 0 7px rgba(111,208,140,.45)}}
+#p-osmosi #resetBtn.richiama{animation:richiamo 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#p-osmosi #resetBtn.richiama{animation:none;outline:3px solid #fff}}
 #p-osmosi.intero .bar input::-webkit-slider-thumb{width:30px;height:30px;margin-top:-2px}
 #p-osmosi.intero .bar input::-moz-range-thumb{width:24px;height:24px}
-/* il pulsante della modalità sta nel riquadro dei comandi, che vale per tutte e due le vasche */
-#oIntero{position:static}
+/* fuori dalla console il pulsante è dentro le vasche, in console c'è solo quello per uscire */
+#p-osmosi:not(.intero) #oIntero,#p-osmosi.intero .oConsole{display:none!important}
 #p-osmosi.intero #oIntero{position:absolute;z-index:5}
 /* verticale: una vasca alla volta */
 @media(orientation:portrait){
@@ -136,7 +139,7 @@ button{font-family:inherit;cursor:pointer}
  #p-osmosi.intero .pannello-o{left:calc(12px + var(--sl));right:calc(12px + var(--sr));bottom:calc(12px + var(--sb));height:146px}
  #p-osmosi.intero .pannello-o.barra-o{display:none}
  #p-osmosi.intero #zoneLbl{left:calc(26px + var(--sl));bottom:calc(122px + var(--sb))}
- #p-osmosi.intero #resetBtn{right:calc(22px + var(--sr));bottom:calc(104px + var(--sb))}
+ #p-osmosi.intero #resetBtn{right:calc(20px + var(--sr));bottom:calc(88px + var(--sb))}
  #p-osmosi.intero .ctrl .chips{left:calc(22px + var(--sl));right:calc(22px + var(--sr));bottom:calc(60px + var(--sb));justify-content:center;flex-wrap:nowrap}
  #p-osmosi.intero .bar{left:calc(34px + var(--sl));right:calc(34px + var(--sr));bottom:calc(30px + var(--sb))}}
 /* orizzontale (telefono, desktop, LIM): colonna sinistra con soluzione e comandi, due vasche affiancate, barra in basso */
@@ -148,7 +151,7 @@ button{font-family:inherit;cursor:pointer}
  #p-osmosi.intero .pannello-o.barra-o{left:calc(220px + var(--sl));right:calc(12px + var(--sr));top:auto;width:auto;height:56px}
  #p-osmosi.intero #zoneLbl{left:calc(24px + var(--sl));top:calc(26px + var(--st));width:172px}
  #p-osmosi.intero .ctrl .chips{left:calc(22px + var(--sl));top:calc(70px + var(--st));width:180px;flex-direction:row;justify-content:space-between}
- #p-osmosi.intero .ctrl .chip{width:56px;height:56px}
+ #p-osmosi.intero .ctrl .chip{width:54px;height:54px;font-size:10.5px}
  #p-osmosi.intero #resetBtn{left:calc(84px + var(--sl));top:calc(150px + var(--st))}
  #p-osmosi.intero #oIntero{left:calc(24px + var(--sl));bottom:calc(24px + var(--sb))}
  #p-osmosi.intero .bar{left:calc(244px + var(--sl));right:calc(36px + var(--sr));bottom:calc(32px + var(--sb))}}
@@ -222,6 +225,26 @@ button{font-family:inherit;cursor:pointer}
 #p-cellula.intero .selettore{right:calc(24px + var(--sr))!important;left:auto!important;width:124px!important;top:calc(80px + var(--st))}
  #p-cellula.intero .desc-console{top:calc(150px + var(--st))}
  #p-cellula.intero .opzioni{top:auto;bottom:calc(20px + var(--sb))}}
+/* ---- 24 dic 2026: + e − anche qui, e nell'osmosi in orizzontale la colonna destra con i comandi della vista e Reset ---- */
+#p-cellula.intero #bPiu{top:calc(96px + var(--st))!important;right:calc(12px + var(--sr))!important}
+#p-cellula.intero #bMeno{top:calc(138px + var(--st))!important;right:calc(12px + var(--sr))!important}
+.vista-o{display:none!important}
+#p-osmosi.intero .resetvista{display:none}
+#p-osmosi.intero .vista-o{display:flex!important;position:absolute;z-index:5;right:calc(20px + var(--sr))}
+#p-osmosi.intero #oVista{top:calc(114px + var(--st))}#p-osmosi.intero #oPiu{top:calc(158px + var(--st))}#p-osmosi.intero #oMeno{top:calc(202px + var(--st))}
+#p-osmosi .pannello-o.destra-o{display:none}
+@media(orientation:landscape){
+ #p-cellula.intero #bPiu{top:calc(66px + var(--st))!important;right:calc(68px + var(--sr))!important}
+ #p-cellula.intero #bMeno{top:calc(66px + var(--st))!important;right:calc(26px + var(--sr))!important}
+ #p-cellula.intero .selettore{top:calc(120px + var(--st))}
+ #p-osmosi.intero .pannello-o.destra-o{display:block;left:auto;right:calc(12px + var(--sr));width:68px}
+ #p-osmosi.intero .duo{right:calc(92px + var(--sr))}
+ #p-osmosi.intero .pannello-o.barra-o{right:calc(92px + var(--sr))}
+ #p-osmosi.intero .bar{right:calc(116px + var(--sr))}
+ #p-osmosi.intero #oIntero,#p-osmosi.intero .vista-o{left:auto;bottom:auto;right:calc(28px + var(--sr))}
+ #p-osmosi.intero #oIntero{top:calc(26px + var(--st))}
+ #p-osmosi.intero #oVista{top:calc(72px + var(--st))}#p-osmosi.intero #oPiu{top:calc(118px + var(--st))}#p-osmosi.intero #oMeno{top:calc(164px + var(--st))}
+ #p-osmosi.intero #resetBtn{left:auto;top:auto;right:calc(18px + var(--sr));bottom:calc(26px + var(--sb))}}
 </style>
 <link rel="stylesheet" href="../animazioni.css">
 </head>
@@ -246,7 +269,7 @@ button{font-family:inherit;cursor:pointer}
   </div>
   <div class="main">
     <div class="scena-fissa-col">
-      <div id="stage" class="scena-fissa"><button class="comando-scena" id="bIntero" style="right:8px;top:8px;z-index:3"></button><button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div>
+      <div id="stage" class="scena-fissa"><button class="comando-scena" id="bIntero" style="right:8px;top:8px;z-index:3"></button><button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button><button class="comando-scena" id="bPiu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button><button class="comando-scena" id="bMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">−</button></div>
       <div class="pannello-c" aria-hidden="true"></div><div class="pannello-c destra" aria-hidden="true"></div><div class="pannello-c basso" aria-hidden="true"></div>
       <div class="selettore" id="cSel"><button class="freccia" data-d="-1" aria-label="Struttura precedente" title="Struttura precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="nome-parte" id="cNome"></span><button class="freccia" data-d="1" aria-label="Struttura successiva" title="Struttura successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
       <p class="desc-console" id="cDesc"></p>
@@ -269,7 +292,7 @@ button{font-family:inherit;cursor:pointer}
 
   <!-- ================= 02 L'OSMOSI ================= -->
   <section id="p-osmosi" class="hide" data-intero>
-  <div class="pannello-o" aria-hidden="true"></div><div class="pannello-o barra-o" aria-hidden="true"></div>
+  <div class="pannello-o" aria-hidden="true"></div><div class="pannello-o barra-o" aria-hidden="true"></div><div class="pannello-o destra-o" aria-hidden="true"></div>
   <div class="card ctrl">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
       <div class="zonebox" id="zoneLbl">Soluzione isotonica</div>
@@ -279,8 +302,8 @@ button{font-family:inherit;cursor:pointer}
           <button class="chip" data-c="50" style="--chip:#EDEDED">Isotonica</button>
           <button class="chip" data-c="85" style="--chip:#F5D6D6">Ipertonica</button>
         </div>
-        <button class="azione link" id="resetBtn">↻ Reset</button>
-        <button class="comando-scena" id="oIntero"></button>
+        <button class="azione primaria" id="resetBtn">↻ Reset</button>
+        <button class="comando-scena" id="oIntero"></button><button class="comando-scena vista-o" id="oVista" aria-label="Reset vista" title="Reset vista"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button><button class="comando-scena vista-o" id="oPiu" aria-label="Avvicina" title="Avvicina">+</button><button class="comando-scena vista-o" id="oMeno" aria-label="Allontana" title="Allontana">−</button>
       </div>
     </div>
     <div class="bar"><input type="range" id="conc" min="0" max="100" value="50" aria-label="Concentrazione di soluto nella soluzione esterna"></div>
@@ -297,11 +320,11 @@ button{font-family:inherit;cursor:pointer}
     <button data-v="P" aria-pressed="false"><span class="pt" style="background:#E2F0D9"></span>Piante</button>
   </div>
   <div class="duo" id="duo" data-show="A">
-    <div class="card" id="cardA"><h3>Animali</h3><div class="chips" id="tipoA" role="group" aria-label="Cellula animale da osservare" style="margin:0 0 10px"><button class="chip attivo" data-a="cell" aria-pressed="true" style="--chip:#FCE4D6">Cellula animale</button><button class="chip" data-a="rbc" aria-pressed="false" style="--chip:#C0392B">Globulo rosso</button></div><div class="view" id="vA"><div class="tint"></div><button class="comando-scena resetvista" aria-label="Reset vista" title="Reset vista" style="right:8px;top:8px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div><div class="status" id="stA"></div></div>
-    <div class="card" id="cardP"><h3>Piante</h3><div class="chips spaziatore" aria-hidden="true" style="margin:0 0 10px;visibility:hidden"><button class="chip" tabindex="-1" disabled>Cellula vegetale</button></div><div class="view" id="vP"><div class="tint"></div><button class="comando-scena resetvista" aria-label="Reset vista" title="Reset vista" style="right:8px;top:8px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div><div class="status" id="stP"></div></div>
+    <div class="card" id="cardA"><h3>Animali</h3><div class="chips" id="tipoA" role="group" aria-label="Cellula animale da osservare" style="margin:0 0 10px"><button class="chip attivo" data-a="cell" aria-pressed="true" style="--chip:#FCE4D6">Cellula animale</button><button class="chip" data-a="rbc" aria-pressed="false" style="--chip:#C0392B">Globulo rosso</button></div><div class="view" id="vA"><div class="tint"></div><button class="comando-scena oConsole" style="right:8px;top:8px;z-index:3"></button><button class="comando-scena resetvista" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div><div class="status" id="stA"></div></div>
+    <div class="card" id="cardP"><h3>Piante</h3><div class="chips spaziatore" aria-hidden="true" style="margin:0 0 10px;visibility:hidden"><button class="chip" tabindex="-1" disabled>Cellula vegetale</button></div><div class="view" id="vP"><div class="tint"></div><button class="comando-scena oConsole" style="right:8px;top:8px;z-index:3"></button><button class="comando-scena resetvista" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div><div class="status" id="stP"></div></div>
   </div>
   <div class="small solo-pagina">Trascina sulla vasca per ruotarla (animale e pianta ruotano insieme); pizzica o usa la rotella per ingrandire.</div>
-  <div class="proft solo-pagina"><img src="../immagini/prof_t/prof_t_biologo_microscopio.webp" alt="Prof. T biologo"><div class="fumetto">Sposta il cursore o tocca Ipotonica e Ipertonica, poi guarda da che parte vanno le gocce d'acqua. Prova anche la modalità console, in alto a destra nella vasca.</div></div>
+  <div class="proft solo-pagina"><img src="../immagini/prof_t/prof_t_biologo_microscopio.webp" alt="Prof. T biologo"><div class="fumetto">Sposta il cursore o tocca Ipotonica e Ipertonica, poi guarda da che parte vanno le gocce d'acqua. Prova anche la modalità console, in alto a destra in ogni vasca.</div></div>
   <div class="anchor solo-pagina">L'acqua si muove dove c'è meno acqua libera, cioè dove c'è più soluto.</div>
   </section>
 
@@ -310,8 +333,10 @@ button{font-family:inherit;cursor:pointer}
     <div class="card quiz" id="quiz"></div>
   </section>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../lib/three/three_r187.min.js"></script>
+<script src="../lib/kit_luce.js"></script>
 <script src="../animazioni.js"></script>
+<script src="cellula_kit.js"></script>
 <script src="organuli_3d.js"></script>
 <script>
 /* ================= COMUNE: un solo renderer 3D per tutta la pagina =================
@@ -319,7 +344,8 @@ button{font-family:inherit;cursor:pointer}
    Così la cellula e le due vasche dell'osmosi usano un solo contesto WebGL, anche quando si vedono insieme. */
 var R3=null;
 if(typeof THREE!=='undefined'){try{R3=new THREE.WebGLRenderer({antialias:true,alpha:true});R3.setPixelRatio(1);R3.localClippingEnabled=true;}catch(e){R3=null;}}
-function DPR(){return Math.min(window.devicePixelRatio||1,2);}
+var QUAL=1;   /* scende da sola se il dispositivo è lento (vedi l'osmosi) */
+function DPR(){return Math.max(.75,Math.min(window.devicePixelRatio||1,CellulaKit.leggero?1.6:2)*QUAL);}
 function disegna(scene,cam,cv){
  var w=cv.width,h=cv.height;if(!R3||!w||!h)return;
  var c=R3.domElement;if(c.width!==w||c.height!==h)R3.setSize(w,h,false);
@@ -331,8 +357,8 @@ var MSG_3D=typeof THREE==='undefined'?'Il modello 3D richiede la connessione a i
 /* ================= 01 LA CELLULA ================= */
 (function(){
 const $=s=>document.querySelector(s), stage=$('#stage'), PI=Math.PI, clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const MEMB_O=.4;   // opacità della membrana a riposo (0 = invisibile, 1 = opaca)
-const WALL_O=.42;  // opacità della parete cellulare a riposo
+const MEMB_O=.3;   // opacità della membrana a riposo (0 = invisibile, 1 = opaca)
+const WALL_O=.36;  // opacità della parete cellulare a riposo
 const HINT="Scegli una struttura dall'elenco o toccala nel modello. Il resto si attenua e vedi nome e funzione.";
 
 // ---------- testi (identici al 2D rev3) ----------
@@ -378,17 +404,24 @@ const GROUPS=[
 if(!R3){stage.insertAdjacentHTML('beforeend','<p class="hint" style="padding:16px">'+MSG_3D+'</p>');return;}
 const cv=document.createElement('canvas');stage.insertBefore(cv,stage.firstChild);
 const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(40,1,.1,50), cell=new THREE.Group();
-scene.add(cell,new THREE.AmbientLight(0xffffff,.75));
-const L1=new THREE.DirectionalLight(0xffffff,.6);L1.position.set(3,4,5);
-const L2=new THREE.DirectionalLight(0xffffff,.25);L2.position.set(-3,-2,-4);scene.add(L1,L2);
+scene.add(cell);
+const luce=KitLuce(R3,scene,{esposizione:1.02,ambiente:.5,hemi:.42,key:.8,fill:.25,mappa:CellulaKit.leggero?1024:2048,raggioOmbra:4});
+{const c=luce.key.shadow.camera;c.left=c.bottom=-2.6;c.right=c.top=2.6;c.updateProjectionMatrix();luce.key.position.set(-4,6,7);
+ // gli organuli stanno fermi: le ombre si ricalcolano solo quando cambia la cellula o la scelta
+ luce.key.shadow.autoUpdate=false;}
+const ombre=()=>{luce.key.shadow.needsUpdate=true;};
 
 const D2=THREE.DoubleSide, shellMats=[];
-const M=(c,o=1,x={})=>{const m=new THREE.MeshPhongMaterial(Object.assign({color:c,shininess:40,transparent:o<1,opacity:o},x));m.userData={o,t:o<1};return m;};
+const M=(c,o=1,x={})=>{const m=CellulaKit.mat(c,o,Object.assign({shininess:40},x));m.userData.o=o;m.userData.t=o<1;return m;};
 const sp=(r,s=24)=>new THREE.SphereGeometry(r,s,Math.round(s*.75));
 const S=(g,m,p,sc,ro)=>{const o=new THREE.Mesh(g,m);if(p)o.position.set(...p);if(sc)o.scale.set(...sc);if(ro)o.renderOrder=ro;return o;};
 const G=(k,p,r)=>{const g=new THREE.Group();g.userData.key=k;if(p)g.position.set(...p);if(r)g.rotation.set(...r);cell.add(g);return g;};
 // involucri semitrasparenti, tagliabili per la "vista aperta"
-const shell=(geo,col,o,ro,sc,x)=>{const m=M(col,o,Object.assign({side:D2,depthWrite:false},x||{}));shellMats.push(m);return S(geo,m,null,sc,ro);};
+// opzioni della grana: citoplasma granuloso visto dall'interno, membrana di lipidi, parete di fibre
+const CITO=d=>({grana:'morbida',scala:6,forza:.35,tinta:.8,dietro:8,dentro:d,bordo:0,roughness:.7}),
+ LIP={grana:'lipidi',scala:30,forza:.55,tinta:.7,dietro:0,roughness:.38,clearcoat:.4,clearcoatRoughness:.4},
+ FIB={grana:'fibre',scala:15,forza:.8,tinta:.9,roughness:.85};
+const shell=(geo,col,o,ro,sc,x)=>{const m=M(col,o,Object.assign({side:D2,depthWrite:false,bordo:.6},x||{}));shellMats.push(m);return S(geo,m,null,sc,ro);};
 // parallelepipedo a spigoli arrotondati (per la cellula vegetale)
 function rbox(hx,hy,hz,r,seg){seg=seg||36;
  const g=new THREE.BoxGeometry(hx*2,hy*2,hz*2,seg,seg,seg),p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3(),q=new THREE.Vector3();
@@ -406,8 +439,8 @@ const verso=(dir,asse)=>ORG.verso(dir,asse||V3(0,1,0));
 const ruota=(q,asse,ang)=>q.multiply(new THREE.Quaternion().setFromAxisAngle(asse,ang));
 function put(k,obj,p,q){const g=G(k,p);if(q)g.quaternion.copy(q);g.add(obj);return g;}
 function buildAnimal(){
- G('citoplasma').add(shell(sp(1.55,48),0xFCE4D6,.4,0));
- put('membrana',ORG.membrana(1.6)).add(shell(sp(1.6,48),0xE0A070,MEMB_O,2,null,{shininess:90}));
+ G('citoplasma').add(shell(sp(1.52,64),0xFCE4D6,.12,0,null,CITO(0xF3C9AE)));
+ put('membrana',ORG.membrana(1.6,{dentro:0xE8B08A,zuccheri:0x7FB0A0,nz:150})).add(shell(sp(1.6,72),0xE0A070,MEMB_O,2,null,LIP));
  const N=V3(-.3,.25,.05),rn=.5;
  INFO={N,rn,gs:.75,mem:d=>d.clone().normalize().multiplyScalar(1.6)};
  // lo spicchio aperto del nucleo (bisettrice x=z nel suo sistema) guarda verso la camera
@@ -434,11 +467,12 @@ function puntoRbox(hx,hy,hz,r){const bx=V3(hx-r,hy-r,hz-r),q=V3(0,0,0),sdf=p=>{q
   return {p,n:n.lengthSq()>1e-9?n.normalize():d.clone()};};}
 const versoCam=a=>ruota(verso(CAM,V3(0,0,1)),V3(0,0,1),a);
 function buildPlant(){
- G('citoplasma').add(shell(rbox(1.68,1.28,1.28,.3),0xE2F0D9,.4,0));
- put('membrana',ORG.membrana(1,{col:0x5B8A3E,prot:0x3F6E2A,n:60,oi:.1,interna:rbox(1.69,1.29,1.29,.29),punto:puntoRbox(1.72,1.32,1.32,.32)}))
-  .add(shell(rbox(1.72,1.32,1.32,.32),0x5B8A3E,MEMB_O,2,null,{shininess:90}));
+ G('citoplasma').add(shell(rbox(1.63,1.23,1.23,.25),0xE2F0D9,.12,0,null,CITO(0xC9E2B4)));
+ put('membrana',ORG.membrana(1,{col:0x5B8A3E,dentro:0xA9CC8C,teste:0x4C7F33,code:0xE6F2CF,prot:0x3F6E2A,n:60,interna:rbox(1.645,1.245,1.245,.25),punto:puntoRbox(1.72,1.32,1.32,.32)}))
+  .add(shell(rbox(1.72,1.32,1.32,.32),0x7FAE5C,MEMB_O*.8,2,null,LIP));
  // parete con il suo spessore: superficie esterna e interna
- {const g=G('parete');g.add(shell(rbox(1.86,1.46,1.46,.42),0x6B8F47,WALL_O,3),shell(rbox(1.77,1.37,1.37,.35),0xB5D196,WALL_O*.3,3));}
+ {const g=G('parete');g.add(shell(rbox(1.86,1.46,1.46,.42),0x86AB5A,WALL_O,3,null,Object.assign({dietro:1.2,dentro:0xBAD79A},FIB)),shell(rbox(1.77,1.37,1.37,.35),0xB5D196,WALL_O*.3,3));
+  g.userData.bordo=ORG.bordoTaglio(puntoRbox(1.86,1.46,1.46,.42),puntoRbox(1.755,1.355,1.355,.35),M(0x7DA04F,1,Object.assign({side:D2},FIB,{scala:26})));g.add(g.userData.bordo);}
  put('vacuolo',ORG.vacuolo([.95,.62,.68],{col:0x8EC6EA,o:.8}),[.45,-.2,-.1]);
  const N=V3(-1,.4,.3),rn=.36,qN=verso(CAM,V3(1,.35,1).normalize());
  {const pr=puntoRbox(1.72,1.32,1.32,.32);INFO={N,rn,gs:.6,mem:d=>pr(d.clone().normalize()).p};}
@@ -454,11 +488,15 @@ function buildPlant(){
  put('ribosomi',ORG.ribosomi(1.25,{col:0x375623,n:45,catene:3,evita:[[V3(.45,-.2,-.1),.95],[N,rn*1.7]]}));
 }
 function buildFungus(){
- G('citoplasma').add(shell(sp(1,48),0xEAE1F4,.4,0,[1.5,1.12,1.12]));
- {const m=ORG.membrana(1,{col:0x9B7FC6,prot:0x6E54A0,n:50});m.scale.set(1.54,1.16,1.16);
-  put('membrana',m).add(shell(sp(1,48),0x9B7FC6,MEMB_O,2,[1.54,1.16,1.16],{shininess:90}));}
- {const g=G('parete');g.add(shell(sp(1,48),0x5B4688,WALL_O,3,[1.67,1.29,1.29]),shell(sp(1,48),0x7D67AA,WALL_O*.6,3,[1.6,1.22,1.22]));}
- put('vacuolo',ORG.vacuolo([.52,.42,.44],{col:0xC2AEE6,ton:0x8E76C2,dentro:0x8E76C2}),[.5,-.2,-.15]);
+ // punto e normale di un ellissoide nella direzione d
+ const ell=(a,b)=>d=>{const p=d.clone().multiplyScalar(1/Math.hypot(d.x/a,d.y/b,d.z/b));return {p,n:V3(p.x/a/a,p.y/b/b,p.z/b/b).normalize()};},
+  eg=(a,b)=>new THREE.SphereGeometry(1,72,54).scale(a,b,b);
+ G('citoplasma').add(shell(eg(1.45,1.07),0xEAE1F4,.12,0,null,CITO(0xD6C6EA)));
+ put('membrana',ORG.membrana(1,{col:0x9B7FC6,dentro:0xB9A2DC,teste:0x7F62B4,code:0xEBDDF6,prot:0x6E54A0,n:50,interna:eg(1.465,1.085),punto:ell(1.54,1.16)}))
+  .add(shell(eg(1.54,1.16),0xA68CD0,MEMB_O*.8,2,null,LIP));
+ {const g=G('parete');g.add(shell(eg(1.67,1.29),0x9A86C6,WALL_O,3,null,Object.assign({dietro:1.2,dentro:0xC3B3E0},FIB)),shell(eg(1.6,1.22),0xCDBFE6,WALL_O*.3,3));
+  g.userData.bordo=ORG.bordoTaglio(ell(1.67,1.29),ell(1.575,1.195),M(0x8871B8,1,Object.assign({side:D2},FIB,{scala:26})));g.add(g.userData.bordo);}
+ put('vacuolo',ORG.vacuolo([.52,.42,.44],{col:0xD9CBF2,o:.82,ton:0x8E76C2,dentro:0x8E76C2}),[.5,-.2,-.15]);
  const N=V3(-.65,.3,.1),rn=.4,qN=verso(CAM,V3(1,.35,1).normalize());
  INFO={N,rn,gs:.5,mem:d=>{d=d.clone().normalize();return d.multiplyScalar(1/Math.hypot(d.x/1.54,d.y/1.16,d.z/1.16));}};
  put('nucleo',ORG.nucleo(rn),N.toArray(),qN);
@@ -495,7 +533,8 @@ const inf=k=>Object.assign({},B[k],TYPES[type].ov[k]);
 // ---------- taglio ("vista aperta") ----------
 const planes=[new THREE.Plane(new THREE.Vector3(1,0,0),0),new THREE.Plane(new THREE.Vector3(0,0,-1),0)];
 function setOpen(b){open=b;shellMats.forEach(m=>{m.clippingPlanes=b?planes:null;m.clipIntersection=true;m.needsUpdate=true;});
- $('#bOpen').setAttribute('aria-checked',b);dirty=1;}
+ cell.traverse(o=>{if(o.userData.bordo)o.userData.bordo.visible=b;});
+ $('#bOpen').setAttribute('aria-checked',b);ombre();dirty=1;}
 
 // ---------- selezione ----------
 function buildChips(){const box=$('#groups');box.innerHTML='';chips=[];
@@ -511,8 +550,8 @@ function sel(k){cur=k;const o=k&&inf(k);
  lavTesto();
  chips.forEach(c=>{const on=c.dataset.k==k;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);});
  cell.children.forEach(g=>{const on=g.userData.key==k;g.traverse(m=>{if(!m.isMesh)return;const mt=m.material,u=mt.userData,fade=k&&!on;
-  mt.transparent=fade?true:u.t;mt.opacity=fade?u.o*.18:u.o;if(on)mt.emissive.copy(mt.color).multiplyScalar(.38);else mt.emissive.setHex(0);mt.needsUpdate=true;});});
- dirty=1;}
+  mt.transparent=fade?true:u.t;m.castShadow=!!m.userData.fa&&!fade;mt.opacity=fade?u.o*.18:u.o;if(on)mt.emissive.copy(mt.color).multiplyScalar(.38);else mt.emissive.setHex(0);mt.needsUpdate=true;});});
+ ombre();dirty=1;}
 const rc=new THREE.Raycaster(), keyOf=o=>{while(o&&!o.userData.key)o=o.parent;return o&&o.userData.key;};
 function pick(e){const r=cv.getBoundingClientRect();
  rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);
@@ -527,6 +566,8 @@ function clear(){while(cell.children.length){const c=cell.children[0];cell.remov
  c.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});}shellMats.length=0;}
 function setType(t){type=t;clear();TYPES[t].build();
  cell.traverse(o=>{if(o.isMesh&&o.material.userData.clip&&!shellMats.includes(o.material))shellMats.push(o.material);});
+ // ombre: le fanno e le ricevono solo le parti piene, le superfici trasparenti le ricevono soltanto
+ cell.traverse(o=>{if(!o.isMesh)return;const u=o.material.userData;o.userData.fa=!u.t&&!u.clip;o.receiveShadow=true;});
  shells=cell.children.filter(g=>['citoplasma','membrana','parete'].includes(g.userData.key));
  orgs=cell.children.filter(g=>!shells.includes(g));
  buildChips();
@@ -554,8 +595,8 @@ const T_LAV={
 const HINT_LAV="La cellula è al lavoro. Tocca una struttura per seguire solo il traffico che la riguarda.";
 function lavTesto(){const e=$('#d2'),t=LAV.on&&(cur?T_LAV[cur]:HINT_LAV);e.hidden=!t;e.textContent=t||'';}
 // forme delle molecole
-const LM={};const lmat=(c,o)=>LM[c+'_'+(o||1)]||(LM[c+'_'+(o||1)]=new THREE.MeshPhongMaterial({color:c,shininess:60,emissive:new THREE.Color(c).multiplyScalar(.18),transparent:!!o,opacity:o||1}));
-function molecola(tipo,col){const g=new THREE.Group(),A=(r,c,p)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,12,9),lmat(c));if(p)m.position.set(...p);g.add(m);};
+const LM={};const lmat=(c,o)=>LM[c+'_'+(o||1)]||(LM[c+'_'+(o||1)]=new THREE.MeshPhysicalMaterial({color:c,roughness:.3,clearcoat:.5,emissive:new THREE.Color(c).multiplyScalar(.18),transparent:!!o,opacity:o||1}));
+function molecola(tipo,col){const g=new THREE.Group(),A=(r,c,p)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),lmat(c));if(p)m.position.set(...p);g.add(m);};
  if(tipo=='o2'){A(.028,0xE0453A,[-.022,0,0]);A(.028,0xE0453A,[.022,0,0]);}
  else if(tipo=='co2'){A(.03,0x4A4A4A);A(.024,0xE0453A,[-.045,0,0]);A(.024,0xE0453A,[.045,0,0]);}
  else if(tipo=='h2o'){A(.032,0x3F8FD8);A(.019,0xF4F4F4,[-.03,.022,0]);A(.019,0xF4F4F4,[.03,.022,0]);}
@@ -635,18 +676,22 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();rad=clamp(rad*(1+e.deltaY*.001),3,9);dirty=1;},{passive:false});
 $('#bOpen').onclick=()=>setOpen(!open);
 $('#bReset').onclick=reset;
+[['#bPiu',.85],['#bMeno',1.18]].forEach(([k,f])=>$(k).onclick=()=>{rad=clamp(rad*f,3,9);dirty=1;});
 /* modalità console: le frecce scorrono le strutture del tipo di cellula scelto, nell'ordine dell'elenco */
 $('#cSel').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||!chips.length)return;
  const n=chips.length,i=chips.findIndex(c=>c.dataset.k==cur),d=+b.dataset.d;
  sel(chips[i<0?(d>0?0:n-1):(i+d+n)%n].dataset.k);});
 schermoIntero($('#p-cellula'),$('#bIntero'),()=>{dirty=1;});
 $('#bRot').onclick=e=>{auto=!auto;e.currentTarget.setAttribute('aria-checked',auto);};
-new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;cv.width=Math.round(w*DPR());cv.height=Math.round(h*DPR());cam.aspect=w/h;cam.updateProjectionMatrix();
- fit=Math.max(1,1.15/cam.aspect);dirty=1;}).observe(stage);
+const misura=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;cv.width=Math.round(w*DPR());cv.height=Math.round(h*DPR());cam.aspect=w/h;cam.updateProjectionMatrix();
+ fit=Math.max(1,1.15/cam.aspect);dirty=1;};new ResizeObserver(misura).observe(stage);
+// quando la scena si muove di continuo e il dispositivo è lento, la risoluzione scende da sola
+const passo=CellulaKit.Passo(q=>{QUAL=q;misura();});let tP=0;
 
-function loop(now){requestAnimationFrame(loop);if(auto){th+=.004;dirty=1;}if(LAV.on){lavAggiorna(now||performance.now());dirty=1;}if(!dirty||!stage.clientWidth)return;dirty=0;
+function loop(now){requestAnimationFrame(loop);if(auto){th+=.004;dirty=1;}if(LAV.on){lavAggiorna(now||performance.now());dirty=1;}
+ if((auto||LAV.on)&&stage.clientWidth)passo.segna(Math.max(0,(now-tP)/1000));tP=now;if(!dirty||!stage.clientWidth)return;dirty=0;
  const d=rad*fit;cam.position.set(d*Math.sin(ph)*Math.sin(th),d*Math.cos(ph),d*Math.sin(ph)*Math.cos(th));cam.lookAt(0,0,0);disegna(scene,cam,cv);}
-setType('animale');loop();
+setType('animale');loop(performance.now());
 })();
 </script>
 <script>
@@ -655,7 +700,7 @@ setType('animale');loop();
 const $=s=>document.querySelector(s), PI=Math.PI, clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const PX=0.0118, SOLH=0x8E44AD, WATERH=0x5BC8F0;   // PX: unità 3D per pixel del 2D (cellula animale a riposo = 85 px)
 const V3=(x,y,z)=>new THREE.Vector3(x,y,z), UP=V3(0,1,0), D2=THREE.DoubleSide;
-const M=(c,o=1,x={})=>new THREE.MeshPhongMaterial(Object.assign({color:c,shininess:40,transparent:o<1,opacity:o},x));
+const M=(c,o=1,x={})=>CellulaKit.mat(c,o,Object.assign({shininess:40},x));
 
 // ---------- testi (identici al 2D rev3) ----------
 const TEXT={
@@ -723,27 +768,40 @@ class View{
   this.el=el;this.tint=el.querySelector('.tint');
   this.cv=document.createElement('canvas');el.appendChild(this.cv);
   this.scene=new THREE.Scene();this.cam=new THREE.PerspectiveCamera(30,1,.1,80);this.fit=1;
-  this.scene.add(new THREE.AmbientLight(0xffffff,.8));
-  const L1=new THREE.DirectionalLight(0xffffff,.6);L1.position.set(3,4,5);const L2=new THREE.DirectionalLight(0xffffff,.25);L2.position.set(-3,-2,-4);this.scene.add(L1,L2);
+  this.luce=KitLuce(R3,this.scene,{ambiente:.55,hemi:.45,key:.75,fill:.25,mappa:1024,raggioOmbra:4});
+  {const c=this.luce.key.shadow.camera;c.left=c.bottom=-2.9;c.right=c.top=2.9;c.updateProjectionMatrix();this.luce.key.shadow.autoUpdate=false;}
   // vasca
-  const tank=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(5,3.8,3.8)),new THREE.LineBasicMaterial({color:0x8a9099,transparent:true,opacity:.55}));
-  this.scene.add(tank);
+  // vasca di vetro con la soluzione: spigoli arrotondati, fondo, acqua fino a poco sotto il bordo
+  {const g=new THREE.CylinderGeometry(.022,.022,1,10),m=M(0xA3B7C2,1,{roughness:.45}),v=[];
+   for(let i=0;i<8;i++)v.push(V3(i&1?2.5:-2.5,i&2?1.9:-1.9,i&4?1.9:-1.9));
+   [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>{const d=v[b].clone().sub(v[a]),o=new THREE.Mesh(g,m);
+    o.position.copy(v[a]).add(v[b]).multiplyScalar(.5);o.scale.y=d.length();o.quaternion.setFromUnitVectors(UP,d.normalize());o.userData.base=1;this.scene.add(o);});
+   const sg=new THREE.SphereGeometry(.024,10,8);v.forEach(p=>{const o=new THREE.Mesh(sg,m);o.position.copy(p);this.scene.add(o);});
+   // la soluzione si vede sulle facce lontane; il colore segue la quantità di soluto (vedi common)
+   this.acqua=M(0xCFE9F5,.42,{side:THREE.BackSide,depthWrite:false,roughness:.25});
+   const w=new THREE.Mesh(new THREE.BoxGeometry(4.96,3.5,3.76),this.acqua);w.position.y=-.13;w.renderOrder=-2;w.receiveShadow=true;this.scene.add(w);
+   this.pelo=M(0xBFE3F4,.3,{side:D2,depthWrite:false,roughness:.08,clearcoat:1,grana:'morbida',scala:2.2,forza:.35,tinta:0});
+   const s=new THREE.Mesh(new THREE.PlaneGeometry(4.96,3.76),this.pelo);s.rotation.x=-PI/2;s.position.y=1.62;s.renderOrder=6;this.scene.add(s);
+   this.aq=[new THREE.Color(0xCFE9F5),new THREE.Color(0xDCC3EC)];}
   // soluto: cristalli (ottaedri) viola, con un leggero movimento
-  const og=new THREE.OctahedronGeometry(1,0),om=M(SOLH,1,{flatShading:true,shininess:80});
+  const og=new THREE.OctahedronGeometry(1,0),om=M(SOLH,1,{flatShading:true,roughness:.18,clearcoat:1,emissive:0x2a0f38});
   this.out=OUT_PTS.map((p,i)=>{const m=new THREE.Mesh(og,om);m.scale.setScalar(.095);m.userData={base:p.clone(),k:i};this.scene.add(m);return m;});
   this.inn=IN_PTS.map((p,i)=>{const m=new THREE.Mesh(og,om);m.scale.setScalar(.07);m.userData={base:p.clone(),k:i+30};this.scene.add(m);return m;});
   // acqua: gocce azzurre che attraversano il contorno della cellula, in entrata o in uscita
-  const wg=new THREE.SphereGeometry(1,12,9),wm=M(WATERH,.92,{shininess:90,emissive:0x1B6E94});
+  const wg=new THREE.SphereGeometry(1,18,13),wm=M(WATERH,.9,{roughness:.08,clearcoat:1,emissive:0x17617F});
   this.nDrops=30;this.drops=[];
   for(let k=0;k<this.nDrops;k++){const y=1-2*(k+.5)/this.nDrops,r=Math.sqrt(1-y*y),a=k*2.39996,m=new THREE.Mesh(wg,wm);
    m.userData={d:V3(r*Math.cos(a),y,r*Math.sin(a)),ph:(k*0.754877)%1,inn:(k*0.618034)%1,sp:.85+((k*0.37)%1)*.3};m.visible=false;this.scene.add(m);this.drops.push(m);}
   this.flow={show:false,nIn:15,rOut:()=>2,rIn:()=>.5};
-  new ResizeObserver(()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;this.cv.width=Math.round(w*DPR());this.cv.height=Math.round(h*DPR());this.cam.aspect=w/h;this.cam.updateProjectionMatrix();this.fit=Math.max(1,1.25/this.cam.aspect);dirty=1;}).observe(el);
+  this.misura=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;this.cv.width=Math.round(w*DPR());this.cv.height=Math.round(h*DPR());this.cam.aspect=w/h;this.cam.updateProjectionMatrix();this.fit=Math.max(1,1.25/this.cam.aspect);dirty=1;};new ResizeObserver(this.misura).observe(el);
   attachControls(this.cv);
  }
+ // ombre: le fanno solo le parti piene
+ ombre(){this.scene.traverse(o=>{if(!o.isMesh)return;const t=o.material.transparent;o.castShadow=!t&&!o.userData.base   /* né i cristalli né gli spigoli della vasca */;if(!t)o.receiveShadow=true;});}
  common(S){
   const outN=Math.round(S.c/5);this.out.forEach((m,i)=>m.visible=i<outN);
   this.tint.style.opacity=(S.c*0.002).toFixed(3);
+  this.acqua.color.copy(this.aq[0]).lerp(this.aq[1],S.c/100);this.pelo.color.copy(this.acqua.color);
   // 30 gocce: in isotonica 15 entrano e 15 escono; lo squilibrio ne sposta fino a 13 (massimo 28 contro 2)
   const sh=Math.round(13*arrowT(S.xt));this.flow.nIn=15+(S.xt<0?sh:-sh);
  }
@@ -773,13 +831,14 @@ const rbcH=r=>Math.sqrt(Math.max(0,1-r*r))*(.05+1.1*r*r-.7*r*r*r*r);   // mezzo 
 const SPIKES=Array.from({length:34},(_,i)=>ORG.fibo(34,i));
 class AnimalView extends View{
  constructor(el){super(el);this.tipo='cell';
-  this.geo=makeSphere(48,32);this.mat=M(0xFCE4D6,.66,{side:D2,depthWrite:false,shininess:60});
+  this.geo=makeSphere(CellulaKit.leggero?64:88,CellulaKit.leggero?44:60);CellulaKit.rif(this.geo,this.geo.userData.dirs);
+  this.mat=M(0xF6CDB4,.34,{side:D2,depthWrite:false,shininess:70,clearcoat:.4,clearcoatRoughness:.35,grana:'lipidi',scala:20,forza:.8,tinta:.7,bordo:.75,dietro:2.4,dentro:0xFBDCCB,rif:true});
   this.mesh=new THREE.Mesh(this.geo,this.mat);this.mesh.frustumCulled=false;this.mesh.renderOrder=1;this.scene.add(this.mesh);
   this.plane=new THREE.Plane(V3(1,0,0),0);
   this.u=V3(.35,.7,.62).normalize();
-  this.ves=[0,1,2,3].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),M(0xFCE4D6,.8,{depthWrite:false}));m.visible=false;m.renderOrder=1;this.scene.add(m);return m;});
-  this.ring=new THREE.Mesh(new THREE.TorusGeometry(1,.025,8,56),M(0x843C0C));this.ring.visible=false;this.ring.renderOrder=2;this.scene.add(this.ring);
-  this.c1=new THREE.Color(0xFCE4D6);this.c2=new THREE.Color(0xF4CDB4);
+  this.ves=[0,1,2,3].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),M(0xF6CDB4,.55,{depthWrite:false,bordo:.9,clearcoat:.5}));m.visible=false;m.renderOrder=1;this.scene.add(m);return m;});
+  this.ring=new THREE.Mesh(new THREE.TorusGeometry(1,.025,12,72),M(0x843C0C));this.ring.visible=false;this.ring.renderOrder=2;this.scene.add(this.ring);
+  this.c1=new THREE.Color(0xF6CDB4);this.c2=new THREE.Color(0xE9AE90);
   // organuli semplificati della cellula animale
   this.org=new THREE.Group();this.scene.add(this.org);
   const nu=new THREE.Group();nu.position.set(-.22,.1,0);nu.quaternion.copy(ORG.verso(CAMDIR,V3(1,.35,1).normalize()));
@@ -788,7 +847,8 @@ class AnimalView extends View{
   [[[.42,-.22,.18],.4],[[.38,.28,-.25],-.9]].forEach(([p,a])=>{const m=ORG.mitocondrio({L:.3,R:.1});m.position.set(...p);
    m.quaternion.copy(ORG.verso(CAMDIR,V3(0,0,1))).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0,0,1),a));this.org.add(m);});
   // globulo rosso: forma, punte della crenatura, emoglobina che esce nell'emolisi
-  this.rgeo=makeSphere(72,48);this.rmat=M(0xC0392B,.82,{side:D2,depthWrite:false,shininess:70,vertexColors:true});
+  this.rgeo=makeSphere(96,64);CellulaKit.rif(this.rgeo,this.rgeo.userData.dirs);
+  this.rmat=M(0xC0392B,.82,{side:D2,depthWrite:false,roughness:.42,clearcoat:.35,clearcoatRoughness:.45,vertexColors:true,grana:'granuli',scala:30,forza:.35,tinta:.35,bordo:.5,dietro:1,rif:true});
   this.rgeo.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(this.rgeo.attributes.position.count*3).fill(1),3));
   this.rmesh=new THREE.Mesh(this.rgeo,this.rmat);this.rmesh.frustumCulled=false;this.rmesh.renderOrder=1;this.rmesh.visible=false;this.scene.add(this.rmesh);
   const d=this.rgeo.userData.dirs;this.spk=new Float32Array(d.length/3);
@@ -874,24 +934,24 @@ function protoR(rw,an,p,s){if(p<=0)return rw*(.985+.012*s);
  const Rmax=1.62-1.02*Math.pow(p,.8),r=smin(rw*.985,Rmax,.14);return r*(1-.26*smooth(.2,.75,p)*(1-an));}
 class PlantView extends View{
  constructor(el){super(el);
-  const wm=M(0x6B8F47,.22,{side:D2,depthWrite:false});
-  this.wallO=new THREE.Mesh(rbox(1.3,1.05,1.05,.4,28),wm);this.wallI=new THREE.Mesh(rbox(1.2,.95,.95,.33,28),wm);
+  const wm=M(0x86AB5A,.13,{side:D2,depthWrite:false,grana:'fibre',scala:17,forza:.8,tinta:.9,roughness:.85,bordo:.6,dietro:1.5}),wi=M(0x9DBE74,.09,{side:D2,depthWrite:false,bordo:.35});
+  this.wallO=new THREE.Mesh(rbox(1.3,1.05,1.05,.4,28),wm);this.wallI=new THREE.Mesh(rbox(1.2,.95,.95,.33,28),wi);
   this.wallO.renderOrder=3;this.wallI.renderOrder=3;this.scene.add(this.wallO,this.wallI);
   // soluzione esterna che riempie lo spazio tra parete e protoplasto quando questo si ritira
   this.gap=new THREE.Mesh(rbox(1.19,.94,.94,.32,24),M(SOLH,.25,{side:D2,depthWrite:false}));this.gap.visible=false;this.gap.renderOrder=2;this.scene.add(this.gap);
   const prep=g=>{const d=g.userData.dirs,n=d.length/3,rw=new Float32Array(n),an=new Float32Array(n),v=V3(0,0,0);
    for(let i=0;i<n;i++){v.set(d[3*i],d[3*i+1],d[3*i+2]);rw[i]=wallR(v);an[i]=ancora(v);}g.userData.rw=rw;g.userData.an=an;};
-  this.geo=makeSphere(72,54);prep(this.geo);this.mat=M(0xE2F0D9,.38,{side:D2,depthWrite:false,shininess:50});
+  this.geo=makeSphere(72,54);prep(this.geo);CellulaKit.rif(this.geo,this.geo.userData.dirs);this.mat=M(0xCFE8BB,.2,{side:D2,depthWrite:false,shininess:60,clearcoat:.4,grana:'morbida',scala:9,forza:.3,tinta:.6,bordo:.6,dietro:1.4,rif:true});
   this.proto=new THREE.Mesh(this.geo,this.mat);this.proto.frustumCulled=false;this.proto.renderOrder=1;this.scene.add(this.proto);
   this.vgeo=makeSphere(56,42);prep(this.vgeo);
-  this.vac=new THREE.Mesh(this.vgeo,M(0x5FAEE3,.92,{shininess:90}));this.vac.frustumCulled=false;this.scene.add(this.vac);
-  this.c1=new THREE.Color(0xE2F0D9);this.c2=new THREE.Color(0x7FBF4D);
+  this.vac=new THREE.Mesh(this.vgeo,M(0x7FC3EE,.9,{roughness:.12,clearcoat:1,clearcoatRoughness:.1,bordo:.8}));this.vac.frustumCulled=false;this.scene.add(this.vac);
+  this.c1=new THREE.Color(0xCFE8BB);this.c2=new THREE.Color(0x7FBF4D);
   // cloroplasti e nucleo nello strato di citoplasma
-  const cg=new THREE.SphereGeometry(1,14,10),cm=M(0x3E8E2E,1,{shininess:40}),r=ORG.rng(77);
+  const cg=new THREE.SphereGeometry(1,24,18),cm=M(0x4E9E38,1,{shininess:50,clearcoat:.4,grana:'pori',scala:4,forza:.5,tinta:.8}),r=ORG.rng(77);
   this.clo=Array.from({length:18},(_,i)=>{const d=ORG.fibo(18,i).add(V3(r()-.5,r()-.5,r()-.5).multiplyScalar(.25)).normalize(),m=new THREE.Mesh(cg,cm);
    m.scale.set(.1,.04,.065);m.quaternion.copy(ORG.verso(d)).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0,1,0),r()*PI));
    m.userData={d,rw:wallR(d),an:ancora(d)};this.scene.add(m);return m;});
-  {const d=V3(.55,.55,.65).normalize();this.nuc=new THREE.Mesh(new THREE.SphereGeometry(.13,20,16),M(0x8A78C9,1,{shininess:50}));this.nuc.userData={d,rw:wallR(d),an:ancora(d)};this.scene.add(this.nuc);}
+  {const d=V3(.55,.55,.65).normalize();this.nuc=new THREE.Mesh(new THREE.SphereGeometry(.13,36,28),M(0x8A78C9,1,{shininess:50,grana:'pori',scala:42,forza:.6}));this.nuc.userData={d,rw:wallR(d),an:ancora(d)};this.scene.add(this.nuc);}
   // filamenti tesi tra protoplasto e parete, nei punti di ancoraggio
   const sm=M(0x4E7A35);this.strands=ANCORE.map(d=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.009,.014,1,8),sm);c.visible=false;this.scene.add(c);return {d,rw:wallR(d),c};});
  }
@@ -901,7 +961,7 @@ class PlantView extends View{
  update(S){
   const xd=S.xp,s=xd<=0?Math.min(1,-xd/.5):0,p=xd>0?Math.min(1,xd/.9):0,sc=1+.012*s;
   this.wallO.scale.setScalar(sc);this.wallI.scale.setScalar(sc);this.gap.scale.setScalar(sc);
-  const gp=Math.min(1,p*3);this.gap.visible=gp>.01;this.gap.material.opacity=.25*gp;
+  const gp=Math.min(1,p*3);this.gap.visible=gp>.01;this.gap.material.opacity=.14*gp;this.mat.opacity=.2+.3*p;
   // spessore dello strato di citoplasma attorno al vacuolo (più sottile nel turgore)
   const layer=.13-.04*s,vac=r=>Math.max(.12,r-layer);
   this.forma(this.geo,r=>r,p,s,sc);this.forma(this.vgeo,vac,p,s,sc);
@@ -931,21 +991,25 @@ function attachControls(cv){
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('wheel',e=>{e.preventDefault();CAM.rad=clamp(CAM.rad*(1+e.deltaY*.001),6.5,15);dirty=1;},{passive:false});
 }
-document.querySelectorAll('.resetvista').forEach(b=>b.onclick=()=>{CAM.th=-.65;CAM.ph=1.2;CAM.rad=10.5;dirty=1;});
-schermoIntero(document.getElementById('p-osmosi'),document.getElementById('oIntero'),()=>{dirty=1;});
+document.querySelectorAll('.resetvista,#oVista').forEach(b=>b.onclick=()=>{CAM.th=-.65;CAM.ph=1.2;CAM.rad=10.5;dirty=1;});
+[['#oPiu',.85],['#oMeno',1.18]].forEach(([k,f])=>$(k).onclick=()=>{CAM.rad=clamp(CAM.rad*f,6.5,15);dirty=1;});
+schermoIntero(document.getElementById('p-osmosi'),document.querySelectorAll('.oConsole,#oIntero'),()=>{dirty=1;});
 
 // ---------- stato e animazione (le cellule inseguono la barra con un po' di ritardo) ----------
 if(!R3){document.querySelectorAll('.view').forEach(v=>v.innerHTML='<p style="padding:16px;color:#5c6572">'+MSG_3D+'</p>');return;}
-const vA=new AnimalView($('#vA')),vP=new PlantView($('#vP'));
+const vA=new AnimalView($('#vA')),vP=new PlantView($('#vP'));vA.ombre();vP.ombre();
+// se il dispositivo è lento la risoluzione scende da sola
+const passo=CellulaKit.Passo(q=>{QUAL=q;[vA,vP].forEach(v=>v.misura());});let tP=0;
 const S={c:50,xt:0,xa:0,xp:0,A:'ok',lt:0,last:0,run:false};
 const stA=$('#stA'),stP=$('#stP'),conc=$('#conc'),zoneLbl=$('#zoneLbl');
 function refresh(){
- const z=zoneOf(S.c);vA.update(S);vP.update(S);
+ const z=zoneOf(S.c);vA.update(S);vP.update(S);vA.luce.key.shadow.needsUpdate=vP.luce.key.shadow.needsUpdate=true;
  const rb=vA.tipo==='rbc';let ta=(rb?TEXT.rbc:TEXT.animale)[z];
  if(S.A==='lysis')ta=rb?"<span class='warn'>Emolisi.</span> La membrana si è rotta e l'emoglobina è uscita. Il globulo rosso non è recuperabile. Premi Reset per una nuova cellula.":"<span class='warn'>Lisi. La membrana si è rotta e la cellula non è recuperabile.</span> Premi Reset per una nuova cellula.";
  if(S.A==='cren')ta="<span class='warn'>Crenatura irreversibile.</span> La disidratazione è stata troppo forte e la cellula non si riprende. Premi Reset per una nuova cellula.";
  if(stA.dataset.t!==ta){stA.innerHTML=ta;stA.dataset.t=ta;}
  const tp=z==='iper'&&S.xp>.35?TEXT.plasmo:TEXT.vegetale[z];if(stP.dataset.t!==tp){stP.innerHTML=tp;stP.dataset.t=tp;}
+ $('#resetBtn').classList.toggle('richiama',S.A!=='ok');
  zoneLbl.textContent=ZN[z];dirty=1;}
 function step(now){
  const dt=Math.max(0,Math.min(.05,(now-S.last)/1000||.016)),f=1-Math.exp(-dt/.35);S.last=now;S.xp+=(S.xt-S.xp)*f;
@@ -961,6 +1025,7 @@ conc.addEventListener('input',()=>setC(+conc.value));
 document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>setC(+b.dataset.c)));
 $('#resetBtn').addEventListener('click',()=>{S.A='ok';S.lt=0;S.xa=0;S.xp=0;setC(50);});
 function loop(now){requestAnimationFrame(loop);if(S.run)step(now);const t=now/1000;
+ if(vA.el.clientWidth||vP.el.clientWidth)passo.segna(Math.max(0,t-tP));tP=t;
  [vA,vP].forEach(v=>{if(!v.el.clientWidth)return;v.animate(t);v.render();});}
 // su schermi stretti si vede una cellula alla volta: i pulsanti scelgono quale
 document.querySelectorAll('#seg [data-v]').forEach(b=>b.addEventListener('click',()=>{
