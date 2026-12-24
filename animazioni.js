@@ -4,6 +4,15 @@
      <script src="../animazioni.js"></script>
    Lavora insieme ad animazioni.css (classi .schede, .passo, .azioni). */
 
+/* Le anteprime (raw.githack.com, file locali) non si contano: GoatCounter lavora solo su scienzainmovimento.it.
+   Va eseguito prima di count.js; skipgc resta nel browser e vale anche per le anteprime vecchie già aperte lì. */
+(function () {
+  if (/(^|\.)scienzainmovimento\.it$/.test(location.hostname)) return;
+  window.goatcounter = window.goatcounter || {};
+  window.goatcounter.no_onload = true;
+  try { localStorage.setItem('skipgc', 't'); } catch (e) {}
+})();
+
 /* Porta la linguetta attiva (.scheda.attiva) al centro della striscia .schede,
    così a destra e a sinistra si vedono le schede vicine.
    Va chiamata dopo aver ridisegnato le linguette; se la striscia era già scorsa,
@@ -166,7 +175,7 @@ function schermoIntero(blocco, pulsante, alCambio) {
   function segnaStoria() { history.pushState({ intero: 1 }, ''); storia = true; }
   function conta() {
     try {
-      if (window.goatcounter && goatcounter.count) {
+      if (window.goatcounter && goatcounter.count && !goatcounter.no_onload) {
         var nome = location.pathname.replace(/^\//, '').replace(/\.html$/, '').replace(/\//g, '-') || 'home';
         goatcounter.count({ path: 'console-' + nome, title: 'Modalità console', event: true });
       }

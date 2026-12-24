@@ -1,3 +1,12 @@
+/* Le anteprime (raw.githack.com, file locali) non si contano: GoatCounter lavora solo su scienzainmovimento.it.
+   Va eseguito prima di count.js; skipgc resta nel browser e vale anche per le anteprime vecchie già aperte lì. */
+(function () {
+  if (/(^|\.)scienzainmovimento\.it$/.test(location.hostname)) return;
+  window.goatcounter = window.goatcounter || {};
+  window.goatcounter.no_onload = true;
+  try { localStorage.setItem('skipgc', 't'); } catch (e) {}
+})();
+
 /* Temi stagionali e ricorrenze della home (Prof. T); nelle pagine delle discipline solo la neve di Natale.
    Legge la data del dispositivo e, se cade nel periodo di un tema, segna la pagina con
    data-tema="nome" sull'elemento <html>: le regole di temi.css valgono solo con quel segno.
