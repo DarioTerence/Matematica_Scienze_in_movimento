@@ -639,9 +639,15 @@ function Scena(el){
  function posaZoom(z){for(var i=0;i<KZ.length-1;i++)if(z<=KZ[i+1].z||i===KZ.length-2){var a=KZ[i],b=KZ[i+1],s=ease((z-a.z)/(b.z-a.z));
    return {r:Math.exp(Math.log(a.r)+(Math.log(b.r)-Math.log(a.r))*s),x:a.x+(b.x-a.x)*s,y:a.y+(b.y-a.y)*s};}}
 
+ /* le scene delle altre schede si costruiscono una alla volta, dopo che la prima si vede, oppure subito se si tocca
+    la scheda: così la pagina si apre prima. FAI[n] costruisce la scena della scheda n, prepara(n) lo fa una volta sola */
+ var FAI=[null],fatta=[true];
+ function prepara(n){if(fatta[n])return false;fatta[n]=true;vb=n;FAI[n]();
+  if(n===3)tempo3(S.t[3]);if(n===4)tempo4(S.t[4]);return true;}
+
  /* ================= scheda 02, il batterio ================= */
- vb=1;var g1=G[1],fla=null,flaOn=true;
- (function(){
+ var g1=G[1],fla=null,flaOn=true;
+ FAI[1]=function(){
   var gb=new THREE.Group();gb.rotation.z=PI/2;gb.position.x=-2.3;g1.add(gb);var L=3.6,i,rr=mulberry(21);
   var mCap=M(0xbfe8d4,{op:.24,ds:true,r:.22,cc:.8,sh:.3,g:'morbida',gs:5,gf:1.2,gt:.4,bordo:.85}),mPar=parete(6,2.6,{}),mMem=M(0xe98a6e,{ds:true,r:.4,cc:.5,sh:.35,shc:0xffd0c0,g:'lipidi',gs:26,gf:1}),mCit=M(0xf3e7cb,{ds:true,r:.6,cc:.2,sh:.35,shc:0xfff4dc,g:'granuli',gs:9,gf:1.1,gt:.9});
   var cp=guscio(L,1.12,1.0,mCap,true);cp.traverse(function(o){o.renderOrder=5;});gb.add(reg('b_capsula',cp));
@@ -666,17 +672,18 @@ function Scena(el){
   while(k<nP){var y2=(rr()*2-1)*1.75,a2=rr()*PI*2,dx=Math.sin(a2),dz=Math.cos(a2);if(nelTaglio(dx,dz,.25))continue;V1.set(dx+(rr()-.5)*.5,(rr()-.5)*.5,dz+(rr()-.5)*.5).normalize();Q4.setFromUnitVectors(UP,V1);MX.compose(V0.set(.95*dx,y2,.95*dz),Q4,SC.set(1,.5+rr()*.35,1));iP.setMatrixAt(k++,MX);}
   gb.add(reg('b_pili',iP));
   g1.add(ombra(11,4,-1.2,-1.9,0));
- })();
+ };
 
  /* ================= scheda 03, i virus (unità = 50 nm) ================= */
- vb=2;var g2=G[2];
- var fluV=flu({cut:true,reg:true,seme:9,fine:true});fluV.position.set(-2.3,.1,0);g2.add(fluV);
+ FAI[2]=function(){var g2=G[2];
+ var fluV=flu({cut:true,reg:true,seme:9,fine:true});fluV.position.set(-2.3,.1,0);fluV.rotation.y=-.55;g2.add(fluV);
  var fagV=fago({reg:true,fine:true});fagV.g.position.set(2.1,.3,0);fagV.g.rotation.y=.35;g2.add(fagV.g);
  g2.add(ombra(3.2,3.2,-2.3,-2.1,0));g2.add(ombra(4.6,4.6,2.1,-2.1,0));
+ };
 
  /* ================= scheda 04, il ciclo del batteriofago ================= */
- vb=3;var g3=new THREE.Group(),C3={v:'fago'};G[3].add(g3);
- (function(){
+ var g3=new THREE.Group(),C3={v:'fago'};G[3].add(g3);
+ FAI[3]=function(){
   var rr=mulberry(31),L=4.4,Rb=1.15,i,k;
   var gl=new THREE.Group();gl.rotation.z=PI/2;g3.add(gl);C3.gl=gl;
   var mW=parete(6,2.6,{op:.3,dw:false,bordo:.8,dietro:1.3});C3.mW=mW;
@@ -704,7 +711,8 @@ function Scena(el){
    var out=new THREE.Vector3(P.x*.35,P.y,P.z);if(out.length()<.05)out.set(0,1,0);out.normalize();
    g3.add(gr);C3.nv.push({g:gr,h:h,tl:tl,co:co,p:P,out:out,k:C3.nv.length,ax:new THREE.Vector3(rr()-.5,rr()-.5,rr()-.5).normalize()});}
   g3.add(ombra(8,3.6,0,-1.7,0));
- })();
+  FAI.cellula();
+ };
  function tempo3(t){
   g3.visible=C3.v==='fago';CF.g.visible=C3.v==='flu';if(C3.v==='flu'){tempoFlu(t);return;}
   var i,u;
@@ -729,7 +737,7 @@ function Scena(el){
 
  /* il virus dell'influenza su una nostra cellula (cellula delle vie respiratorie, non in scala) */
  var CF={g:new THREE.Group()};G[3].add(CF.g);
- (function(){
+ FAI.cellula=function(){
   var g=CF.g,rr=mulberry(71),RC=2.6,NS=16,i,k;CF.RC=RC;CF.NS=NS;
   var co=new THREE.Group();g.add(co);CF.co=co;
   CF.mMb=M(0xf4c6b2,{op:.26,ds:true,r:.32,cc:.55,sh:.4,dw:false,g:'lipidi',gs:15,gf:.5,gt:.7,bordo:.85,dietro:1.7,dentro:0xf0b59c,rif:true});CF.gMb=new THREE.SphereGeometry(RC,128,96);
@@ -763,7 +771,7 @@ function Scena(el){
   g.add(CF.pr);
   CF.nv=CF.siti.map(function(s0,k){var v=flu({seme:30+k});v.scale.setScalar(.3);g.add(v);return {v:v,s:s0,tg:new THREE.Vector3(rr()-.5,rr()-.5,rr()-.5).multiplyScalar(.5),k:k};});
   g.add(ombra(7,7,0,-2.7,0));g.visible=false;
- })();
+ };
  function tempoFlu(t0){
   var RC=CF.RC,NS=CF.NS,i,o,t=t0/.86;   /* fino a 0,86 il ciclo del virus, poi la morte della cellula */
   CF.att.forEach(function(A,j){var ua=easeOut(seg(t,.02+j*.03,.12+j*.01)),ui=ease(seg(t,.16+j*.01,.28)),uf=ease(seg(t,.27,.32));
@@ -812,8 +820,8 @@ function Scena(el){
   n.needsUpdate=true;CF.mMb.color.setHex(0xf4c6b2).lerp(SCOL4.setHex(0xe2a98f),a);}
 
  /* ================= scheda 05, gli antibiotici ================= */
- vb=4;var g4=G[4],C4={caso:'batt'};
- (function(){
+ var g4=G[4],C4={caso:'batt'};
+ FAI[4]=function(){
   var rr=mulberry(41),L=3.2,Rb=1.0,i;
   var gb=new THREE.Group(),gl=new THREE.Group();gl.rotation.z=PI/2;gb.add(gl);g4.add(gb);C4.gb=gb;C4.gl=gl;
   /* fori della parete: tela bianca con cerchi neri, usata come maschera di trasparenza */
@@ -850,7 +858,7 @@ function Scena(el){
   for(i=0;i<6;i++){var mi=new THREE.Mesh(BK.mito(.13,.34),M(0xe8892a,{r:.4,cc:.5,g:'morbida',gs:14,gf:1.4}));var a=i*1.05;mi.position.set(1.3*Math.cos(a),.5*Math.sin(a*2),1.3*Math.sin(a));mi.rotation.set(a,a*2,0);cel.add(mi);}
   for(i=0;i<40;i++){var sp=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),M(0x8a4fa0));var d2=new THREE.Vector3(rr()-.5,rr()-.5,rr()-.5).normalize().multiplyScalar(1.1+rr()*.9);sp.position.copy(d2);cel.add(sp);}
   g4.add(ombra(7,4,0,-2.4,0));
- })();
+ };
  function fori(t){var c=C4.fc,x=c.getContext('2d'),W=c.width,H=c.height;x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';
   var sw=seg(t,.46,.72);
   /* strappi della rete, dai bordi irregolari */
@@ -881,8 +889,8 @@ function Scena(el){
   C4.im.instanceMatrix.needsUpdate=true;}
 
  /* ================= scheda 06, la resistenza ================= */
- vb=5;var g5=G[5],C5={};
- (function(){
+ var g5=G[5],C5={},SIM=null;
+ FAI[5]=function(){
   var mVe=M(0xdcecf7,{op:.2,ds:true,r:.05,cc:1,dw:false,bordo:.75});
   var pr=[[0,-.06],[3.44,-.06],[3.52,-.045],[3.56,.01],[3.57,.3],[3.575,.58],[3.565,.625],[3.54,.64],[3.515,.625],[3.505,.58],[3.5,.3],[3.49,.02],[0,0]].map(function(q){return new THREE.Vector2(q[0],q[1]);});
   var dish=new THREE.Mesh(new THREE.LatheGeometry(pr,96),mVe);dish.renderOrder=6;g5.add(dish);
@@ -897,8 +905,9 @@ function Scena(el){
   C5.lg=new THREE.BufferGeometry();C5.lp=new Float32Array(30*6);C5.lg.setAttribute('position',new THREE.BufferAttribute(C5.lp,3));
   C5.ln=new THREE.LineSegments(C5.lg,new THREE.LineBasicMaterial({color:0xd6457a}));C5.ln.frustumCulled=false;g5.add(C5.ln);
   g5.add(ombra(9,9,0,-.08,0));
- })();
- var SIM=(function(){
+  SIM=simula();
+ };
+ function simula(){
   var B=[],morti=[],lin=[],A=0,DUR_A=6,dosi=0,pla=false,storia=[],tc=0,rr=mulberry(51),RMAX=3.3;
   function nuovo(x,z,res){return {x:x,z:z,a:rr()*PI,age:rr()*2,T:2.2+rr()*1.1,res:res};}
   function reset(){B=[];morti=[];lin=[];A=0;dosi=0;storia=[];tc=0;rr=mulberry(51);
@@ -939,9 +948,7 @@ function Scena(el){
    anti:function(){A=DUR_A;dosi++;sporco();},plasmidi:function(on){pla=on;},
    attivo:function(){return A>0||morti.length>0;},
    stato:function(){var r=0;B.forEach(function(x){if(x.res)r++;});return {s:B.length-r,r:r,dosi:dosi,storia:storia};}};
- })();
-
- fluV.rotation.y=-.55;
+ }
 
  /* ---------- viste, camera e selezione ---------- */
  var VISTE=[{th:.35,ph:1.14,rad:21,T:[2.6,1,0],r0:.3,r1:30},{th:-.3,ph:1.08,rad:12.5,T:[.4,0,0],r0:4,r1:26},{th:.25,ph:1.22,rad:11.5,T:[0,.1,0],r0:4,r1:26},
@@ -957,7 +964,7 @@ function Scena(el){
     mt.needsUpdate=true;});});
   dirty=true;}
  var SCOL=new THREE.Color();
- function vista(n){vi=n;G.forEach(function(g,i){g.visible=i===n;});V=VISTE[n];th=V.th;ph=V.ph;rad=V.rad;TG.fromArray(V.T);
+ function vista(n){prepara(n);vi=n;G.forEach(function(g,i){g.visible=i===n;});V=VISTE[n];th=V.th;ph=V.ph;rad=V.rad;TG.fromArray(V.T);
   cam.near=n===0?.01:.05;cam.updateProjectionMatrix();
   for(var i=0;i<ETI.length;i++)ETI[i].el.style.display=n===0?'':'none';
   if(n===0)zoom(zoomZ);dirty=true;}
@@ -996,12 +1003,17 @@ function Scena(el){
    e.el.style.opacity=vis?1:0;if(vis)e.el.style.transform='translate(-50%,-100%) translate('+((PV.x+1)/2*w).toFixed(1)+'px,'+((1-PV.y)/2*h).toFixed(1)+'px)';});}
 
  var last=performance.now(),flaT=0,passo=CK.Passo(function(q){R.setPixelRatio(Math.min(devicePixelRatio,2)*q);resize();});
- (function(){var nasc=[];scene.traverse(function(o){if(!o.visible){nasc.push(o);o.visible=true;}});
-  var pr=null;try{pr=R.compileAsync(scene,cam);}catch(e){}
-  nasc.forEach(function(o){o.visible=false;});
-  var partito=false;function parti(){if(partito)return;partito=true;last=performance.now();loop(last);}
-  if(pr&&pr.then)pr.then(parti,parti);else parti();
-  setTimeout(parti,8000);})();
+ /* il browser prepara i materiali di un gruppo senza bloccare la pagina, dove il dispositivo lo permette */
+ function compila(g){var nasc=[],pr=null;g.traverse(function(o){if(!o.visible){nasc.push(o);o.visible=true;}});
+  try{pr=R.compileAsync(g,cam,scene);}catch(e){}
+  nasc.forEach(function(o){o.visible=false;});return pr&&pr.then?pr:Promise.resolve();}
+ /* le altre schede, in sottofondo: una alla volta, quando la pagina è libera e nessuno sta trascinando la scena */
+ function sottofondo(n){if(n>5)return;
+  function poi(){sottofondo(n+1);}
+  function ora(){if(ptr.size){setTimeout(ora,400);return;}if(!prepara(n)){poi();return;}compila(G[n]).then(poi,poi);}
+  if(window.requestIdleCallback)requestIdleCallback(ora,{timeout:2500});else setTimeout(ora,250);}
+ var partito=false;function parti(){if(partito)return;partito=true;last=performance.now();loop(last);setTimeout(function(){sottofondo(1);},600);}
+ compila(G[0]).then(parti,parti);setTimeout(parti,8000);
  function loop(now){requestAnimationFrame(loop);
   var dt0=Math.max(0,(now-last)/1000),dt=Math.min(.05,dt0);last=now;
   if(auto&&!reduce){th+=dt*.22;dirty=true;}
@@ -1015,11 +1027,11 @@ function Scena(el){
   R.render(scene,cam);}
  resize();
  return {evidenzia:evidenzia,vista:vista,resize:resize,zoom:zoom,
-  tempo:function(n,t){if(n===3)tempo3(t);else if(n===4)tempo4(t);dirty=true;},
-  virus3:function(v){C3.v=v;tempo3(S.t[3]);dirty=true;},
-  caso:function(c){C4.caso=c;ultimiFori=-1;tempo4(S.t[4]);dirty=true;},
+  tempo:function(n,t){if(fatta[n]){if(n===3)tempo3(t);else if(n===4)tempo4(t);}dirty=true;},
+  virus3:function(v){C3.v=v;if(fatta[3])tempo3(S.t[3]);dirty=true;},
+  caso:function(c){C4.caso=c;ultimiFori=-1;if(fatta[4])tempo4(S.t[4]);dirty=true;},
   flagello:function(on){flaOn=on;dirty=true;},
-  sim:{reset:function(){SIM.reset();dirty=true;},anti:function(){SIM.anti();dirty=true;},plasmidi:SIM.plasmidi,stato:SIM.stato,corri:function(on){simOn=on;}},
+  sim:{reset:function(){prepara(5);SIM.reset();dirty=true;},anti:function(){prepara(5);SIM.anti();dirty=true;},plasmidi:function(on){prepara(5);SIM.plasmidi(on);},stato:function(){prepara(5);return SIM.stato();},corri:function(on){simOn=on;}},
   reset:function(){th=V.th;ph=V.ph;if(vi===0){S.z=0;S.zt=null;S.play=false;aggPlay();mostraTempo();}else rad=V.rad;dirty=true;},
   zoomStep:function(f){zoomPer(f);},
   ruota:function(on){auto=on;dirty=true;}};

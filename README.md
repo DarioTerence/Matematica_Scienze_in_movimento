@@ -54,6 +54,8 @@ Sopra il titolo il nome della disciplina in maiuscolo piccolo (classe `.eyebrow`
 ### Avviso di preparazione
 Dal 24 dic 2026 ogni animazione ha, come prima riga dentro `<body>`, `<div class="preparo" role="status">Sto preparando l'animazione…</div>` (già nei due modelli). Stile in `animazioni.css`, comportamento in fondo ad `animazioni.js`: all'apertura resta fino al primo disegno della scena 3D (senza 3D, finché gli script sono pronti); nelle pagine con il 3D torna anche toccando una scheda, un chip o una freccia. Si vede solo se l'attesa supera un quarto di secondo. Con gli script `defer` che costruiscono la scena un attimo dopo si aggiunge l'attributo `data-scena` (Tegumento, Batteri e virus). Le pagine che caricano i modelli uno alla volta (Sistematica, Apparato locomotore, La Terra in movimento) hanno anche un avviso proprio dentro la scena, con le classi `preparo qui`.
 
+Per aprire prima le pagine 3D (24 dic 2026): `lib/kit_luce.js` calcola i riflessi su una mappa da 128 pixel per lato invece di 256 (a occhio identici, circa metà del tempo); in Batteri e virus all'apertura si costruisce solo la scheda 01, le altre arrivano in sottofondo una alla volta o appena si toccano (`FAI`, `prepara`, `sottofondo`). Una scheda nuova in quella pagina va scritta come `FAI[n]=function(){…}`.
+
 ### Fondo pagina
 Prima di `</body>`, dopo gli script dell'animazione, nell'ordine:
 1. il paragrafo `<p class="di-cosa-parla">` (stile in linea: larghezza massima 640 px, centrato, 13 px Calibri, colore #8fa0b8, margine superiore 32 px) con una o due frasi sugli argomenti trattati;
