@@ -644,7 +644,7 @@ function Divisione(v,K,colori,cellePadre,nNuclei){
    var P=S.poli,cop=P.length<4||Math.abs(P[0][1]-P[2][1])+Math.abs(P[0][0]-P[2][0])<.3?[[P[0],P[1]]]:[[P[0],P[2]],[P[1],P[3]]];
    cop.forEach(function(c,ic){var p=c[0],q=c[1],vx=q[0]-p[0],vy=q[1]-p[1],l=Math.hypot(vx,vy);if(l<.6)return;var nx=-vy/l,ny=vx/l,k2=II&&cop.length>1?.42:.95,ce=S.cel[cop.length>1?ic+1:0],nk=veg?9:colloCella(ce).n;
     /* quando il collo si stringe le fibre da polo a polo si raccolgono al suo interno, e spariscono prima che le due cellule si separino */
-    k2=Math.min(k2,nk*.72);
+    nk-=Math.abs(((p[0]+q[0])/2-ce.p[0])*nx+((p[1]+q[1])/2-ce.p[1])*ny);k2=Math.min(k2,nk*.72);
     if(nk>.05)for(var i=0;i<10;i++){var f=i/10*2*Math.PI+.3,a=k2*(i%2?1:.62),ca=Math.cos(f)*a,sa=Math.sin(f)*a,o=veg?.3:0,u1=[p[0]+nx*Math.cos(f)*o,p[1]+ny*Math.cos(f)*o,p[2]+Math.sin(f)*o],u2=[q[0]+nx*Math.cos(f)*o,q[1]+ny*Math.cos(f)*o,q[2]+Math.sin(f)*o];
      arco(u1,u2,nx*ca,ny*ca,sa);}
     if(!veg)[p,q].forEach(function(z,s){for(var i=0;i<12;i++){var y=1-2*(i+.5)/12,r=Math.sqrt(1-y*y),f=i*2.4,L=(II&&cop.length>1?.2:.3)*(.8+.4*((i*.618)%1)),cx=(p[0]+q[0])/2,cy=(p[1]+q[1])/2;
