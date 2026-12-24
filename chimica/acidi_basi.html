@@ -296,9 +296,11 @@ a{color:#9cc5ff}
 </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../lib/three/three_r187.min.js"></script>
+<script src="../lib/kit_luce.js"></script>
 <script src="../animazioni.js"></script>
 <script src="molecole_3d.js"></script>
+<script src="banco_kit.js"></script>
 <script>
 (function(){
 'use strict';
@@ -359,6 +361,8 @@ S2.sort(function(a,b){return a.ph-b.ph;});
 var M3=Molecole3D(window.THREE,{T_VOLO:T_VOLO,T_ATOMO:T_ATOMO,T_SMONTA:T_SMONTA});
 var V=M3.V,COLA=M3.COLA,Scena=M3.Scena,palla=M3.palla,cil=M3.cil,posCil=M3.posCil,sfera=M3.sfera;
 var scena=Scena($('stage'));
+function texS(cv){var t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t;}
+var BK=BancoKit(-1.6);   /* vetreria, banco, piastra, vapore e fiamme dal file comune banco_kit.js */
 /* distanza della camera: sugli schermi stretti (telefono in verticale) la scena si allontana
    quanto serve perché il banco entri tutto in larghezza. L = larghezza del banco in rapporto alla distanza base */
 var L_INDIC=1.85,L_NEUTRA=1.55,L_DENTRO=1.25,VISTA={b:7,L:1,a:0};
@@ -369,18 +373,17 @@ if(scena&&window.ResizeObserver)new ResizeObserver(function(){var el=$('stage'),
  if(a&&Math.abs(a-VISTA.a)/a>.03)scena.raggio(raggioPer(VISTA.b,VISTA.L));}).observe($('stage'));
 
 /* ---- materiali e pezzi del banco (come in Trasformazioni e reazioni) ---- */
-function mVetro(){var m=new THREE.MeshStandardMaterial({color:0xd6ebff,roughness:.06,metalness:0,transparent:true,opacity:.17,side:THREE.DoubleSide,depthWrite:false});m.userData.vetro=true;return m;}
-function mBordo(){var m=new THREE.MeshStandardMaterial({color:0xeaf5ff,roughness:.1,transparent:true,opacity:.55,depthWrite:false});m.userData.vetro=true;return m;}
-function mLiq(c,op){return new THREE.MeshStandardMaterial({color:c,roughness:.15,transparent:true,opacity:op,depthWrite:op>.8});}
-function mSolido(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?.75:r});}
-function anello(r,y,m){var t=new THREE.Mesh(new THREE.TorusGeometry(r,.018,8,64),m||mBordo());t.rotation.x=Math.PI/2;t.position.y=y;t.renderOrder=4;return t;}
+function mVetro(){return BK.vetro();}
+function mBordo(){return BK.bordo();}
+function mLiq(c,op){return BK.liq(c,op);}
+function mSolido(c,r){return BK.solido(c,r);}
+function anello(r,y,m){return BK.anello(r,y,m);}
 var BANCO_Y=-1.6;
-function banco(W){var b=new THREE.Mesh(new THREE.BoxGeometry(7,.3,4.2),mSolido('#2c3446',.85));b.position.y=BANCO_Y-.15;W.add(b);
- var bo=new THREE.Mesh(new THREE.BoxGeometry(7.04,.06,4.24),mSolido('#3d4a60',.6));bo.position.y=BANCO_Y-.01;W.add(bo);}
+function banco(W){BK.banco(W,7);}
 function pezzi(W,n,geo,m){var im=new THREE.InstancedMesh(geo,m,n);im.count=0;W.add(im);return im;}
 function casuale(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}   /* numero tra 0 e 1, sempre lo stesso per lo stesso i */
-function cartello(h){var LW=768,cv=document.createElement('canvas');cv.width=LW;cv.height=96;var x=cv.getContext('2d'),tx=new THREE.CanvasTexture(cv);tx.minFilter=THREE.LinearFilter;
- var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false}));sp.renderOrder=10;sp.scale.set(h*LW/96,h,1);var ult='';
+function cartello(h){var LW=768,cv=document.createElement('canvas');cv.width=LW;cv.height=96;var x=cv.getContext('2d'),tx=texS(cv);tx.minFilter=THREE.LinearFilter;
+ var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false,toneMapped:false}));sp.renderOrder=10;sp.scale.set(h*LW/96,h,1);var ult='';
  sp.scrivi=function(s){if(s===ult)return;ult=s;x.clearRect(0,0,LW,96);x.font='700 50px Calibri, Carlito, sans-serif';var w=Math.min(LW-8,x.measureText(s).width+44),a=(LW-w)/2,b=a+w;
   x.fillStyle='rgba(10,15,26,.72)';x.beginPath();x.moveTo(a+22,6);x.arcTo(b,6,b,90,22);x.arcTo(b,90,a,90,22);x.arcTo(a,90,a,6,22);x.arcTo(a,6,b,6,22);x.fill();
   x.fillStyle='#ffd08a';x.textAlign='center';x.textBaseline='middle';x.fillText(s,LW/2,52);tx.needsUpdate=true;};return sp;}
@@ -399,7 +402,7 @@ function xProvetta(i){return (i-3)*DX_PV;}
 function labIndicatori(){var W=new THREE.Group(),L={},i;banco(W);W.position.y=.45;W.rotation.set(.12,.35,0);   /* di fronte alla camera */
  /* portaprovette: due ripiani e due fianchi */
  var mP=mSolido('#3d6fb0',.6);
- [[0,.02,0,4.6,.06,.7],[0,.62,0,4.6,.06,.7],[-2.27,.32,0,.06,.66,.7],[2.27,.32,0,.06,.66,.7]].forEach(function(q){var b=new THREE.Mesh(new THREE.BoxGeometry(q[3],q[4],q[5]),mP);b.position.set(q[0],BANCO_Y+q[1],q[2]);W.add(b);});
+ [[0,.02,0,4.6,.06,.7],[0,.62,0,4.6,.06,.7],[-2.27,.32,0,.06,.66,.7],[2.27,.32,0,.06,.66,.7]].forEach(function(q){var b=new THREE.Mesh(BK.lastra(q[3],q[4],q[5],.025),mP);b.position.set(q[0],BANCO_Y+q[1],q[2]);W.add(b);});
  L.pv=SOST1.map(function(s,k){var g=new THREE.Group();g.position.set(xProvetta(k),Y_PV,0);g.add(provetta());
   var lq=liqProvetta(LIV_PV,s.c,s.op);g.add(lq);W.add(g);
   /* cartina rimasta nella provetta dopo la prova col tornasole */
@@ -407,7 +410,7 @@ function labIndicatori(){var W=new THREE.Group(),L={},i;banco(W);W.position.y=.4
   var wet=new THREE.Mesh(new THREE.BoxGeometry(.092,1,.014),mSolido('#8e6fae',.9));ct.add(wet);ct.dry=dry;ct.wet=wet;g.add(ct);
   return {g:g,lq:lq,s:s,ct:ct};});
  /* bollicine nell'acqua frizzante */
- L.fz=pezzi(L.pv[2].g,14,sfera(),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.1,transparent:true,opacity:.6,depthWrite:false}));L.fz.renderOrder=2;
+ L.fz=pezzi(L.pv[2].g,14,sfera(),BK.velo(new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.04,opacity:.16,depthWrite:false}),.8));L.fz.renderOrder=2;
  /* becher con il succo di cavolo rosso e il contagocce */
  var XB=2.8,ZB=-.95;var bc=new THREE.Group();bc.position.set(XB,BANCO_Y,ZB);W.add(bc);
  var pb=[[0,0],[.34,0],[.34,.62],[.37,.65]].map(function(p){return new THREE.Vector2(p[0],p[1]);});
@@ -420,7 +423,7 @@ function labIndicatori(){var W=new THREE.Group(),L={},i;banco(W);W.position.y=.4
  var pe=palla('#3a3f4a',.09,V(0,.78,0),mSolido('#3a3f4a',.6));pe.scale.set(.09,.13,.09);L.cg.add(pe);
  L.CG0=V(XB,BANCO_Y+.38,ZB);
  L.go=pezzi(W,6,sfera(),mLiq(CAVOLO[7],.95));
- L.nu=pezzi(W,4,sfera(),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.3,transparent:true,opacity:.5,depthWrite:false}));L.nu.renderOrder=2;
+ L.nu=pezzi(W,4,sfera(),BK.velo(new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.04,opacity:.16,depthWrite:false}),.8));L.nu.renderOrder=2;
  /* cartina tornasole che entra nella provetta */
  L.cr=new THREE.Group();W.add(L.cr);L.crD=new THREE.Mesh(new THREE.BoxGeometry(.09,1,.012),mSolido('#8e6fae',.9));L.cr.add(L.crD);
  L.crW=new THREE.Mesh(new THREE.BoxGeometry(.092,1,.014),mSolido('#8e6fae',.9));L.cr.add(L.crW);
@@ -500,9 +503,9 @@ var VOCI3=[
   passi:['La compressa si scioglie. L\'idrossido di magnesio libera ioni OH⁻ e il pH sale.','Seconda compressa, il colore si schiarisce.','Il pH è salito, ma il liquido resta acido. Nello stomaco l\'acido serve a digerire.'],
   dentro:'Gli ioni OH⁻ della compressa incontrano gli ioni H⁺ dell\'acido e diventano acqua.'}];
 var S3={k:0,passo:0,t:9,ph:2.9,lab:null,dentro:false,D:null};
-function phmetro(W,x,z){var g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.25,.5),mSolido('#e2e6ec',.45));b.position.y=.62;g.add(b);
- var cv=document.createElement('canvas');cv.width=256;cv.height=112;var cx=cv.getContext('2d'),tx=new THREE.CanvasTexture(cv),ult='';
- var dsp=new THREE.Mesh(new THREE.PlaneGeometry(.82,.36),new THREE.MeshBasicMaterial({map:tx}));dsp.position.set(0,.92,.252);g.add(dsp);
+function phmetro(W,x,z){var g=new THREE.Group(),b=new THREE.Mesh(BK.lastra(1.05,1.25,.5,.07),mSolido('#d5dbe3',.4));b.position.y=.62;g.add(b);
+ var cv=document.createElement('canvas');cv.width=256;cv.height=112;var cx=cv.getContext('2d'),tx=texS(cv),ult='';
+ var dsp=new THREE.Mesh(new THREE.PlaneGeometry(.82,.36),new THREE.MeshBasicMaterial({map:tx,toneMapped:false}));dsp.position.set(0,.92,.252);g.add(dsp);
  [-.25,0,.25].forEach(function(xx,i){var t=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.04,20),mSolido(i===2?'#e0393e':'#6a7586',.5));t.rotation.x=Math.PI/2;t.position.set(xx,.42,.26);g.add(t);});
  g.position.set(x,BANCO_Y,z);W.add(g);
  g.mostra=function(ph){var s=ph===null?'- - -':ph.toFixed(1).replace('.',',');if(s===ult)return;ult=s;cx.fillStyle='#0d1a12';cx.fillRect(0,0,256,112);
@@ -535,7 +538,7 @@ function labNeutra(k){var W=new THREE.Group(),L={},i,v=VOCI3[k];banco(W);W.rotat
  L.cm=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.06,24),mSolido('#f2f0ea',.6));L.cm.visible=false;W.add(L.cm);
  L.al=palla('#ffffff',.2,V(0,0,0),mLiq('#ffffff',.25));L.al.visible=false;gb.add(L.al);
  L.pa=pezzi(gb,24,sfera(),mSolido('#f7f7f2',.9));
- L.bo=pezzi(gb,70,sfera(),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.1,transparent:true,opacity:.55,depthWrite:false}));L.bo.renderOrder=2;
+ L.bo=pezzi(gb,70,sfera(),BK.velo(new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.04,opacity:.16,depthWrite:false}),.8));L.bo.renderOrder=2;
  L.sc=pezzi(gb,90,sfera(),new THREE.MeshStandardMaterial({color:0xf8f4e8,roughness:.6,transparent:true,opacity:.8}));L.sc.renderOrder=2;
  L.seme=[];for(i=0;i<70;i++)L.seme.push({a:casuale(i)*6.283,r:Math.sqrt(casuale(i+7)),f:casuale(i+3),s:.02+casuale(i+11)*.022});
  L.ss=[];for(i=0;i<90;i++)L.ss.push({a:casuale(i+200)*6.283,r:Math.sqrt(casuale(i+300)),h:casuale(i+400),s:.03+casuale(i+500)*.025});
