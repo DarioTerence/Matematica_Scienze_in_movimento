@@ -193,7 +193,6 @@ button{font-family:inherit}
 .etich{position:absolute;left:0;top:0;pointer-events:none;font:700 12px/1 Calibri,Carlito,"Segoe UI",sans-serif;color:#fff;background:rgba(8,12,22,.62);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 8px;white-space:nowrap;transform:translate(-50%,-50%);will-change:transform;transition:opacity .25s}
 .etich.sez{background:rgba(8,12,22,.45);border-color:transparent;font-weight:400;font-style:italic}
 .etich.segno{border-color:#ffb454;color:#ffd9a0}
-.attesa{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;pointer-events:none}
 /* barra del tempo: un pulsante rotondo e il cursore, come in un video */
 .tempo{display:flex;align-items:center;gap:12px;margin:10px 0 0}
 .play{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--disciplina);color:#0a0f1a;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 4px rgba(154,111,232,.18);transition:transform .1s,box-shadow .2s}
@@ -283,6 +282,7 @@ button{font-family:inherit}
 <link rel="stylesheet" href="../animazioni.css">
 </head>
 <body style="--area:#b38cff;--disciplina:#9a6fe8">
+<div class="preparo" role="status" hidden>Sto preparando l'animazione…</div>
 <div class="wrap">
 <div class="eyebrow">Scienze della Terra</div>
 <h1>La Terra in movimento</h1>
@@ -301,7 +301,7 @@ button{font-family:inherit}
  <div class="layout">
   <div class="scena-fissa-col">
    <div class="stage scena-fissa" id="stageG">
-    <div class="attesa" id="attesaG">Sto preparando il globo…</div>
+    <div class="preparo qui" id="attesaG" role="status">Sto preparando il globo…</div>
     <div class="cap solo-pagina" id="capG"></div>
     <button class="comando-scena" id="gPlan" style="left:8px;top:8px;z-index:3;width:auto;padding:0 12px">Planisfero</button>
     <div class="orologio" id="oraG"><b id="oraN"></b><small id="oraU"></small></div>
@@ -348,7 +348,7 @@ button{font-family:inherit}
  <div class="layout">
   <div class="scena-fissa-col">
    <div class="stage scena-fissa" id="stage">
-    <div class="attesa" id="attesa">Sto preparando il blocco…</div>
+    <div class="preparo qui" id="attesa" role="status">Sto preparando il blocco…</div>
     <div class="cap solo-pagina" id="cap"></div>
     <button class="comando-scena" id="bIntero" style="right:8px;top:8px;z-index:3"></button>
     <button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>

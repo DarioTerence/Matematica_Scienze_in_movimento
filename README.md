@@ -51,6 +51,9 @@ Formato del `<title>`: "Titolo dell'animazione - Scienza in Movimento"; per le p
 ### Intestazione
 Sopra il titolo il nome della disciplina in maiuscolo piccolo (classe `.eyebrow`, 13 px) nel colore della disciplina (gli stessi valori di `style.css`); sotto, il titolo in bianco (#e6ecf5, Cambria), identico al titolo della card. Un'eventuale riga descrittiva non contiene nomi di classi.
 
+### Avviso di preparazione
+Dal 24 dic 2026 ogni animazione ha, come prima riga dentro `<body>`, `<div class="preparo" role="status">Sto preparando l'animazione…</div>` (già nei due modelli). Stile in `animazioni.css`, comportamento in fondo ad `animazioni.js`: all'apertura resta fino al primo disegno della scena 3D (senza 3D, finché gli script sono pronti); nelle pagine con il 3D torna anche toccando una scheda, un chip o una freccia. Si vede solo se l'attesa supera un quarto di secondo. Con gli script `defer` che costruiscono la scena un attimo dopo si aggiunge l'attributo `data-scena` (Tegumento, Batteri e virus). Le pagine che caricano i modelli uno alla volta (Sistematica, Apparato locomotore, La Terra in movimento) hanno anche un avviso proprio dentro la scena, con le classi `preparo qui`.
+
 ### Fondo pagina
 Prima di `</body>`, dopo gli script dell'animazione, nell'ordine:
 1. il paragrafo `<p class="di-cosa-parla">` (stile in linea: larghezza massima 640 px, centrato, 13 px Calibri, colore #8fa0b8, margine superiore 32 px) con una o due frasi sugli argomenti trattati;

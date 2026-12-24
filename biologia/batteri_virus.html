@@ -178,6 +178,7 @@ button{font-family:inherit}
 <link rel="stylesheet" href="../animazioni.css">
 </head>
 <body style="--area:#6fd08c;--disciplina:#8ee0a6">
+<div class="preparo" role="status" data-scena>Sto preparando l'animazione…</div>
 <div class="wrap">
 <div class="eyebrow">Biologia</div>
 <h1>Batteri e virus</h1>
@@ -201,7 +202,7 @@ button{font-family:inherit}
   <div class="leva" id="leva4" style="--leva:#8ee0a6"><button data-lv="fago">Batteriofago</button><button data-lv="flu">Influenza</button></div>
   <p class="cdesc" id="pDesc"></p>
   <div class="scena-fissa-col">
-   <div class="stage scena-fissa" id="stage"><div id="carico" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5b6b82;font:15px Calibri,Carlito,sans-serif;pointer-events:none">Preparo il modello 3D&hellip;</div>
+   <div class="stage scena-fissa" id="stage">
     <div id="etichette"></div>
     <div id="scala" class="hide"><i id="scalaBarra"></i><span id="scalaTesto"></span></div>
     <div class="cap" id="cap"></div>
@@ -1011,7 +1012,7 @@ function Scena(el){
   var dd=rad*fit;cam.position.set(TG.x+dd*Math.sin(ph)*Math.sin(th),TG.y+dd*Math.cos(ph),TG.z+dd*Math.sin(ph)*Math.cos(th));cam.lookAt(TG);
   if(vi===0){cam.near=Math.max(.003,dd*.01);cam.far=dd*40+60;cam.updateProjectionMatrix();cam.updateMatrixWorld();etichette();}
   if(S.play||auto||simOn||(vi===1&&flaOn))passo.segna(dt0);
-  R.render(scene,cam);var c=document.getElementById('carico');if(c)c.remove();}
+  R.render(scene,cam);}
  resize();
  return {evidenzia:evidenzia,vista:vista,resize:resize,zoom:zoom,
   tempo:function(n,t){if(n===3)tempo3(t);else if(n===4)tempo4(t);dirty=true;},

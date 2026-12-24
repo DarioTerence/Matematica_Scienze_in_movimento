@@ -157,6 +157,7 @@ button{font-family:inherit}
 <link rel="stylesheet" href="../animazioni.css">
 </head>
 <body style="--area:#6fd08c;--disciplina:#5cc47f">
+<div class="preparo" role="status" hidden>Sto preparando l'animazione…</div>
 <div class="wrap">
 <div class="eyebrow">Anatomia</div>
 <h1>L'apparato locomotore (ossa e muscoli)</h1>
@@ -178,7 +179,7 @@ button{font-family:inherit}
   <div class="csel" id="pSel"><button class="freccia" data-d="-1" aria-label="Voce precedente" title="Voce precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="cnome" id="pNome"></span><button class="freccia" data-d="1" aria-label="Voce successiva" title="Voce successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <p class="cdesc" id="pDesc"></p>
   <div class="scena-fissa-col">
-   <div class="stage scena-fissa" id="stage"><div id="carico" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5b6b82;font:15px Calibri,Carlito,sans-serif;pointer-events:none">Preparo il modello 3D&hellip;</div>
+   <div class="stage scena-fissa" id="stage"><div class="preparo qui" id="carico" role="status">Sto preparando il modello 3D…</div>
     <div class="cap" id="cap"></div>
     <button class="comando-scena" id="bIntero" style="right:8px;top:8px;z-index:3"></button>
     <button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
@@ -1183,7 +1184,7 @@ function Scena(el){
  var th=0,ph=1.4,rad=7,T=V3(0,0,0),Tvai=null,radVai=null,sposta=false,fit=1,dirty=true,auto=false,last=performance.now();
  var costruttori={osso:costruisciOsso,piatto:costruisciPiatto,osteone:costruisciOsteone,fissa:costruisciFissa,semi:costruisciSemi,mobile:costruisciMobile,tipi:costruisciTipi,zoom:costruisciZoom,tessuti:costruisciTessuti};
  var attesa=null;
- function mostraCarico(on){var c=$('carico');if(on&&!c){el.insertAdjacentHTML('afterbegin','<div id="carico" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5b6b82;font:15px Calibri,Carlito,sans-serif;pointer-events:none;z-index:1">Preparo il modello 3D&hellip;</div>');}if(!on&&c)c.remove();}
+ function mostraCarico(on){var c=$('carico');if(on&&!c){el.insertAdjacentHTML('afterbegin','<div class="preparo qui" id="carico" role="status">Sto preparando il modello 3D…</div>');}if(!on&&c)c.remove();}
  function vista(k){
   VISTA=k;Object.keys(G).forEach(function(x){G[x].visible=x===k;});
   Object.keys(ETI).forEach(function(x){ETI[x].forEach(function(e){e.el.classList.add('hide');});});

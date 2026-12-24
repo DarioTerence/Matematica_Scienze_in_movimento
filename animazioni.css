@@ -582,3 +582,20 @@ html.in-intero .torna-sito { display: none !important; }
   .intero .stage.scena-fissa, .intero #stage.scena-fissa { position: absolute; top: 0; z-index: auto; height: auto; }
   .intero .scena-fissa-bar { position: static; z-index: auto; background: none; padding: 0; }
 }
+
+/* ---- Avviso di preparazione (24 dic 2026): "Sto preparando…" con una rotella, mentre la pagina o una scheda si prepara.
+   In ogni pagina la riga <div class="preparo" role="status">…</div> è la prima dentro <body>: così si vede prima che partano gli script.
+   La toglie animazioni.js al primo disegno. Compare solo se l'attesa supera un quarto di secondo; opacità e rotazione
+   le muove il browser per conto suo, quindi la rotella gira anche mentre lo script è occupato a costruire la scena.
+   Con la classe `qui` sta dentro il riquadro della scena (pagine che caricano i modelli uno alla volta). ---- */
+.preparo { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 10002; display: flex; align-items: center; gap: 12px; width: max-content; max-width: 86vw; box-sizing: border-box; padding: 11px 20px 11px 16px; border-radius: 999px; background: #111a2b; border: 1px solid #3d5278; color: #e6ecf5; font: 16px/1.3 Calibri, Carlito, sans-serif; box-shadow: 0 6px 24px rgba(0,0,0,.35); pointer-events: none; opacity: 0; animation: preparo-entra .2s .25s forwards; }
+.preparo::before { content: ""; flex: none; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 3px solid #34476b; border-top-color: var(--disciplina, var(--area, #e6ecf5)); animation: preparo-gira .9s linear infinite; will-change: transform; }
+/* sul computer la scena sta nella colonna sinistra: l'avviso si centra su di lei; in console la scena è in mezzo */
+@media (min-width: 761px) { .preparo:not(.centro, .qui) { left: calc(50% - min(19vw, 215px)); } }
+.preparo.qui { position: absolute; left: 50%; top: 50%; z-index: 2; max-width: 92%; }
+.preparo.fermo { border-radius: 14px; }
+.preparo.fermo::before { display: none; }
+.preparo[hidden], .preparo.hide { display: none; }
+@keyframes preparo-entra { to { opacity: 1; } }
+@keyframes preparo-gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .preparo::before { animation-duration: 4s; } }

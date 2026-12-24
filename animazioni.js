@@ -252,3 +252,71 @@ function schermoIntero(blocco, pulsante, alCambio) {
   aggiorna(false);
   return { esci: esci, dentro: function () { return dentro; } };
 }
+
+/* Avviso "Sto preparando…" (24 dic 2026). La riga con class="preparo" è già nella pagina, all'inizio di <body>;
+   qui si decide quando toglierla e quando rimetterla.
+   - All'apertura: resta finché la scena 3D non disegna la prima volta; se la pagina non ha il 3D, finché gli script non sono pronti.
+   - Toccando una scheda, un chip o una freccia: si rimette quando il dito si appoggia, cioè prima che la pagina cominci
+     a costruire la scena nuova. Il CSS lo mostra solo dopo un quarto di secondo, quindi se tutto è già pronto non si vede. */
+(function () {
+  var avviso = document.querySelector('body > .preparo');
+  if (!avviso) return;
+  var aspetta = avviso.hasAttribute('data-scena');   /* pagine che costruiscono la scena un attimo dopo l'apertura */
+  var tele = 0, disegnato = false, turno = 0;
+
+  /* "ascolta" le scene 3D: si accorge del primo disegno sullo schermo (non di ombre e riflessi, che si preparano a parte) */
+  var prendi = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (tipo) {
+    var gl = prendi.apply(this, arguments);
+    if (gl && /webgl/.test(tipo) && !disegnato && !gl.preparo) {
+      gl.preparo = true; tele++;
+      var nomi = ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced'].filter(function (n) { return gl[n]; });
+      nomi.forEach(function (n) {
+        var vera = gl[n];
+        gl[n] = function () {
+          if (gl.getParameter(gl.FRAMEBUFFER_BINDING) === null) { disegnato = true; nomi.forEach(function (k) { delete gl[k]; }); }
+          return vera.apply(gl, arguments);
+        };
+      });
+    }
+    return gl;
+  };
+
+  function togli() { avviso.hidden = true; }
+
+  /* apertura della pagina, al massimo 20 secondi */
+  function apertura() {
+    var inizio = performance.now(), mio = turno;
+    (function guarda() {
+      if (mio !== turno) return;
+      if ((!tele && !aspetta) || disegnato || performance.now() - inizio > 20000) { requestAnimationFrame(function () { if (mio === turno) togli(); }); return; }
+      requestAnimationFrame(guarda);
+    })();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(apertura, 0); });
+  else setTimeout(apertura, 0);
+
+  /* cambio di scheda o di oggetto */
+  var TASTI = '.scheda, .chip, .freccia';
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest(TASTI);
+    if (!b || b.disabled || !window.THREE) return;
+    var mio = ++turno, casa = document.fullscreenElement || document.webkitFullscreenElement || document.body;
+    if (avviso.parentNode !== casa) casa.appendChild(avviso);   /* a schermo intero si vede solo ciò che sta dentro il blocco */
+    avviso.textContent = b.classList.contains('scheda') ? 'Sto preparando la scheda…' : 'Sto preparando la scena…';
+    avviso.classList.toggle('centro', !!document.querySelector('.intero'));
+    avviso.hidden = false;
+    /* si toglie quando, dopo il rilascio, due fotogrammi di fila arrivano senza ritardo (al massimo 5 secondi) */
+    function fine() {
+      window.removeEventListener('pointerup', fine, true); window.removeEventListener('pointercancel', fine, true);
+      var inizio = performance.now(), prima = 0, buoni = 0;
+      requestAnimationFrame(function conta(t) {
+        if (mio !== turno) return;
+        buoni = prima && t - prima < 120 ? buoni + 1 : 0; prima = t;
+        var suo = document.querySelector('.preparo.qui:not([hidden]):not(.hide)');   /* la scena ha già il proprio avviso */
+        if (buoni >= 2 || (suo && suo.getClientRects().length) || performance.now() - inizio > 5000) togli(); else requestAnimationFrame(conta);
+      });
+    }
+    window.addEventListener('pointerup', fine, true); window.addEventListener('pointercancel', fine, true);
+  }, true);
+})();

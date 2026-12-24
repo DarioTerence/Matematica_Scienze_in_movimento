@@ -66,8 +66,6 @@ h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px}
 .lbl.on{background:var(--acc);color:#0a0f1a;border-color:var(--acc)}
 .cap{position:absolute;left:10px;bottom:8px;font-size:12px;color:#5c6572;pointer-events:none}
 .fail{padding:24px;color:#26282B}
-.attesa{position:absolute;inset:0;display:grid;place-items:center;color:#5c6572;pointer-events:none}
-.attesa[hidden]{display:none}
 .dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px;border:1px solid rgba(255,255,255,.4)}
 .pdesc{background:#0d1626;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
 .pdesc b{font-family:Cambria,Georgia,serif;font-size:17px}
@@ -169,6 +167,7 @@ h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px}
 <link rel="stylesheet" href="../animazioni.css">
 </head>
 <body style="--area:#6fd08c;--disciplina:#8ee0a6">
+<div class="preparo" role="status">Sto preparando l'animazione…</div>
 <div class="wrap">
  <div class="eyebrow">Biologia</div>
  <h1>La sistematica dei viventi</h1>
@@ -204,7 +203,7 @@ h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px}
   <div id="groups3d" class="pick"></div>
   <div class="grid">
    <div>
-    <div class="stage" id="stage"><div class="lbls" id="lbls"></div><div class="attesa" id="attesa" hidden>Preparo il modello…</div><div class="cap solo-pagina">Modello semplificato, non in scala</div><button class="comando-scena" id="bIntero3d" style="right:8px;top:8px;z-index:3"></button><button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button><button class="comando-scena" id="bPiu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button><button class="comando-scena" id="bMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">−</button></div>
+    <div class="stage" id="stage"><div class="lbls" id="lbls"></div><div class="preparo qui" id="attesa" role="status" hidden>Sto preparando il modello…</div><div class="cap solo-pagina">Modello semplificato, non in scala</div><button class="comando-scena" id="bIntero3d" style="right:8px;top:8px;z-index:3"></button><button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button><button class="comando-scena" id="bPiu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button><button class="comando-scena" id="bMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">−</button></div>
     <details class="opzioni">
      <summary><b>Opzioni</b></summary>
      <button class="levetta on" role="switch" id="bLbl" aria-checked="true">Etichette</button>
@@ -802,7 +801,7 @@ Viewer.prototype.libera=function(){
 };
 Viewer.prototype.load=function(variant){
   var self=this,n=++this.turno,att=document.getElementById('attesa');
-  this.libera();lblsEl.innerHTML='';this.lbl={};this.sel=null;this.parts=variant.parts;this.pickables=[];this.suolo.visible=false;att.textContent='Preparo il modello…';att.hidden=false;
+  this.libera();lblsEl.innerHTML='';this.lbl={};this.sel=null;this.parts=variant.parts;this.pickables=[];this.suolo.visible=false;att.textContent='Sto preparando il modello…';att.classList.remove('fermo');att.hidden=false;
   new Promise(function(r){setTimeout(r,20)}).then(function(){return n===self.turno?KitModelli.crea[variant.crea]('modelli/',LEGGERO):null}).then(function(m){
     if(!m||n!==self.turno)return;
     var ag=AGG[variant.crea];if(ag){m.a=ag.a;m.suolo=ag.suolo}
@@ -820,7 +819,7 @@ Viewer.prototype.load=function(variant){
       lblsEl.appendChild(b);self.lbl[p.id]=b});
     self.def={th:m.cam.th,ph:m.cam.ph,dist:m.cam.dist,ty:m.cam.ty};self.reset();self.resize();att.hidden=true;self.applySel();self.tf=performance.now();self.nf=0;
     if(self.onPronto)self.onPronto();
-  }).catch(function(e){if(n!==self.turno)return;att.textContent='Il modello non si è caricato. Controlla la connessione e riprova.';if(window.console)console.error(e)});
+  }).catch(function(e){if(n!==self.turno)return;att.classList.add('fermo');att.textContent='Il modello non si è caricato. Controlla la connessione e riprova.';if(window.console)console.error(e)});
 };
 Viewer.prototype.select=function(id){this.sel=id;this.applySel();if(this.onSelect)this.onSelect(id)};
 Viewer.prototype.applySel=function(){
