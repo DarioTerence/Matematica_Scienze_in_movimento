@@ -248,9 +248,11 @@ a{color:#9cc5ff}
 </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../lib/three/three_r187.min.js"></script>
+<script src="../lib/kit_luce.js"></script>
 <script src="../animazioni.js"></script>
 <script src="molecole_3d.js"></script>
+<script src="banco_kit.js"></script>
 <script>
 (function(){
 'use strict';
@@ -277,44 +279,26 @@ var PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/
 var M3=Molecole3D(window.THREE,{T_VOLO:T_VOLO,T_ATOMO:T_ATOMO,T_SMONTA:T_SMONTA});
 var V=M3.V,COLA=M3.COLA,Scena=M3.Scena,palla=M3.palla,cil=M3.cil,posCil=M3.posCil,sfera=M3.sfera;
 var scena=Scena($('stage'));
+function texS(cv){var t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t;}
+var BK=BancoKit(-1.6);   /* vetreria, banco, piastra, vapore e fiamme dal file comune banco_kit.js */
 
 /* ---- materiali e pezzi del banco (come in Miscugli e soluzioni) ---- */
-function mVetro(){var m=new THREE.MeshStandardMaterial({color:0xd6ebff,roughness:.06,metalness:0,transparent:true,opacity:.17,side:THREE.DoubleSide,depthWrite:false});m.userData.vetro=true;return m;}
-function mBordo(){var m=new THREE.MeshStandardMaterial({color:0xeaf5ff,roughness:.1,transparent:true,opacity:.55,depthWrite:false});m.userData.vetro=true;return m;}
-function mLiq(c,op){return new THREE.MeshStandardMaterial({color:c,roughness:.15,transparent:true,opacity:op,depthWrite:op>.8});}
-function mSolido(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?.75:r});}
-var M_MET=null;function mMet(){if(!M_MET)M_MET=new THREE.MeshStandardMaterial({color:0x9aa6b8,roughness:.35,metalness:.7});return M_MET;}
-function anello(r,y,m){var t=new THREE.Mesh(new THREE.TorusGeometry(r,.018,8,64),m||mBordo());t.rotation.x=Math.PI/2;t.position.y=y;t.renderOrder=4;return t;}
-function becher(r,h){var g=new THREE.Group(),pts=[V(0,0,0),V(r,0,0),V(r,h,0),V(r*1.05,h+.03,0)].map(function(p){return new THREE.Vector2(p.x,p.y);});
- var me=new THREE.Mesh(new THREE.LatheGeometry(pts,56),mVetro());me.renderOrder=3;g.add(me);g.add(anello(r*1.03,h+.02));g.add(anello(r,.01));return g;}
-function liquido(r,c,op){var me=new THREE.Mesh(new THREE.CylinderGeometry(r*.965,r*.965,1,56),mLiq(c,op));me.renderOrder=1;
- me.livello=function(y0,h){me.visible=h>.004;me.scale.y=Math.max(.004,h);me.position.y=y0+Math.max(.004,h)/2;};return me;}
+function mVetro(){return BK.vetro();}
+function mBordo(){return BK.bordo();}
+function mLiq(c,op){return BK.liq(c,op);}
+function mSolido(c,r){return BK.solido(c,r);}
+function mMet(){return BK.met();}
+function anello(r,y,m){return BK.anello(r,y,m);}
+function becher(r,h){return BK.becher(r,h);}
+function liquido(r,c,op){return BK.liquido(r,c,op);}
 var BANCO_Y=-1.6;
-function banco(W){var b=new THREE.Mesh(new THREE.BoxGeometry(7,.3,4.2),mSolido('#2c3446',.85));b.position.y=BANCO_Y-.15;W.add(b);
- var bo=new THREE.Mesh(new THREE.BoxGeometry(7.04,.06,4.24),mSolido('#3d4a60',.6));bo.position.y=BANCO_Y-.01;W.add(bo);}
+function banco(W){BK.banco(W,7);}
 /* piastra elettrica: il disco si accende di rosso con il calore (0..1) */
-function piastra(W,x,z){var g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(1.8,.32,1.6),mSolido('#e4e8ee',.5));b.position.y=.16;g.add(b);
- var d=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,.04,40),new THREE.MeshStandardMaterial({color:0x3a4252,roughness:.5,emissive:0x000000}));d.position.y=.34;g.add(d);
- var m=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.08,20),mSolido('#2a2f37',.5));m.rotation.x=Math.PI/2;m.position.set(.62,.16,.81);g.add(m);
- g.position.set(x,BANCO_Y,z);W.add(g);g.calore=function(c){d.material.emissive.setRGB(.65*c,.15*c,.05*c);};g.alto=BANCO_Y+.36;return g;}
+function piastra(W,x,z){return BK.piastra(W,x,z,1.8,1.6,.66);}
 /* sbuffi che salgono, si allargano e spariscono: vapore bianco o fumo grigio */
-function sbuffi(W,n,c,op){var im=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:op,depthWrite:false}),n);im.renderOrder=5;im.count=0;W.add(im);
- var d=new THREE.Object3D();im.mostra=function(t,p0,h,int,larg,vel){var k=0;if(int>.02)for(var i=0;i<n;i++){var f=(t*(vel||.45)+i/n)%1;
-   d.position.set(p0.x+Math.sin(i*2.3+t*.7)*larg*(.3+f),p0.y+f*h,p0.z+Math.cos(i*1.7)*larg*.5);d.scale.setScalar((.08+f*.26)*int*(1-f*.5));d.updateMatrix();im.setMatrixAt(k++,d.matrix);}
-  im.count=k;im.instanceMatrix.needsUpdate=true;};return im;}
+function sbuffi(W,n,c,op){return BK.sbuffi(W,n,c,op);}
 /* fiamma: lingue di fuoco che tremolano; tutto dipende dal tempo t */
-var M_FUOCO=null;
-function matFuoco(){if(!M_FUOCO)M_FUOCO=[['#ff7a1a',.85],['#ffb02e',.85],['#ffe08a',.9]].map(function(q){return new THREE.MeshBasicMaterial({color:q[0],transparent:true,opacity:q[1],depthWrite:false,blending:THREE.AdditiveBlending});});return M_FUOCO;}
-function lingua(){var g=new THREE.SphereGeometry(1,16,12),p=g.attributes.position;
- for(var i=0;i<p.count;i++){var y=p.getY(i),k=y>0?(1-y)*.9+.1:1;p.setXYZ(i,p.getX(i)*k,y>0?y*2.4:y*.6,p.getZ(i)*k);}g.computeVertexNormals();return g;}
-var G_LINGUA=null;
-function fiamma(n,larg){if(!G_LINGUA)G_LINGUA=lingua();var g=new THREE.Group(),L=[],M=matFuoco();
- for(var i=0;i<n;i++){for(var s=0;s<3;s++){var me=new THREE.Mesh(G_LINGUA,M[s]);me.renderOrder=6;g.add(me);
-   L.push({m:me,s:s,x:(Math.random()-.5)*larg,z:(Math.random()-.5)*larg*.6,f:Math.random()*6,k:.7+Math.random()*.5});}}
- var luce=new THREE.PointLight(0xff9a3c,0,4.5,1.6);luce.position.y=.4;g.add(luce);
- g.mostra=function(t,int){L.forEach(function(q){var a=int*(1-q.s*.28)*q.k,fl=1+.18*Math.sin(t*11+q.f)+.1*Math.sin(t*17.3+q.f*2);
-   q.m.visible=a>.02;q.m.position.set(q.x*(1-q.s*.3),.02,q.z*(1-q.s*.3));q.m.scale.set(.16*a,.22*a*fl,.16*a);});
-  luce.intensity=1.2*int*(1+.12*Math.sin(t*13));};return g;}
+function fiamma(n,larg){return BK.fiamma(n,larg);}
 /* tanti pezzetti uguali (cenere, ruggine, bolle) con una forma comune */
 function pezzi(W,n,geo,m){var im=new THREE.InstancedMesh(geo,m,n);im.count=0;W.add(im);return im;}
 
@@ -324,8 +308,8 @@ function labGhiaccio(){var W=new THREE.Group(),L={};banco(W);W.rotation.x=.25;
  var piatto=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.25,.12,56),mSolido('#33405a',.3));   /* piatto scuro, niente ghiaccio bianco su fondo bianco */piatto.position.y=BANCO_Y+.06;W.add(piatto);
  var Y=BANCO_Y+.12;L.Y=Y;
  L.acqua=new THREE.Mesh(new THREE.CircleGeometry(1,56),mLiq('#9fd8f5',.55));L.acqua.rotation.x=-Math.PI/2;L.acqua.position.y=Y+.012;L.acqua.renderOrder=1;W.add(L.acqua);
- var mG=new THREE.MeshStandardMaterial({color:0xe6f6ff,roughness:.08,metalness:0,transparent:true,opacity:.72});
- L.cubi=[[-.42,-.2,.2],[.38,-.28,-.4],[.05,.42,.7],[-.15,-.05,1.3]].map(function(q,i){var me=new THREE.Mesh(new THREE.BoxGeometry(.62,.62,.62,2,2,2),mG);
+ var mG=BK.velo(new THREE.MeshPhysicalMaterial({color:0xdff1fb,roughness:.10,opacity:.46,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.4}),.6),gG=BK.lastra(.62,.62,.62,.09);
+ L.cubi=[[-.42,-.2,.2],[.38,-.28,-.4],[.05,.42,.7],[-.15,-.05,1.3]].map(function(q,i){var me=new THREE.Mesh(gG,mG);
   me.position.set(q[0],0,q[1]);me.rotation.y=q[2];if(i===3){me.position.set(.1,.58,0);me.rotation.set(.5,1.3,.3);}W.add(me);return {m:me,p:me.position.clone(),r:me.rotation.clone(),i:i};});
  return {W:W,render:function(t){var f=liscio((t-1)/8.5);   /* frazione di ghiaccio fusa */
   L.cubi.forEach(function(c){var ff=clamp(f*(c.i===3?1.5:1)-(c.i===1?.05:0),0,1),s=Math.max(.001,Math.pow(1-ff,.6));
@@ -339,7 +323,7 @@ function labBolle(){var W=new THREE.Group(),L={};banco(W);W.rotation.x=.2;
  var pi=piastra(W,0,0);L.pi=pi;var y0=pi.alto;
  var b=becher(.78,1.9);b.position.y=y0;W.add(b);
  L.acqua=liquido(.78,'#9fd8f5',.42);W.add(L.acqua);L.y0=y0;
- L.bolle=pezzi(W,60,sfera(),new THREE.MeshStandardMaterial({color:0xeaf6ff,roughness:.05,transparent:true,opacity:.55,depthWrite:false}));L.bolle.renderOrder=2;
+ L.bolle=pezzi(W,60,sfera(),BK.velo(new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.04,opacity:.16,depthWrite:false}),.8));L.bolle.renderOrder=2;
  L.seme=[];for(var i=0;i<60;i++)L.seme.push({a:Math.random()*6.283,r:Math.sqrt(Math.random())*.62,f:Math.random(),s:.03+Math.random()*.05});
  L.vap=sbuffi(W,14,0xf2f6fa,.4);L.d=new THREE.Object3D();
  return {W:W,render:function(t){var cal=liscio(t/T_ACCENDE/2);pi.calore(cal);
@@ -355,7 +339,7 @@ var FW=2.6,FH=1.8;
 function texCarta(){var cv=document.createElement('canvas');cv.width=512;cv.height=356;var x=cv.getContext('2d');x.fillStyle='#f6f3ea';x.fillRect(0,0,512,356);
  x.strokeStyle='#7fa8d8';x.lineWidth=3;for(var y=46;y<356;y+=26){x.beginPath();x.moveTo(0,y);x.lineTo(512,y);x.stroke();}
  x.strokeStyle='#e8a0a0';x.beginPath();x.moveTo(58,0);x.lineTo(58,356);x.stroke();
- var t=new THREE.CanvasTexture(cv);return t;}
+ var t=texS(cv);return t;}
 var ZIG=null;function zig(){if(!ZIG){ZIG=[];for(var i=0;i<=14;i++)ZIG.push([(i%2?.07:-.06)+(Math.random()-.5)*.08,FH/2-i*FH/14]);}return ZIG;}
 function pezzoCarta(lato,tx){var s=new THREE.Shape(),z=zig(),x0=lato<0?-FW/2:FW/2;
  s.moveTo(x0,FH/2);z.forEach(function(p){s.lineTo(p[0],p[1]);});s.lineTo(x0,-FH/2);s.lineTo(x0,FH/2);
@@ -386,7 +370,7 @@ function labCartaBrucia(){var W=new THREE.Group(),L={},tx=texCarta();banco(W);W.
  var T0=1,TB=9;   /* il fronte parte dopo T0 secondi e attraversa il foglio in TB secondi */
  return {W:W,render:function(t){var fr=(t-T0)/TB*(L.DMAX+.3),c=new THREE.Color(),i;
   for(i=0;i<n;i++){var d=fr-L.D[i];   /* quanto è già passato il fronte */
-   if(d<-.12)c.setRGB(1,1,1);else if(d<.05)c.setRGB(1,.62+.38*(-d/.12),.25);else if(d<.35)c.lerpColors(new THREE.Color(.55,.3,.12),new THREE.Color(.09,.08,.08),(d-.05)/.3);else c.setRGB(.08+.02*Math.sin(i),.075,.07);
+   if(d<-.12)c.setRGB(1,1,1);else if(d<.05)c.setRGB(1,.42+.5*Math.max(0,-d/.12),.10);else if(d<.35)c.lerpColors(new THREE.Color(.27,.075,.014),new THREE.Color(.009,.007,.007),(d-.05)/.3);else c.setRGB(.010+.004*Math.sin(i),.009,.008);
    L.col.setXYZ(i,c.r,c.g,c.b);L.p.setZ(i,d>.2?Math.min(.12,(d-.2)*.15)*Math.sin(L.D[i]*23+i):0);}
   L.col.needsUpdate=true;L.p.needsUpdate=true;
   var vivo=fr>0&&fr<L.DMAX+.2,int=liscio(Math.min(fr/.4,(L.DMAX+.2-fr)/.4)),cen=V(0,0,0),k=0;
@@ -412,7 +396,7 @@ function labLegna(){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.22;
  var sassi=['#4f4b46','#5e574f','#43403c','#686158','#574d44','#4a4744'];
  for(i=0;i<14;i++){var a=i/14*6.283+(Math.random()-.5)*.12,s=sasso(.2+Math.random()*.07,sassi[i%6]);s.position.set(Math.cos(a)*1.3,BANCO_Y+.1,Math.sin(a)*1.05);W.add(s);}
  L.cum=cumulo();L.cum.position.y=BANCO_Y;W.add(L.cum);
- L.mL=new THREE.MeshStandardMaterial({color:0x7a4f2c,roughness:.95,emissive:0x000000});
+ L.mL=new THREE.MeshStandardMaterial({color:0xa8754a,map:BK.corteccia(),bumpMap:BK.corteccia(),bumpScale:2.5,roughness:.95,emissive:0x000000});
  L.ceppi=[[-.7,.5,.65],[.7,.45,-.65],[-.6,-.55,-.5],[.65,-.5,.55]].map(function(q){var me=cil(V(q[0],BANCO_Y+.2,q[1]),V(-q[0]*.15,BANCO_Y+.55,-q[1]*.15),.13,L.mL);W.add(me);return {m:me,a:V(q[0],BANCO_Y+.2,q[1]),b:V(-q[0]*.15,BANCO_Y+.55,-q[1]*.15)};});
  L.fi=[fiamma(4,.55),fiamma(3,.4)];L.fi[0].position.set(0,BANCO_Y+.4,0);L.fi[1].position.set(.15,BANCO_Y+.35,.2);L.fi.forEach(function(f){W.add(f);});
  L.fumo=sbuffi(W,18,0x5f636c,.42);
@@ -423,11 +407,11 @@ function labLegna(){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.22;
  L.bra=pezzi(W,26,sfera(),new THREE.MeshStandardMaterial({color:0x3a1a0a,emissive:0xff5a10,emissiveIntensity:1,roughness:.9}));L.bs=[];
  for(i=0;i<26;i++){var an=Math.random()*6.283,rr=Math.sqrt(Math.random())*.7;L.bs.push({x:Math.cos(an)*rr,z:Math.sin(an)*rr*.8,s:.025+Math.random()*.03,f:Math.random()*6});}
  L.d=new THREE.Object3D();
- var C0=new THREE.Color('#7a4f2c'),C1=new THREE.Color('#1c1916'),C2=new THREE.Color('#57534e');
+ var C0=new THREE.Color('#a8754a'),C1=new THREE.Color('#1c1916'),C2=new THREE.Color('#57534e');
  return {W:W,render:function(t){var acc=liscio((t-.6)/T_ACCENDE),spe=1-liscio((t-11)/2.4),int=acc*spe,brucia=liscio((t-1)/11),i,k=0,d=L.d;
   L.fi.forEach(function(f){f.mostra(t,int*(1-brucia*.35)*1.3);});
   L.mL.color.copy(C0).lerp(C1,liscio((t-1.5)/6)).lerp(C2,liscio((t-10.5)/3)*.7);   /* il legno annerisce, poi si copre di cenere */
-  var br=liscio((t-3)/3)*(.2+.8*spe)*(.6+.4*Math.sin(t*4.1));L.mL.emissive.setRGB(.5*br,.12*br,0);   /* braci che si spengono */
+  var br=liscio((t-3)/3)*(.2+.8*spe)*(.6+.4*Math.sin(t*4.1));L.mL.emissive.setRGB(.42*br,.05*br,0);   /* braci che si spengono */
   L.ceppi.forEach(function(c){posCil(c.m,c.a,c.b,.13*(1-brucia*.55));});
   L.fumo.mostra(t,V(0,BANCO_Y+1.1,0),2.8,liscio((t-1.6)/1.2)*Math.max(.25,spe),.6,.38);
   /* il cumulo di cenere cresce sotto i ciocchi */
@@ -509,8 +493,8 @@ function tempUovo(t){var P=T_UOVO,i;t=clamp(t,0,P[P.length-1][0]);for(i=1;i<P.le
  var a=P[i-1],b=P[i],h=b[0]-a[0],u=(t-a[0])/h,u2=u*u,u3=u2*u;
  return (2*u3-3*u2+1)*a[1]+(u3-2*u2+u)*h*TG_UOVO[i-1]+(-2*u3+3*u2)*b[1]+(u3-u2)*h*TG_UOVO[i];}
 /* cartello con un testo che cambia (temperatura), sempre la stessa immagine aggiornata */
-function cartello(h){var LW=512,cv=document.createElement('canvas');cv.width=LW;cv.height=96;var x=cv.getContext('2d'),tx=new THREE.CanvasTexture(cv);tx.minFilter=THREE.LinearFilter;
- var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false}));sp.renderOrder=10;sp.scale.set(h*LW/96,h,1);var ult='';
+function cartello(h){var LW=512,cv=document.createElement('canvas');cv.width=LW;cv.height=96;var x=cv.getContext('2d'),tx=texS(cv);tx.minFilter=THREE.LinearFilter;
+ var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false,toneMapped:false}));sp.renderOrder=10;sp.scale.set(h*LW/96,h,1);var ult='';
  sp.scrivi=function(s){if(s===ult)return;ult=s;x.clearRect(0,0,LW,96);x.font='700 54px Calibri, Carlito, sans-serif';var w=Math.min(LW-8,x.measureText(s).width+44),a=(LW-w)/2,b=a+w;
   x.fillStyle='rgba(10,15,26,.72)';x.beginPath();x.moveTo(a+22,6);x.arcTo(b,6,b,90,22);x.arcTo(b,90,a,90,22);x.arcTo(a,90,a,6,22);x.arcTo(a,6,b,6,22);x.fill();
   x.fillStyle='#ffd08a';x.textAlign='center';x.textBaseline='middle';x.fillText(s,LW/2,52);tx.needsUpdate=true;};return sp;}
@@ -623,7 +607,7 @@ function casuale(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor
 function atomiDi(elenco,x){var o=[];elenco.forEach(function(m,j){var F=FORME[m[0]],c=V(x,m[1],0);F.at.forEach(function(a,i){o.push({el:a[0],p:V(a[1],a[2],a[3]).add(c),m:j,i:i});});});return o;}
 /* sfumatura radiale per il lampo di energia */
 var TEX_LAMPO=null;function texLampo(){if(TEX_LAMPO)return TEX_LAMPO;var cv=document.createElement('canvas');cv.width=cv.height=128;var x=cv.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
- g.addColorStop(0,'rgba(255,230,160,1)');g.addColorStop(.4,'rgba(255,160,60,.5)');g.addColorStop(1,'rgba(255,120,30,0)');x.fillStyle=g;x.fillRect(0,0,128,128);TEX_LAMPO=new THREE.CanvasTexture(cv);return TEX_LAMPO;}
+ g.addColorStop(0,'rgba(255,230,160,1)');g.addColorStop(.4,'rgba(255,160,60,.5)');g.addColorStop(1,'rgba(255,120,30,0)');x.fillStyle=g;x.fillRect(0,0,128,128);TEX_LAMPO=texS(cv);return TEX_LAMPO;}
 function labReazione(R){var W=new THREE.Group(),L={},i;W.rotation.y=.35;   /* di fronte alla camera, reagenti a sinistra e prodotti a destra */
  var A=atomiDi(R.reag,XR),B=atomiDi(R.prod,XP);
  /* ogni atomo dei reagenti va all'atomo dello stesso elemento dei prodotti, nell'ordine */
@@ -656,7 +640,7 @@ function labReazione(R){var W=new THREE.Group(),L={},i;W.rotation.y=.35;   /* di
   var on=S2.formule;L.fR.forEach(function(s){s.visible=on&&t<F2.smonta+.3;});L.fP.forEach(function(s){s.visible=on&&t>=F2.prodotti-.3;});
   L.eP.material.opacity=.35+.65*liscio((t-F2.prodotti+.4)/.6);
   /* energia: lampo quando si formano i nuovi legami */
-  var e=Math.sin(Math.PI*clamp((t-F2.ricomp-T_TAPPA*.55)/(T_TAPPA*.8),0,1));L.lampo.material.opacity=.75*e;L.luce.intensity=2.2*e;L.lampo.position.set(XP*.55,0,0);},
+  var e=Math.sin(Math.PI*clamp((t-F2.ricomp-T_TAPPA*.55)/(T_TAPPA*.8),0,1));L.lampo.material.opacity=.75*e;L.luce.intensity=30*e;L.lampo.position.set(XP*.55,0,0);},
   fase:function(t){return t<F2.smonta?'reagenti':(t<F2.liberi?'i legami si rompono':(t<F2.ricomp?'atomi liberi':(t<F2.prodotti?'nuovi legami':'prodotti')));}};}
 function conta(lista){var c={};lista.forEach(function(m){FORME[m[0]].at.forEach(function(a){c[a[0]]=(c[a[0]]||0)+1;});});return c;}
 var NOME_AT={C:'carbonio',H:'idrogeno',O:'ossigeno'};
@@ -676,18 +660,18 @@ function reazione(k){S2.k=k;S2.t=0;S2.play=false;S2.fine=null;ult2='';var R=REAZ
 
 /* =================== SCHEDA 03, la massa si conserva =================== */
 /* bilancia elettronica: il display mostra la massa con un decimale */
-function bilancia(W){var g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(2.8,.42,2.2),mSolido('#e2e6ec',.45));b.position.y=.21;g.add(b);
- var f=new THREE.Mesh(new THREE.BoxGeometry(2.8,.08,.5),mSolido('#c9ced6',.5));f.position.set(0,.1,1.0);g.add(f);
- var pi=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,.06,56),mMet());pi.position.y=.47;g.add(pi);
- var cv=document.createElement('canvas');cv.width=320;cv.height=72;var x=cv.getContext('2d'),tx=new THREE.CanvasTexture(cv),ult='';
+function bilancia(W){var g=new THREE.Group(),b=new THREE.Mesh(BK.lastra(2.8,.42,2.2,.06),mSolido('#d5dbe3',.42));b.position.y=.21;g.add(b);
+ var f=new THREE.Mesh(BK.lastra(2.8,.08,.5,.03),mSolido('#b9c0ca',.5));f.position.set(0,.1,1.0);g.add(f);
+ var pi=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,.06,72),mMet());pi.position.y=.47;g.add(pi);
+ var cv=document.createElement('canvas');cv.width=320;cv.height=72;var x=cv.getContext('2d'),tx=texS(cv),ult='';
  /* display nella parte alta del fronte: sotto c'è il bordo sporgente della bilancia, che lo coprirebbe */
- var dsp=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.26),new THREE.MeshBasicMaterial({map:tx}));dsp.position.set(.55,.285,1.103);g.add(dsp);
+ var dsp=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.26),new THREE.MeshBasicMaterial({map:tx,toneMapped:false}));dsp.position.set(.55,.285,1.103);g.add(dsp);
  [-.7,-1.05].forEach(function(xx,i){var t=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.04,20),mSolido(i?'#e0393e':'#6a7586',.5));t.rotation.x=Math.PI/2;t.position.set(xx,.285,1.11);g.add(t);});
  g.position.y=BANCO_Y;W.add(g);g.piatto=BANCO_Y+.5;
  g.mostra=function(m){var s=m===null?'- - - -':m.toFixed(1).replace('.',',')+' g';if(s===ult)return;ult=s;x.fillStyle='#0d1a12';x.fillRect(0,0,320,72);x.fillStyle='#6fd08c';x.font='700 44px Consolas, "Courier New", monospace';x.textAlign='right';x.textBaseline='middle';x.fillText(s,300,34);tx.needsUpdate=true;};
  return g;}
 /* campana di vetro su una lastra, che chiude il recipiente */
-function campana(W,y0,r,h){var g=new THREE.Group(),prof=[[r,0],[r,h*.72],[r*.9,h*.88],[r*.6,h*.98],[0,h]].map(function(p){return new THREE.Vector2(p[0],p[1]);});
+function campana(W,y0,r,h){var g=new THREE.Group(),prof=[new THREE.Vector2(r,0)];for(var qi=0;qi<=22;qi++){var qa=qi/22*Math.PI/2;prof.push(new THREE.Vector2(r*Math.cos(qa),h*.62+h*.38*Math.sin(qa)));}   /* cupola tonda */
  var me=new THREE.Mesh(new THREE.LatheGeometry(prof,56),mVetro());me.renderOrder=3;g.add(me);g.add(anello(r,.01));
  var po=palla('#d6ebff',.1,V(0,h+.06,0),mBordo());g.add(po);
  var la=new THREE.Mesh(new THREE.CylinderGeometry(r+.12,r+.12,.04,56),mVetro());la.position.y=-.02;la.renderOrder=3;g.add(la);
@@ -716,7 +700,7 @@ function labBicarbonato(chiuso){var W=new THREE.Group(),L={},i;banco(W);W.rotati
  /* polvere che cade, mucchietto sul fondo, bolle nel liquido e schiuma, tutte dentro la forma della beuta */
  L.pa=pezzi(gb,30,sfera(),mSolido('#f7f7f2',.9));
  L.mu=palla('#f7f7f2',.2,V(.05,.04,0),mSolido('#f7f7f2',.9));L.mu.scale.set(.2,.06,.2);gb.add(L.mu);
- L.bo=pezzi(gb,70,sfera(),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.1,transparent:true,opacity:.55,depthWrite:false}));L.bo.renderOrder=2;
+ L.bo=pezzi(gb,70,sfera(),BK.velo(new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.04,opacity:.16,depthWrite:false}),.8));L.bo.renderOrder=2;
  L.sc=pezzi(gb,160,sfera(),new THREE.MeshStandardMaterial({color:0xf8f4e8,roughness:.6,transparent:true,opacity:.85}));L.sc.renderOrder=2;
  L.ss=[];for(i=0;i<160;i++)L.ss.push({a:casuale(i+200)*6.283,r:Math.sqrt(casuale(i+300)),h:casuale(i+400),s:.035+casuale(i+500)*.03});
  L.seme=[];for(i=0;i<70;i++)L.seme.push({a:casuale(i)*6.283,r:Math.sqrt(casuale(i+7)),f:casuale(i+3),s:.02+casuale(i+11)*.025});
@@ -776,7 +760,7 @@ function labLana(chiuso){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.2
  var cap=new THREE.Mesh(new THREE.CylinderGeometry(.85,.6,.16,40),mSolido('#4a5468',.6));cap.position.y=y0+.08;W.add(cap);
  var ba=batuffolo(46);ba.position.set(-.1,y0+.36,0);W.add(ba);L.fili=ba.userData.fili;
  /* pila da 9 V in piedi nella capsula: si inclina, tocca la lana con i contatti e si rialza */
- L.pila=new THREE.Group();var pc=new THREE.Mesh(new THREE.BoxGeometry(.18,.5,.3),mSolido('#2f3b8a',.5));pc.position.set(.09,.25,0);L.pila.add(pc);
+ L.pila=new THREE.Group();var pc=new THREE.Mesh(BK.lastra(.18,.5,.3,.03),mSolido('#2f3b8a',.4));pc.position.set(.09,.25,0);L.pila.add(pc);
  [-.07,.07].forEach(function(z){var m=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.06,16),mMet());m.position.set(.09,.53,z);L.pila.add(m);});
  L.pila.position.set(.5,y0+.16,.05);W.add(L.pila);L.y0=y0;
  /* scintille */
@@ -792,7 +776,7 @@ function labLana(chiuso){var W=new THREE.Group(),L={},i;banco(W);W.rotation.x=.2
   var tocca=liscio((t-.6)/.8)-liscio((t-2.2)/.8);L.pila.rotation.z=tocca*.42;   /* ruota sullo spigolo di sinistra, resta nella capsula */
   var fr=clamp((t-1.4)/7,0,1)*1.15;   /* fronte che avanza tra i fili */
   L.fili.forEach(function(f){var lim=Math.min(fr,L.max),u=clamp((lim-f.d)/.15,0,1),acceso=f.d<lim&&f.d>lim-.18&&fr<L.max+.2&&t<9.5;
-   f.m.color.copy(GR).lerp(SC,u*(f.d<L.max?1:0));f.m.metalness=.75-.55*u;var gl=acceso?(.7+.3*Math.sin(t*20+f.d*30)):0;f.m.emissive.setRGB(gl,gl*.42,gl*.08);});
+   f.m.color.copy(GR).lerp(SC,u*(f.d<L.max?1:0));f.m.metalness=.75-.55*u;var gl=acceso?(.7+.3*Math.sin(t*20+f.d*30)):0;f.m.emissive.setRGB(gl*2.2,gl*.45,gl*.04);});
   var scint=t>1.4&&fr<Math.min(1.1,L.max+.1)&&t<9.5;
   if(scint)for(i=0;i<40;i++){var u2=(t*1.8+i/40)%1,a=i*2.4,r=u2*.55;d.position.set(-.1+Math.cos(a)*r,L.y0+.4+u2*.5-u2*u2*.9,Math.sin(a)*r*.8);d.scale.setScalar(.018*(1-u2));d.updateMatrix();L.sci.setMatrixAt(k++,d.matrix);}
   L.sci.count=k;L.sci.instanceMatrix.needsUpdate=true;
