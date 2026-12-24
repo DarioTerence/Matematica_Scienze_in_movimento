@@ -95,16 +95,10 @@ svg .gr{font-size:13px;font-weight:700}
 .proft.parla .fumetto{border-radius:2px 12px 12px 12px;min-height:138px}
 .proft.parla h2{font:700 19px/1.2 Cambria,Georgia,serif;margin:0 0 5px;color:var(--disciplina)}
 .proft.parla p{margin:0;line-height:1.42}
-/* barra dei comandi sotto la scena */
-.k-bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;margin:10px 0 0;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.k-bar .azione.primaria{flex:none;min-width:112px;padding:9px 14px;margin:0}
-.k-bar .barra input{display:block;width:100%;margin:0;accent-color:var(--disciplina)}
-.k-bar .chips{grid-column:1/-1;margin:2px 0 0}
 .capitoli{display:flex;gap:3px;margin-bottom:7px}
 .capitoli button{min-width:0;border:0;border-radius:7px;padding:6px 2px;font:700 13.5px/1.15 Calibri,Carlito,sans-serif;color:#0a0f1a;cursor:pointer;opacity:.68;white-space:nowrap;overflow:hidden}
 .capitoli button.qui{opacity:1;box-shadow:0 0 0 2px #fff}
 .card.stretta{padding:2px 4px;margin-bottom:8px}.card.stretta .levetta{border-top:0;margin:0}
-.csel .cnome{font-weight:700;color:#fff;text-align:center;line-height:1.15;font-size:15px}
 /* tendine, una aperta alla volta */
 .tendina{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
 .tendina summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;-webkit-tap-highlight-color:transparent}
@@ -126,84 +120,12 @@ svg .gr{font-size:13px;font-weight:700}
 .hud:empty{display:none}
 #bSpostaA[aria-pressed="true"],#bSpostaF[aria-pressed="true"],#bSpostaG[aria-pressed="true"]{background:var(--disciplina)!important;color:#0a0f1a!important;border-color:var(--disciplina)!important}
 @media(max-width:760px){
- .layout.con:not(.intero){display:flex;flex-direction:column;gap:10px;align-items:stretch}
- .layout.con:not(.intero)>div:first-child{display:contents}
- .layout.con:not(.intero)>aside{order:2}.layout.con:not(.intero) .hint{order:3;margin:0 2px}
- .con:not(.intero) aside{display:flex;flex-direction:column}
- .con:not(.intero) .k-sx,.con:not(.intero) .k-dx{display:contents}
- .con:not(.intero) aside .proft{order:-1}
  .proft.parla img{height:104px}.proft.parla .fumetto{min-height:104px}
  .con:not(.intero) .stage.film{height:46vh;min-height:320px}
- .k-bar{margin:0}.capitoli button{font-size:12px}.k-bar .azione.primaria{min-width:96px;padding:9px 10px}
+ .capitoli button{font-size:12px}
 }
-/* ===== MODALITÀ CONSOLE, uguale per le quattro schede con la scena =====
-   Orizzontale, sempre DUE colonne con la scena in mezzo.
-   .k-sx  colonna sinistra, che cosa si guarda (modalità, spiegazione, mappa, valori)
-   .k-dx  colonna destra, i comandi (vista in alto, croce, opzioni, tasto Riproduci in fondo)
-   .k-bar barra del tempo in basso, sotto la scena
-   Verticale: scena, barra del tempo, pannello con le due colonne una sotto l'altra. */
-.con.intero{display:block!important;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sa:env(safe-area-inset-top,0px);--pan:#232b3b;--bordo:#2a3850;--tot:46%}
-.con.intero>div:first-child{display:contents}
-.con.intero .hide{display:none!important}
-.con.intero .stage{position:absolute!important;left:var(--sl);right:var(--sr);top:var(--st,var(--sa))!important;bottom:calc(var(--tot) + var(--sb));height:auto!important;border:0;border-radius:0}
-.con.tempo.intero .stage{bottom:calc(var(--tot) + 84px + var(--sb))}
-.con.intero .k-bar{position:absolute;z-index:3;margin:0;left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(var(--tot) + 4px + var(--sb));height:76px;padding:6px 12px;background:var(--pan);border-color:var(--bordo);border-radius:16px}
-.con:not(.tempo).intero .k-bar{display:contents}
-.con.intero .azione.primaria.k-play{width:62px;height:62px;min-width:0;border-radius:50%;padding:0;font-size:12.5px;line-height:1.05;text-align:center;box-shadow:0 0 0 4px rgba(111,208,140,.22),inset 0 -4px 0 rgba(0,0,0,.25)}
-.con.intero .azione.primaria.k-play:active{transform:scale(.94)}
-.con.intero aside{position:absolute;z-index:3;display:flex;flex-direction:column;gap:10px;left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));height:calc(var(--tot) - 16px);overflow:auto;background:var(--pan);border:1px solid var(--bordo);border-radius:16px;padding:10px 12px;box-sizing:border-box}
-.con.intero .k-sx,.con.intero .k-dx{display:contents}
-.con.intero .k-sx>*,.con.intero .k-dx>*{flex:none}
-.con.intero aside .card,.con.intero aside .tendina{background:none;border:0;padding:0;margin:0}
-.con.intero aside .card p{font-size:14px;line-height:1.35}
-.con.intero .csel{display:flex;order:-3;align-items:stretch}
-.con.intero .csel .freccia{flex:0 0 52px;color:#fff;font-size:22px;cursor:pointer}
-.con.intero .csel .cnome{flex:1;min-width:0}
-.con.intero .proft{display:block;margin:0;order:-2}
-.con.intero .proft img{display:none}
-.con.intero .fumetto{background:none;border:0;padding:0;min-height:0!important}
-.con.intero .proft.parla h2{font-size:18px;margin-bottom:3px}
-.con.intero .proft.parla p{font-size:14.5px;line-height:1.36}
-.con.intero .modalita{margin-bottom:0}
-.con.intero .tendina summary{background:#1a2333;border:1px solid #34476b;border-radius:12px;padding:9px 12px}
-.con.intero .tendina summary b{font:700 14.5px/1.15 Calibri,Carlito,sans-serif;color:#e6ecf5}
-.con.intero .tendina .dentro{padding:8px 0 2px}
-@media(orientation:landscape){
- .con.intero{--wsx:clamp(212px,25vw,320px);--wdx:clamp(166px,18vw,220px);--cx:calc(24px + var(--wdx) + var(--sr));--cs:calc(24px + var(--wsx) + var(--sl))}
- .con.intero .stage,.con.tempo.intero .stage{left:var(--cs);right:var(--cx);top:calc(12px + var(--sa))!important;bottom:calc(12px + var(--sb));overflow:visible!important}
- .con.tempo.intero .stage{bottom:calc(96px + var(--sb))}
- .con.intero aside{display:contents}
- .con.intero .k-sx,.con.intero .k-dx,.con.intero::before,.con.play.intero::after{position:absolute;z-index:2;box-sizing:border-box;background:var(--pan);border:1px solid var(--bordo);border-radius:16px}
- .con.intero .k-sx,.con.intero .k-dx{display:flex;flex-direction:column;gap:10px;overflow:auto;padding:12px;z-index:3}
- .con.intero .k-sx{left:calc(12px + var(--sl));width:var(--wsx);top:calc(12px + var(--sa));bottom:calc(12px + var(--sb));padding-top:52px}
- .con.intero .k-dx{right:calc(12px + var(--sr));width:var(--wdx);top:calc(120px + var(--sa));bottom:calc(12px + var(--sb))}
- .con.play.intero .k-dx{bottom:calc(114px + var(--sb))}
- .con.intero::before{content:"";right:calc(12px + var(--sr));width:var(--wdx);top:calc(12px + var(--sa));height:100px}
- .con.play.intero::after{content:"";right:calc(12px + var(--sr));width:var(--wdx);bottom:calc(12px + var(--sb));height:94px}
- .con.intero .stage>.comando-scena{z-index:4;--c:calc((var(--wdx) - 128px)/2 + 48px)}
- .con.intero .stage>.comando-scena:nth-of-type(1){top:9px!important;right:calc(0px - var(--c))!important}
- .con.intero .stage>.comando-scena:nth-of-type(2){top:9px!important;right:calc(-46px - var(--c))!important}
- .con.intero .stage>.comando-scena:nth-of-type(3){top:9px!important;right:calc(-92px - var(--c))!important}
- .con.intero .stage>.comando-scena:nth-of-type(4){top:54px!important;right:calc(-23px - var(--c))!important}
- .con.intero .stage>.comando-scena:nth-of-type(5){top:54px!important;right:calc(-69px - var(--c))!important}
- .con.intero .azione.primaria.k-play{position:absolute;z-index:4;right:calc(12px + var(--sr) + var(--wdx)/2 - 36px);bottom:calc(23px + var(--sb));width:72px;height:72px;font-size:13px}
- #bC.intero .stage>.comando-scena{top:32px!important;right:calc(-46px - var(--c))!important}
- #bA.intero .k-sx .card{order:-3}
- .con.intero .k-bar{display:contents}
- .con.tempo.intero .k-bar .barra{position:absolute;z-index:3;left:var(--cs);right:var(--cx);bottom:calc(12px + var(--sb));height:76px;box-sizing:border-box;background:var(--pan);border:1px solid var(--bordo);border-radius:16px;padding:8px 18px;display:flex;flex-direction:column;justify-content:center}
- .con.intero .csel{flex-direction:column}
- .con.intero .csel .freccia{flex:none;font-size:27px;line-height:1}.con.intero .csel .freccia span{display:inline-block;transform:rotate(90deg)}
- .con.intero .csel .cnome{flex:none;min-height:44px!important}
- .con.intero .elenco{max-height:250px}.con.intero .elenco button{grid-template-columns:44px 1fr}
-}
-@media(orientation:landscape) and (max-height:500px){
- .con.intero .k-sx{padding-top:12px}
- .con.intero .proft.parla p{font-size:13.5px}
- .con.intero .k-dx{padding:8px 10px;gap:7px}
- .con.play.intero .k-dx{bottom:calc(96px + var(--sb))}.con.play.intero::after{height:76px}.con.intero .azione.primaria.k-play{width:58px;height:58px;right:calc(12px + var(--sr) + var(--wdx)/2 - 29px);bottom:calc(21px + var(--sb));font-size:12px}
- .con.intero .csel{flex-direction:row}.con.intero .csel .freccia{flex:0 0 34px!important;width:34px!important;height:44px!important;border-radius:12px 4px 4px 12px!important}.con.intero .csel .freccia:last-child{border-radius:4px 12px 12px 4px!important}.con.intero .csel .cnome{flex:1!important;min-height:44px!important;font-size:13px;border:1px solid #34476b!important;border-width:1px 0!important}
- .con.intero .tendina summary i{display:none}.con.intero .tendina summary{padding:8px 10px}.con.intero .levetta{font-size:13.5px;padding-left:4px;padding-right:4px}
-}
+/* console, solo ciò che è proprio di questa pagina. Le due colonne sono in animazioni.css (kit .con) */
+@media(orientation:landscape){#bA.intero .k-sx .card{order:-3}}
 /* tabelle e grafici */
 .tab{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.35}
 .tab th{color:var(--mut);font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -1578,6 +1500,7 @@ function fine(){
 })();
 </script>
 <p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Gli apparati riproduttori femminile e maschile in 3D da ruotare e aprire, la fecondazione e lo sviluppo fino all'impianto, il ciclo mestruale con ovaia, endometrio e ormoni giorno per giorno, la gravidanza settimana per settimana e le tre fasi del parto.</p>
+<p class="riga-fb"><a class="link-fb" href="https://www.facebook.com/scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sulla Pagina Facebook del progetto" title="Novità sulla Pagina Facebook del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg></a> <a class="link-fb link-yt" href="https://www.youtube.com/@scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sul canale YouTube del progetto" title="Novità sul canale YouTube del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" transform="translate(1.2 1.2) scale(.9)" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.2V8.8l5.8 3.2z"/></svg></a></p>
 <div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Ovaie che producono cellule uovo e ormoni, tube uterine dove spesso avviene la fecondazione, utero muscolare a forma di pera con endometrio, cervice come collo dell'utero, vagina, vulva come organi genitali esterni. <a href="https://en.wikipedia.org/wiki/Female_reproductive_system" target="_blank" rel="noopener">Wikipedia, Female reproductive system</a></li><li>Testicoli che producono spermatozoi e testosterone, scroto, epididimo dove gli spermatozoi maturano, dotto deferente, vescicole seminali, prostata, uretra per seme e urina. <a href="https://en.wikipedia.org/wiki/Male_reproductive_system" target="_blank" rel="noopener">Wikipedia, Male reproductive system</a></li><li>Ovaie che producono estrogeni e progesterone sotto l'azione degli ormoni dell'ipofisi, fasi del ciclo, mestruazione di 4-8 giorni, ovulazione dopo il picco di LH, ovocita fecondabile per circa 12 ore, spermatozoi vitali 3-5 giorni, fase luteale di circa 14 giorni, corpo luteo che degenera. <a href="https://www.merckmanuals.com/home/women-s-health-issues/biology-of-the-female-reproductive-system/menstrual-cycle" target="_blank" rel="noopener">MSD Manual, Menstrual cycle</a></li><li>Ovocita di circa 0,1 mm di diametro. <a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111184" target="_blank" rel="noopener">BioNumbers, Egg diameter</a></li><li>Spermatozoo lungo circa 50 µm, con testa, tratto intermedio e coda. <a href="https://embryology.med.unsw.edu.au/embryology/index.php/BGDA_Practical_3_-_Gametogenesis" target="_blank" rel="noopener">UNSW Embryology, Gametogenesis</a></li><li>Gameti con 23 cromosomi e zigote con 46. <a href="https://www.embryology.ch/old/anglais/cgametogen/objectgametogen01.html" target="_blank" rel="noopener">Embryology.ch, Gametogenesis</a></li><li>Acrosoma con enzimi che digeriscono la zona pellucida, fusione delle membrane, granuli corticali che impediscono l'ingresso di altri spermatozoi, seconda divisione meiotica completata con il secondo globulo polare, pronuclei maschile e femminile. <a href="https://en.wikipedia.org/wiki/Fertilisation" target="_blank" rel="noopener">Wikipedia, Fertilisation</a>; <a href="https://embryology.med.unsw.edu.au/embryology/index.php/Fertilization" target="_blank" rel="noopener">UNSW Embryology, Fertilization</a></li><li>Zigote che si divide senza crescere, morula, blastocisti con massa cellulare interna, trofoblasto e blastocele, uscita dalla zona pellucida, tempi indicativi. <a href="https://en.wikipedia.org/wiki/Blastocyst" target="_blank" rel="noopener">Wikipedia, Blastocyst</a></li><li>Impianto che comincia intorno al giorno 6-7 e si completa in circa dieci giorni, con il trofoblasto che penetra nell'endometrio. <a href="https://en.wikipedia.org/wiki/Implantation_(embryology)" target="_blank" rel="noopener">Wikipedia, Implantation</a></li><li>Estradiolo medio 48, 118, 121 e 95 pg/mL e progesterone medio 1,3, 2,0, 8,5 e 6,1 ng/mL in quattro momenti del ciclo. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4153833/table/T2" target="_blank" rel="noopener">PMC4153833, tabella 2</a></li><li>Follicolo dominante scelto a circa 10 mm, endometrio di circa 4 mm nei primi giorni del ciclo e 10 mm all'ovulazione (valori medi 4,4 e 10,4 mm). Gli spessori degli altri giorni sono indicativi. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2891966/" target="_blank" rel="noopener">PMC2891966</a></li><li>Endometrio fino a 16 mm nella fase secretiva. <a href="https://radiopaedia.org/articles/endometrium" target="_blank" rel="noopener">Radiopaedia, Endometrium</a></li><li>Fase luteale vicina ai 14 giorni e fase follicolare più variabile. <a href="https://www.ncbi.nlm.nih.gov/books/NBK279054/" target="_blank" rel="noopener">Endotext, The normal menstrual cycle</a></li><li>Ormone hCG prodotto dal trofoblasto, che mantiene il corpo luteo e il progesterone. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3208730/" target="_blank" rel="noopener">PMC3208730</a></li><!-- INIZIO SCHEDA 05 (fonti) --><li>Lunghezza e peso per settimana, valori medi. <a href="https://perinatology.com/Reference/Fetal%20development.htm" target="_blank" rel="noopener">Perinatology, Fetal development</a></li><li>Che cosa si forma settimana per settimana. <a href="https://medlineplus.gov/ency/article/002398.htm" target="_blank" rel="noopener">MedlinePlus, Fetal development</a></li><li>Cervice aperta fino a 10 cm, nascita da 20 minuti ad alcune ore, placenta di solito entro 30 minuti. <a href="https://www.nichd.nih.gov/health/topics/labor-delivery/topicinfo/stages" target="_blank" rel="noopener">NICHD, Stages of labor</a></li><li>Bambino che di solito nasce con la testa in basso e il viso verso la schiena della madre, e che cambia posizione nel canale del parto. <a href="https://medlineplus.gov/ency/article/002060.htm" target="_blank" rel="noopener">MedlinePlus, Your baby in the birth canal</a></li><li>Embrioni dalla sesta alla decima settimana, modelli 3D Carnegie Human Embryo di kbrowne, modificati. <a href="https://3d.nih.gov/entries/16955" target="_blank" rel="noopener">stadio 12</a>, <a href="https://3d.nih.gov/entries/16954" target="_blank" rel="noopener">stadio 14</a>, <a href="https://3d.nih.gov/entries/16953" target="_blank" rel="noopener">stadio 16</a>, <a href="https://3d.nih.gov/entries/16952" target="_blank" rel="noopener">stadio 18</a>, <a href="https://3d.nih.gov/entries/16951" target="_blank" rel="noopener">stadio 20</a>, <a href="https://3d.nih.gov/entries/16950" target="_blank" rel="noopener">stadio 23</a>, NIH 3D, licenza CC BY</li><li>Feto, dal modello libero MakeHuman messo in posa e modificato. <a href="https://github.com/makehumancommunity/makehuman" target="_blank" rel="noopener">MakeHuman</a>, licenza CC0</li><li>Zigote che raggiunge l'utero in 3-5 giorni, blastocisti che si impianta dopo circa 6 giorni, impianto completo al nono o decimo giorno, cuore che pompa verso la quinta settimana, organi principali iniziati a 8 settimane, placenta, fase fetale dalla fine della decima settimana. <a href="https://www.merckmanuals.com/home/women-s-health-issues/normal-pregnancy/stages-of-development-of-the-fetus" target="_blank" rel="noopener">MSD Manual, Stages of development of the fetus</a></li><li>Gravidanza di circa 40 settimane dall'ultimo ciclo e trimestri. <a href="https://nichd.nih.gov/health/topics/pregnancy/conditioninfo" target="_blank" rel="noopener">NICHD, About pregnancy</a>; <a href="https://www.msdmanuals.com/home/multimedia/table/pregnancy-week-by-week" target="_blank" rel="noopener">MSD Manual, Pregnancy week by week</a></li><li>Travaglio e parto per via vaginale o con taglio cesareo. <a href="https://www.nichd.nih.gov/health/topics/pregnancy" target="_blank" rel="noopener">NICHD, Pregnancy</a></li><!-- FINE SCHEDA 05 (fonti) --><li>Utero di solito piegato in avanti, sopra la vescica. <a href="https://en.wikipedia.org/wiki/Uterus" target="_blank" rel="noopener">Wikipedia, Uterus</a></li><li>Forma dell'utero, delle ovaie e della placenta, dai modelli 3D dello Human Reference Atlas (HuBMAP), modificati. <a href="https://3d.nih.gov/entries/3DPX-020996" target="_blank" rel="noopener">NIH 3D, Uterus</a>; <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">Human Reference Atlas</a>, licenza <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></li><li>Organi maschili e parti vicine, modificati, da BodyParts3D, © The Database Center for Life Science, licenza CC Attribution 4.0 International. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Anatomia</a>

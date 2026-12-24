@@ -10,6 +10,97 @@
      3 .azioni     pulsanti: uno solo .primaria, gli altri .azione semplici, .link o .icona
      4 .opzioni    pannello richiudibile con levette on/off; .chip per scegliere tra elementi */
 
+/* ===== KIT .con, MODALITÀ CONSOLE A DUE COLONNE (dal 24 dic 2026) =====
+   È la regola per tutte le pagine nuove, esempio completo in anatomia/apparato_riproduttore.html.
+   In orizzontale (computer, LIM, telefono girato) la console ha SEMPRE DUE colonne con la scena in mezzo.
+     <div class="layout con tempo play" id="..." data-intero>
+       <div> .stage con i comandi della vista (uscita per prima, poi Reset, +, −, Sposta) e .k-bar sotto </div>
+       <aside> .k-sx e .k-dx </aside>
+     </div>
+     .k-sx  colonna sinistra, che cosa si guarda (modalità, spiegazione, mappa, valori)
+     .k-dx  colonna destra, i comandi (in alto quelli della vista, poi croce .csel, levette, Opzioni)
+     .k-bar pulsante Riproduci (.k-play) e barra del tempo
+     tempo  classe da mettere se c'è la barra del tempo, play se c'è il pulsante Riproduci
+   In verticale: scena, barra del tempo e un pannello con le due colonne una sotto l'altra.
+   Il blocco resta in cima al file, così le altre regole di questo file hanno la precedenza. */
+.k-bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;margin:10px 0 0;padding:10px 12px;background:#111a2b;border:1px solid #22304a;border-radius:12px}
+.k-bar .azione.primaria{flex:none;min-width:112px;padding:9px 14px;margin:0}
+.k-bar .barra input{display:block;width:100%;margin:0;accent-color:var(--disciplina)}
+.k-bar .chips{grid-column:1/-1;margin:2px 0 0}
+.con .cnome{font-weight:700;color:#fff;text-align:center;line-height:1.15;font-size:15px}
+@media(max-width:760px){
+ .layout.con:not(.intero){display:flex;flex-direction:column;gap:10px;align-items:stretch}
+ .layout.con:not(.intero)>div:first-child{display:contents}
+ .layout.con:not(.intero)>aside{order:2}.layout.con:not(.intero) .hint{order:3;margin:0 2px}
+ .con:not(.intero) aside{display:flex;flex-direction:column}
+ .con:not(.intero) .k-sx,.con:not(.intero) .k-dx{display:contents}
+ .con:not(.intero) aside .proft{order:-1}
+ .k-bar{margin:0}.k-bar .azione.primaria{min-width:96px;padding:9px 10px}
+}
+.con.intero{display:block!important;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sa:env(safe-area-inset-top,0px);--pan:#232b3b;--bordo:#2a3850;--tot:46%}
+.con.intero>div:first-child{display:contents}
+.con.intero .hide{display:none!important}
+.con.intero .stage{position:absolute!important;left:var(--sl);right:var(--sr);top:var(--st,var(--sa))!important;bottom:calc(var(--tot) + var(--sb));height:auto!important;border:0;border-radius:0}
+.con.tempo.intero .stage{bottom:calc(var(--tot) + 84px + var(--sb))}
+.con.intero .k-bar{position:absolute;z-index:3;margin:0;left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(var(--tot) + 4px + var(--sb));height:76px;padding:6px 12px;background:var(--pan);border-color:var(--bordo);border-radius:16px}
+.con:not(.tempo).intero .k-bar{display:contents}
+.con.intero .azione.primaria.k-play{width:62px;height:62px;min-width:0;border-radius:50%;padding:0;font-size:12.5px;line-height:1.05;text-align:center;box-shadow:0 0 0 4px color-mix(in srgb,var(--area) 22%,transparent),inset 0 -4px 0 rgba(0,0,0,.25)}
+.con.intero .azione.primaria.k-play:active{transform:scale(.94)}
+.con.intero aside{position:absolute;z-index:3;display:flex;flex-direction:column;gap:10px;left:calc(10px + var(--sl));right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));height:calc(var(--tot) - 16px);overflow:auto;background:var(--pan);border:1px solid var(--bordo);border-radius:16px;padding:10px 12px;box-sizing:border-box}
+.con.intero .k-sx,.con.intero .k-dx{display:contents}
+.con.intero .k-sx>*,.con.intero .k-dx>*{flex:none}
+.con.intero aside .card,.con.intero aside .tendina{background:none;border:0;padding:0;margin:0}
+.con.intero aside .card p{font-size:14px;line-height:1.35}
+.con.intero .csel{display:flex;order:-3;align-items:stretch}
+.con.intero .csel .freccia{flex:0 0 52px;color:#fff;font-size:22px;cursor:pointer}
+.con.intero .csel .cnome{flex:1;min-width:0}
+.con.intero .proft{display:block;margin:0;order:-2}
+.con.intero .proft img{display:none}
+.con.intero .fumetto{background:none;border:0;padding:0;min-height:0!important}
+.con.intero .proft.parla h2{font-size:18px;margin-bottom:3px}
+.con.intero .proft.parla p{font-size:14.5px;line-height:1.36}
+.con.intero .modalita{margin-bottom:0}
+.con.intero .tendina summary{background:#1a2333;border:1px solid #34476b;border-radius:12px;padding:9px 12px}
+.con.intero .tendina summary b{font:700 14.5px/1.15 Calibri,Carlito,sans-serif;color:#e6ecf5}
+.con.intero .tendina .dentro{padding:8px 0 2px}
+@media(orientation:landscape){
+ .con.intero{--wsx:clamp(212px,25vw,320px);--wdx:clamp(166px,18vw,220px);--cx:calc(24px + var(--wdx) + var(--sr));--cs:calc(24px + var(--wsx) + var(--sl))}
+ .con.intero .stage,.con.tempo.intero .stage{left:var(--cs);right:var(--cx);top:calc(12px + var(--sa))!important;bottom:calc(12px + var(--sb));overflow:visible!important}
+ .con.tempo.intero .stage{bottom:calc(96px + var(--sb))}
+ .con.intero aside{display:contents}
+ .con.intero .k-sx,.con.intero .k-dx,.con.intero::before,.con.play.intero::after{position:absolute;z-index:2;box-sizing:border-box;background:var(--pan);border:1px solid var(--bordo);border-radius:16px}
+ .con.intero .k-sx,.con.intero .k-dx{display:flex;flex-direction:column;gap:10px;overflow:auto;padding:12px;z-index:3}
+ .con.intero .k-sx{left:calc(12px + var(--sl));width:var(--wsx);top:calc(12px + var(--sa));bottom:calc(12px + var(--sb));padding-top:52px}
+ .con.intero .k-dx{right:calc(12px + var(--sr));width:var(--wdx);top:calc(120px + var(--sa));bottom:calc(12px + var(--sb))}
+ .con.play.intero .k-dx{bottom:calc(114px + var(--sb))}
+ .con.intero::before{content:"";right:calc(12px + var(--sr));width:var(--wdx);top:calc(12px + var(--sa));height:100px}
+ .con.play.intero::after{content:"";right:calc(12px + var(--sr));width:var(--wdx);bottom:calc(12px + var(--sb));height:94px}
+ .con.intero .stage>.comando-scena{z-index:4;--c:calc((var(--wdx) - 128px)/2 + 48px)}
+ .con.intero .stage>.comando-scena:nth-of-type(1){top:9px!important;right:calc(0px - var(--c))!important}
+ .con.intero .stage>.comando-scena:nth-of-type(2){top:9px!important;right:calc(-46px - var(--c))!important}
+ .con.intero .stage>.comando-scena:nth-of-type(3){top:9px!important;right:calc(-92px - var(--c))!important}
+ .con.intero .stage>.comando-scena:nth-of-type(4){top:54px!important;right:calc(-23px - var(--c))!important}
+ .con.intero .stage>.comando-scena:nth-of-type(5){top:54px!important;right:calc(-69px - var(--c))!important}
+ .con.intero .stage>.comando-scena:nth-of-type(4):last-of-type{right:calc(-46px - var(--c))!important}
+ .con.intero .stage>.comando-scena:nth-of-type(1):last-of-type{top:32px!important;right:calc(-46px - var(--c))!important}
+ .con.intero .azione.primaria.k-play{position:absolute;z-index:4;right:calc(12px + var(--sr) + var(--wdx)/2 - 36px);bottom:calc(23px + var(--sb));width:72px;height:72px;font-size:13px}
+ .con.intero .k-bar{display:contents}
+ .con.tempo.intero .k-bar .barra{position:absolute;z-index:3;left:var(--cs);right:var(--cx);bottom:calc(12px + var(--sb));height:76px;box-sizing:border-box;background:var(--pan);border:1px solid var(--bordo);border-radius:16px;padding:8px 18px;display:flex;flex-direction:column;justify-content:center}
+ .con.intero .csel{flex-direction:column}
+ .con.intero .csel .freccia{flex:none;font-size:27px;line-height:1}.con.intero .csel .freccia span{display:inline-block;transform:rotate(90deg)}
+ .con.intero .csel .cnome{flex:none;min-height:44px!important}
+ .con.intero .elenco{max-height:250px}.con.intero .elenco button{grid-template-columns:44px 1fr}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .con.intero .k-sx{padding-top:12px}
+ .con.intero .proft.parla p{font-size:13.5px}
+ .con.intero .k-dx{padding:8px 10px;gap:7px}
+ .con.play.intero .k-dx{bottom:calc(96px + var(--sb))}.con.play.intero::after{height:76px}.con.intero .azione.primaria.k-play{width:58px;height:58px;right:calc(12px + var(--sr) + var(--wdx)/2 - 29px);bottom:calc(21px + var(--sb));font-size:12px}
+ .con.intero .csel{flex-direction:row}.con.intero .csel .freccia{flex:0 0 34px!important;width:34px!important;height:44px!important;border-radius:12px 4px 4px 12px!important}.con.intero .csel .freccia:last-child{border-radius:4px 12px 12px 4px!important}.con.intero .csel .cnome{flex:1!important;min-height:44px!important;font-size:13px;border:1px solid #34476b!important;border-width:1px 0!important}
+ .con.intero .tendina summary i{display:none}.con.intero .tendina summary{padding:8px 10px}.con.intero .levetta{font-size:13.5px;padding-left:4px;padding-right:4px}
+}
+/* ===== fine kit .con ===== */
+
 :root {
   --area: #6aa5ff;
   --disciplina: #9cc5ff;

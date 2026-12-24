@@ -19,6 +19,9 @@
      e scene luminose: si cambia in .stage qui sotto.
   6. Le parti facoltative sono tra "INIZIO FACOLTATIVO" e "FINE FACOLTATIVO": si tolgono intere.
      Per una scena 2D si toglie il blocco SCENA 3D (e lo script di Three.js) e si disegna in SVG nel riquadro.
+  7. Modalità console: è già pronta, sempre con DUE colonne in orizzontale (kit .con di animazioni.css). In .k-sx va che cosa
+     si guarda (versione, spiegazione), in .k-dx i comandi (croce, elenco, Opzioni). Se la scena ha una barra del tempo si
+     aggiungono al blocco le classi "tempo" e "play" e sotto la scena la .k-bar facoltativa. Prof. T sta in cima alla colonna.
   Comandi: quattro livelli (schede, modalità, azioni, opzioni), regole nel README, "Comandi delle animazioni".
 -->
 <meta name="robots" content="noindex">
@@ -64,6 +67,13 @@ button{font-family:inherit}
 .hint{color:var(--mut);font-size:14px;margin:8px 2px 0}
 .anchor{background:rgba(255,180,84,.12);border-left:4px solid #ffb454;padding:10px 12px;border-radius:0 8px 8px 0;margin-bottom:12px;line-height:1.45}
 .fail{padding:24px;color:#26282B}
+/* Prof. T che spiega, in cima alla colonna; in console resta il testo e la figura si nasconde */
+.proft{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;margin-bottom:12px}
+.proft img{height:138px;width:auto}
+.fumetto{background:var(--panel);border:1px solid var(--line);border-radius:2px 12px 12px 12px;padding:9px 12px;min-height:138px;line-height:1.42;font-size:15px}
+.fumetto h2{font:700 19px/1.2 Cambria,Georgia,serif;margin:0 0 5px;color:var(--disciplina)}
+.fumetto p{margin:0}
+@media(max-width:760px){.proft img{height:104px}.fumetto{min-height:104px}}
 /* quiz */
 .quiz{max-width:820px;margin:0 auto}
 .qhead{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;margin-bottom:8px}
@@ -97,32 +107,42 @@ button{font-family:inherit}
 </nav>
 
 <section id="p-esplora">
- <!-- INIZIO FACOLTATIVO: MODALITÀ (due o tre versioni della stessa scena, es. Animali / Piante / Funghi) -->
- <div class="modalita" id="modes" role="group" aria-label="[COSA SI SCEGLIE]">
-  <button data-m="0" aria-pressed="true">[VERSIONE A]</button>
-  <button data-m="1" aria-pressed="false">[VERSIONE B]</button>
- </div>
- <!-- FINE FACOLTATIVO: MODALITÀ -->
- <div class="layout">
+ <!-- blocco della scheda: "con" dà la console a due colonne; con la barra del tempo diventa "layout con tempo play" -->
+ <div class="layout con" id="bloccoE" data-intero>
   <div>
    <div class="stage" id="stage">
     <div class="cap">Modello stilizzato, non in scala</div>
-    <button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:8px;z-index:3">&#10226;</button>
-    <button class="comando-scena" id="bPiu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:50px;z-index:3">+</button>
-    <button class="comando-scena" id="bMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:92px;z-index:3">&minus;</button>
+    <!-- comandi della vista: l'uscita dalla console va sempre per prima, l'icona la mette schermoIntero -->
+    <button class="comando-scena" id="bIntero" style="right:8px;top:8px;z-index:3"></button>
+    <button class="comando-scena" id="bReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
+    <button class="comando-scena" id="bPiu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
+    <button class="comando-scena" id="bMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
    </div>
-   <p class="hint">Trascina per ruotare, pizzica o usa la rotella per avvicinarti, tocca una parte per leggerne la descrizione.</p>
-   <!-- INIZIO FACOLTATIVO: OPZIONI (chiuse all'apertura) -->
-   <details class="opzioni">
-    <summary><b>Opzioni</b></summary>
-    <button class="levetta" role="switch" id="oRot" aria-checked="false">Rotazione automatica</button>
-   </details>
-   <!-- FINE FACOLTATIVO: OPZIONI -->
+   <!-- BARRA DEL TEMPO (per i processi): togliere questo commento, mettere "tempo play" sul blocco e collegare i due comandi
+   <div class="k-bar"><button class="azione primaria k-play" id="bPlay">Riproduci</button><div class="barra"><input type="range" id="tempo" min="0" max="100" step="0.05" value="0" aria-label="Tempo"></div></div> -->
+   <p class="hint solo-pagina">Trascina per ruotare, pizzica o usa la rotella per avvicinarti, tocca una parte per leggerne la descrizione.</p>
   </div>
   <aside>
-   <div class="card" aria-live="polite"><h2 id="infoT">Tocca una parte</h2><p id="infoD" class="hint" style="margin:0">Scegli una parte dall'elenco o toccala nel modello: il resto si attenua e qui compaiono nome e funzione.</p></div>
-   <div class="card"><div class="sect">[GRUPPO DI PARTI]</div><div class="chips" id="parti" style="margin:0"></div></div>
-   <div class="anchor">[FRASE ANCORA: L'IDEA DA RICORDARE]</div>
+   <div class="k-sx">
+    <div class="proft"><img src="../immagini/prof_t/prof_t_maglietta_verde_saluto.webp" alt="Prof. T"><div class="fumetto" aria-live="polite"><h2 id="infoT"></h2><p id="infoD"></p></div></div>
+    <!-- INIZIO FACOLTATIVO: MODALITÀ (due o tre versioni della stessa scena, es. Animali / Piante / Funghi) -->
+    <div class="card"><div class="modalita" id="modes" role="group" aria-label="[COSA SI SCEGLIE]">
+     <button data-m="0" aria-pressed="true">[VERSIONE A]</button>
+     <button data-m="1" aria-pressed="false">[VERSIONE B]</button>
+    </div></div>
+    <!-- FINE FACOLTATIVO: MODALITÀ -->
+   </div>
+   <div class="k-dx">
+    <div class="csel solo-intero" id="croceE"><button class="freccia" aria-label="Parte precedente"><span>‹</span></button><span class="cnome"></span><button class="freccia" aria-label="Parte successiva"><span>›</span></button></div>
+    <div class="card"><div class="sect">[GRUPPO DI PARTI]</div><div class="chips" id="parti" style="margin:0"></div></div>
+    <!-- INIZIO FACOLTATIVO: OPZIONI (chiuse all'apertura) -->
+    <details class="opzioni">
+     <summary><b>Opzioni</b></summary>
+     <button class="levetta" role="switch" id="oRot" aria-checked="false">Rotazione automatica</button>
+    </details>
+    <!-- FINE FACOLTATIVO: OPZIONI -->
+   </div>
+   <div class="anchor solo-pagina">[FRASE ANCORA: L'IDEA DA RICORDARE]</div>
   </aside>
  </div>
 </section>
@@ -175,8 +195,8 @@ $('parti').addEventListener('click',function(e){var b=e.target.closest('[data-k]
 function scegli(id){
  S.sel=id;var p=VERSIONI[S.v].parti.filter(function(x){return x.id===id;})[0];
  $('infoT').textContent=p?p.n:'Tocca una parte';
- $('infoD').textContent=p?p.d:'Scegli una parte dall\'elenco o toccala nel modello: il resto si attenua e qui compaiono nome e funzione.';
- $('infoD').className=p?'':'hint';
+ $('infoD').textContent=p?p.d:'Scegli una parte dall\'elenco o toccala nel modello e qui compaiono nome e funzione. Prova anche la modalità console, in alto a destra nella scena.';
+ $('croceE').querySelector('.cnome').textContent=p?p.n:'Scegli una parte';
  Array.prototype.forEach.call($('parti').children,function(b){b.classList.toggle('attivo',b.dataset.k===id);});
  if(scena)scena.evidenzia(id);}
 function impostaVersione(v){S.v=v;S.sel=null;$('sub').textContent=VERSIONI[v].sub;chip();scegli(null);if(scena)scena.costruisci(VERSIONI[v].parti);}
@@ -241,6 +261,11 @@ $('bReset').onclick=function(){if(scena)scena.reset();};
 $('bPiu').onclick=function(){if(scena)scena.zoom(.8);};
 $('bMeno').onclick=function(){if(scena)scena.zoom(1.25);};
 if($('oRot'))$('oRot').onclick=function(){var on=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',on);if(scena)scena.ruota(on);};
+/* croce della console: passa alla parte precedente o successiva */
+$('croceE').addEventListener('click',function(e){var b=e.target.closest('.freccia');if(!b)return;
+ var P=VERSIONI[S.v].parti,i=P.map(function(p){return p.id;}).indexOf(S.sel),d=b===this.firstElementChild?-1:1;
+ scegli(P[i<0?(d>0?0:P.length-1):(i+d+P.length)%P.length].id);});
+schermoIntero($('bloccoE'),$('bIntero'),function(){setTimeout(function(){if(scena)scena.resize();},30);});
 impostaVersione(0);
 
 /* INIZIO FACOLTATIVO: QUIZ --------------------------------------------------------------------
