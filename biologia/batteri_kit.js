@@ -93,20 +93,61 @@ function mito(r,l){return una(['m',r,l].join(),function(){
  for(i=0;i<p.count;i++){var y=p.getY(i),k=1+.05*Math.sin(y*PI*2/r*.9);p.setXYZ(i,p.getX(i)*k+.35*y*y/(l+r),y,p.getZ(i)*k);}
  g.computeVertexNormals();return g;});}
 
-/* prisma con gli spigoli morbidi e le facce un poco gonfie, come una cellula vegetale turgida */
-function prismaMorbido(pts,h,gonfia){
- var c=new THREE.CatmullRomCurve3([].concat.apply([],pts.map(function(q,i){var n=pts[(i+1)%pts.length],o=[];[.07,.29,.5,.71,.93].forEach(function(t){var x=q[0]+(n[0]-q[0])*t,y=q[1]+(n[1]-q[1])*t,k=1+gonfia*Math.sin(t*PI);o.push(V(x*k,0,-y*k));});return o;})),true,'catmullrom',.5);
- var na=132,B=c.getSpacedPoints(na),P=[],I=[],i,j,R=[],b=1.5;
- /* righe: dal centro del fondo al centro del coperchio */
- for(i=0;i<=4;i++)R.push([.02+.905*i/4,0]);
- for(i=1;i<=7;i++){var a=i/7*PI/2;R.push([1-.075*(1-Math.sin(a)),b*(1-Math.cos(a))]);}
- for(i=1;i<12;i++){var t=i/12;R.push([1+.035*Math.sin(PI*t),b+(h-2*b)*t]);}
- for(i=0;i<=7;i++){a=i/7*PI/2;R.push([1-.075*(1-Math.cos(a)),h-b+b*Math.sin(a)]);}
- for(i=1;i<=8;i++){t=i/8;R.push([.925*(1-t)+.004*t,h+.55*Math.sin(t*PI/2)]);}
- R.forEach(function(q){for(j=0;j<=na;j++)P.push(B[j].x*q[0],q[1],B[j].z*q[0]);});
- for(i=0;i<R.length-1;i++)for(j=0;j<na;j++){a=i*(na+1)+j;var d=a+na+1;I.push(a,a+1,d,d,a+1,d+1);}
- var g=geo(P,I),n=g.attributes.normal;for(i=0;i<R.length;i++){var k=i*(na+1),l=k+na,v=V(n.getX(k)+n.getX(l),n.getY(k)+n.getY(l),n.getZ(k)+n.getZ(l)).normalize();n.setXYZ(k,v.x,v.y,v.z);n.setXYZ(l,v.x,v.y,v.z);}
+/* cellula vegetale tagliata in obliquo, come nelle tavole dei libri: la parete resta alta dietro e bassa davanti.
+   pts vertici della base, H altezza, taglio(x,z) quota del taglio in ogni punto.
+   Restituisce le geometrie: strato(a,b) anello di parete compreso tra due distanze dal bordo esterno,
+   gel(a,giu) superficie del citoplasma, lembo(k,L,s0,s1) parete che continua verso le cellule vicine dal vertice k */
+function cellulaVegetale(pts,H,taglio){
+ var B=[],n=pts.length,k,i,j,P2=pts.map(function(q){return new THREE.Vector2(q[0],-q[1]);});
+ for(k=0;k<n;k++){var a=P2[(k+n-1)%n],b=P2[k],c=P2[(k+1)%n],u=a.clone().sub(b).setLength(1.9).add(b),w=c.clone().sub(b).setLength(1.9).add(b),z=P2[(k+2)%n].clone().sub(c).setLength(0).add(c).add(b.clone().sub(c).setLength(1.9));
+  for(i=0;i<8;i++){var t=i/8;B.push(new THREE.Vector2((1-t)*(1-t)*u.x+2*t*(1-t)*b.x+t*t*w.x,(1-t)*(1-t)*u.y+2*t*(1-t)*b.y+t*t*w.y));}
+  /* lati appena gonfi: la cellula è turgida */
+  var L=w.distanceTo(z),nx=(z.y-w.y)/L,ny=-(z.x-w.x)/L,sg=((w.x+z.x)*nx+(w.y+z.y)*ny)>0?1:-1;
+  for(i=0;i<14;i++){t=i/14;var g=.32*Math.sin(PI*t)*sg;B.push(new THREE.Vector2(w.x+(z.x-w.x)*t+nx*g,w.y+(z.y-w.y)*t+ny*g));}}
+ var N=B.length,NO=B.map(function(q,i){var a=B[(i+N-1)%N],b=B[(i+1)%N],v=new THREE.Vector2(b.y-a.y,a.x-b.x).normalize();return v.dot(q)<0?v.negate():v;});
+ function pt(i,d){i%=N;return [B[i].x-NO[i].x*d,B[i].y-NO[i].y*d];}
+ function griglia(R,verso){var P=[],I=[];R.forEach(function(f){for(j=0;j<=N;j++){var q=f(j);P.push(q[0],q[1],q[2]);}});
+  for(i=0;i<R.length-1;i++)for(j=0;j<N;j++){var a=i*(N+1)+j,d=a+N+1;verso?I.push(a,d,a+1,d,d+1,a+1):I.push(a,a+1,d,d,a+1,d+1);}
+  var g=geo(P,I),m=g.attributes.normal;for(i=0;i<R.length;i++){var k=i*(N+1),l=k+N,v=V(m.getX(k)+m.getX(l),m.getY(k)+m.getY(l),m.getZ(k)+m.getZ(l)).normalize();m.setXYZ(k,v.x,v.y,v.z);m.setXYZ(l,v.x,v.y,v.z);}return g;}
+ function strato(a,b){var R=[],r=Math.min(.12,(b-a)*.3);
+  function sale(d,giu,f){return function(j){var q=pt(j,d),y=taglio(q[0],q[1])-giu;return [q[0],f==null?y:f+(y-f)*0,q[1]];};}
+  for(i=0;i<=14;i++)(function(t){R.push(function(j){var q=pt(j,a),y=taglio(q[0],q[1])-r;return [q[0],y*t,q[1]];});})(i/14);
+  for(i=1;i<=4;i++){var o=i/4*PI/2;R.push(sale(a+r*(1-Math.cos(o)),r*(1-Math.sin(o))));}
+  for(i=0;i<=4;i++){o=i/4*PI/2;R.push(sale(b-r*(1-Math.sin(o)),r*(1-Math.cos(o))));}
+  for(i=1;i<=8;i++)(function(t){R.push(function(j){var q=pt(j,b),y=taglio(q[0],q[1])-r;return [q[0],y*(1-t)+.3*t,q[1]];});})(i/8);
+  var dir=B[0].x*B[1].y-B[0].y*B[1].x>0;return griglia(R,!dir);}
+ function gel(a,giu){var R=[];for(i=0;i<=26;i++)(function(f){R.push(function(j){var q=pt(j,a),x=q[0]*f,z=q[1]*f,me=.55*Math.pow(f,14);
+   return [x,taglio(x,z)-giu+me+.10*Math.sin(x*1.3+z*.8)*Math.sin(z*1.1-x*.4),z];});})(.004+.996*i/26);
+  var dir=B[0].x*B[1].y-B[0].y*B[1].x>0;return griglia(R,!dir);}
+ /* lembo: s0, s1 distanze dal piano di mezzo; si allarga un poco dove tocca la cellula */
+ function lembo(k,L,s0,s1){var b=P2[k],v=b.clone().normalize(),P=[],I=[],m=12,h=10,b0=b.clone().addScaledVector(v,-1.5);
+  function f(t,s,y){var fl=1+.9*Math.pow(1-t,3),x=b0.x+v.x*(L+1.5)*t-v.y*s*fl,z=b0.y+v.y*(L+1.5)*t+v.x*s*fl;return [x,(taglio(x,z)-.03)*y,z];}
+  function faccia(F,nu,nw){var o=P.length/3;for(var i=0;i<=nu;i++)for(var j=0;j<=nw;j++){var q=F(i/nu,j/nw);P.push(q[0],q[1],q[2]);}for(i=0;i<nu;i++)for(j=0;j<nw;j++){var a=o+i*(nw+1)+j,d=a+nw+1;I.push(a,a+1,d,d,a+1,d+1);}}
+  faccia(function(t,y){return f(t,s0,y);},m,h);faccia(function(t,y){return f(t,s1,1-y);},m,h);faccia(function(t,s){return f(t,s0+(s1-s0)*s,1);},m,3);faccia(function(s,y){return f(1,s0+(s1-s0)*s,y);},3,h);
+  return geo(P,I);}
+ return {strato:strato,gel:gel,lembo:lembo};}
+
+/* globulo rosso di raggio R: profilo misurato (Evans e Fung, 1972), con una leggera irregolarità naturale.
+   I colori nei vertici schiariscono il centro, dove il disco è più sottile e lascia passare la luce */
+function globulo(R){
+ var P=[],C=[],I=[],nr=56,na=128,i,j,c=new THREE.Color(),c0=new THREE.Color(0xe2574f),c1=new THREE.Color(0xb01f2b);
+ function mezza(r){return .5*Math.sqrt(Math.max(0,1-r*r))*(.81+7.83*r*r-4.39*r*r*r*r)*R/3.91;}
+ for(i=0;i<=2*nr;i++){var a=i/(2*nr)*PI,r=Math.sin(a),s=i<=nr?1:-1;
+  for(j=0;j<=na;j++){var f=j/na*2*PI,x=Math.cos(f),z=Math.sin(f),b=1+r*r*(.012*Math.sin(2*f+.7)+.008*Math.sin(3*f+2)),y=s*mezza(r)*(1+.05*Math.sin(f+1)*r)+.07*r*r*Math.cos(2*f+.4);
+   P.push(r*x*R*b,y,r*z*R*b);c.copy(c0).lerp(c1,Math.min(1,Math.pow(r/.6,2)));c.multiplyScalar(1-.34*Math.exp(-Math.pow((r-.42)/.17,2)));C.push(c.r,c.g,c.b);
+   if(i<2*nr&&j<na){var q=i*(na+1)+j,d=q+na+1;I.push(q,q+1,d,d,q+1,d+1);}}}
+ var g=geo(P,I),n=g.attributes.normal;g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));
+ for(i=0;i<=2*nr;i++){q=i*(na+1);d=q+na;var v=V(n.getX(q)+n.getX(d),n.getY(q)+n.getY(d),n.getZ(q)+n.getZ(d)).normalize();n.setXYZ(q,v.x,v.y,v.z);n.setXYZ(d,v.x,v.y,v.z);}
+ for(j=0;j<=na;j++){n.setXYZ(j,0,1,0);n.setXYZ(2*nr*(na+1)+j,0,-1,0);}
  return g;}
 
-window.BatteriKit={spicolaHA:spicolaHA,spicolaNA:spicolaNA,testa:testa,guaina:guaina,piastra:piastra,fibre:fibre,avvolto:avvolto,filo:filo,frammenti:frammenti,mito:mito,prismaMorbido:prismaMorbido};
+/* unisce in un solo oggetto le parti di un gruppo che hanno lo stesso materiale: meno lavoro per la scheda grafica */
+function fondi(G){
+ G.updateMatrixWorld(true);var inv=G.matrixWorld.clone().invert(),M=new Map(),via=[];
+ G.traverse(function(o){if(!o.isMesh||o.isInstancedMesh||o.material.map)return;var k=o.material.uuid+o.renderOrder,e=M.get(k)||{m:o.material,r:o.renderOrder,g:[]},g=o.geometry.clone();
+  g.applyMatrix4(inv.clone().multiply(o.matrixWorld));e.g.push(g);M.set(k,e);via.push(o);});
+ via.forEach(function(o){o.parent.remove(o);});
+ M.forEach(function(e){var o=new THREE.Mesh(CK.unisci(e.g),e.m);o.renderOrder=e.r;G.add(o);});return G;}
+
+window.BatteriKit={spicolaHA:spicolaHA,spicolaNA:spicolaNA,testa:testa,guaina:guaina,piastra:piastra,fibre:fibre,avvolto:avvolto,filo:filo,frammenti:frammenti,mito:mito,cellulaVegetale:cellulaVegetale,globulo:globulo,fondi:fondi};
 })();

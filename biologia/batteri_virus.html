@@ -240,6 +240,7 @@ button{font-family:inherit}
 <script defer src="../lib/three/three_r187.min.js"></script>
 <script defer src="../lib/kit_luce.js"></script>
 <script defer src="cellula_kit.js"></script>
+<script defer src="organuli_3d.js"></script>
 <script defer src="batteri_kit.js"></script>
 <script defer src="../animazioni.js"></script>
 <script>
@@ -252,8 +253,8 @@ var PT='../immagini/prof_t/prof_t_biologo_';
 
 /* ================= dati ================= */
 var PARTI={
- z_cip:{n:"Cellula vegetale",c:"#5aa936",m:"circa 20 µm",d:"Una cellula di una foglia, chiusa dalla sua parete. Le lamelle che sporgono dagli spigoli sono la parete che continua verso le cellule vicine. Le cellule delle piante misurano in genere da 10 a 100 µm, questa circa 20 µm, quasi tre globuli rossi in fila. Le dimensioni cambiano molto, nelle piante come negli animali. Ci sono cellule vegetali piccole e cellule animali enormi, come i neuroni motori, il cui prolungamento va dalla base della colonna vertebrale fino alle dita dei piedi e supera il metro."},
- z_rbc:{n:"Globulo rosso",c:"#c8323a",m:"circa 7 µm",d:"Una cellula del nostro sangue, a forma di disco più sottile al centro. Il diametro è di circa 7 µm (micrometri, cioè millesimi di millimetro). È una delle cellule più piccole del corpo umano, accanto alla cellula vegetale sembra piccola, ma qui è ancora un gigante."},
+ z_cip:{n:"Cellula vegetale",c:"#5aa936",m:"circa 20 µm",d:"Una cellula di una foglia, tagliata per vedere l'interno. Attorno c'è la parete, che agli spigoli continua verso le cellule vicine, e appena dentro la membrana. Al centro il grande vacuolo pieno d'acqua, a sinistra il nucleo, vicino ai bordi i cloroplasti verdi e i mitocondri arancioni. Le cellule delle piante misurano in genere da 10 a 100 µm, questa circa 20 µm, quasi tre globuli rossi in fila. Le dimensioni cambiano molto, nelle piante come negli animali. Ci sono cellule vegetali piccole e cellule animali enormi, come i neuroni motori, il cui prolungamento va dalla base della colonna vertebrale fino alle dita dei piedi e supera il metro."},
+ z_rbc:{n:"Globulo rosso",c:"#c8323a",m:"circa 7 µm",d:"Una cellula del nostro sangue, a forma di disco più sottile al centro, dove appare più chiara. Il diametro è di circa 7 µm (micrometri, cioè millesimi di millimetro). È una delle cellule più piccole del corpo umano, accanto alla cellula vegetale sembra piccola, ma qui è ancora un gigante."},
  z_batt:{n:"Batterio",c:"#d9b37a",m:"circa 2 µm",d:"Un batterio a bastoncello come Escherichia coli, che vive nel nostro intestino. È lungo circa 2 µm e largo meno di 1 µm. Sul diametro di un globulo rosso, in fila, ne entrano tre o quattro."},
  z_fago:{n:"Batteriofago",c:"#5aa6d6",m:"circa 0,2 µm",d:"Un virus che attacca i batteri. È lungo circa 200 nm (nanometri, cioè milionesimi di millimetro), pari a 0,2 µm. È circa dieci volte più corto del batterio che infetta."},
  z_flu:{n:"Virus dell'influenza",c:"#5fae6e",m:"circa 0,1 µm",d:"Una piccola sfera di circa 100 nm di diametro, cioè 0,1 µm. Sulla lunghezza di un batterio se ne allineano una ventina, sul diametro di un globulo rosso circa settanta."},
@@ -456,7 +457,7 @@ function aggConta(forza){
 
 /* ================= scena 3D ================= */
 function Scena(el){
- if(typeof THREE==='undefined'||!window.BatteriKit){el.insertAdjacentHTML('beforeend','<div class="fail">Il modello 3D non si è caricato. Ricarica la pagina.</div>');return null;}
+ if(typeof THREE==='undefined'||!window.BatteriKit||!window.OrganuliCellula){el.insertAdjacentHTML('beforeend','<div class="fail">Il modello 3D non si è caricato. Ricarica la pagina.</div>');return null;}
  var R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){el.insertAdjacentHTML('beforeend','<div class="fail">Questo browser non supporta il 3D (WebGL).</div>');return null;}
  R.setPixelRatio(Math.min(devicePixelRatio,2));el.insertBefore(R.domElement,el.firstChild);
  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.05,300);
@@ -587,26 +588,37 @@ function Scena(el){
  vb=0;var g0=G[0];
  (function(){
   var vetro=new THREE.Mesh(new THREE.BoxGeometry(80,.14,50),M(0xe6f0f6,{op:.4,r:.08,cc:1,dw:false}));vetro.position.set(-8,-.07,0);vetro.renderOrder=-2;g0.add(vetro);
-  /* cellula vegetale di foglia, lunga circa 20: prisma a base esagonale irregolare con gli spigoli arrotondati,
-     parete verde vellutata e lamelle della parete, alte quanto la cellula, che vanno verso le cellule vicine */
-  var gc=new THREE.Group(),cx=-19,Hc=11;
-  var EX=[[10,0],[5.6,7.4],[-5.4,7.8],[-10,.6],[-5.8,-7.2],[5.2,-7.6]];
-  function prisma(pts,h,bv){var sh=new THREE.Shape();pts.forEach(function(q,k){k?sh.lineTo(q[0],q[1]):sh.moveTo(q[0],q[1]);});sh.closePath();
-   var ge=new THREE.ExtrudeGeometry(sh,{depth:h-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:6,curveSegments:4});ge.rotateX(-PI/2);ge.translate(0,bv,0);ge.computeVertexNormals();return ge;}
-  var mPa=M(0x2c651f,{r:.72,cc:.12,sh:.35,shc:0x7fae58,g:'fibre',gs:1.5,gf:.45,gt:1});mPa.sheenRoughness=.5;
-  var mLa=M(0x3b7a2b,{r:.75,cc:.1,sh:.3,shc:0x8fc06a,g:'fibre',gs:1.5,gf:.45,gt:1});
-  gc.add(new THREE.Mesh(BK.prismaMorbido(EX,Hc-.5,.03),mPa));
-  /* lamelle: dal vertice verso l'esterno, nella direzione media dei due lati, alte quanto la cellula */
-  EX.forEach(function(q,k){var v=new THREE.Vector2(q[0],q[1]).normalize(),L=3.2,w=.55,px=-v.y*w,py=v.x*w;
-   var pts=[[q[0]-v.x*2.2+px,q[1]-v.y*2.2+py],[q[0]+v.x*L+px,q[1]+v.y*L+py],[q[0]+v.x*L-px,q[1]+v.y*L-py],[q[0]-v.x*2.2-px,q[1]-v.y*2.2-py]];
-   gc.add(new THREE.Mesh(prisma(pts,Hc,.3),mLa));});
+  /* cellula vegetale di foglia, larga circa 20, tagliata in obliquo come nelle tavole dei libri.
+     Dentro ci sono gli organuli della pagina La cellula, con dimensioni verosimili nella stessa scala */
+  var gc=new THREE.Group(),cx=-19,Hc=11,EX=[[10,0],[5.6,7.4],[-5.4,7.8],[-10,.6],[-5.8,-7.2],[5.2,-7.6]];
+  var PEND=.45,taglio=function(x,z){return clamp(7.0-PEND*z+.05*x,3.2,Hc);},CV=BK.cellulaVegetale(EX,Hc,taglio);
+  var FI={r:.75,cc:.08,sh:.25,shc:0xcfe8a8,ds:true,g:'fibre',gs:3.4,gf:.7,gt:.9};
+  var mLam=M(0x4f7f2c,FI),mPar=M(0x7dab4a,FI),mMe=M(0xe0a070,{ds:true,r:.4,cc:.5,g:'lipidi',gs:5,gf:.5}),mGel=M(0xdcebb4,{ds:true,r:.5,cc:.35,g:'granuli',gs:2.4,gf:.7,gt:.8});
+  gc.add(new THREE.Mesh(CV.strato(0,.2),mLam),new THREE.Mesh(CV.strato(.2,.95),mPar),new THREE.Mesh(CV.strato(.95,1.17),mMe),new THREE.Mesh(CV.gel(1.15,.95),mGel));
+  /* fondo della parete, per chi guarda da sotto */
+  var fo=new THREE.ShapeGeometry(new THREE.Shape(EX.map(function(q){return new THREE.Vector2(q[0]*.985,q[1]*.985);})));fo.rotateX(-PI/2);fo.translate(0,.03,0);gc.add(new THREE.Mesh(fo,mPar));
+  EX.forEach(function(q,k){gc.add(new THREE.Mesh(CV.lembo(k,1.9,-.75,-.12),mPar),new THREE.Mesh(CV.lembo(k,1.9,-.12,.12),mLam),new THREE.Mesh(CV.lembo(k,1.9,.12,.75),mPar));});
+  var OM=function(c,o,x){var m=CK.mat(c,o==null?1:o,Object.assign({shininess:40},x));m.userData.b={op:m.opacity,tr:m.transparent,dw:m.depthWrite,em:m.emissive.clone()};return m;},ORG=OrganuliCellula(THREE,OM);
+  /* mette un organulo sulla superficie del taglio: h quanto sporge il centro, sc scala, gir rotazione nel piano */
+  var FR=new THREE.Vector3(.08,.72,.69).normalize(),AZ=new THREE.Vector3(0,0,1),FP=new THREE.Vector3(.03,.86,.5).normalize();   /* FR verso chi guarda, FP piano del taglio */
+  function posa(o,x,z,h,sc,gir,q){o.position.set(x,taglio(x,z)-.95+h,z);if(q)o.quaternion.copy(q);else o.quaternion.setFromUnitVectors(AZ,FP).multiply(new THREE.Quaternion().setFromAxisAngle(AZ,gir||0));if(sc)o.scale.multiplyScalar(sc);gc.add(o);return o;}
+  var va=ORG.vacuolo([4.2,2.5,3.0],{col:0x7fc0ea,o:.86});posa(va,1.15,0,.35,0,0,new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.42));
+  var qN=ORG.verso(FR,new THREE.Vector3(1,.35,1).normalize()),rn=2.05,nu=ORG.nucleo(rn,{pori:120});posa(nu,-5.6,.5,.75,0,0,qN);
+  var nl=ORG.nucleolo(.62);nl.position.copy(nu.position).add(new THREE.Vector3(.17,.09,.17).applyQuaternion(qN));gc.add(nl);
+  var re=BK.fondi(ORG.rer(rn,{n:3,ribo:90}));re.position.copy(nu.position);re.quaternion.copy(ORG.verso(new THREE.Vector3(.35,.25,-.9)));gc.add(re);
+  posa(BK.fondi(ORG.golgi({s:2.5})),-4.75,4.0,.45,0,0,ORG.verso(new THREE.Vector3(.35,.8,.5)));
+  /* cloroplasti lungo i bordi: alcuni aperti, con i grani, altri interi */
+  [[-2.7,-4.75,.06],[5.75,-2.6,-1.0],[2.5,4.75,-.04],[-1.6,4.85,.08],[5.8,2.3,1.02]].forEach(function(q,i){posa(BK.fondi(ORG.cloroplasto({a:.5,b:.25,c:.24,grani:6,est:0x3f8a28,stroma:0x9ccf68,seed:51+i})),q[0],q[1],.62,3.6,q[2]);});
+  var mCl=M(0x4a9430,{r:.42,cc:.5,g:'pori',gs:3.2,gf:.8,gt:1}),gCl=new THREE.SphereGeometry(1,48,32);gCl.scale(1.75,.95,.8);
+  [[1.35,-4.95,-.05]].forEach(function(q){posa(new THREE.Mesh(gCl,mCl),q[0],q[1],.25,1,q[2]);});
+  [[7.35,-.1,1.45],[4.75,5.1,.6],[4.25,-5.1,-.35]].forEach(function(q,i){posa(BK.fondi(ORG.mitocondrio({ny:140,nf:20,creste:7,seed:23+i})),q[0],q[1],.4,2.4,q[2]);});
+  (function(){var L=[],q=mulberry(29),x,z;while(L.length<170){x=(q()*2-1)*8;z=(q()*2-1)*6.2;if(Math.abs(x)*.55+Math.abs(z)*.8>6.2||Math.pow((x-1.15)/4.5,2)+Math.pow(z/3.4,2)<1)continue;L.push([x,z]);}
+   var im=new THREE.InstancedMesh(CK.ribosoma(.075),M(0x4a7030,{r:.5}),L.length);L.forEach(function(e,i){MX.compose(V0.set(e[0],taglio(e[0],e[1])-.86,e[1]),QR[i%37],SC.set(1,1,1));im.setMatrixAt(i,MX);});gc.add(im);})();
   gc.position.set(cx,0,0);gc.rotation.y=.25;g0.add(reg('z_cip',gc));g0.add(ombra(34,30,cx,.004,0));
   /* globulo rosso, disco biconcavo di diametro 7,5 */
-  var pr=[],n=40,i,Rg=3.75,h=function(r){return Math.sqrt(Math.max(0,1-r*r))*(.05+1.1*r*r-.7*r*r*r*r);};
-  for(i=0;i<=n;i++){var r=Math.sin(PI/2*i/n);pr.push(new THREE.Vector2(Math.max(1e-4,r*Rg),-h(r)*Rg));}
-  for(i=n-1;i>=0;i--){r=Math.sin(PI/2*i/n);pr.push(new THREE.Vector2(Math.max(1e-4,r*Rg),h(r)*Rg));}
-  var rbc=new THREE.Mesh(new THREE.LatheGeometry(pr,96),M(0xc4313b,{r:.42,cc:.45,sh:.5,shc:0xff9a9a,g:'morbida',gs:2.6,gf:.12,gt:.7}));rbc.position.set(0,1.06,0);
-  g0.add(reg('z_rbc',rbc));g0.add(ombra(9,9,0,.005,0));
+  var i,mRb=M(0xffffff,{r:.46,cc:.3,sh:.7,shc:0xff8f86,g:'morbida',gs:7,gf:.10,gt:.45});mRb.vertexColors=true;
+  var rbc=new THREE.Mesh(BK.globulo(3.75),mRb);rbc.position.set(0,1.62,0);rbc.rotation.x=.13;
+  g0.add(reg('z_rbc',rbc));g0.add(ombra(9.4,9.4,0,.005,0));
   /* batterio, lungo 2 */
   var gb=new THREE.Group(),cap=new THREE.Mesh(new THREE.CapsuleGeometry(.4,1.2,24,64,40),M(0xd9b37a,{r:.45,cc:.45,sh:.3,shc:0xffe9c4,g:'lipidi',gs:36,gf:.8,gt:.8}));cap.rotation.z=PI/2;gb.add(cap);
   var p=[];for(i=0;i<=120;i++){var t=i/120;p.push(new THREE.Vector3(1+t*1.9,.09*Math.min(1,t*4)*Math.cos(t*16),.09*Math.min(1,t*4)*Math.sin(t*16)));}
@@ -619,7 +631,7 @@ function Scena(el){
   var F=fago({fine:true});F.g.scale.setScalar(.05);F.g.position.set(6.55,.122,0);F.g.rotation.y=.4;g0.add(reg('z_fago',F.g));g0.add(ombra(.24,.24,6.55,.003,0));
   var fl=flu({seme:3,fine:true});fl.scale.setScalar(.05);fl.position.set(6.85,.062,.08);g0.add(reg('z_flu',fl));g0.add(ombra(.14,.14,6.85,.003,.08));
  })();
- var ETI=[{id:'z_cip',p:new THREE.Vector3(-19,13,0),s:20},{id:'z_rbc',p:new THREE.Vector3(0,2.3,0),s:7.5},{id:'z_batt',p:new THREE.Vector3(5.3,-.02,0),s:2,sotto:1},{id:'z_fago',p:new THREE.Vector3(6.55,.26,0),s:.2},{id:'z_flu',p:new THREE.Vector3(6.85,.135,.08),s:.1}];
+ var ETI=[{id:'z_cip',p:new THREE.Vector3(-19,15,0),s:20},{id:'z_rbc',p:new THREE.Vector3(0,4.1,-1),s:7.5},{id:'z_batt',p:new THREE.Vector3(5.3,-.02,0),s:2,sotto:1},{id:'z_fago',p:new THREE.Vector3(6.55,.26,0),s:.2},{id:'z_flu',p:new THREE.Vector3(6.85,.135,.08),s:.1}];
  ETI.forEach(function(e){var d=document.createElement('div');d.className='etich';if(e.sotto)d.style.marginTop='30px';var P=PARTI[e.id];d.innerHTML=P.n+' <small>'+P.m+'</small>';$('etichette').appendChild(d);e.el=d;});
  var KZ=[{z:0,r:62,x:-9,y:4},{z:.25,r:21,x:2.6,y:1},{z:.52,r:5.5,x:5.3,y:.42},{z:.78,r:1,x:6.6,y:.11},{z:1,r:.5,x:6.85,y:.065}];
  var zoomZ=0;

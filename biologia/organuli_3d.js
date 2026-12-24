@@ -1,5 +1,5 @@
 /* organuli_3d.js - forme 3D degli organuli, nello stile delle illustrazioni dei libri di biologia.
-   Usato da cellula.html, insieme a cellula_kit.js (materiali con grana, ribosomi).
+   Usato da cellula.html e batteri_virus.html, insieme a cellula_kit.js (materiali con grana, ribosomi).
    © 2026 Prof. T. Tutti i diritti riservati.
 
    Uso:  const ORG = OrganuliCellula(THREE, M);
