@@ -115,77 +115,6 @@ button{font-family:inherit}
  #p-globo.intero .strati .levetta:first-child{border-top:0}
  #p-globo.intero .csel{top:calc(196px + var(--st))}
  #p-globo.intero .cdesc{top:calc(306px + var(--st))}}
-/* ---- modalità console della scheda 04 Terremoti: comandi stile controller ----
-   Attività sempre in vista (in alto, in orizzontale in cima alla colonna sinistra). 1 La faglia: croce ◀ ▶ per la faglia,
-   barra dell'energia tra il tasto tondo piccolo (ricomincia) e il tasto tondo grande (spingi). 2 Magnitudo: levetta e risultato
-   a sinistra, cursori grossi in basso. 3 Epicentro: carta al centro, sismogrammi a sinistra, tasto tondo Nuovo a destra. */
-.fsel{display:none}
-#p-terremoti.intero #tA1:not(.hide),#p-terremoti.intero #tA2:not(.hide),#p-terremoti.intero #tA3:not(.hide),#p-terremoti.intero .epi,#p-terremoti.intero .azioni,#p-terremoti.intero .cursori{display:contents}
-#p-terremoti.intero .stage.piano{background:#05070d}
-#p-terremoti.intero .stage.piano svg{width:100%;height:100%}
-#p-terremoti.intero #attT,#p-terremoti.intero .carica,#p-terremoti.intero #tSpingi,#p-terremoti.intero #tDaCapo,#p-terremoti.intero #eNuovo,#p-terremoti.intero .cursori label,#p-terremoti.intero #mAnti,#p-terremoti.intero #sismi,#p-terremoti.intero .fase,#p-terremoti.intero .fsel{position:absolute;z-index:4;margin:0}
-#p-terremoti.intero .fase{min-height:0;font-size:13px;line-height:1.35;color:#c8d3e3;overflow:auto}
-#p-terremoti.intero .fsel{display:flex;align-items:center;gap:0}
-#p-terremoti.intero .dpad{width:48px;height:44px;border:1px solid #34476b;background:#1a2333;color:#e6ecf5;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#p-terremoti.intero .dpad:first-child{border-radius:12px 4px 4px 12px}
-#p-terremoti.intero .dpad:last-child{border-radius:4px 12px 12px 4px}
-#p-terremoti.intero .dpad svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-#p-terremoti.intero #fNome{flex:1;height:44px;display:flex;align-items:center;justify-content:center;background:#141c2b;border-top:1px solid #34476b;border-bottom:1px solid #34476b;font-weight:700;color:#d2bcff;font-size:15px}
-#p-terremoti.intero #tSpingi,#p-terremoti.intero #eNuovo{width:66px;height:66px;border-radius:50%;padding:4px;border:0;font-size:12px;line-height:1.1;font-weight:700;background:var(--disciplina);color:#0a0f1a;box-shadow:0 0 0 4px rgba(154,111,232,.25),inset 0 -4px 0 rgba(0,0,0,.25);white-space:normal}
-#p-terremoti.intero #tSpingi:active,#p-terremoti.intero #eNuovo:active{transform:scale(.94)}
-#p-terremoti.intero #tDaCapo{width:46px;height:46px;border-radius:50%;padding:0;border:1px solid #34476b;background:#1a2333;color:#e6ecf5;font-size:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
-#p-terremoti.intero #tDaCapo::before{content:"\21BB";font-size:22px;line-height:1}
-#p-terremoti.intero #tDaCapo.primaria{background:var(--disciplina);color:#0a0f1a;border-color:transparent}
-#p-terremoti.intero .carica{font-size:12px;color:#c8d3e3;flex-direction:column;align-items:stretch;gap:6px}
-#p-terremoti.intero .carica div{flex:none;height:14px;border-radius:7px}
-#p-terremoti.intero .cursori label{font-size:13px;color:#c8d3e3;padding:0}
-#p-terremoti.intero .cursori input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:30px;margin-top:2px}
-#p-terremoti.intero .cursori input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:#16233a;border:1px solid #34476b}
-#p-terremoti.intero .cursori input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--disciplina);box-shadow:0 0 0 4px rgba(154,111,232,.25)}
-#p-terremoti.intero .cursori input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:#16233a;border:1px solid #34476b}
-#p-terremoti.intero .cursori input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--disciplina)}
-#p-terremoti.intero #mAnti{background:var(--pan);border:1px solid var(--bordo);border-radius:12px}
-#p-terremoti.intero #sismi{overflow:auto}
-#p-terremoti.intero .sismo{background:#1a2333;border-color:#34476b;font-size:13px}
-@media(orientation:portrait){
- #p-terremoti.intero #attT{top:calc(12px + var(--st));left:calc(12px + var(--sl));right:calc(60px + var(--sr))}
- #p-terremoti.intero .stage{top:calc(60px + var(--st));bottom:calc(232px + var(--sb));overflow:visible}
- #p-terremoti.intero .comando-console{top:-48px!important}
- #p-terremoti.intero #tReset{top:12px!important}
- #p-terremoti.intero .cpan.basso{height:208px}
- #p-terremoti.intero .fsel{left:calc(22px + var(--sl));right:calc(22px + var(--sr));bottom:calc(164px + var(--sb))}
- #p-terremoti.intero #faseT{left:calc(26px + var(--sl));right:calc(26px + var(--sr));bottom:calc(92px + var(--sb));max-height:62px}
- #p-terremoti.intero #tDaCapo{left:calc(26px + var(--sl));bottom:calc(32px + var(--sb))}
- #p-terremoti.intero .carica{left:calc(86px + var(--sl));right:calc(106px + var(--sr));bottom:calc(36px + var(--sb))}
- #p-terremoti.intero #tSpingi{right:calc(26px + var(--sr));bottom:calc(22px + var(--sb))}
- #p-terremoti.intero #faseM{left:calc(26px + var(--sl));right:calc(26px + var(--sr));bottom:calc(168px + var(--sb));max-height:44px}
- #p-terremoti.intero #mAnti{left:calc(22px + var(--sl));right:calc(22px + var(--sr));width:auto;bottom:calc(118px + var(--sb))}
- #p-terremoti.intero .cursori label:nth-of-type(1){left:calc(26px + var(--sl));right:calc(26px + var(--sr));bottom:calc(64px + var(--sb))}
- #p-terremoti.intero .cursori label:nth-of-type(2){left:calc(26px + var(--sl));right:calc(26px + var(--sr));bottom:calc(20px + var(--sb))}
- #p-terremoti.intero #sismi{left:calc(22px + var(--sl));right:calc(22px + var(--sr));bottom:calc(100px + var(--sb));max-height:118px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
- #p-terremoti.intero .sismo{margin:0;padding:4px 6px;font-size:12px}
- #p-terremoti.intero #faseE{left:calc(26px + var(--sl));right:calc(108px + var(--sr));bottom:calc(22px + var(--sb));max-height:66px}
- #p-terremoti.intero #eNuovo{right:calc(26px + var(--sr));bottom:calc(22px + var(--sb))}}
-@media(orientation:landscape){
- #p-terremoti.intero #attT{left:calc(24px + var(--sl));width:196px;top:calc(22px + var(--st));flex-direction:column;gap:4px;overflow:visible}
- #p-terremoti.intero #attT .chip{white-space:normal;text-align:left}
- #p-terremoti.intero #attT .chip small{display:none}
- #p-terremoti.intero[data-att="1"] .stage{bottom:calc(104px + var(--sb))}
- #p-terremoti.intero[data-att="2"] .stage{bottom:calc(142px + var(--sb))}
- #p-terremoti.intero[data-att="1"] .cpan.basso{height:84px}
- #p-terremoti.intero[data-att="2"] .cpan.basso{height:122px}
- #p-terremoti.intero[data-att="3"] .cpan.basso{display:none}
- #p-terremoti.intero .fsel{left:calc(24px + var(--sl));width:196px;top:calc(160px + var(--st))}
- #p-terremoti.intero #faseT,#p-terremoti.intero #faseM{left:calc(26px + var(--sl));width:192px;top:calc(216px + var(--st));bottom:calc(22px + var(--sb))}
- #p-terremoti.intero #tDaCapo{left:calc(258px + var(--sl));bottom:calc(30px + var(--sb))}
- #p-terremoti.intero .carica{left:calc(318px + var(--sl));right:calc(270px + var(--sr));bottom:calc(34px + var(--sb))}
- #p-terremoti.intero #tSpingi{right:calc(190px + var(--sr));bottom:calc(21px + var(--sb))}
- #p-terremoti.intero #mAnti{left:calc(24px + var(--sl));width:196px;top:calc(160px + var(--st))}
- #p-terremoti.intero .cursori label:nth-of-type(1){left:calc(262px + var(--sl));right:calc(190px + var(--sr));bottom:calc(74px + var(--sb))}
- #p-terremoti.intero .cursori label:nth-of-type(2){left:calc(262px + var(--sl));right:calc(190px + var(--sr));bottom:calc(22px + var(--sb))}
- #p-terremoti.intero #sismi{left:calc(24px + var(--sl));width:196px;top:calc(160px + var(--st));bottom:calc(22px + var(--sb))}
- #p-terremoti.intero #eNuovo{right:calc(53px + var(--sr));top:calc(112px + var(--st))}
- #p-terremoti.intero #faseE{right:calc(24px + var(--sr));width:124px;top:calc(196px + var(--st));bottom:calc(22px + var(--sb))}}
 .margini{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 10px;padding-bottom:2px}
 .margini::-webkit-scrollbar{display:none}
 .margini .chip{flex:none;white-space:nowrap}
@@ -194,11 +123,11 @@ button{font-family:inherit}
 .etich.sez{background:rgba(8,12,22,.45);border-color:transparent;font-weight:400;font-style:italic}
 .etich.segno{border-color:#ffb454;color:#ffd9a0}
 /* barra del tempo: un pulsante rotondo e il cursore, come in un video */
-.tempo{display:flex;align-items:center;gap:12px;margin:10px 0 0}
-.play{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--disciplina);color:#0a0f1a;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 4px rgba(154,111,232,.18);transition:transform .1s,box-shadow .2s}
-.play:hover,.play:focus-visible{box-shadow:0 0 0 6px rgba(154,111,232,.32);outline:none}
-.play:active{transform:scale(.94)}
-.play svg{width:22px;height:22px;fill:currentColor;display:block}
+div.tempo{display:flex;align-items:center;gap:12px;margin:10px 0 0}
+button.play{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--disciplina);color:#0a0f1a;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 4px rgba(154,111,232,.18);transition:transform .1s,box-shadow .2s}
+button.play:hover,button.play:focus-visible{box-shadow:0 0 0 6px rgba(154,111,232,.32);outline:none}
+button.play:active{transform:scale(.94)}
+button.play svg{width:22px;height:22px;fill:currentColor;display:block}
 .barra{flex:1;min-width:0}
 .barra input[type=range]{width:100%;accent-color:var(--disciplina);margin:0;height:28px}
 .barra .estremi{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:-2px}
@@ -220,21 +149,55 @@ button{font-family:inherit}
 .opt:disabled{cursor:default}
 .fb{margin-top:12px;line-height:1.45}
 @media(max-width:560px){.qwrap{grid-template-columns:1fr}.qwrap img{display:none}.opts{grid-template-columns:1fr}}
-/* scheda 04, i terremoti */
-.carica{display:flex;align-items:center;gap:10px;margin:10px 2px 0;font-size:13px;color:var(--mut)}
-.carica div{flex:1;height:10px;border-radius:5px;background:#16233a;border:1px solid var(--line);overflow:hidden}
-.carica i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffe14d,#ff9a2e,#ff3b3b)}
-.stage.piano{height:auto;touch-action:auto}
-.stage.piano svg{display:block;width:100%;height:auto}
-.cursori{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0 0;padding:6px 0 0}
-.cursori label{display:block;padding:6px 14px 4px;font-size:15px}
-.cursori input[type=range]{display:block;width:100%;accent-color:var(--disciplina);height:28px;margin:0}
-.epi{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;align-items:start}
-.epi svg text{font-family:Calibri,Carlito,"Segoe UI",sans-serif}
+/* scheda 04, i terremoti: console con il kit .con di animazioni.css, qui solo ciò che è proprio della scheda */
+#p-terremoti{margin-top:10px}
+#p-terremoti>div>.modalita{margin:0 0 10px}
+#p-terremoti .proft{align-items:end}
+#p-terremoti .proft h2{font:700 19px/1.2 Cambria,Georgia,serif;margin:0 0 4px;color:var(--disciplina)}
+#p-terremoti .proft p{margin:0}
+#stageT{touch-action:none}
+/* pulsante a destra: in basso a sinistra c'è il bottone di ritorno, che è fisso */
+#p-terremoti:not(.intero) #barT{grid-template-columns:minmax(0,1fr) auto}#p-terremoti:not(.intero) #barT .azione{order:2}
+#p-terremoti:not(.intero) #barE{grid-template-columns:1fr;justify-items:end}
+.stage.piano{touch-action:auto}
+.stage.piano svg{display:block;width:100%;height:100%}
+.stage.piano svg text{font-family:Calibri,Carlito,"Segoe UI",sans-serif}
+#tSpingi{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;min-height:56px}
+.sisT{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sisT small{font-size:12.5px;color:var(--mut);line-height:1.1}
+.sisT canvas{display:block;width:100%;height:56px;border-radius:6px;background:#f3ecd9}
+.etich.ter-faglia{background:rgba(8,12,22,.45);border-color:transparent;font-weight:400;font-style:italic}
+.etich.ter-ondeP{color:#bfe3ff;border-color:#7cc4ff}.etich.ter-ondeS{color:#ffd3a6;border-color:#ff9a3c}
+.etich.ter-epicentro,.etich.ter-ipocentro{color:#fff0a0;border-color:rgba(255,240,160,.6)}
+.etich.ter-vicino,.etich.ter-lontano{font-size:13px;border-color:#ffb454;background:rgba(8,12,22,.82);transition:none}
+.etich.ter-vicino b,.etich.ter-lontano b{color:#ffb454}
+#tRis .magn{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+#tRis .magn b{font:700 40px/1 Cambria,Georgia,serif;color:#fff}
+#tRis .int{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;align-items:baseline;margin:0 0 8px}
+#tRis .int b{font:700 20px/1.1 Cambria,Georgia,serif;color:#ffb454;text-align:center}
+#tRis .int small{color:var(--mut);font-size:14px}
+#tRis .tuoi{color:var(--mut);font-size:14px;margin:0}
 .sismo{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:8px;cursor:pointer;width:100%;text-align:left;color:var(--txt);font-size:14px;display:block}
 .sismo svg{display:block;width:100%;height:auto;margin-top:2px}
 .sismo b{color:var(--disciplina)}
-@media(max-width:520px){.epi{grid-template-columns:1fr}}
+#p-terremoti.intero{margin:0}
+#p-terremoti.intero #tSpingi{white-space:normal;padding:0 7px}
+#p-terremoti.intero .csel{position:static;width:auto!important}
+#p-terremoti.intero .csel .freccia{width:auto}
+#p-terremoti.intero .modalita{order:-4;flex-wrap:wrap}
+#p-terremoti.intero .modalita button{flex:1;padding:8px 8px;font-size:14px;line-height:1.1}
+#p-terremoti.intero .sismo{background:#1a2333;border-color:#34476b;margin:0}
+#p-terremoti.intero #sismi{display:flex;flex-direction:column;gap:6px}
+#p-terremoti.intero .k-dx .card p{font-size:13.5px;line-height:1.35;color:#c8d3e3}
+@media(orientation:portrait){
+ #p-terremoti.intero .barra{position:static}
+ #p-terremoti.intero .sisT canvas{height:44px}
+ #p-terremoti.intero .stage>.comando-scena:nth-of-type(1){top:calc(12px + var(--st))!important;right:12px!important}
+ #p-terremoti.intero #eNuovo{position:absolute;z-index:4;right:calc(18px + var(--sr));bottom:calc(var(--tot) + 14px + var(--sb))}}
+@media(orientation:landscape){
+ #p-terremoti.intero .modalita{flex-direction:column;border-radius:14px}
+ #p-terremoti.intero .modalita button{border-radius:10px;padding:9px 8px}
+ #p-terremoti.intero .sisT canvas{height:44px}}
 /* scheda 01, il globo */
 .strati .levetta:disabled,#luoghi .chip:disabled{opacity:.38;cursor:default}
 .strati{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0 0;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
@@ -264,8 +227,7 @@ button{font-family:inherit}
  [data-intero].intero:not(#p-globo) .cdesc{top:calc(24px + var(--st))}
  #p-globo.intero .cdesc{top:calc(196px + var(--st));bottom:calc(76px + var(--sb))}
  #p-globo.intero .opzioni{bottom:calc(20px + var(--sb))}
- #p-globo.intero #gPlan{right:auto!important;left:-212px!important;width:196px!important;bottom:calc(20px + var(--sb))}
- #p-terremoti.intero #faseT,#p-terremoti.intero #faseM{left:auto;right:calc(24px + var(--sr));width:124px;top:calc(80px + var(--st));bottom:calc(22px + var(--sb))}}
+ #p-globo.intero #gPlan{right:auto!important;left:-212px!important;width:196px!important;bottom:calc(20px + var(--sb))}}
 
 /* croce delle parti nelle schede 02 e 03 (25 nov 2026): in orizzontale in cima alla colonna sinistra, in verticale sotto Opzioni */
 [data-intero].intero .cparti .cnome{font-size:14px}
@@ -419,50 +381,35 @@ button{font-family:inherit}
  </div>
 </section>
 
-<section id="p-terremoti" class="hide" data-intero data-att="1">
- <div class="margini" id="attT" role="group" aria-label="Attività"></div>
- <div class="layout">
-  <div>
-   <div class="cpan sx" aria-hidden="true"></div><div class="cpan dx" aria-hidden="true"></div><div class="cpan basso" aria-hidden="true"></div>
-   <!-- attività 1, la faglia -->
-   <div id="tA1">
-    <div class="stage" id="stageT">
-     <div class="cap solo-pagina">Blocco di crosta tagliato lungo la faglia. Modello non in scala</div>
-     <button class="comando-scena console-t" style="right:8px;top:8px;z-index:3"></button>
-     <button class="comando-scena" id="tReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
-    </div>
-    <div class="fsel"><button class="dpad" data-d="-1" aria-label="Faglia precedente" title="Faglia precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="fNome"></span><button class="dpad" data-d="1" aria-label="Faglia successiva" title="Faglia successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    <div class="carica" aria-hidden="true"><span>energia accumulata</span><div><i id="tBar"></i></div></div>
-    <div class="azioni"><button class="azione primaria" id="tSpingi">Spingi</button><button class="azione link" id="tDaCapo">Ricomincia</button></div>
-    <p class="fase" id="faseT" aria-live="polite"></p>
-   </div>
-   <!-- attività 2, magnitudo e intensità -->
-   <div id="tA2" class="hide">
-    <div class="stage piano"><button class="comando-scena console-t" style="right:8px;top:8px;z-index:3"></button><svg id="svgM" viewBox="0 0 640 380" role="img" aria-label="Un terremoto e un paese a una certa distanza"></svg></div>
-    <div class="cursori">
-     <label>Energia liberata dal terremoto<input type="range" id="mMag" min="40" max="80" value="60"></label>
-     <label>Distanza del paese dall'epicentro<input type="range" id="mDis" min="0" max="300" value="40"></label>
-     <button class="levetta" role="switch" id="mAnti" aria-checked="false">Edifici antisismici</button>
-    </div>
-    <p class="fase" id="faseM" aria-live="polite"></p>
-   </div>
-   <!-- attività 3, trova l'epicentro -->
-   <div id="tA3" class="hide">
-    <div class="epi">
-     <div class="stage piano carta"><button class="comando-scena console-t" style="right:8px;top:8px;z-index:3"></button><svg id="svgE" viewBox="0 0 483 580" role="img" aria-label="Carta dell'Italia con tre stazioni sismiche"></svg></div>
-     <div id="sismi"></div>
-    </div>
-    <div class="azioni"><button class="azione primaria" id="eNuovo">Nuovo terremoto</button></div>
-    <p class="fase" id="faseE" aria-live="polite"></p>
-   </div>
+<section id="p-terremoti" class="layout con tempo play hide" data-intero>
+ <div>
+  <div class="modalita" id="attT" role="group" aria-label="Attività"></div>
+  <!-- attività 1, la faglia: il blocco 3D (terremoto_3d.js) e il sismografo -->
+  <div class="stage" id="stageT">
+   <div class="preparo qui" id="attesaT" role="status">Sto preparando il paesaggio…</div>
+   <div class="cap solo-pagina">Modello non in scala, movimenti ingranditi</div>
+   <button class="comando-scena console-t" style="right:8px;top:8px;z-index:3"></button>
+   <button class="comando-scena" id="tReset" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
+   <button class="comando-scena" id="tPiu" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
+   <button class="comando-scena" id="tMeno" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">−</button>
   </div>
-  <aside class="solo-pagina">
-   <div class="card" aria-live="polite"><h2 id="tT"></h2><p id="tD" style="margin:0"></p></div>
-   <div class="card" id="tTipi"><div class="sect">Tipo di faglia</div><div class="chips" id="faglie" style="margin:0"></div></div>
-   <div class="anchor" id="ancoraT"></div>
-   <div class="proft"><img src="../immagini/prof_t/prof_t_geologo_sismogramma.webp" alt="Prof. T geologo"><div class="fumetto" id="fumT"></div></div>
-  </aside>
+  <div class="k-bar" id="barT"><button class="azione primaria k-play" id="tSpingi"></button><div class="barra sisT"><small>Sismografo del paese lontano</small><canvas id="sisC" role="img" aria-label="Traccia del sismografo, prima le onde P poi le onde S"></canvas></div></div>
+  <!-- attività 2, trova l'epicentro -->
+  <div class="stage piano carta hide" id="stageE"><button class="comando-scena console-t" style="right:8px;top:8px;z-index:3"></button><svg id="svgE" viewBox="0 0 483 580" role="img" aria-label="Carta dell'Italia con tre stazioni sismiche"></svg></div>
+  <div class="k-bar hide" id="barE"><button class="azione primaria k-play" id="eNuovo">Nuovo<span class="solo-pagina">&nbsp;terremoto</span></button></div>
  </div>
+ <aside>
+  <div class="k-sx" id="ksxT">
+   <div class="proft parla"><img src="../immagini/prof_t/prof_t_geologo_sismogramma.webp" alt="Prof. T geologo"><div class="fumetto" aria-live="polite"><h2 id="fumTT"></h2><p id="fumT"></p></div></div>
+   <div class="card hide" id="tRis" aria-live="polite"></div>
+   <div id="sismi" class="hide"></div>
+  </div>
+  <div class="k-dx">
+   <div class="csel solo-intero" id="fselT"><button class="freccia" data-d="-1" aria-label="Faglia precedente"><span>‹</span></button><span class="cnome" id="fNome"></span><button class="freccia" data-d="1" aria-label="Faglia successiva"><span>›</span></button></div>
+   <div class="card"><div id="tTipi" class="solo-pagina"><div class="sect">Tipo di faglia</div><div class="chips" id="faglie" style="margin:0 0 8px"></div></div><h2 id="tT"></h2><p id="tD" style="margin:0"></p></div>
+   <div class="anchor solo-pagina" id="ancoraT"></div>
+  </div>
+ </aside>
 </section>
 
 <section id="p-allenati" class="hide">
@@ -1824,144 +1771,69 @@ $('vPiu').onclick=function(){if(vulc)vulc.zoom(.8);};
 $('vMeno').onclick=function(){if(vulc)vulc.zoom(1.25);};
 
 /* ================= scheda 04, i terremoti ================= */
-var T_SLIP=.4,V_ONDA=4.2,N_SCOSSE=3;   /* secondi dello scatto, velocità delle onde nel modello, scosse prima di ricominciare */
-var ATT=[{id:1,n:'La faglia',s:'come nasce'},{id:2,n:'Magnitudo e intensità',s:'quanto è forte'},{id:3,n:'Trova l\'epicentro',s:'dov\'è stato'}];
+/* La scena 3D sta in terremoto_3d.js e usa la versione nuova di Three.js. Si scarica solo aprendo questa scheda:
+   il resto della pagina continua con la r128, quindi alla fine si rimette al suo posto la variabile THREE. */
+var ATT=[{id:1,n:'Fai scattare la faglia'},{id:2,n:'Trova l\'epicentro'}];
 var FAGLIE=[
- {id:'normale',n:'Normale',c:'#6aa5ff',verbo:'Tira',t:'Faglia normale',d:'La crosta viene tirata e si allunga. Un blocco scivola verso il basso lungo la faglia. Succede dove la crosta si distende. Una faglia normale ha causato il terremoto di Messina del 28 dicembre 1908, di magnitudo 7,1, seguito da un maremoto.'},
- {id:'inversa',n:'Inversa',c:'#ff6a4a',verbo:'Spingi',t:'Faglia inversa',d:'La crosta viene schiacciata e si accorcia. Un blocco sale sopra l\'altro. Succede dove le placche si scontrano. Una faglia inversa ha causato il terremoto del Friuli del 6 maggio 1976, di magnitudo 6,5.'},
- {id:'trasc',n:'Trascorrente',c:'#6fd08c',verbo:'Fai scorrere',t:'Faglia trascorrente',d:'I due blocchi scorrono uno accanto all\'altro, in orizzontale. È il movimento dei margini trascorrenti, come lungo la faglia di San Andreas, in California.'}];
-var TESTI_T={
- 2:{sub:'Lo stesso terremoto non si sente dappertutto allo stesso modo. Magnitudo e intensità dicono due cose diverse.',t:'Due modi di misurare',d:'La magnitudo misura l\'energia liberata dal terremoto. È un numero solo, uguale dappertutto. L\'intensità, con la scala Mercalli, descrive gli effetti in un luogo e cambia da paese a paese. Un grado di magnitudo in più vuol dire circa 32 volte più energia.',
-  a:'<b>Prevenzione</b><br>I terremoti non si possono prevedere. I danni però si possono ridurre moltissimo costruendo edifici antisismici.',f:'Muovi i due cursori. Che cosa fa cambiare la magnitudo? E l\'intensità?'},
- 3:{sub:'Per sapere dove è avvenuto un terremoto bastano tre stazioni sismiche e un orologio.',t:'Tre stazioni per un epicentro',d:'Le onde P viaggiano più veloci delle onde S. Più una stazione è lontana, più le onde S arrivano in ritardo. Moltiplicando per 8 i secondi di ritardo si ottiene, più o meno, la distanza in chilometri. Le onde P e S le trovi anche in <a href="struttura_interna_terra.html" style="color:var(--disciplina)">La struttura interna della Terra</a>.',
-  a:'<b>Triangolazione</b><br>Una stazione dice solo la distanza. Con due stazioni restano due punti possibili. Con tre ne resta uno solo.',f:'Tocca le tre stazioni, una alla volta. Poi tocca sulla carta il punto in cui pensi sia l\'epicentro.'}};
-var TS={att:0,f:FAGLIE[0],en:0,meta:0,n:0,fase:'fermo'},faglia=null;
+ {id:'trasc',n:'Trascorrente',c:'#6fd08c',verbo:'Fai scorrere',t:'Faglia trascorrente',d:'I due blocchi scorrono uno accanto all\'altro, in orizzontale. È il movimento dei margini trascorrenti, come lungo la faglia di San Andreas, in California.'},
+ {id:'normale',n:'Normale',c:'#6aa5ff',verbo:'Tira',t:'Faglia normale',d:'La crosta viene tirata e si allunga. Un blocco scivola verso il basso lungo la faglia. Una faglia normale ha causato il terremoto di Messina del 28 dicembre 1908, di magnitudo 7,1.'},
+ {id:'inversa',n:'Inversa',c:'#ff6a4a',verbo:'Spingi',t:'Faglia inversa',d:'La crosta viene schiacciata e si accorcia. Un blocco sale sopra l\'altro. Succede dove le placche si scontrano. Una faglia inversa ha causato il terremoto del Friuli del 6 maggio 1976, di magnitudo 6,5.'}];
+var SUB_T={1:'Un terremoto nasce quando le rocce, lungo una faglia, cedono di colpo. Trascina il blocco e scopri quanto resiste.',2:'Per sapere dove è avvenuto un terremoto bastano tre stazioni sismiche e un orologio.'};
+var ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+var EFF=['','impercettibile','lo sentono in pochi','lo sentono in pochi','non tutti lo sentono','gli oggetti oscillano','danni leggeri','danni a molti edifici','danni gravi','distruttivo','molto distruttivo','catastrofico','catastrofico'];
+var TS={att:0,f:FAGLIE[0],storia:[],carico:false},faglia=null;
 
-$('attT').innerHTML=ATT.map(function(a){return '<button class="chip" data-a="'+a.id+'" style="--chip:#9a6fe8">'+a.n+' <small>'+a.s+'</small></button>';}).join('');
+$('attT').innerHTML=ATT.map(function(a){return '<button data-a="'+a.id+'" aria-pressed="false">'+a.n+'</button>';}).join('');
 $('attT').addEventListener('click',function(e){var k=e.target.closest('[data-a]');if(k&&TS.att!==+k.dataset.a)apriAtt(+k.dataset.a);});
 $('faglie').innerHTML=FAGLIE.map(function(f){return '<button class="chip" data-f="'+f.id+'" style="--chip:'+f.c+'">'+f.n+'</button>';}).join('');
 $('faglie').addEventListener('click',function(e){var k=e.target.closest('[data-f]');if(k)apriFaglia(k.dataset.f);});
-function apriAtt(a){TS.att=a;$('p-terremoti').dataset.att=a;
- Array.prototype.forEach.call($('attT').children,function(k){k.classList.toggle('attivo',+k.dataset.a===a);});
- [1,2,3].forEach(function(k){$('tA'+k).classList.toggle('hide',k!==a);});$('tTipi').classList.toggle('hide',a!==1);
- if(a===1){$('sub').textContent='Un terremoto nasce quando le rocce, lungo una faglia, cedono di colpo. Prova tu a far scattare la faglia.';$('ancoraT').innerHTML='<b>Terremoto</b><br>Le rocce accumulano energia lentamente, per anni, e la liberano in pochi secondi quando la faglia scatta.';
-  $('fumT').textContent='Tocca più volte il pulsante e guarda che cosa succede lungo la faglia. Prova anche la modalità console, in alto a destra nella scena.';if(!faglia)faglia=Faglia($('stageT'));apriFaglia(TS.f.id);}
- else{var x=TESTI_T[a];$('sub').textContent=x.sub;$('tT').textContent=x.t;$('tD').innerHTML=x.d;$('ancoraT').innerHTML=x.a;$('fumT').textContent=x.f;if(a===2)disegnaM();else if(!EP.q)nuovoE();else disegnaE();}}
-function apriFaglia(id){var f=FAGLIE.filter(function(x){return x.id===id;})[0];TS.f=f;TS.en=TS.meta=0;TS.n=0;TS.fase='fermo';
+function parla(t,p,soloPagina){$('fumTT').textContent=t;$('fumT').textContent=p;if(soloPagina){var x=document.createElement('span');x.className='solo-pagina';x.textContent=soloPagina;$('fumT').appendChild(x);}}
+function apriAtt(a){TS.att=a;var u=a===1;$('sub').textContent=SUB_T[a];
+ Array.prototype.forEach.call($('attT').children,function(k){k.setAttribute('aria-pressed',+k.dataset.a===a);});
+ ['stageT','barT','tTipi','fselT'].forEach(function(k){$(k).classList.toggle('hide',!u);});['stageE','barE','sismi'].forEach(function(k){$(k).classList.toggle('hide',u);});
+ $('p-terremoti').classList.toggle('tempo',u);
+ if(u){$('ancoraT').innerHTML='<b>Prevenzione</b><br>I terremoti non si possono prevedere. I danni però si possono ridurre moltissimo costruendo edifici antisismici.';carica3D();apriFaglia(TS.f.id);}
+ else{$('tRis').classList.add('hide');$('tT').textContent='Tre stazioni per un epicentro';$('tD').innerHTML='Le onde P viaggiano più veloci delle onde S. Più una stazione è lontana, più le onde S arrivano in ritardo. Moltiplicando per 8 i secondi di ritardo si ottiene, più o meno, la distanza in chilometri. Le onde P e S le trovi anche in <a href="struttura_interna_terra.html" style="color:var(--disciplina)">La struttura interna della Terra</a>.';
+  $('ancoraT').innerHTML='<b>Triangolazione</b><br>Una stazione dice solo la distanza. Con due stazioni restano due punti possibili. Con tre ne resta uno solo.';if(!EP.q)nuovoE();else disegnaE();}}
+function apriFaglia(id){var f=FAGLIE.filter(function(x){return x.id===id;})[0];TS.f=f;
  Array.prototype.forEach.call($('faglie').children,function(k){k.classList.toggle('attivo',k.dataset.f===id);});
- $('tT').textContent=f.t;$('tD').textContent=f.d;$('tSpingi').textContent=f.verbo;$('fNome').textContent=f.n;faseT();if(faglia)faglia.carica(id);}
-function faseT(){var fine=TS.n>=N_SCOSSE&&TS.fase!=='scossa';
- $('faseT').textContent=TS.fase==='scossa'?'La roccia cede di colpo. Dall\'ipocentro partono le onde sismiche. Il punto in superficie sopra l\'ipocentro è l\'epicentro.':TS.fase==='carica'?'Le rocce si deformano e accumulano energia, come una molla. L\'attrito le tiene ancora incastrate.':TS.fase==='dopo'?'Il terremoto è finito. I due blocchi sono rimasti spostati e l\'energia ricomincia ad accumularsi.':'Le rocce sono ferme. L\'attrito le tiene incastrate lungo la faglia.';
- $('tSpingi').classList.toggle('hide',fine);$('tSpingi').disabled=TS.fase==='scossa';$('tDaCapo').className='azione '+(fine?'primaria':'link');}
-$('tSpingi').onclick=function(){if(TS.fase==='scossa')return;TS.meta=Math.min(1,TS.meta+.25);TS.fase='carica';faseT();};
-$('tDaCapo').onclick=function(){apriFaglia(TS.f.id);};
-/* modalità console: le frecce a croce cambiano faglia (toccano il chip vicino) */
-document.querySelector('#p-terremoti .fsel').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;
- var k=$('faglie').children,n=k.length,i=FAGLIE.indexOf(TS.f);k[(i+(+b.dataset.d)+n)%n].click();});
-schermoIntero($('p-terremoti'),document.querySelectorAll('.console-t'));
-$('tReset').onclick=function(){if(faglia)faglia.reset();};
+ $('tT').textContent=f.t;$('tD').textContent=f.d;$('fNome').textContent=f.n;TS.storia=[];
+ if(faglia)faglia.apri(id);else faseT('fermo',{});}
+/* che cosa dice Prof. T in ogni momento */
+function faseT(f,d){var n=TS.storia.length,b=$('tSpingi');
+ if(f==='scossa'){TS.storia.push(d.M);parla('Terremoto!','La faglia cede di colpo. Dall\'ipocentro partono le onde P, più veloci, e poi le onde S, che scuotono di più. Guardale arrivare sul sismografo.');}
+ else if(f==='carica')parla('La roccia si piega','La strada si incurva e la roccia accumula energia, come una molla. L\'attrito tiene ancora incastrata la faglia. Continua.');
+ else if(f==='dopo'){risultato(d);parla(d.finita?'Il paesaggio è cambiato':'La roccia è tornata dritta, ma spostata',d.finita?'Terremoto dopo terremoto i due blocchi si sono spostati sempre di più. Ricomincia e prova anche un altro tipo di faglia.':'L\'edificio con i telai blu è antisismico, oscilla ma resiste. Trascina ancora. Quando cederà la faglia? Nessuno può saperlo prima.');}
+ else parla('La faglia è incastrata','Trascina il blocco di destra nel verso della freccia, oppure tieni premuto il pulsante. Quanto resisterà?',' Prova anche la modalità console, in alto a destra nella scena.');
+ if(f==='fermo')$('tRis').classList.add('hide');
+ TS.fine=f==='dopo'&&d.finita;b.textContent=TS.fine?'Ricomincia':TS.f.verbo;b.disabled=f==='scossa';}
+function volte(k){return k<10?k.toFixed(k<3?1:0).replace('.',',').replace(',0',''):String(Math.round(k/5)*5);}
+function risultato(d){var h=TS.storia,n=h.length,o='',k;
+ o='<div class="magn"><b>'+d.M.toFixed(1).replace('.',',')+'</b><span>magnitudo, una sola per tutto il terremoto</span></div><div class="sect">Intensità, scala Mercalli</div><div class="int">'
+  +'<span>Vicino</span><b>'+ROM[d.Iv]+'</b><small>'+EFF[d.Iv]+'</small><span>Lontano</span><b>'+ROM[d.Il]+'</b><small>'+EFF[d.Il]+'</small></div>';
+ if(n>1){k=Math.pow(10,1.5*(h[n-1]-h[n-2]));o+='<p>'+(k>=1.4?'Ha liberato circa '+volte(k)+' volte l\'energia del terremoto di prima.':k<=1/1.4?'Il terremoto di prima aveva liberato circa '+volte(1/k)+' volte più energia.':'Ha liberato quasi la stessa energia del terremoto di prima.')+'</p>';}
+ o+='<p class="tuoi">'+(n>1?'I tuoi terremoti '+h.map(function(m){return m.toFixed(1).replace('.',',');}).join(' · ')+'. ':'')+'Valori indicativi.</p>';
+ $('tRis').innerHTML=o;$('tRis').classList.toggle('hide',TS.att!==1);
+ faglia.etichetta('vicino','vicino, intensità <b>'+ROM[d.Iv]+'</b>');faglia.etichetta('lontano','lontano, intensità <b>'+ROM[d.Il]+'</b>');}
+/* il pulsante: tenendolo premuto il blocco continua a muoversi, un tocco breve dà una spinta */
+(function(){var b=$('tSpingi'),giu=0;
+ function su(){if(!giu)return;var breve=performance.now()-giu<180;giu=0;if(faglia){faglia.tieni(false);if(breve)faglia.spingi(.05);}}
+ function gi(){if(b.disabled||!faglia)return;if(TS.fine){apriFaglia(TS.f.id);return;}giu=performance.now();faglia.tieni(true);}
+ b.addEventListener('pointerdown',function(e){e.preventDefault();b.focus({preventScroll:true});try{b.setPointerCapture(e.pointerId);}catch(x){}gi();});['pointerup','pointercancel','blur'].forEach(function(k){b.addEventListener(k,su);});b.addEventListener('contextmenu',function(e){e.preventDefault();});
+ b.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)gi();}});b.addEventListener('keyup',su);})();
+$('fselT').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;var k=$('faglie').children,n=k.length,i=FAGLIE.indexOf(TS.f);k[(i+(+b.dataset.d)+n)%n].click();});
+$('tReset').onclick=function(){if(faglia)faglia.reset();};$('tPiu').onclick=function(){if(faglia)faglia.zoom(.8);};$('tMeno').onclick=function(){if(faglia)faglia.zoom(1.25);};
+/* in console la scelta dell'attività passa in cima alla colonna sinistra */
+schermoIntero($('p-terremoti'),document.querySelectorAll('.console-t'),function(on){var a=$('attT');if(on)$('ksxT').prepend(a);else $('stageT').before(a);});
+function carica3D(){if(faglia||TS.carico)return;TS.carico=true;var vecchia=window.THREE;
+ function no(){$('attesaT').remove();$('stageT').insertAdjacentHTML('beforeend','<div class="fail">Su questo dispositivo non riesco a mostrare il modello in 3D.</div>');}
+ function prendi(src,poi){var x=document.createElement('script');x.src=src;x.onload=poi;x.onerror=no;document.head.appendChild(x);}
+ prendi('../lib/three/three_r187.min.js',function(){var T=window.THREE;window.THREE=vecchia;prendi('../lib/kit_luce.js',function(){prendi('terremoto_3d.js',function(){
+  /* due fotogrammi di attesa: così l'avviso si vede prima che il dispositivo si metta a calcolare */
+  requestAnimationFrame(function(){requestAnimationFrame(function(){faglia=Terremoto3D(T,$('stageT'),faseT);if(!faglia)return no();
+   faglia.sismografo($('sisC'));faglia.apri(TS.f.id);faglia.avvia(function(){$('attesaT').remove();});});});});});});}
 
-function Faglia(el){
- var R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){R=null;}
- if(!R){el.insertAdjacentHTML('beforeend','<div class="fail">Su questo dispositivo non riesco a mostrare il modello in 3D.</div>');return null;}
- R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.localClippingEnabled=true;el.insertBefore(R.domElement,el.firstChild);
- var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.5,200),XS=.8,XB=3.1,HX=0,HY=-2.2;
- var RUMT='float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat vn(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}\n';
- var mB=new THREE.ShaderMaterial({
-  vertexShader:'varying vec3 vP;varying vec3 vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:RUMT+'varying vec3 vP;varying vec3 vN;void main(){vec3 n=normalize(vN);vec3 c=vec3(0.);\n'
-   +'if(n.y>.9){float f=vn(vP.xz*1.3)*.6+vn(vP.xz*3.1)*.4;c=mix(vec3(.22,.36,.16),vec3(.38,.44,.2),f);c=mix(c,vec3(.34,.34,.36),smoothstep(.36,.32,abs(vP.z)));c=mix(c,vec3(.92),step(abs(vP.z),.035)*step(.5,fract(vP.x*1.2)));}\n'
-   +'else{float b=fract(vP.y*.8+.06*sin(vP.x*.8+vP.z*.8));c=b<.33?vec3(.48,.41,.33):b<.66?vec3(.34,.29,.26):vec3(.57,.5,.4);if(vP.y>-.2)c=vec3(.3,.22,.15);c*=.84+.32*vn(vP.xy*3.+vP.z);}\n'
-   +'float lu=.6+.4*max(dot(n,normalize(vec3(.35,.8,.5))),0.);gl_FragColor=vec4(c*lu,1.);}'});
- function prisma(p){var s=new THREE.Shape();s.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++)s.lineTo(p[i][0],p[i][1]);s.closePath();var g=new THREE.ExtrudeGeometry(s,{depth:6,bevelEnabled:false});g.translate(0,0,-3);return new THREE.Mesh(g,mB);}
- function casa(x,z){var g=new THREE.Group(),m=new THREE.Mesh(new THREE.BoxGeometry(.52,.4,.52),new THREE.MeshBasicMaterial({color:0xe9e1d2})),t=new THREE.Mesh(new THREE.ConeGeometry(.46,.3,4),new THREE.MeshBasicMaterial({color:0xb5482f}));
-  m.position.y=.2;t.position.y=.55;t.rotation.y=Math.PI/4;g.add(m);g.add(t);g.position.set(x,0,z);g.userData={x:x,z:z};return g;}
- var gA=null,gB=null,case_=[],linea=null,punto=null,frecce=[],tipo='normale',s=0,s0=0,s1=0,tq=0;
- var mL=new THREE.MeshBasicMaterial({color:0xff4a2e,transparent:true,opacity:.2,depthTest:false,side:THREE.DoubleSide});
- var mH=new THREE.MeshBasicMaterial({color:0xffe14d,transparent:true,opacity:0,depthTest:false});
- /* le onde: cerchi che si allargano sulla faccia davanti e sul terreno, ritagliati sui bordi del blocco */
- var P=THREE.Plane,V=THREE.Vector3,lati=[new P(new V(1,0,0),6),new P(new V(-1,0,0),6)];
- var clipF=lati.concat([new P(new V(0,-1,0),0),new P(new V(0,1,0),4)]),clipS=lati.concat([new P(new V(0,0,1),3),new P(new V(0,0,-1),3.02)]);
- var onde=[0,1,2].map(function(){var gr=new THREE.RingGeometry(.94,1,80),mf=new THREE.MeshBasicMaterial({color:0xfff3a8,transparent:true,opacity:0,depthTest:false,side:THREE.DoubleSide,clippingPlanes:clipF}),ms=mf.clone();ms.clippingPlanes=clipS;
-  var f=new THREE.Mesh(gr,mf),su=new THREE.Mesh(gr,ms);su.rotation.x=-Math.PI/2;f.renderOrder=su.renderOrder=5;scene.add(f);scene.add(su);return {f:f,s:su};});
- function quad(a,b,w){var dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],l=Math.hypot(dx,dy,dz),nx=dz?w:-dy/l*w,ny=dz?0:dx/l*w;var g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array([a[0]-nx,a[1]-ny,a[2],a[0]+nx,a[1]+ny,a[2],b[0]+nx,b[1]+ny,b[2],b[0]-nx,b[1]-ny,b[2]]),3));g.setIndex([0,1,2,0,2,3]);return g;}
- function carica(t){tipo=t;[gA,gB,linea,punto].concat(frecce).forEach(function(o){if(o)scene.remove(o);});s=s0=s1=0;tq=0;
-  var tr=t==='trasc',xs=tr?0:XS,xb=tr?0:XB;HX=xs+(xb-xs)*.55;
-  gA=new THREE.Group();gB=new THREE.Group();gA.add(prisma([[-6,0],[xs,0],[xb,-4],[-6,-4]]));gB.add(prisma([[xs,0],[6,0],[6,-4],[xb,-4]]));
-  case_=[casa(-1.6,-1.3),casa(-3,1.6),casa(-4.4,-1.8)].map(function(c){gA.add(c);return c;}).concat([casa(2.7,-1.4),casa(4.2,1.5),casa(1.9,1.7)].map(function(c){gB.add(c);return c;}));
-  scene.add(gA);scene.add(gB);
-  linea=new THREE.Group();linea.add(new THREE.Mesh(quad([xs,0,3.02],[xb,-4,3.02],.07),mL));if(tr)linea.add(new THREE.Mesh(quad([0,.02,-3],[0,.02,3],.07),mL));linea.renderOrder=4;scene.add(linea);
-  punto=new THREE.Mesh(new THREE.CircleGeometry(.17,24),mH);punto.position.set(HX,HY,3.03);punto.renderOrder=6;scene.add(punto);
-  var d=t==='normale'?[[-1,0,0],[1,0,0]]:t==='inversa'?[[1,0,0],[-1,0,0]]:[[0,0,1],[0,0,-1]];
-  frecce=[0,1].map(function(k){var o=tr?[k?3:-3,1.1,k?1:-1]:[(k?4.2:-4.2)-d[k][0]*.9,1.1,0];var a=new THREE.ArrowHelper(new V(d[k][0],d[k][1],d[k][2]),new V(o[0],o[1],o[2]),1.9,0xffffff,.55,.34);scene.add(a);return a;});
-  onde.forEach(function(o){o.f.material.opacity=o.s.material.opacity=0;});}
- /* etichette */
- var et=['faglia','ipocentro','epicentro'].map(function(t){var d=document.createElement('div');d.className='etich'+(t==='faglia'?' sez':'');d.textContent=t;d.style.opacity=0;el.appendChild(d);return d;}),v3=new V();
- function metti(d,x,y,z,vis,w,h){v3.set(x,y,z).project(cam);d.style.opacity=vis?1:0;d.style.transform='translate(-50%,-50%) translate('+((v3.x*.5+.5)*w).toFixed(1)+'px,'+((-v3.y*.5+.5)*h).toFixed(1)+'px)';}
-
- var C={th:.5,ph:1.12,d:23},CT=null,asp=1.5,cv=R.domElement,ptr=new Map(),pd=0;
- var dist=function(){var a=Array.from(ptr.values());return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);};
- cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);CT=null;});
- cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId))return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY];
-  if(ptr.size===1){C.th=clamp(C.th-(n[0]-o[0])*.007,-1.1,1.1);C.ph=clamp(C.ph-(n[1]-o[1])*.007,.6,1.5);}
-  ptr.set(e.pointerId,n);if(ptr.size===2){var dd=dist();if(pd)C.d=clamp(C.d*pd/dd,12,45);pd=dd;}});
- var su=function(e){ptr.delete(e.pointerId);pd=0;};cv.addEventListener('pointerup',su);cv.addEventListener('pointercancel',su);
- cv.addEventListener('wheel',function(e){e.preventDefault();C.d=clamp(C.d*Math.exp(e.deltaY*.0011),12,45);},{passive:false});
- function resize(){var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);asp=w/h;cam.aspect=asp;cam.updateProjectionMatrix();}
- if(window.ResizeObserver)new ResizeObserver(resize).observe(el);else window.addEventListener('resize',resize);resize();
-
- var last=performance.now();
- (function loop(now){requestAnimationFrame(loop);
-  var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;     /* intervallo mai negativo */
-  if(!gA||el.offsetParent===null)return;
-  TS.en+=(TS.meta-TS.en)*(1-Math.exp(-dt/.16));
-  if(TS.fase==='carica'&&TS.en>.985){TS.fase='scossa';tq=0;s0=s;s1=s+(tipo==='trasc'?.8:.45);TS.meta=0;faseT();}
-  var R0=-1;
-  if(TS.fase==='scossa'){tq+=dt;s=s0+(s1-s0)*sstep(0,T_SLIP,tq);R0=V_ONDA*tq;
-   if(tq>3.6){TS.fase='dopo';TS.n++;faseT();}}
-  $('tBar').style.width=(clamp(TS.en,0,1)*100).toFixed(0)+'%';
-  /* lo spostamento dei blocchi: lungo la faglia, in giù, in su o di lato */
-  if(tipo==='trasc'){gA.position.set(0,0,s/2);gB.position.set(0,0,-s/2);}else{var k=tipo==='normale'?1:-1;gB.position.set(.5*s*k,-.866*s*k,0);}
-  mL.opacity=.18+.8*clamp(TS.en,0,1);var acceso=TS.fase==='scossa'||TS.fase==='dopo';mH.opacity+=((acceso?1:0)-mH.opacity)*(1-Math.exp(-dt/.2));punto.scale.setScalar(1+.25*Math.sin(now/160));
-  onde.forEach(function(o,i){var r=V_ONDA*(tq-i*.5),on=TS.fase==='scossa'&&r>0,a=on?clamp(1-r/9.5,0,1)*.9:0;o.f.material.opacity=a;o.f.position.set(HX,HY,3.04);o.f.scale.setScalar(Math.max(.01,r));
-   var rs=r>-HY?Math.sqrt(r*r-HY*HY):0;o.s.material.opacity=rs>0?a:0;o.s.position.set(HX,.04,3);o.s.scale.setScalar(Math.max(.01,rs));});
-  case_.forEach(function(c,i){var dd=Math.hypot(c.userData.x-HX,HY,c.userData.z-3),arr=dd/V_ONDA,t=TS.fase==='scossa'?tq-arr:-1,j=t>0&&t<1.5&&!reduce?(1-t/1.5)*.07:0;
-   c.position.set(c.userData.x+Math.sin(now/23+i)*j,Math.abs(Math.sin(now/31+i*2))*j,c.userData.z+Math.cos(now/27+i)*j);});
-  var dc=C.d*Math.max(1,1.25/asp);
-  if(CT){var f=1-Math.exp(-dt/.4);C.th+=(CT.th-C.th)*f;C.ph+=(CT.ph-C.ph)*f;C.d+=(CT.d-C.d)*f;if(Math.abs(CT.th-C.th)+Math.abs(CT.ph-C.ph)<.004)CT=null;}
-  cam.position.set(dc*Math.sin(C.ph)*Math.sin(C.th),-1.2+dc*Math.cos(C.ph),dc*Math.sin(C.ph)*Math.cos(C.th));cam.lookAt(0,-1.2,0);
-  R.render(scene,cam);
-  var w=el.clientWidth,h=el.clientHeight,tr=tipo==='trasc';
-  metti(et[0],(tr?0:XS+(XB-XS)*.2)-.9,-.9,3,true,w,h);metti(et[1],HX+1.3,HY-.35,3,acceso,w,h);metti(et[2],HX+.2,.75,3,acceso&&(TS.fase==='dopo'||R0>-HY),w,h);})(last);
- return {carica:carica,reset:function(){CT={th:.5,ph:1.12,d:23};}};
-}
-
-/* ---- attività 2: magnitudo e intensità. La formula dell'intensità è un modello semplice, solo per mostrare l'andamento ---- */
-var ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-var DESC=['','impercettibile','debole, la sentono in pochi','debole, la sentono in pochi','non tutti la sentono','forte, gli oggetti oscillano e possono cadere','forte, gli oggetti cadono, danni leggeri','molto forte, danni a molti edifici','danni gravi a molti edifici','distruttivo, circa metà delle case in pietra distrutte','la maggior parte degli edifici crolla','catastrofico, crollano tutti gli edifici in muratura','non regge alcuna opera dell\'uomo'];
-function casaM(x,st,anti){var y=250,c=anti?'#9fc0e8':'#e9e1d2',t=anti?'#3d6ea8':'#b5482f',o='';
- if(st===3)return '<path d="M'+(x-26)+' '+y+'l6 -9 9 3 6 -11 9 6 8 -4 6 9 6 6z" fill="#8d8378"/><path d="M'+(x-12)+' '+y+'l4 -16 5 16z" fill="'+c+'"/>';
- o+='<rect x="'+(x-20)+'" y="'+(y-30)+'" width="40" height="30" fill="'+c+'"/><path d="M'+(x-25)+' '+(y-30)+'L'+x+' '+(y-48)+'L'+(x+25)+' '+(y-30)+'z" fill="'+t+'"'+(st===2?' transform="rotate(7 '+x+' '+(y-30)+')"':'')+'/><rect x="'+(x-5)+'" y="'+(y-14)+'" width="10" height="14" fill="#5a4636"/><rect x="'+(x-15)+'" y="'+(y-24)+'" width="8" height="8" fill="#22304a"/><rect x="'+(x+7)+'" y="'+(y-24)+'" width="8" height="8" fill="#22304a"/>';
- if(anti)o+='<path d="M'+(x-20)+' '+(y-30)+'L'+(x+20)+' '+y+'M'+(x+20)+' '+(y-30)+'L'+(x-20)+' '+y+'" stroke="#3d6ea8" stroke-width="1.5" opacity=".7"/>';
- if(st>=1)o+='<path d="M'+(x-12)+' '+(y-30)+'l4 9 -5 7 6 14" stroke="#3a2a20" stroke-width="1.6" fill="none"/>';
- if(st>=2)o+='<path d="M'+(x+12)+' '+(y-30)+'l-3 8 5 8 -4 14M'+(x-20)+' '+(y-12)+'l9 3" stroke="#3a2a20" stroke-width="1.6" fill="none"/>';
- return o;}
-function disegnaM(){var M=$('mMag').value/10,d=+$('mDis').value,anti=$('mAnti').getAttribute('aria-checked')==='true';
- var I=Math.round(clamp(1.5*M-3.5*Math.log(Math.hypot(d,10))/Math.LN10+3,1,12)),liv=I-(anti?2.5:0),st=liv<6?0:liv<7.5?1:liv<9?2:3,ex=90,tx=150+d/300*440,o='',k;
- o+='<rect width="640" height="250" fill="#0c1626"/><rect y="250" width="640" height="130" fill="#3a3026"/><path d="M0 285h640M0 325h640" stroke="#4a3d30" stroke-width="14" opacity=".5"/><rect y="250" width="640" height="5" fill="#3f6a2c"/>';
- for(k=1;k<=9;k++){var r=k*62*(.5+M/12);o+='<circle cx="'+ex+'" cy="330" r="'+r.toFixed(0)+'" fill="none" stroke="#fff3a8" stroke-width="'+(1+M/4).toFixed(1)+'" opacity="'+clamp((M-3)/6*(1-k/10),0,1).toFixed(2)+'"/>';}
- o+='<rect width="640" height="250" fill="#0c1626" opacity=".55"/><circle cx="'+ex+'" cy="330" r="7" fill="#ffe14d"/><text x="'+(ex+13)+'" y="345" fill="#e6ecf5" font-size="17">ipocentro</text><path d="M'+ex+' 250l-7 -13h14z" fill="#ffe14d"/><text x="'+(ex-34)+'" y="228" fill="#e6ecf5" font-size="17">epicentro</text>';
- o+='<path d="M'+ex+' 268H'+tx.toFixed(0)+'" stroke="#8fa0b8" stroke-width="1.5" stroke-dasharray="4 4"/><text x="'+((ex+tx)/2).toFixed(0)+'" y="284" fill="#8fa0b8" font-size="17" text-anchor="middle">'+d+' km</text>';
- [-52,0,52].forEach(function(dx){o+=casaM(clamp(tx+dx,ex+30,612),st,anti);});
- o+='<text x="18" y="36" fill="#8fa0b8" font-size="19">Magnitudo</text><text x="18" y="84" fill="#fff" font-size="50" font-family="Cambria,Georgia,serif" font-weight="700">'+M.toFixed(1).replace('.',',')+'</text>';
- o+='<text x="622" y="36" fill="#8fa0b8" font-size="19" text-anchor="end">Intensità nel paese</text><text x="622" y="84" fill="#ffb454" font-size="50" font-family="Cambria,Georgia,serif" font-weight="700" text-anchor="end">'+ROM[I]+'</text>';
- $('svgM').innerHTML=o;
- $('faseM').textContent='Grado '+ROM[I]+' della scala Mercalli, '+DESC[I]+'.'+(anti?' La scala descrive gli effetti sulle case tradizionali. Gli edifici antisismici resistono molto meglio.':'')+' Valori indicativi.';}
-$('mMag').oninput=$('mDis').oninput=disegnaM;
-levetta('mAnti',disegnaM);
-
-/* ---- attività 3: trova l'epicentro ---- */
+/* ---- attività 2: trova l'epicentro ---- */
 var STAZ=[{id:'A',ll:[8.5,45.2],c:'#ffe14d'},{id:'B',ll:[16.8,41],c:'#6fd08c'},{id:'C',ll:[9.2,39.7],c:'#ff9a3c'}];
 var POSTI=[[12.5,43],[13.5,42.3],[15.5,40.8],[16.3,39.2],[11,44.3],[10.5,45.8],[13,46.2],[14.8,37.6],[15.6,38.2],[11.5,43.5],[12.2,44.2],[9.8,44.5],[14.3,41.5],[16,41.3],[7.6,44.8]];
 var KMG=111.2,COS=.743,PXG=50,EP={q:null,viste:{},tocco:null};
@@ -1973,17 +1845,17 @@ function traccia(s,vista){var o='M0 26',x,y,xs=24+s.rit*1.55,seme=s.id.charCodeA
  for(x=0;x<=230;x+=2){var a=x<24?1.2:x<xs?5*Math.exp(-(x-24)/60)+1.6:15*Math.exp(-(x-xs)/55)+1.6;y=26+a*Math.sin(x*1.9+seme)*Math.sin(x*.37+seme*2);o+='L'+x+' '+y.toFixed(1);}
  return '<svg viewBox="0 0 230 52"><path d="'+o+'" fill="none" stroke="'+s.c+'" stroke-width="1.3"/><path d="M24 4v44M'+xs.toFixed(0)+' 4v44" stroke="#8fa0b8" stroke-width="1" stroke-dasharray="3 3"/><text x="27" y="12" fill="#e6ecf5" font-size="11">P</text><text x="'+(xs+3).toFixed(0)+'" y="12" fill="#e6ecf5" font-size="11">S</text></svg>';}
 function disegnaE(){var n=Object.keys(EP.viste).length,o='<image href="'+IMG+'italia_superficie_nasa.jpg" width="483" height="580" preserveAspectRatio="none"/><rect width="483" height="580" fill="#0a0f1a" opacity=".25"/>';
- STAZ.forEach(function(s){var p=pr(s.ll);if(EP.viste[s.id])o+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(s.km/KMG*PXG).toFixed(1)+'" fill="none" stroke="'+s.c+'" stroke-width="2.5"/>';});
+ STAZ.forEach(function(s){var p=pr(s.ll);if(EP.viste[s.id])o+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(s.km/KMG*PXG).toFixed(1)+'" fill="none" stroke="'+s.c+'" stroke-width="2.5">'+(EP.nuova===s.id&&!reduce?'<animate attributeName="r" from="0" to="'+(s.km/KMG*PXG).toFixed(1)+'" dur=".9s" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .3 1" begin="indefinite"/>':'')+'</circle>';});
  if(EP.tocco){var q=pr(EP.q);o+='<circle cx="'+EP.tocco[0].toFixed(1)+'" cy="'+EP.tocco[1].toFixed(1)+'" r="6" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M'+q[0].toFixed(1)+' '+(q[1]-11).toFixed(1)+'l3 7 8 1 -6 5 2 8 -7 -4 -7 4 2 -8 -6 -5 8 -1z" fill="#ff3b3b" stroke="#fff" stroke-width="1.2"/>';}
  STAZ.forEach(function(s){var p=pr(s.ll);o+='<g data-st="'+s.id+'" style="cursor:pointer"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="22" fill="transparent"/><path d="M'+p[0].toFixed(1)+' '+(p[1]-10).toFixed(1)+'l9 16h-18z" fill="'+s.c+'" stroke="#0a0f1a" stroke-width="1.5"/><text x="'+(p[0]+12).toFixed(1)+'" y="'+(p[1]+5).toFixed(1)+'" fill="#fff" font-size="17" font-weight="700" stroke="#0a0f1a" stroke-width=".6">'+s.id+'</text></g>';});
- $('svgE').innerHTML=o;
+ $('svgE').innerHTML=o;Array.prototype.forEach.call($('svgE').querySelectorAll('animate'),function(a){a.beginElement();});EP.nuova=null;
  $('sismi').innerHTML=STAZ.map(function(s){var v=EP.viste[s.id];return '<button class="sismo" data-st="'+s.id+'"><b style="color:'+s.c+'">Stazione '+s.id+'</b>'+(v?' ritardo '+s.rit+' s, '+s.rit+' · 8 = '+s.km+' km':' tocca per leggere il ritardo')+traccia(s,v)+'</button>';}).join('');
- if(!EP.tocco)$('faseE').textContent=n===0?'Le tre stazioni hanno registrato lo stesso terremoto. Tocca una stazione.':n===1?'L\'epicentro è da qualche parte su questo cerchio. Tocca un\'altra stazione.':n===2?'I due cerchi si incontrano in due punti. Quale sarà? Tocca la terza stazione.':'I tre cerchi si incontrano in un punto solo. Toccalo sulla carta.';}
-function vediStaz(id){if(EP.tocco||EP.viste[id])return;EP.viste[id]=true;disegnaE();}
+ if(!EP.tocco)parla(n===3?'Dov\'è l\'epicentro?':'Tre stazioni, un terremoto',n===0?'Le tre stazioni hanno registrato lo stesso terremoto. Tocca una stazione.':n===1?'L\'epicentro è da qualche parte su questo cerchio. Tocca un\'altra stazione.':n===2?'I due cerchi si incontrano in due punti. Quale sarà? Tocca la terza stazione.':'I tre cerchi si incontrano in un punto solo. Toccalo sulla carta.');}
+function vediStaz(id){if(EP.tocco||EP.viste[id])return;EP.viste[id]=true;EP.nuova=id;disegnaE();}
 $('sismi').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(b)vediStaz(b.dataset.st);});
 $('svgE').addEventListener('click',function(e){var g=e.target.closest('[data-st]');if(g&&!EP.viste[g.dataset.st]){vediStaz(g.dataset.st);return;}
  if(EP.tocco||Object.keys(EP.viste).length<3)return;var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*483,y=(e.clientY-r.top)/r.height*580,q=pr(EP.q),er=Math.round(Math.hypot(x-q[0],y-q[1])/PXG*KMG);
- EP.tocco=[x,y];disegnaE();$('faseE').textContent=er<=40?'Trovato. Sei a '+er+' km dall\'epicentro, segnato con la stella.':'Sei a '+er+' km dall\'epicentro, segnato con la stella. Riprova con un nuovo terremoto.';});
+ EP.tocco=[x,y];disegnaE();parla(er<=40?'Trovato':'Quasi',(er<=40?'Il tuo punto è a '+er+' km dall\'epicentro vero, segnato con la stella.':'Il tuo punto è a '+er+' km dall\'epicentro vero, segnato con la stella. Riprova con un nuovo terremoto.'));});
 $('eNuovo').onclick=nuovoE;
 
 /* ================= scheda 05, allenati ================= */
@@ -2090,9 +1962,9 @@ schermoIntero($('p-margini'),$('bIntero'));
 schermoIntero($('p-vulcani'),$('vIntero'));
 })();
 </script>
-<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Tettonica delle placche, vulcani e terremoti in 3D. Il globo con terremoti, vulcani, placche ed età dei fondali, i margini delle placche con sei esempi veri, quattro tipi di vulcano, le faglie, magnitudo e intensità, la ricerca dell'epicentro e dieci domande per allenarsi.</p>
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Tettonica delle placche, vulcani e terremoti in 3D. Il globo con terremoti, vulcani, placche ed età dei fondali, i margini delle placche con sei esempi veri, quattro tipi di vulcano, una faglia da far scattare con il sismografo, magnitudo e intensità, la ricerca dell'epicentro e dieci domande per allenarsi.</p>
 <p class="riga-fb"><a class="link-fb" href="https://www.facebook.com/scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sulla Pagina Facebook del progetto" title="Novità sulla Pagina Facebook del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg></a> <a class="link-fb link-yt" href="https://www.youtube.com/@scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sul canale YouTube del progetto" title="Novità sul canale YouTube del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" transform="translate(1.2 1.2) scale(.9)" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.2V8.8l5.8 3.2z"/></svg></a></p>
-<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Dorsale medio-atlantica, le placche si separano di circa 2,5 cm all'anno (25 km in un milione di anni, quindi 750 km in 30 milioni di anni). In Islanda la dorsale è sulla terraferma. <a href="https://pubs.usgs.gov/gip/dynamic/understanding.html" target="_blank" rel="noopener">USGS, This Dynamic Earth</a></li><li>Láscar, in Cile, il vulcano più attivo delle Ande cilene settentrionali, a 23,37° S e 67,73° O. <a href="https://volcano.si.edu/volcano.cfm?vn=355100" target="_blank" rel="noopener">Global Volcanism Program, Smithsonian Institution</a></li><li>Bandai, sull'isola di Honshu, a 37,60° N e 140,07° E, ultima eruzione nel 1888. <a href="https://volcano.si.edu/volcano.cfm?vn=283160" target="_blank" rel="noopener">Global Volcanism Program, Smithsonian Institution</a></li><li>India e Asia si sono scontrate tra 40 e 50 milioni di anni fa, dopo la chiusura dell'oceano Tetide. L'Himalaya si solleva più di 1 cm all'anno. <a href="https://pubs.usgs.gov/gip/dynamic/himalaya.html" target="_blank" rel="noopener">USGS, This Dynamic Earth</a></li><li>Sotto l'Himalaya e il Tibet la crosta è spessa circa 75 km, il doppio della media, e l'ispessimento ha fermato i vulcani. L'erosione abbassa la catena quasi alla stessa velocità con cui cresce. <a href="https://www.geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision" target="_blank" rel="noopener">The Geological Society</a></li><li>Le rocce di Pinnacles e di Neenach vengono dallo stesso vulcano, nato circa 23 milioni di anni fa, e oggi distano 314 km (195 miglia) lungo la faglia di San Andreas. <a href="https://www.nps.gov/pinn/learn/nature/faults.htm" target="_blank" rel="noopener">National Park Service, Pinnacles</a></li><li>Hawaii, le rocce più antiche di Kauai hanno circa 5,5 milioni di anni. Il vulcano sottomarino a sud-est dell'isola di Hawaii potrebbe diventare la prossima isola. <a href="https://pubs.usgs.gov/gip/dynamic/hotspots.html" target="_blank" rel="noopener">USGS, This Dynamic Earth</a></li><li>La placca del Pacifico si muove sopra il punto caldo delle Hawaii di circa 8 cm all'anno (49 miglia in un milione di anni). <a href="https://www.usgs.gov/news/volcano-watch-hotspots" target="_blank" rel="noopener">USGS, Volcano Watch</a></li><li>A sud delle Azzorre la dorsale medio-atlantica separa la placca nordamericana da quella africana. <a href="https://en.wikipedia.org/wiki/Mid-Atlantic_Ridge" target="_blank" rel="noopener">Wikipedia, Mid-Atlantic Ridge</a></li><li>In Africa orientale, lungo la Rift Valley, potrebbe nascere un nuovo centro di espansione. <a href="https://pubs.usgs.gov/gip/dynamic/understanding.html" target="_blank" rel="noopener">USGS, This Dynamic Earth</a></li><li>Lungo le dorsali e i margini trascorrenti i terremoti sono poco profondi, di solito a meno di 30 km. <a href="https://opentextbc.ca/physicalgeologyh5p/chapter/earthquakes-and-plate-tectonics/" target="_blank" rel="noopener">Panchuk, Physical Geology, BCcampus</a></li><li>Lungo la faglia di San Andreas le faglie sono attive solo nella crosta più superficiale, fino a circa 20 km. <a href="https://www.usgs.gov/faqs/what-depth-do-earthquakes-occur-what-significance-depth" target="_blank" rel="noopener">USGS, At what depth do earthquakes occur</a></li><li>La placca del Pacifico è la più veloce, in alcune zone supera i 10 cm all'anno. <a href="https://opentextbc.ca/geology/chapter/10-4-plates-plate-motions-and-plate-boundary-processes/" target="_blank" rel="noopener">Earle, Physical Geology, BCcampus</a></li><li>La placca di Nazca si muove verso est di circa 7 cm all'anno rispetto al Sud America (da 65 mm all'anno a nord a 80 a sud). <a href="https://www.usgs.gov/publications/seismicity-earth-1900-2013-seismotectonics-south-america-nazca-plate-region" target="_blank" rel="noopener">USGS, Seismotectonics of South America</a></li><li>Fossa del Perù-Cile, profondità massima 8065 m. <a href="https://www.britannica.com/place/Peru-Chile-Trench" target="_blank" rel="noopener">Encyclopaedia Britannica, Peru-Chile Trench</a></li><li>Nelle zone di subduzione l'acqua esce dalla placca intorno ai 100 km di profondità e fa fondere in parte il mantello che sta sopra (tra 60 e 170 km secondo le zone). <a href="https://www.columbia.edu/~vjd1/subd_zone_basic.htm" target="_blank" rel="noopener">Columbia University, Subduction Zones</a>, <a href="https://news.mit.edu/2009/volcanoes-0605" target="_blank" rel="noopener">MIT News</a></li><li>Le isole Eolie sono legate alla subduzione della placca ionica, che scende sotto la Calabria. <a href="https://www.ingv.it/newsletter-ingv-special-number-esplorare-le-isole-eolie-laboratorio-ingv-di-vulcani/stromboli-il-fascino-dell-isola-dal-vulcano-sempre-attivo" target="_blank" rel="noopener">INGV, Stromboli</a></li><li>Le Alpi sono nate dalla convergenza e poi dalla collisione tra la placca africana (o la microplacca Adria) e quella europea. <a href="https://development.isprambiente.gov.it/files/notizie-ispra/notizia-2014/giro-italia/alpi.pdf" target="_blank" rel="noopener">ISPRA, Le Alpi</a></li><li>India ed Eurasia convergono di 40-50 mm all'anno e lungo il margine sono avvenuti terremoti grandi e devastanti. <a href="https://www.usgs.gov/publications/seismicity-earth-1900-2010-himalaya-and-vicinity" target="_blank" rel="noopener">USGS, Seismicity of the Earth, Himalaya and vicinity</a></li><li>Kilauea, sull'isola di Hawaii, tra i vulcani più attivi del mondo, a 19,421° N e 155,287° O. <a href="https://www.usgs.gov/volcanoes/kilauea" target="_blank" rel="noopener">USGS, Kīlauea</a></li><li>Globo, 3730 terremoti di magnitudo 6 o più avvenuti dal 2000 al 2024. <a href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener">USGS, Earthquake Catalog</a></li><li>Terremoti poco profondi fino a 70 km, intermedi tra 70 e 300 km, profondi oltre 300 km. Quelli profondi avvengono solo nelle zone di subduzione. <a href="https://en.wikipedia.org/wiki/Depth_of_focus_(tectonics)" target="_blank" rel="noopener">Wikipedia, Depth of focus</a></li><li>Globo, più di 1200 vulcani che hanno eruttato negli ultimi 12 000 anni (1214 nell'elenco usato). <a href="https://volcano.si.edu/" target="_blank" rel="noopener">Global Volcanism Program, Smithsonian Institution</a></li><li>Confini delle placche secondo il modello PB2002, che conta 52 placche. <a href="https://peterbird.name/publications/2003_PB2002/2003_PB2002.htm" target="_blank" rel="noopener">Bird, 2003</a>, dati preparati da <a href="https://github.com/fraxen/tectonicplates" target="_blank" rel="noopener">Hugo Ahlenius</a>, licenza ODC-By.</li><li>Le placche si muovono da meno di 1 a più di 10 cm all'anno. <a href="https://opentextbc.ca/geology/chapter/10-4-plates-plate-motions-and-plate-boundary-processes/" target="_blank" rel="noopener">Earle, Physical Geology, BCcampus</a></li><li>Il Mediterraneo e le Alpi stanno nella fascia di confine tra la placca africana e quella euroasiatica. <a href="https://pubs.usgs.gov/gip/dynamic/understanding.html" target="_blank" rel="noopener">USGS, This Dynamic Earth</a></li><li>Età dei fondali oceanici, quasi tutto il fondale (il 99,5 % dei punti della griglia) ha meno di 180 milioni di anni. <a href="https://www.earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/" target="_blank" rel="noopener">Seton e altri, 2020, EarthByte</a>, licenza Creative Commons Attribuzione</li><li>La crosta oceanica viene distrutta nelle fosse più o meno alla stessa velocità con cui nasce nelle dorsali. <a href="https://pubs.usgs.gov/gip/dynamic/understanding.html" target="_blank" rel="noopener">USGS, This Dynamic Earth</a></li><li>Il Mauna Loa è il più grande vulcano attivo della Terra. <a href="https://www.usgs.gov/volcanoes/mauna-loa/science/science-topics/2022-eruption" target="_blank" rel="noopener">USGS, Mauna Loa</a></li><li>Vesuvio, eruzione pliniana del 79 d.C. e ultima eruzione nel marzo 1944. <a href="https://www.ingv.it/en/Vesuvius-sum" target="_blank" rel="noopener">INGV, Somma-Vesuvio</a></li><li>Le eruzioni pliniane prendono il nome da Plinio il Giovane, che descrisse quella del 79 d.C. <a href="https://www.focus.it/cultura/storia/in-quanto-tempo-e-stata-distrutta-pompei" target="_blank" rel="noopener">Focus</a></li><li>Eruzioni stromboliane e vulcaniane, dai nomi di Stromboli e Vulcano. <a href="https://en.wikipedia.org/wiki/Types_of_volcanic_eruptions" target="_blank" rel="noopener">Wikipedia, Types of volcanic eruptions</a></li><li>Vesuvio, Etna, Stromboli, Vulcano e Fuji sono classificati come stratovulcani. <a href="https://volcano.si.edu/" target="_blank" rel="noopener">Global Volcanism Program, Smithsonian Institution</a></li><li>Campi Flegrei, caldera nata con l'eruzione dell'Ignimbrite Campana di 40 000 anni fa, ultima eruzione nel 1538 con la nascita del Monte Nuovo, bradisismo. <a href="https://www.ingv.it/en/campi-flegrei" target="_blank" rel="noopener">INGV, Campi Flegrei</a>, <a href="https://www.ov.ingv.it/index.php/monitoraggio-sismico-e-vulcanico/campi-flegrei" target="_blank" rel="noopener">Osservatorio Vesuviano</a></li><li>Laki, Islanda, frattura lunga 27 km, eruzione dall'8 giugno 1783 al 7 febbraio 1784, circa 15 km³ di lava. <a href="https://timarit.is/page/7009556" target="_blank" rel="noopener">Thordarson e altri, 2003, Jökull</a></li><li>Terremoto di Messina del 28 dicembre 1908, magnitudo 7,1, faglia normale, seguito da un maremoto. <a href="https://dpc-s5.rm.ingv.it/Documents/quaderno84.pdf" target="_blank" rel="noopener">INGV, Quaderni di Geofisica 84</a></li><li>Terremoto del Friuli del 6 maggio 1976, magnitudo 6,5. <a href="https://servizio-nazionale.protezionecivile.gov.it/en/pagina-base/friuli-earthquake/" target="_blank" rel="noopener">Dipartimento della Protezione Civile</a>. Faglia inversa. <a href="https://emidius.mi.ingv.it/GNDT2/Pubblicazioni/Meletti/2_03_Aoudia.pdf" target="_blank" rel="noopener">Aoudia e Suhadolc, INGV-GNDT</a></li><li>Un grado di magnitudo in più corrisponde a circa 32 volte più energia. La distanza dall'epicentro si ricava dal ritardo tra onde P e onde S, tre stazioni bastano per trovarlo. <a href="https://open.maricopa.edu/hazards/?p=85" target="_blank" rel="noopener">Maricopa Open Digital Press, Measuring and Locating Earthquakes</a></li><li>Distanza in chilometri uguale a circa 8 volte il ritardo in secondi tra onde P e onde S. <a href="https://ux1.eiu.edu/~cfjps/1300/earthquake.html" target="_blank" rel="noopener">Eastern Illinois University, Seismic Deformation</a></li><li>Scala Mercalli-Cancani-Sieberg, dodici gradi, descrizione degli effetti. <a href="https://istituto.ingv.it/images/divulgazione/geopagine/geopagina4.pdf" target="_blank" rel="noopener">INGV, La scala Mercalli</a></li><li>I terremoti non si possono prevedere. <a href="https://www.usgs.gov/faqs/can-you-predict-earthquakes" target="_blank" rel="noopener">USGS, Can you predict earthquakes?</a></li><li>La Pangea cominciò a spaccarsi tra 225 e 200 milioni di anni fa, prima in Laurasia e Gondwana. Alfred Wegener propose la deriva dei continenti nel 1912. <a href="https://pubs.usgs.gov/gip/dynamic/historical.html" target="_blank" rel="noopener">USGS, This Dynamic Earth, Historical perspective</a></li><li>Tappe della separazione dei continenti, Atlantico centrale circa 180 milioni di anni fa, Sud America e Africa circa 140, Australia e Antartide circa 80, India contro Asia circa 50. <a href="https://www.britannica.com/place/Pangea" target="_blank" rel="noopener">Encyclopaedia Britannica, Pangea</a></li><li>Posizione dei continenti da 250 milioni di anni fa a oggi secondo il modello di Müller e altri, 2019. <a href="https://www.earthbyte.org/webdav/ftp/Data_Collections/Muller_etal_2019_Tectonics/" target="_blank" rel="noopener">EarthByte</a>, licenza Creative Commons Attribuzione - Condividi allo stesso modo 4.0</li><li>Maremoti, in mare aperto più di 800 km all'ora e raramente più di un metro di altezza, vicino alla costa rallentano e si alzano. <a href="https://www.noaa.gov/jetstream/tsunamis/tsunami-propagation" target="_blank" rel="noopener">NOAA, JetStream, Tsunami propagation</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1. Superficie della Terra, <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/" target="_blank" rel="noopener">NASA Earth Observatory, Blue Marble Next Generation</a>. Rilievo e fondali, <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model" target="_blank" rel="noopener">NOAA NCEI, ETOPO1</a>.</li></ul></details></div></div>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Dorsale medio-atlantica, le placche si separano di circa 2,5 cm all'anno (25 km in un milione di anni, quindi 750 km in 30 milioni di anni). In Islanda la dorsale è sulla terraferma. <a href="https://pubs.usgs.gov/gip/dynamic/understanding.html" target="_blank" rel="noopener">USGS, This Dynamic Earth</a></li><li>Láscar, in Cile, il vulcano più attivo delle Ande cilene settentrionali, a 23,37° S e 67,73° O. <a href="https://volcano.si.edu/volcano.cfm?vn=355100" target="_blank" rel="noopener">Global Volcanism Program, Smithsonian Institution</a></li><li>Bandai, sull'isola di Honshu, a 37,60° N e 140,07° E, ultima eruzione nel 1888. <a href="https://volcano.si.edu/volcano.cfm?vn=283160" target="_blank" rel="noopener">Global Volcanism Program, Smithsonian Institution</a></li><li>India e Asia si sono scontrate tra 40 e 50 milioni di anni fa, dopo la chiusura dell'oceano Tetide. L'Himalaya si solleva più di 1 cm all'anno. <a href="https://pubs.usgs.gov/gip/dynamic/himalaya.html" target="_blank" rel="noopener">USGS, This Dynamic Earth</a></li><li>Sotto l'Himalaya e il Tibet la crosta è spessa circa 75 km, il doppio della media, e l'ispessimento ha fermato i vulcani. L'erosione abbassa la catena quasi alla stessa velocità con cui cresce. <a href="https://www.geolsoc.org.uk/Plate-Tectonics/Chap3-Plate-Margins/Convergent/Continental-Collision" target="_blank" rel="noopener">The Geological Society</a></li><li>Le rocce di Pinnacles e di Neenach vengono dallo stesso vulcano, nato circa 23 milioni di anni fa, e oggi distano 314 km (195 miglia) lungo la faglia di San Andreas. <a href="https://www.nps.gov/pinn/learn/nature/faults.htm" target="_blank" rel="noopener">National Park Service, Pinnacles</a></li><li>Hawaii, le rocce più antiche di Kauai hanno circa 5,5 milioni di anni. Il vulcano sottomarino a sud-est dell'isola di Hawaii potrebbe diventare la prossima isola. <a href="https://pubs.usgs.gov/gip/dynamic/hotspots.html" target="_blank" rel="noopener">USGS, This Dynamic Earth</a></li><li>La placca del Pacifico si muove sopra il punto caldo delle Hawaii di circa 8 cm all'anno (49 miglia in un milione di anni). <a href="https://www.usgs.gov/news/volcano-watch-hotspots" target="_blank" rel="noopener">USGS, Volcano Watch</a></li><li>A sud delle Azzorre la dorsale medio-atlantica separa la placca nordamericana da quella africana. <a href="https://en.wikipedia.org/wiki/Mid-Atlantic_Ridge" target="_blank" rel="noopener">Wikipedia, Mid-Atlantic Ridge</a></li><li>In Africa orientale, lungo la Rift Valley, potrebbe nascere un nuovo centro di espansione. <a href="https://pubs.usgs.gov/gip/dynamic/understanding.html" target="_blank" rel="noopener">USGS, This Dynamic Earth</a></li><li>Lungo le dorsali e i margini trascorrenti i terremoti sono poco profondi, di solito a meno di 30 km. <a href="https://opentextbc.ca/physicalgeologyh5p/chapter/earthquakes-and-plate-tectonics/" target="_blank" rel="noopener">Panchuk, Physical Geology, BCcampus</a></li><li>Lungo la faglia di San Andreas le faglie sono attive solo nella crosta più superficiale, fino a circa 20 km. <a href="https://www.usgs.gov/faqs/what-depth-do-earthquakes-occur-what-significance-depth" target="_blank" rel="noopener">USGS, At what depth do earthquakes occur</a></li><li>La placca del Pacifico è la più veloce, in alcune zone supera i 10 cm all'anno. <a href="https://opentextbc.ca/geology/chapter/10-4-plates-plate-motions-and-plate-boundary-processes/" target="_blank" rel="noopener">Earle, Physical Geology, BCcampus</a></li><li>La placca di Nazca si muove verso est di circa 7 cm all'anno rispetto al Sud America (da 65 mm all'anno a nord a 80 a sud). <a href="https://www.usgs.gov/publications/seismicity-earth-1900-2013-seismotectonics-south-america-nazca-plate-region" target="_blank" rel="noopener">USGS, Seismotectonics of South America</a></li><li>Fossa del Perù-Cile, profondità massima 8065 m. <a href="https://www.britannica.com/place/Peru-Chile-Trench" target="_blank" rel="noopener">Encyclopaedia Britannica, Peru-Chile Trench</a></li><li>Nelle zone di subduzione l'acqua esce dalla placca intorno ai 100 km di profondità e fa fondere in parte il mantello che sta sopra (tra 60 e 170 km secondo le zone). <a href="https://www.columbia.edu/~vjd1/subd_zone_basic.htm" target="_blank" rel="noopener">Columbia University, Subduction Zones</a>, <a href="https://news.mit.edu/2009/volcanoes-0605" target="_blank" rel="noopener">MIT News</a></li><li>Le isole Eolie sono legate alla subduzione della placca ionica, che scende sotto la Calabria. <a href="https://www.ingv.it/newsletter-ingv-special-number-esplorare-le-isole-eolie-laboratorio-ingv-di-vulcani/stromboli-il-fascino-dell-isola-dal-vulcano-sempre-attivo" target="_blank" rel="noopener">INGV, Stromboli</a></li><li>Le Alpi sono nate dalla convergenza e poi dalla collisione tra la placca africana (o la microplacca Adria) e quella europea. <a href="https://development.isprambiente.gov.it/files/notizie-ispra/notizia-2014/giro-italia/alpi.pdf" target="_blank" rel="noopener">ISPRA, Le Alpi</a></li><li>India ed Eurasia convergono di 40-50 mm all'anno e lungo il margine sono avvenuti terremoti grandi e devastanti. <a href="https://www.usgs.gov/publications/seismicity-earth-1900-2010-himalaya-and-vicinity" target="_blank" rel="noopener">USGS, Seismicity of the Earth, Himalaya and vicinity</a></li><li>Kilauea, sull'isola di Hawaii, tra i vulcani più attivi del mondo, a 19,421° N e 155,287° O. <a href="https://www.usgs.gov/volcanoes/kilauea" target="_blank" rel="noopener">USGS, Kīlauea</a></li><li>Globo, 3730 terremoti di magnitudo 6 o più avvenuti dal 2000 al 2024. <a href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener">USGS, Earthquake Catalog</a></li><li>Terremoti poco profondi fino a 70 km, intermedi tra 70 e 300 km, profondi oltre 300 km. Quelli profondi avvengono solo nelle zone di subduzione. <a href="https://en.wikipedia.org/wiki/Depth_of_focus_(tectonics)" target="_blank" rel="noopener">Wikipedia, Depth of focus</a></li><li>Globo, più di 1200 vulcani che hanno eruttato negli ultimi 12 000 anni (1214 nell'elenco usato). <a href="https://volcano.si.edu/" target="_blank" rel="noopener">Global Volcanism Program, Smithsonian Institution</a></li><li>Confini delle placche secondo il modello PB2002, che conta 52 placche. <a href="https://peterbird.name/publications/2003_PB2002/2003_PB2002.htm" target="_blank" rel="noopener">Bird, 2003</a>, dati preparati da <a href="https://github.com/fraxen/tectonicplates" target="_blank" rel="noopener">Hugo Ahlenius</a>, licenza ODC-By.</li><li>Le placche si muovono da meno di 1 a più di 10 cm all'anno. <a href="https://opentextbc.ca/geology/chapter/10-4-plates-plate-motions-and-plate-boundary-processes/" target="_blank" rel="noopener">Earle, Physical Geology, BCcampus</a></li><li>Il Mediterraneo e le Alpi stanno nella fascia di confine tra la placca africana e quella euroasiatica. <a href="https://pubs.usgs.gov/gip/dynamic/understanding.html" target="_blank" rel="noopener">USGS, This Dynamic Earth</a></li><li>Età dei fondali oceanici, quasi tutto il fondale (il 99,5 % dei punti della griglia) ha meno di 180 milioni di anni. <a href="https://www.earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/" target="_blank" rel="noopener">Seton e altri, 2020, EarthByte</a>, licenza Creative Commons Attribuzione</li><li>La crosta oceanica viene distrutta nelle fosse più o meno alla stessa velocità con cui nasce nelle dorsali. <a href="https://pubs.usgs.gov/gip/dynamic/understanding.html" target="_blank" rel="noopener">USGS, This Dynamic Earth</a></li><li>Il Mauna Loa è il più grande vulcano attivo della Terra. <a href="https://www.usgs.gov/volcanoes/mauna-loa/science/science-topics/2022-eruption" target="_blank" rel="noopener">USGS, Mauna Loa</a></li><li>Vesuvio, eruzione pliniana del 79 d.C. e ultima eruzione nel marzo 1944. <a href="https://www.ingv.it/en/Vesuvius-sum" target="_blank" rel="noopener">INGV, Somma-Vesuvio</a></li><li>Le eruzioni pliniane prendono il nome da Plinio il Giovane, che descrisse quella del 79 d.C. <a href="https://www.focus.it/cultura/storia/in-quanto-tempo-e-stata-distrutta-pompei" target="_blank" rel="noopener">Focus</a></li><li>Eruzioni stromboliane e vulcaniane, dai nomi di Stromboli e Vulcano. <a href="https://en.wikipedia.org/wiki/Types_of_volcanic_eruptions" target="_blank" rel="noopener">Wikipedia, Types of volcanic eruptions</a></li><li>Vesuvio, Etna, Stromboli, Vulcano e Fuji sono classificati come stratovulcani. <a href="https://volcano.si.edu/" target="_blank" rel="noopener">Global Volcanism Program, Smithsonian Institution</a></li><li>Campi Flegrei, caldera nata con l'eruzione dell'Ignimbrite Campana di 40 000 anni fa, ultima eruzione nel 1538 con la nascita del Monte Nuovo, bradisismo. <a href="https://www.ingv.it/en/campi-flegrei" target="_blank" rel="noopener">INGV, Campi Flegrei</a>, <a href="https://www.ov.ingv.it/index.php/monitoraggio-sismico-e-vulcanico/campi-flegrei" target="_blank" rel="noopener">Osservatorio Vesuviano</a></li><li>Laki, Islanda, frattura lunga 27 km, eruzione dall'8 giugno 1783 al 7 febbraio 1784, circa 15 km³ di lava. <a href="https://timarit.is/page/7009556" target="_blank" rel="noopener">Thordarson e altri, 2003, Jökull</a></li><li>Terremoto di Messina del 28 dicembre 1908, magnitudo 7,1, faglia normale. <a href="https://dpc-s5.rm.ingv.it/Documents/quaderno84.pdf" target="_blank" rel="noopener">INGV, Quaderni di Geofisica 84</a></li><li>Terremoto del Friuli del 6 maggio 1976, magnitudo 6,5. <a href="https://servizio-nazionale.protezionecivile.gov.it/en/pagina-base/friuli-earthquake/" target="_blank" rel="noopener">Dipartimento della Protezione Civile</a>. Faglia inversa. <a href="https://emidius.mi.ingv.it/GNDT2/Pubblicazioni/Meletti/2_03_Aoudia.pdf" target="_blank" rel="noopener">Aoudia e Suhadolc, INGV-GNDT</a></li><li>Un grado di magnitudo in più corrisponde a circa 32 volte più energia. La distanza dall'epicentro si ricava dal ritardo tra onde P e onde S, tre stazioni bastano per trovarlo. <a href="https://open.maricopa.edu/hazards/?p=85" target="_blank" rel="noopener">Maricopa Open Digital Press, Measuring and Locating Earthquakes</a></li><li>Distanza in chilometri uguale a circa 8 volte il ritardo in secondi tra onde P e onde S. <a href="https://ux1.eiu.edu/~cfjps/1300/earthquake.html" target="_blank" rel="noopener">Eastern Illinois University, Seismic Deformation</a></li><li>Scala Mercalli-Cancani-Sieberg, dodici gradi, descrizione degli effetti. <a href="https://istituto.ingv.it/images/divulgazione/geopagine/geopagina4.pdf" target="_blank" rel="noopener">INGV, La scala Mercalli</a></li><li>I terremoti non si possono prevedere. <a href="https://www.usgs.gov/faqs/can-you-predict-earthquakes" target="_blank" rel="noopener">USGS, Can you predict earthquakes?</a></li><li>La Pangea cominciò a spaccarsi tra 225 e 200 milioni di anni fa, prima in Laurasia e Gondwana. Alfred Wegener propose la deriva dei continenti nel 1912. <a href="https://pubs.usgs.gov/gip/dynamic/historical.html" target="_blank" rel="noopener">USGS, This Dynamic Earth, Historical perspective</a></li><li>Tappe della separazione dei continenti, Atlantico centrale circa 180 milioni di anni fa, Sud America e Africa circa 140, Australia e Antartide circa 80, India contro Asia circa 50. <a href="https://www.britannica.com/place/Pangea" target="_blank" rel="noopener">Encyclopaedia Britannica, Pangea</a></li><li>Posizione dei continenti da 250 milioni di anni fa a oggi secondo il modello di Müller e altri, 2019. <a href="https://www.earthbyte.org/webdav/ftp/Data_Collections/Muller_etal_2019_Tectonics/" target="_blank" rel="noopener">EarthByte</a>, licenza Creative Commons Attribuzione - Condividi allo stesso modo 4.0</li><li>Maremoti, in mare aperto più di 800 km all'ora e raramente più di un metro di altezza, vicino alla costa rallentano e si alzano. <a href="https://www.noaa.gov/jetstream/tsunamis/tsunami-propagation" target="_blank" rel="noopener">NOAA, JetStream, Tsunami propagation</a></li><li>Le rocce vicino a una faglia si piegano e accumulano energia, poi scattano. Le recinzioni tornano dritte ma restano spostate (rimbalzo elastico, H. F. Reid dopo il terremoto della California del 1906). <a href="https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/reid.php" target="_blank" rel="noopener">USGS, Reid's Elastic Rebound Theory</a></li><li>Le onde S viaggiano a circa il 60 % della velocità delle onde P e arrivano sempre dopo. <a href="https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/earthwaves.php" target="_blank" rel="noopener">USGS, Earthquake waves</a></li><li>Le onde P fanno pochi danni, lo scuotimento più evidente arriva con le onde S. <a href="https://pnsn.org/outreach/about-earthquakes/eq-waves" target="_blank" rel="noopener">Pacific Northwest Seismic Network, Earthquake Waves</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1. Superficie della Terra, <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/" target="_blank" rel="noopener">NASA Earth Observatory, Blue Marble Next Generation</a>. Rilievo e fondali, <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model" target="_blank" rel="noopener">NOAA NCEI, ETOPO1</a>.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#b38cff!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(179,140,255,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Scienze della Terra</a>
 <script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
