@@ -190,9 +190,20 @@ button.play svg{width:22px;height:22px;fill:currentColor;display:block}
 #p-terremoti.intero #sismi{display:flex;flex-direction:column;gap:6px}
 #p-terremoti.intero .k-dx .card p{font-size:13.5px;line-height:1.35;color:#c8d3e3}
 @media(orientation:portrait){
+ /* telefono in verticale: alla scena la parte più grande dello schermo, il pannello scorre */
+ #p-terremoti.intero{--tot:40%}
+ #p-terremoti.tempo.intero{--tot:max(30%,226px)}
+ #p-terremoti.intero aside{padding:10px 12px;gap:8px}
+ #p-terremoti.intero .modalita{margin:0}
+ #p-terremoti.intero #tSpingi{padding:0 2px;font-size:12px}
+ #p-terremoti.intero .csel .freccia,#p-terremoti.intero .csel .cnome{min-height:40px!important;height:40px}
+ #p-terremoti.intero #tRis{order:-2}#p-terremoti.intero .proft{order:-1}
  #p-terremoti.intero .barra{position:static}
  #p-terremoti.intero .sisT canvas{height:44px}
- #p-terremoti.intero .stage>.comando-scena:nth-of-type(1){top:calc(12px + var(--st))!important;right:12px!important}
+ #p-terremoti.intero .stage>.comando-scena{top:calc(10px + var(--sa))!important;right:12px!important}
+ #p-terremoti.intero .stage>.comando-scena:nth-of-type(2){right:60px!important}
+ #p-terremoti.intero .stage>.comando-scena:nth-of-type(3){right:108px!important}
+ #p-terremoti.intero .stage>.comando-scena:nth-of-type(4){right:156px!important}
  #p-terremoti.intero #eNuovo{position:absolute;z-index:4;right:calc(18px + var(--sr));bottom:calc(var(--tot) + 14px + var(--sb))}}
 @media(orientation:landscape){
  #p-terremoti.intero .modalita{flex-direction:column;border-radius:14px}

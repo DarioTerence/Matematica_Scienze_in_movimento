@@ -271,7 +271,10 @@ window.Terremoto3D=function(T,el,evento){
  function metti(k,x,y,z,vis){var d=ET[k];tm2.set(x,y,z).project(cam);var px=(tm2.x*.5+.5)*lw,py=(-tm2.y*.5+.5)*lh,w=d.offsetWidth/2+4;px=Math.max(w,Math.min(lw-w,px));d.style.opacity=vis?1:0;d.style.transform='translate(-50%,-50%) translate('+px.toFixed(1)+'px,'+Math.max(12,py).toFixed(1)+'px)';}
 
  /* ---------- camera e gesti: a destra della faglia si trascina il blocco, altrove si gira la vista ---------- */
- var C0={normale:{th:-.14,ph:1.10,d:22.5,x:.25,y:-1.45},inversa:{th:-.14,ph:1.10,d:22.5,x:.25,y:-1.45},trasc:{th:-.42,ph:1.0,d:23,x:.1,y:-1.5}},C=Object.assign({},C0.trasc),CT=null,asp=1.5,lw=1,lh=1,cv=R.domElement,ptr=new Map(),pd=0,tira=null,ray=new T.Raycaster(),v2=new T.Vector2(),pianoT=new T.Plane();
+ var C0={normale:{th:-.14,ph:1.10,d:22.5,x:.25,y:-1.45},inversa:{th:-.14,ph:1.10,d:22.5,x:.25,y:-1.45},trasc:{th:-.42,ph:1.0,d:23,x:.1,y:-1.5}},C=Object.assign({},C0.trasc),CT=null,asp=1.5,alta=false,lw=1,lh=1,cv=R.domElement,ptr=new Map(),pd=0,tira=null,ray=new T.Raycaster(),v2=new T.Vector2(),pianoT=new T.Plane();
+ /* riquadro più alto che largo (console sul telefono in verticale): vista di tre quarti e più vicina, così la scena lo riempie */
+ var C1={normale:{th:.5,ph:.95,d:19.5,x:.2,y:-1.45},inversa:{th:-.6,ph:.95,d:19.3,x:0,y:-1.45},trasc:{th:-.7,ph:.92,d:19,x:.1,y:-1.5}};
+ function casa(){return Object.assign({},(alta?C1:C0)[tipo]);}
  function dist(){var a=Array.from(ptr.values());return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);}
  function sulBlocco(e){var r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);
   /* prova contro due piani semplici: la superficie e la faccia davanti */
@@ -287,7 +290,7 @@ window.Terremoto3D=function(T,el,evento){
  var su=function(e){ptr.delete(e.pointerId);pd=0;tira=null;cv.style.cursor='';};cv.addEventListener('pointerup',su);cv.addEventListener('pointercancel',su);
  cv.addEventListener('wheel',function(e){e.preventDefault();CT=null;zoom(Math.exp(e.deltaY*.0011));},{passive:false});
  function zoom(k){C.d=Math.max(6,Math.min(44,C.d*k));cambia=true;}
- function resize(){lw=el.clientWidth;lh=el.clientHeight;if(!lw||!lh)return;R.setSize(lw,lh,false);asp=lw/lh;cam.aspect=asp;cam.updateProjectionMatrix();cambia=true;}
+ function resize(){lw=el.clientWidth;lh=el.clientHeight;if(!lw||!lh)return;R.setSize(lw,lh,false);asp=lw/lh;if(alta!==(asp<1.15)){alta=!alta;CT=null;if(tipo)Object.assign(C,casa());}cam.aspect=asp;cam.updateProjectionMatrix();cambia=true;}
  if(window.ResizeObserver)new ResizeObserver(resize).observe(el);else window.addEventListener('resize',resize);resize();
 
  /* ---------- la fisica della faglia ---------- */
@@ -310,7 +313,7 @@ window.Terremoto3D=function(T,el,evento){
   try{if(navigator.vibrate&&!reduce)navigator.vibrate(qf>.5?[60,30,140,40,260]:[50,40,120]);}catch(e){}
   cambiaFase('scossa');}
  function azzera(){L=S=0;n=0;somma=0;tq=99;amp=0;U.uQ.value.set(99,0,V_P,V_S);U.uL.value.set(0,0,0);U.uS.value.set(0,0,0);U.uB.value=0;U.uTr.value=0;U.uRot.value=0;luce=0;dati.finita=false;ripara();resistenza();sis.length=0;cambia=true;cambiaFase('fermo');}
- function apri(t){tipo=t;TP=TIPI[t];tan=Math.tan(TP.dip*Math.PI/180);cot=TP.dip===90?0:1/tan;U.uF.value.set(TP.xs,cot);var y=-2.55;U.uI.value.set(xf(y),y,Z);costruisci();azzera();CT=null;Object.assign(C,C0[t]);frecciaTipo();}
+ function apri(t){tipo=t;TP=TIPI[t];tan=Math.tan(TP.dip*Math.PI/180);cot=TP.dip===90?0:1/tan;U.uF.value.set(TP.xs,cot);var y=-2.55;U.uI.value.set(xf(y),y,Z);costruisci();azzera();CT=null;Object.assign(C,casa());frecciaTipo();}
 
  /* freccia che invita a trascinare: sta sul terreno del blocco destro e segue il blocco */
  var fr=new T.Group(),mf=new T.MeshStandardMaterial({color:0xffffff,emissive:0xb38cff,emissiveIntensity:.55,roughness:.35});
@@ -337,7 +340,7 @@ window.Terremoto3D=function(T,el,evento){
   pg.attributes.position.needsUpdate=pg.attributes.et.needsUpdate=pg.attributes.gr.needsUpdate=true;registra(dt);}
  var dopo=0,l1=0;
  function disegna(now){
-  var dc=C.d*Math.max(1,1.32/asp);cam.position.set(C.x+dc*Math.sin(C.ph)*Math.sin(C.th),C.y+dc*Math.cos(C.ph),dc*Math.sin(C.ph)*Math.cos(C.th));cam.lookAt(C.x,C.y,0);cam.updateMatrixWorld();
+  var dc=C.d*Math.max(alta?1.5:1,1.32/asp);cam.position.set(C.x+dc*Math.sin(C.ph)*Math.sin(C.th),C.y+dc*Math.cos(C.ph),dc*Math.sin(C.ph)*Math.cos(C.th));cam.lookAt(C.x,C.y,0);cam.updateMatrixWorld();
   pm.uniforms.k.value=lh*PR*qual*1.85;
   var att=fase==='fermo'||fase==='carica',a=reduce?0:.10*Math.sin(now/330);moto(3.4,0,.9,1,tmp);fr.visible=att&&!tira&&!tieni;if(TP.v[2])fr.position.set((asp<1.35?3:4.55)+tmp.x,.38,Z+.85+tmp.z+a);else fr.position.set((asp<1.35?3:4.2)+tmp.x+TP.v[0]*a,.42+tmp.y,Z+.75);
   var I=U.uI.value,acc=(fase==='scossa'||n>0)&&fase!=='carica';bi.position.set(I.x,I.y,Z+.02);bi.material.opacity+=((acc?1:0)-bi.material.opacity)*.2;bi.scale.setScalar(fase==='scossa'?1+.7*Math.exp(-tq*1.6)+.12*Math.sin(now/90):1);
@@ -362,7 +365,7 @@ window.Terremoto3D=function(T,el,evento){
   passo(dt);if(sveglia>0||++giro%3===0)disegna(now);}
  var sveglia=1,giro=0;
  function avvia(pronto){sveglia=1;last=performance.now();passo(.001);disegna(last);if(pronto)pronto();last=performance.now();requestAnimationFrame(loop);}
- return {apri:apri,ricomincia:azzera,tieni:function(b){tieni=!!b;},spingi:spingi,reset:function(){CT=Object.assign({},C0[tipo]);},zoom:zoom,avvia:avvia,
+ return {apri:apri,ricomincia:azzera,tieni:function(b){tieni=!!b;},spingi:spingi,reset:function(){CT=casa();},zoom:zoom,avvia:avvia,
   sismografo:function(c){sisma=c;sx=c.getContext('2d');},etichetta:function(k,t){ET[k].innerHTML=t;},get fase(){return fase;},
   /* solo per le prove */
   _p:{passo:passo,disegna:disegna,C:C,U:U,R:R,qf:function(q){qf=q;Lc=TP.max*(.36+.64*q);},scatta:function(){L=Lc;passo(0);scatta();},stato:function(){return {L:L,Lc:Lc,fase:fase,tq:tq,n:n,dati:dati};}}};
