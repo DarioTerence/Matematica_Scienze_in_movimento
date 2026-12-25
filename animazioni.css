@@ -37,7 +37,8 @@
  .con:not(.intero) aside .proft{order:-1}
  .k-bar{margin:0}.k-bar .azione.primaria{min-width:96px;padding:9px 10px}
 }
-.con.intero{display:block!important;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sa:env(safe-area-inset-top,0px);--pan:#232b3b;--bordo:#2a3850;--tot:46%}
+.con.intero{display:block!important;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sa:env(safe-area-inset-top,0px);--pan:#232b3b;--bordo:#2a3850;--tot:36%}
+.con.tempo.intero{--tot:max(30%,226px)}
 .con.intero>div:first-child{display:contents}
 .con.intero .hide{display:none!important}
 .con.intero .stage{position:absolute!important;left:var(--sl);right:var(--sr);top:var(--st,var(--sa))!important;bottom:calc(var(--tot) + var(--sb));height:auto!important;border:0;border-radius:0}
@@ -63,6 +64,17 @@
 .con.intero .tendina summary{background:#1a2333;border:1px solid #34476b;border-radius:12px;padding:9px 12px}
 .con.intero .tendina summary b{font:700 14.5px/1.15 Calibri,Carlito,sans-serif;color:#e6ecf5}
 .con.intero .tendina .dentro{padding:8px 0 2px}
+/* verticale: scena sul 60 % circa dello schermo (--tot è l'altezza del pannello, che scorre), comandi della vista in fila in alto */
+@media(orientation:portrait){
+ .con.intero aside{gap:8px}
+ .con.intero .modalita{margin-top:0}
+ .con.intero .csel .freccia,.con.intero .csel .cnome{height:42px;min-height:42px!important}
+ .con.intero .stage>.comando-scena{top:10px!important;right:12px!important}
+ .con.intero .stage>.comando-scena:nth-of-type(2){right:58px!important}
+ .con.intero .stage>.comando-scena:nth-of-type(3){right:104px!important}
+ .con.intero .stage>.comando-scena:nth-of-type(4){right:150px!important}
+ .con.intero .stage>.comando-scena:nth-of-type(5){right:196px!important}
+}
 @media(orientation:landscape){
  .con.intero{--wsx:clamp(212px,25vw,320px);--wdx:clamp(166px,18vw,220px);--cx:calc(24px + var(--wdx) + var(--sr));--cs:calc(24px + var(--wsx) + var(--sl))}
  .con.intero .stage,.con.tempo.intero .stage{left:var(--cs);right:var(--cx);top:calc(12px + var(--sa))!important;bottom:calc(12px + var(--sb));overflow:visible!important}

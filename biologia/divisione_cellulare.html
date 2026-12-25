@@ -474,7 +474,8 @@ function Vista(stageId,V0){
 function attiva(v){
  if(!R||!v)return;cur=v;v.el.insertBefore(R.domElement,v.el.firstChild);ridimensiona();v.dirty=true;}
 function ridimensiona(){if(!cur)return;var w=cur.el.clientWidth,h=cur.el.clientHeight;if(!w||!h)return;
- R.setSize(w,h,false);cur.cam.aspect=w/h;cur.cam.updateProjectionMatrix();cur.fit=Math.max(1,1.3/cur.cam.aspect);cur.dirty=true;}
+ R.setSize(w,h,false);cur.cam.aspect=w/h;cur.cam.updateProjectionMatrix();cur.fit=Math.max(1,(cur.cam.aspect<.7&&cur.el.id!=='st-dna'?1:1.3)/cur.cam.aspect);   /* in verticale, tranne nella 01, la cellula riempie la larghezza */
+ cur.dirty=true;}
 if(R){
  if(window.ResizeObserver)new ResizeObserver(ridimensiona).observe(document.querySelector('.wrap'));
  window.addEventListener('resize',ridimensiona);

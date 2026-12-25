@@ -171,6 +171,12 @@ svg .gr{font-size:13px;font-weight:700}
 @media(max-width:560px){#tabF thead{display:none}#tabF tr,#tabF td{display:block}#tabF tr{padding:8px;border-bottom:1px solid var(--line)}#tabF td{border:0;padding:3px 0}#tabF td::before{content:attr(data-t);display:inline-block;width:76px;color:var(--mut);font-weight:700}#tabF td:not(:first-child){padding-left:76px;text-indent:-76px}#tabF td::before{text-indent:0}#tabF td:first-child::before{display:none}}
 .con.intero .stage.ciclo{padding-top:44px}
 @media(orientation:landscape){.con.intero .stage.ciclo{padding-top:0;overflow:visible}}
+@media(orientation:portrait){
+ .con.intero .film-clock{top:56px}
+ .con.intero .ciclo figcaption{top:10px!important}
+ #bC.intero #bPlay4{position:absolute;z-index:4;top:calc(10px + var(--sa));right:calc(58px + var(--sr));bottom:auto;width:auto;height:36px;min-height:0;padding:0 18px;border-radius:999px;font-size:14px;box-shadow:none}
+ .con.intero .ciclo .bxC{flex-basis:46%}
+}
 .livelli{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:center;font-size:14.5px;margin-top:8px}
 .livelli div{height:9px;border-radius:9px;background:#0d1626;overflow:hidden}
 .livelli div i{display:block;height:100%;border-radius:9px}
@@ -468,7 +474,7 @@ function Corpo(el){
    var pl=o.material&&o.material.userData.plane;if(sez&&pl&&!LIMITE[pl](h.point))return false;
    if(sel&&o.material.opacity<.2&&o.userData.id!==sel)return false;if(o.material.userData.velato&&!sez&&sel!==o.userData.id)return false;return true;})[0];
   if(onPick)onPick(hit?hit.object.userData.id:null);}
- function resize(){var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit=Math.max(1,1.05/cam.aspect);dirty=true;}
+ function resize(){var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit=Math.max(1,(cam.aspect<.95&&innerHeight>innerWidth?.82:1.05)/cam.aspect);dirty=true;}
  if(window.ResizeObserver)new ResizeObserver(resize).observe(el);else window.addEventListener('resize',resize);
  (function loop(){requestAnimationFrame(loop);if(!dirty||el.offsetParent===null)return;dirty=false;
   if(va){var u=reduce?1:clamp((performance.now()-tv)/T_VISTA,0,1),k=u*u*(3-2*u),m4=va.a.map(function(a,i){return a+(va.b[i]-a)*k;});T.x=m4[0];T.y=m4[1];T.z=m4[2];rad=m4[3];if(u>=1)va=null;dirty=!!va;}
@@ -1134,7 +1140,7 @@ function capEn(d){return (d<=2?'Si sfalda':d<=5?'Resta lo strato profondo':d<=14
 var imO=new Image(),imE=new Image();
 function figC(cv,im,d){var w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio||1,2);if(!w||!h||!im.naturalWidth)return;
  if(cv.width!==Math.round(w*k)||cv.height!==Math.round(h*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k);}
- var c=cv.getContext('2d'),W=im.naturalWidth/7,H=im.naturalHeight/4,z=Math.min(cv.width/(W*.9),(cv.height-34*k)/(H*.9)),dw=W*z,dh=H*z,x=(cv.width-dw)/2,y=(cv.height-dh)/2-2*k,a=Math.floor(d),f=d-a;
+ var c=cv.getContext('2d'),W=im.naturalWidth/7,H=im.naturalHeight/4,z=Math.min(cv.width/(W*.74),(cv.height-34*k)/(H*.9)),dw=W*z,dh=H*z,x=(cv.width-dw)/2,y=(cv.height-dh)/2-2*k,a=Math.floor(d),f=d-a;
  c.clearRect(0,0,cv.width,cv.height);
  var met=function(g,o){g=Math.min(28,Math.max(1,g))-1;c.globalAlpha=o;c.drawImage(im,(g%7)*W,Math.floor(g/7)*H,W,H,x,y,dw,dh);};
  if(f<.02)met(a,1);else{met(a,1);met(a+1,f);}c.globalAlpha=1;}
