@@ -96,7 +96,7 @@ window.Terremoto3D=function(T,el,evento){
  function VS(inst,s){ /* sposta i vertici: tutto il terreno segue moto(); piante e pali si muovono interi, dal piede */
   return 'attribute float lato;attribute float tp;attribute vec3 loc;attribute float cima;varying vec3 vW,vW0,vN0,vL;varying float vK,vT0;uniform float uRot;\n'+GM+s
    .replace('#include <begin_vertex>','vec3 transformed=position;vK=tp;vL=loc;vT0=cima;\n'
-    +(inst?'{vec3 b=instanceMatrix[3].xyz;vec3 m=moto(b,lato);vec3 v=mat3(instanceMatrix)*position;v.xz+=(moto(b,lato).xz-moto(b-vec3(0.,.5,0.),lato).xz)*v.y*3.5;vW0=position;vW=b+v;transformed=v+b+m;}':'vW=position;vW0=position;transformed=position+moto(position,lato);'))
+    +(inst?'{vec3 b=instanceMatrix[3].xyz;vec3 m=moto(b,lato);vec3 v=mat3(instanceMatrix)*position;v.xz+=(moto(b,lato).xz-moto(b-vec3(0.,.5,0.),lato).xz)*v.y*3.5;vW0=position;vW=b+v;transformed=v+b+m;}{float yp=(uF.x-transformed.x)/max(uF.y,.001);if(lato<0.&&uS.x<0.&&transformed.x>uF.x+uS.x-.02)transformed.y=min(transformed.y,yp-.012);}':'vW=position;vW0=position;transformed=position+moto(position,lato);{float yp=(uF.x-transformed.x)/max(uF.y,.001);if(lato<0.&&uS.x<0.&&transformed.x>uF.x+uS.x-.02)transformed.y=min(transformed.y,yp-.012);}'))
    .replace('#include <beginnormal_vertex>',inst?'#include <beginnormal_vertex>\nvN0=normal;':'vec3 objectNormal=normal;vN0=normal;if(uQ.y>0.&&normal.y>.4){vec3 a=moto(position+vec3(.12,0.,0.),lato)-moto(position-vec3(.12,0.,0.),lato),b=moto(position+vec3(0.,0.,.12),lato)-moto(position-vec3(0.,0.,.12),lato);objectNormal=normalize(normal-vec3(a.y,0.,b.y)*6.);}')
    .replace('#include <project_vertex>','vec4 mvPosition=modelViewMatrix*vec4(transformed,1.);gl_Position=projectionMatrix*mvPosition;')
    .replace('#include <worldpos_vertex>','#if defined(USE_ENVMAP)||defined(DISTANCE)||defined(USE_SHADOWMAP)||defined(USE_TRANSMISSION)||NUM_SPOT_LIGHT_COORDS>0\nvec4 worldPosition=modelMatrix*vec4(transformed,1.);\n#endif')
@@ -242,7 +242,8 @@ window.Terremoto3D=function(T,el,evento){
   var c=new Float32Array(p.count*3);col.set(0x9c8a72);for(i=0;i<p.count;i++){c[i*3]=col.r;c[i*3+1]=col.g;c[i*3+2]=col.b;}g.setAttribute('color',new T.BufferAttribute(c,3));g.setAttribute('tp',new T.BufferAttribute(new Float32Array(p.count),1));g.setAttribute('loc',new T.BufferAttribute(new Float32Array(p.count*3),3));
   for(i=0;i<26;i++){var m=new T.Mesh(g,M.sasso);m.scale.setScalar(.022+.05*Math.pow(hs(i,4),2));m.visible=false;m.castShadow=m.receiveShadow=true;scene.add(m);pietre.push({m:m,v:new V(),w:new V(),vivo:false});}})();
  var tmp=new V(),tm2=new V(),MA=new T.Matrix4(),MB=new T.Matrix4();
- function suolo(x,z){var la=x<xTop(z)?-1:1;moto(x,alt(x,z),z,la,tm2);return alt(x-tm2.x,z-tm2.z)+tm2.y;}
+ function bordo(z){return xTop(z)+Math.min(0,U.uS.value.x);}
+ function suolo(x,z){var la=x<bordo(z)?-1:1;moto(x,alt(x,z),z,la,tm2);return alt(x-tm2.x,z-tm2.z)+tm2.y;}
  function cadi(o,dt){ /* caduta con un paio di rimbalzi */
   if(!o.vivo)return;o.v.y-=4.2*dt;var m=o.m;m.position.addScaledVector(o.v,dt);m.rotation.x+=o.w.x*dt;m.rotation.z+=o.w.z*dt;
   if(m.position.z>Z+.02||Math.abs(m.position.x)>X+.3){if(m.position.y<-D-3){o.vivo=false;m.visible=false;}return;}
@@ -299,12 +300,13 @@ window.Terremoto3D=function(T,el,evento){
   if(L>=Lc)scatta();}
  var micro=0,s0=new V(),s1=new V(),l0=new V(),b0=0;
  function intens(m,d){return Math.max(1,Math.min(12,1.5*m-3.5*Math.log(Math.hypot(d,10))/Math.LN10+3));}
- function scatta(){tq=0;qs=qf;DL=Math.hypot(-4.6-U.uI.value.x,U.uI.value.y,.4-U.uI.value.z);l0.copy(U.uL.value);b0=U.uB.value;s0.copy(U.uS.value);s1.copy(s0).add(new V(TP.v[0]*L,TP.v[0]?-L*tan:0,TP.v[2]*L));
+ function scatta(){tq=0;qs=qf;DL=Math.hypot(-4.6-U.uI.value.x,U.uI.value.y,.4-U.uI.value.z);l0.copy(U.uL.value);b0=U.uB.value;s0.copy(U.uS.value);s1.copy(s0).add(new V(TP.v[0]*L,-TP.v[0]*L*tan,TP.v[2]*L));
   dati.M=Math.round((5+2.4*qf)*10)/10;dati.Iv=Math.round(intens(dati.M,12));dati.Il=Math.round(intens(dati.M,90));
-  amp=reduce?.02:.045+.14*qf;U.uQ.value.y=amp;S+=L;L=0;n++;somma+=Math.hypot(s1.x-s0.x,s1.y-s0.y,s1.z-s0.z);dati.finita=n>=4||somma>1.9;
+  amp=reduce?.02:.045+.14*qf;U.uQ.value.y=amp;S+=L;L=0;n++;somma+=Math.hypot(s1.x-s0.x,s1.y-s0.y,s1.z-s0.z);dati.finita=n>=4||somma>(tipo==='inversa'?1.4:1.9);
   var I=U.uI.value;edifici.forEach(function(e){e.I=e.x<-2.5?intens(dati.M,90):intens(dati.M,12)+.5*(hs(e.x,2)-.5);e.arr=Math.hypot(e.x-I.x,e.y-I.y,e.z-I.z)/V_S;});
-  for(var i=0;i<34;i++){var z=-Z+2*Z*(i+.5)/34,x=xTop(z);if(!reduce)sbuffo(x,alt(x,z),z,1+Math.round(3*qf),.5+.5*qf);}
-  pietre.forEach(function(o,i){if(i>8+20*qf)return;var z=(hs(i,9)*2-1)*Z*.98,x=xTop(z)+.05*(hs(i,3)-.5);o.m.position.set(x,alt(x,z)+.08,z);o.v.set((Math.random()-.5)*1.1,.7+Math.random()*1.1*(.4+qf),(Math.random()-.5)*.5);o.w.set(Math.random()*9-4,0,Math.random()*9-4);o.vivo=true;o.toc=0;o.poco=true;o.r=o.m.scale.x*.6;o.m.visible=true;});
+  var ox=Math.min(0,s1.x),oy=ox?s1.y*.5:0;
+  for(var i=0;i<34;i++){var z=-Z+2*Z*(i+.5)/34,x=xTop(z);if(!reduce)sbuffo(x+ox,alt(x,z)+oy,z,1+Math.round(3*qf),.5+.5*qf);}
+  pietre.forEach(function(o,i){if(i>8+20*qf)return;var z=(hs(i,9)*2-1)*Z*.98,x=xTop(z)+.05*(hs(i,3)-.5);o.m.position.set(x+ox,alt(x,z)+2*oy+.08,z);o.v.set((Math.random()-.5)*1.1,.7+Math.random()*1.1*(.4+qf),(Math.random()-.5)*.5);o.w.set(Math.random()*9-4,0,Math.random()*9-4);o.vivo=true;o.toc=0;o.poco=true;o.r=o.m.scale.x*.6;o.m.visible=true;});
   try{if(navigator.vibrate&&!reduce)navigator.vibrate(qf>.5?[60,30,140,40,260]:[50,40,120]);}catch(e){}
   cambiaFase('scossa');}
  function azzera(){L=S=0;n=0;somma=0;tq=99;amp=0;U.uQ.value.set(99,0,V_P,V_S);U.uL.value.set(0,0,0);U.uS.value.set(0,0,0);U.uB.value=0;U.uTr.value=0;U.uRot.value=0;luce=0;dati.finita=false;ripara();resistenza();sis.length=0;cambia=true;cambiaFase('fermo');}

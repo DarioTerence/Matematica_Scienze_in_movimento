@@ -36,7 +36,7 @@ Il sito è statico: HTML e CSS scritti a mano, nessun framework, nessuna build. 
 | `biologia/cellula_kit.js` | La cellula, La divisione cellulare, Batteri e virus |
 | `biologia/organuli_3d.js` | La cellula, Batteri e virus |
 
-**File di una sola pagina.** `biologia/modelli/` (Sistematica, un file per gruppo e i `.bin` caricati quando servono), `biologia/batteri_kit.js`, `fisica/lago_kit.js`, `anatomia/modelli/` (apparati locomotore e riproduttore), `scienze_della_terra/terra_in_movimento_dati.js` e `terra_in_movimento_pangea.js`.
+**File di una sola pagina.** `biologia/modelli/` (Sistematica, un file per gruppo e i `.bin` caricati quando servono), `biologia/batteri_kit.js`, `fisica/lago_kit.js`, `anatomia/modelli/` (apparati locomotore e riproduttore), `scienze_della_terra/terra_in_movimento_dati.js`, `terra_in_movimento_pangea.js` e `terremoto_3d.js` (scheda 04: la pagina resta su r128 e scarica la r187 solo aprendo quella scheda, in `carica3D`).
 
 **Pagine di rimando.** `biologia/cellula_3D.html`, `osmosi_3D.html` e `cellula_osmosi_2D.html` portano a `cellula.html`: non cancellarle, i link sono già condivisi.
 
