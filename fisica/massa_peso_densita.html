@@ -196,9 +196,9 @@ header p{margin:2px 0 10px;color:var(--mute)}
 
 <script src="../animazioni.js"></script>
 <script>
-const IMG_R="../immagini/prof_t/prof_t_massa_in_piedi.webp", IMG_L="../immagini/prof_t/prof_t_massa_saluto.webp";precarica([IMG_R,IMG_L]);
+const IMG_R="../immagini/prof_t/prof_t_maglietta_verde_in_piedi_gemini.webp", IMG_L="../immagini/prof_t/prof_t_maglietta_verde_saluto_gemini.webp";precarica([IMG_R,IMG_L]);
 (function(){
- const M=75, PX=100, GY=452, CX=430, PH=250, PW=Math.round(PH*245/534), V0=2.4, HDROP=700;
+ const M=75, PX=100, GY=452, CX=430, PH=250, PW=PH*290/640, PX0=-PH*126/640, /* 126 = centro dei piedi nelle immagini 290x640 */ BX=CX+80, /* bordo sinistro del fumetto, oltre la mano che saluta */ V0=2.4, HDROP=700;
  const fmt=(x,d=1)=>x.toLocaleString('it-IT',{maximumFractionDigits:d});
  const B=[
   {id:'luna',n:'Luna',g:1.6,col:'#b7bac2',sky:['#05060A','#05060A'],sx:1,sy:1,say:'Che leggerezza!',
@@ -209,7 +209,7 @@ const IMG_R="../immagini/prof_t/prof_t_massa_in_piedi.webp", IMG_L="../immagini/
    d:'Sulla Terra g vale circa 9,8 m/s²: è il valore di riferimento con cui di solito pensiamo al nostro peso.'},
   {id:'giove',n:'Giove',g:23.1,col:'#c9a27a',sky:['#05060A','#33261a'],sx:1.03,sy:.94,say:'Uff, che peso!',
    d:'Giove è un pianeta gassoso: non ha una superficie solida e il valore di g è riferito al livello delle nuvole. Prof. T pesa più del doppio.'},
-  {id:'sole',n:'Sole',g:274,col:'#ffb02e',sky:['#2a0c02','#b2420a'],sx:1.28,sy:.58,say:'Meglio non restare qui…',
+  {id:'sole',n:'Sole',g:274,col:'#ffb02e',sky:['#2a0c02','#b2420a'],sx:1.1,sy:.8,say:'Meglio non restare qui…',
    d:'Esempio esagerato: sul Sole non si può stare, non c\'è una superficie solida e la temperatura supera i 5000 K. Qui g è circa 28 volte quello terrestre.'}];
  const sv=document.getElementById('sv');
  const stars=Array.from({length:70},(_,i)=>{const r=(i*9301+49297)%233280/233280,q=(i*7919+12345)%233280/233280;return `<circle cx="${(r*900).toFixed(0)}" cy="${(q*420).toFixed(0)}" r="${(.6+((i*13)%10)/9).toFixed(1)}" fill="#fff" opacity="${(.25+((i*7)%10)/14).toFixed(2)}"/>`}).join('');
@@ -221,12 +221,12 @@ const IMG_R="../immagini/prof_t/prof_t_massa_in_piedi.webp", IMG_L="../immagini/
   <rect width="900" height="520" fill="url(#sk)"/><g id="st">${stars}</g>
   <g id="halo"></g><g id="gr"></g><g id="deco"></g>
   <ellipse cx="${CX}" cy="${GY+3}" rx="${PW*.6}" ry="7" fill="#000" opacity=".35"/>
-  <g id="prof"><image id="pR" x="${-PW/2}" y="${-PH}" width="${PW}" height="${PH}"/><image id="pL" x="${-PW/2}" y="${-PH}" width="${PW}" height="${PH}" style="display:none"/></g>
-  <g id="bub"><rect x="${CX+PW/2+10}" y="96" width="250" height="44" rx="14" fill="#e6ecf5"/>
-  <path d="M${CX+PW/2+10} 128 l-14 12 l22 -6z" fill="#e6ecf5"/>
-  <text id="bt" x="${CX+PW/2+135}" y="124" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="19" fill="#0a0f1a"></text></g>`;
+  <g id="prof"><image id="pR" x="${PX0}" y="${-PH}" width="${PW}" height="${PH}"/><g id="pL" style="display:none"><ellipse cx="${PX0+PH*146/640}" cy="${-PH+PH*83/640}" rx="4" ry="2.7" fill="#f4efec"/><image id="pLi" x="${PX0}" y="${-PH}" width="${PW}" height="${PH}"/></g></g>
+  <g id="bub"><rect x="${BX}" y="122" width="250" height="44" rx="14" fill="#e6ecf5"/>
+  <path d="M${BX} 154 l-14 12 l22 -6z" fill="#e6ecf5"/>
+  <text id="bt" x="${BX+125}" y="150" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="19" fill="#0a0f1a"></text></g>`;
  const $=id=>document.getElementById(id), pR=$('pR'), pL=$('pL'), prof=$('prof');
- pR.setAttribute('href',IMG_R); pL.setAttribute('href',IMG_L);
+ pR.setAttribute('href',IMG_R); $('pLi').setAttribute('href',IMG_L);
  let cur=B[2], anim=null;
  function scene(b){
   $('sk0').setAttribute('stop-color',b.sky[0]); $('sk1').setAttribute('stop-color',b.sky[1]);
