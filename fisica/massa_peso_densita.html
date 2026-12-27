@@ -221,12 +221,12 @@ const IMG_R="../immagini/prof_t/prof_t_maglietta_verde_in_piedi_gemini.webp", IM
   <rect width="900" height="520" fill="url(#sk)"/><g id="st">${stars}</g>
   <g id="halo"></g><g id="gr"></g><g id="deco"></g>
   <ellipse cx="${CX}" cy="${GY+3}" rx="${PW*.6}" ry="7" fill="#000" opacity=".35"/>
-  <g id="prof"><image id="pR" x="${PX0}" y="${-PH}" width="${PW}" height="${PH}"/><g id="pL" style="display:none"><ellipse cx="${PX0+PH*146/640}" cy="${-PH+PH*83/640}" rx="4" ry="2.7" fill="#f4efec"/><image id="pLi" x="${PX0}" y="${-PH}" width="${PW}" height="${PH}"/></g></g>
+  <g id="prof"><image id="pR" x="${PX0}" y="${-PH}" width="${PW}" height="${PH}"/><image id="pL" x="${PX0}" y="${-PH}" width="${PW}" height="${PH}" style="display:none"/></g>
   <g id="bub"><rect x="${BX}" y="122" width="250" height="44" rx="14" fill="#e6ecf5"/>
   <path d="M${BX} 154 l-14 12 l22 -6z" fill="#e6ecf5"/>
   <text id="bt" x="${BX+125}" y="150" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="19" fill="#0a0f1a"></text></g>`;
  const $=id=>document.getElementById(id), pR=$('pR'), pL=$('pL'), prof=$('prof');
- pR.setAttribute('href',IMG_R); $('pLi').setAttribute('href',IMG_L);
+ pR.setAttribute('href',IMG_R); pL.setAttribute('href',IMG_L);
  let cur=B[2], anim=null;
  function scene(b){
   $('sk0').setAttribute('stop-color',b.sky[0]); $('sk1').setAttribute('stop-color',b.sky[1]);
