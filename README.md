@@ -40,6 +40,8 @@ Il sito è statico: HTML e CSS scritti a mano, nessun framework, nessuna build. 
 
 **Pagine di rimando.** `biologia/cellula_3D.html`, `osmosi_3D.html` e `cellula_osmosi_2D.html` portano a `cellula.html`: non cancellarle, i link sono già condivisi.
 
+**Indirizzi brevi dei reel.** `keplero/` e `nascita/` contengono solo un `index.html` che porta all'animazione aggiungendo la campagna di GoatCounter (`utm_source=reel_...`). Sono fuori dalla sitemap e non si cancellano: gli indirizzi stanno nei post.
+
 **Nomi** di file e cartelle: minuscolo, senza accenti, parole separate da underscore.
 
 **Rilievi della Terra.** In `immagini/terra/` ogni blocco dei margini ha superficie NASA e rilievo NOAA. Nel rilievo la quota in metri è rosso · 256 + verde − 10000.
