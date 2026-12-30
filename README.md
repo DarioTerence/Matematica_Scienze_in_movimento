@@ -40,7 +40,7 @@ Il sito è statico: HTML e CSS scritti a mano, nessun framework, nessuna build. 
 
 **Pagine di rimando.** `biologia/cellula_3D.html`, `osmosi_3D.html` e `cellula_osmosi_2D.html` portano a `cellula.html`: non cancellarle, i link sono già condivisi.
 
-**Indirizzi brevi dei reel.** `keplero/`, `nascita/`, `cerchio/`, `centro-della-terra/` (primo episodio con Prof. T), `osmosi/` (secondo episodio), `galleggiare/` (terzo episodio, apre la scheda 02 con `#densita`), `stagioni/` e `terra/` contengono solo un `index.html` che porta all'animazione aggiungendo la campagna di GoatCounter (`utm_source=reel_...`). Sono fuori dalla sitemap e non si cancellano: gli indirizzi stanno nei post.
+**Indirizzi brevi dei reel.** `keplero/`, `nascita/`, `cerchio/`, `centro-della-terra/` (primo episodio con Prof. T), `osmosi/` (secondo episodio), `galleggiare/` (terzo episodio, apre la scheda 02 con `#densita`), `stagioni/` e `terra/` contengono solo un `index.html` che porta all'animazione aggiungendo la campagna di GoatCounter (`utm_source=reel_...`). `gravidanza/` porta alla stessa pagina di `nascita/`, ma serve solo al post in un gruppo (`utm_source=insegnanti20_gennaio`). Sono fuori dalla sitemap e non si cancellano: gli indirizzi stanno nei post.
 
 **Nomi** di file e cartelle: minuscolo, senza accenti, parole separate da underscore.
 
