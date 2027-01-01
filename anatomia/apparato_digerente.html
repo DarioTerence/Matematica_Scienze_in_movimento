@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Prof. T">
+<!-- © 2026 Prof. T. Tutti i diritti riservati. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'apparato digerente - Scienza in Movimento</title>
+<meta name="description" content="Apparato digerente in 3D: organi e funzioni, il viaggio del cibo dalla bocca all'intestino, gli enzimi della digestione e i villi intestinali.">
+<link rel="canonical" href="https://scienzainmovimento.it/anatomia/apparato_digerente.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scienza in Movimento">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="L'apparato digerente - Scienza in Movimento">
+<meta property="og:description" content="Apparato digerente in 3D: organi e funzioni, il viaggio del cibo dalla bocca all'intestino, gli enzimi della digestione e i villi intestinali.">
+<meta property="og:url" content="https://scienzainmovimento.it/anatomia/apparato_digerente.html">
+<meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prof. T - La Matematica e le Scienze in Movimento">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+/* ---- base della pagina (uguale in tutte le animazioni) ---- */
+:root{--bg:#0a0f1a;--panel:#111a2b;--line:#22304a;--txt:#e6ecf5;--mut:#8fa0b8;--warn:#FF8A80}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(106,165,255,.14),transparent 60%),linear-gradient(rgba(143,160,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,160,184,.05) 1px,transparent 1px),#0a0f1a;background-size:auto,36px 36px,36px 36px;color:var(--txt);font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
+.eyebrow{color:var(--disciplina);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px;color:#fff}
+.sub{color:var(--mut);margin:0 0 4px}
+button{font-family:inherit}
+.hide{display:none!important}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+.layout>*{min-width:0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+.stage{position:relative;background:#FDFCF9;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-height:640px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.card h2{font:700 20px/1.2 Cambria,Georgia,serif;margin:0 0 6px;color:var(--disciplina)}
+.card p{margin:0 0 8px;line-height:1.45}
+.sect{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:4px 0 6px}
+.hint{color:var(--mut);font-size:14px;margin:8px 2px 0}
+.anchor{background:rgba(255,180,84,.12);border-left:4px solid #ffb454;padding:10px 12px;border-radius:0 8px 8px 0;margin-bottom:12px;line-height:1.45}
+.quiz{max-width:820px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:14px;margin-bottom:8px}
+.qwrap{display:grid;grid-template-columns:1fr 130px;gap:14px;align-items:end}
+.qwrap img{width:130px;height:auto}
+@media(max-width:560px){.qwrap{grid-template-columns:1fr}.qwrap img{display:none}}
+.qq{font-size:19px;font-weight:700;margin:4px 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{border:1px solid var(--line);background:#0d1626;color:var(--txt);border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer;text-align:left}
+.opt.ok{background:rgba(142,224,166,.2);border-color:#8ee0a6}
+.opt.ko{background:rgba(255,138,128,.16);border-color:var(--warn)}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;line-height:1.45}
+/* ---- stili propri dell'animazione ---- */
+.proft{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:end;margin-bottom:12px}
+.proft img{height:150px;width:auto}
+.fumetto{background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 12px 2px;padding:9px 12px;line-height:1.4;font-size:15px}
+@media(max-width:760px){.proft img{height:120px}}
+.card .chips{margin:0 0 8px}
+.card .chips:last-child{margin-bottom:0}
+.modalita{margin-bottom:12px}
+.passo-testo{color:var(--mut);font-size:14px;margin:8px 2px 2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 0}
+.ctrl input[type=range]{flex:1 1 200px;accent-color:var(--disciplina)}
+.fase-badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;color:#0a0f1a}
+.stage.film{height:clamp(340px,62vh,620px);background:radial-gradient(ellipse at 50% 40%,#16233b,#070b14);touch-action:none}
+.stage.film canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.film-labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.film-lab{position:absolute;left:0;top:0;margin:-9px 0 0 10px;padding:1px 7px;font-size:12px;font-weight:700;color:#fff;background:rgba(10,15,26,.72);border:1px solid #3a4d70;border-radius:999px;white-space:nowrap;opacity:0}
+.film-fade{position:absolute;inset:0;background:#070b14;opacity:0;pointer-events:none}
+.film-clock{position:absolute;left:10px;top:8px;font-size:13px;font-weight:700;color:#cfe0ff;background:rgba(10,15,26,.7);padding:2px 10px;border-radius:999px;pointer-events:none}
+.film-cap{position:absolute;left:10px;bottom:8px;font-size:13px;color:#9fb3d1;pointer-events:none}
+.fail{padding:24px}
+/* Prof. T che spiega, in cima alla colonna */
+.proft.parla{align-items:start;grid-template-columns:auto minmax(0,1fr)}
+.proft.parla img{height:138px}
+.proft.parla .fumetto{border-radius:2px 12px 12px 12px;min-height:138px}
+.proft.parla h2{font:700 19px/1.2 Cambria,Georgia,serif;margin:0 0 5px;color:var(--disciplina)}
+.proft.parla p{margin:0;line-height:1.42}
+.capitoli{display:flex;gap:3px;margin-bottom:7px}
+.capitoli button{min-width:0;border:0;border-radius:7px;padding:6px 2px;font:700 13.5px/1.15 Calibri,Carlito,sans-serif;color:#0a0f1a;cursor:pointer;opacity:.68;white-space:nowrap;overflow:hidden}
+.capitoli button.qui{opacity:1;box-shadow:0 0 0 2px #fff}
+.card.stretta{padding:2px 4px;margin-bottom:8px}.card.stretta .levetta{border-top:0;margin:0}
+/* tendine, una aperta alla volta */
+.tendina{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.tendina summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;-webkit-tap-highlight-color:transparent}
+.tendina summary::-webkit-details-marker{display:none}
+.tendina summary b{flex:1;font:700 17px/1.2 Cambria,Georgia,serif;color:var(--disciplina)}
+.tendina summary i{font-style:normal;font-size:14px;color:#cfdaea;text-align:right}
+.tendina summary::after{content:"";flex:none;width:9px;height:9px;border:solid #8fa0b8;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.tendina[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.tendina summary:focus-visible{outline:2px solid var(--disciplina);outline-offset:-2px;border-radius:12px}
+.tendina .dentro{padding:0 14px 12px}
+.sotto2{margin-top:16px}.sotto2 .tendina summary b{font-size:19px}
+.hud{position:absolute;left:10px;bottom:10px;pointer-events:none;font-size:15px;font-weight:700;color:#fff;background:rgba(10,15,26,.72);border-radius:999px;padding:3px 12px}
+.hud:empty{display:none}
+[id^="bSposta"][aria-pressed="true"]{background:var(--disciplina)!important;color:#0a0f1a!important;border-color:var(--disciplina)!important}
+@media(max-width:760px){
+ .proft.parla img{height:104px}.proft.parla .fumetto{min-height:104px}
+ .con:not(.intero) .stage.film{height:46vh;min-height:320px}
+ .capitoli button{font-size:12px}
+}
+/* tabelle e grafici */
+.tab{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.35}
+.tab th{color:var(--mut);font-weight:700;text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tab td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.tab td:first-child{font-weight:700;white-space:nowrap}
+.tab tbody tr[data-v]{cursor:pointer}
+.tab tbody tr.qui{background:rgba(92,196,127,.16);box-shadow:inset 3px 0 0 var(--disciplina)}
+.tab .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scorri{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sotto{margin-top:16px}
+.sotto h2{margin:0 0 8px}
+.nota{color:var(--mut);font-size:13.5px;line-height:1.4;margin:8px 2px 0}
+.scuro text{fill:#cfdaea}
+.fb1{margin:8px 0 0;font-size:15px;line-height:1.4;min-height:1.4em}
+.fb1 b.si{color:#8ee0a6}.fb1 b.no{color:var(--warn)}
+.riga-az{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.riga-az .azione{flex:none;padding:8px 18px}
+.proft.parla img{object-fit:contain;max-width:128px}
+.carico{left:50%;top:46%;transform:translateX(-50%);white-space:nowrap}
+.capitoli button{flex:1 1 0}
+.con.intero .scelta .modalita button{min-width:0;padding-left:4px;padding-right:4px}
+@media(orientation:landscape) and (max-height:500px){.con.intero .scelta .modalita button{font-size:13.5px}}
+/* legenda dei colori */
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;line-height:1.3;color:#cfdaea}
+.leg span{white-space:nowrap}.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+/* 02 durata vera del viaggio */
+.rt{display:grid;grid-template-columns:118px 1fr;gap:2px 10px;align-items:center;font-size:14.5px;margin-bottom:8px}
+.rt i{position:relative;height:11px;border-radius:9px;background:#0d1626;overflow:hidden}.rt u{position:absolute;top:0;bottom:0;border-radius:9px;min-width:6px}.rt b{grid-column:2;font-size:13.5px;color:#cfdaea}
+/* 03 quaderno */
+#quaderno td button{width:100%;min-height:38px;border:1px solid var(--line);border-radius:10px;background:#0d1626;color:var(--mut);font:700 13px/1.15 Calibri,Carlito,sans-serif;cursor:pointer;padding:5px 3px}
+#quaderno .e0{background:#1b2436;color:#c3cede}#quaderno .e1{background:rgba(255,180,84,.18);color:#ffcf8c}#quaderno .e2{background:rgba(92,196,127,.24);color:#a5ecbd}
+#quaderno .qui{box-shadow:0 0 0 2px #fff}#quaderno th,#quaderno td{padding:4px;border:0}#quaderno th{white-space:normal;font-size:13px}#quaderno{table-layout:fixed}#quaderno th:first-child{width:27%}
+.con.intero #quaderno td{font-size:12px;padding:3px 2px}.con.intero #quaderno th{font-size:11.5px;padding:3px 1px;text-align:center}.con.intero #quaderno th:first-child{width:36%}.con.intero #quaderno button .solo-pagina{display:none}.con.intero #quaderno button{font-size:16px;min-height:34px}
+.scelta .sect{margin-top:0}.scelta .modalita{margin:0}.scelta .modalita+.sect{margin-top:10px}
+/* 04 riga graduata */
+#righello{position:absolute;left:14px;bottom:12px;height:9px;border:2px solid #cfe0ff;border-top:0;pointer-events:none}
+#righello span{position:absolute;left:0;bottom:11px;white-space:nowrap;font-size:13px;font-weight:700;color:#cfe0ff;background:rgba(10,15,26,.7);border-radius:999px;padding:1px 9px}
+@media(orientation:portrait){.con.intero .film-clock:not(.carico){top:56px}}
+@media(orientation:landscape){.con.intero .capitoli button{font-size:12px;padding:4px 1px}}
+@media(max-width:760px){.capitoli button{font-size:11.5px;padding:6px 0;min-height:26px}.capitoli{gap:2px}#cap2 button{font-size:0}#cap2 button.qui{flex:2.6 1 0;font-size:12px}}
+</style>
+<link rel="stylesheet" href="../animazioni.css">
+</head>
+<body style="--area:#6fd08c;--disciplina:#5cc47f">
+<div class="preparo" role="status">Sto preparando l'animazione…</div>
+<div class="wrap">
+<div class="eyebrow">Anatomia</div>
+<h1>L'apparato digerente</h1>
+<p class="sub" id="sub"></p>
+
+<nav class="schede" role="tablist" aria-label="Schede">
+ <button class="scheda" role="tab" aria-selected="true" data-p="01"><span class="num">01</span>Gli organi</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="02"><span class="num">02</span>Il viaggio del cibo</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="03"><span class="num">03</span>Gli enzimi</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="04"><span class="num">04</span>I villi</button>
+ <button class="scheda" role="tab" aria-selected="false" data-p="05"><span class="num">05</span>Allenati</button>
+</nav>
+
+<!-- 01 Gli organi -->
+<section id="p-01">
+ <div class="layout con" id="bA" data-intero>
+  <div>
+   <div class="stage film" id="stage1">
+    <button class="comando-scena" id="bInteroA" style="right:8px;top:8px;z-index:3"></button>
+    <button class="comando-scena" id="bResetA" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
+    <button class="comando-scena" id="bPiuA" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
+    <button class="comando-scena" id="bMenoA" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
+    <button class="comando-scena" id="bSpostaA" aria-label="Sposta la vista" title="Sposta la vista" aria-pressed="false" style="right:8px;top:176px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+   </div>
+   <p class="hint solo-pagina">Trascina per ruotare, pizzica o usa la rotella per avvicinarti. Modello ricavato da BodyParts3D, © The Database Center for Life Science, CC BY 4.0. Le parotidi e l'andamento delle anse del tenue sono ricostruiti.</p>
+  </div>
+  <aside data-tendine>
+   <div class="k-sx">
+    <div class="proft parla"><img src="../immagini/prof_t/prof_t_biologo_alimenti.webp" alt="Prof. T biologo"><div class="fumetto" aria-live="polite"><h2 id="infoT1"></h2><p id="infoD1"></p></div></div>
+    <div class="card scelta"><div class="modalita" id="mSolo" role="group" aria-label="Che cosa mostrare"><button data-m="0" aria-pressed="true">Tutto</button><button data-m="1" aria-pressed="false">Solo il canale</button></div></div>
+   </div>
+   <div class="k-dx">
+    <div class="csel solo-intero" id="cr1"><button class="freccia" aria-label="Organo precedente"><span>‹</span></button><span class="cnome"></span><button class="freccia" aria-label="Organo successivo"><span>›</span></button></div>
+    <div class="card solo-pagina"><div class="sect">Il canale digerente</div><div class="chips" id="chips1"></div><div id="grAnn"><div class="sect" style="margin-top:10px">Gli organi annessi</div><div class="chips" id="chips1b"></div></div></div>
+    <details class="tendina" id="tdO"><summary><b>Gioca, dov'è?</b></summary><div class="dentro"><div class="riga-az"><button class="azione primaria" id="bSfO">Comincia</button></div><p class="fb1" id="fbO" aria-live="polite"></p></div></details>
+   </div>
+   <div class="anchor solo-pagina">Il cibo passa solo nel canale. Fegato, pancreas, cistifellea e ghiandole salivari lo aiutano da fuori, versandoci dentro i loro succhi.</div>
+  </aside>
+ </div>
+</section>
+
+<!-- 02 Il viaggio del cibo -->
+<section id="p-02" class="hide">
+ <div class="layout con tempo play" id="bF" data-intero>
+  <div>
+   <div class="stage film" id="stage2">
+    <button class="comando-scena" id="bInteroF" style="right:8px;top:8px;z-index:3"></button>
+    <button class="comando-scena" id="bResetF" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
+    <button class="comando-scena" id="bPiuF" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
+    <button class="comando-scena" id="bMenoF" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
+    <button class="comando-scena" id="bSpostaF" aria-label="Sposta la vista" title="Sposta la vista" aria-pressed="false" style="right:8px;top:176px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+    <div class="film-clock" id="clk2"></div>
+   </div>
+   <div class="k-bar"><button class="azione primaria k-play" id="bPlay2">Riproduci</button><div class="barra"><div class="capitoli" id="cap2"></div><input type="range" id="rg2" min="0" max="8" step="0.005" value="0" aria-label="Dalla bocca al retto"></div></div>
+   <p class="hint solo-pagina">Le pareti sono rese trasparenti e i pezzi di cibo ingranditi. I colori servono a distinguere le sostanze, non sono quelli veri.</p>
+  </div>
+  <aside data-tendine>
+   <div class="k-sx">
+    <div class="proft parla"><img src="../immagini/prof_t/prof_t_biologo_occhiolino_indica.webp" alt="Prof. T biologo"><div class="fumetto" aria-live="polite"><h2 id="infoT2"></h2><p id="infoD2"></p></div></div>
+    <div class="card"><div class="leg"><span><i style="--c:#79bdff"></i>carboidrati</span><span><i style="--c:#ff7f6e"></i>proteine</span><span><i style="--c:#ffd24a"></i>grassi</span><span><i style="--c:#8fce72"></i>fibre</span><span><i style="--c:#d5f0ff"></i>acqua</span></div></div>
+   </div>
+   <div class="k-dx">
+    <div class="csel solo-intero" id="cr2"><button class="freccia" aria-label="Tappa precedente"><span>‹</span></button><span class="cnome"></span><button class="freccia" aria-label="Tappa successiva"><span>›</span></button></div>
+    <details class="tendina"><summary><b>Quanto dura davvero</b></summary><div class="dentro"><div id="tempi"></div><p class="nota" style="margin-top:0">Valori normali negli adulti, misurati con una capsula che trasmette dati. In tutto da 10 a 73 ore. I pasti ricchi di grassi restano più a lungo nello stomaco.</p></div></details>
+    <details class="tendina"><summary><b>Due modi di digerire</b></summary><div class="dentro"><p style="margin:0 0 8px;line-height:1.42"><b>Meccanico.</b> Denti, lingua e muscoli spezzano e rimescolano il cibo. Le sostanze restano le stesse, in pezzi più piccoli.</p><p style="margin:0;line-height:1.42"><b>Chimico.</b> Gli enzimi tagliano le molecole grandi e ne fanno altre più piccole, che possono entrare nel sangue.</p></div></details>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<!-- 03 Gli enzimi -->
+<section id="p-03" class="hide">
+ <div class="layout con play" id="bL" data-intero>
+  <div>
+   <div class="stage film" id="stage3">
+    <button class="comando-scena" id="bInteroL" style="right:8px;top:8px;z-index:3"></button>
+    <button class="comando-scena" id="bResetL" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
+    <button class="comando-scena" id="bPiuL" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
+    <button class="comando-scena" id="bMenoL" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
+    <button class="comando-scena" id="bSpostaL" aria-label="Sposta la vista" title="Sposta la vista" aria-pressed="false" style="right:8px;top:176px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+   </div>
+   <div class="k-bar"><button class="azione primaria k-play" id="bPlay3">Ripeti</button><div class="leg solo-pagina" id="leg3"></div></div>
+   <p class="hint solo-pagina">Gli enzimi hanno la forma vera, ricavata dalle strutture del Protein Data Bank. Amido, proteine e grassi sono modelli semplificati, con molte meno unità del vero. I colori sono inventati.</p>
+  </div>
+  <aside>
+   <div class="k-sx">
+    <div class="proft parla"><img src="../immagini/prof_t/prof_t_biologo_cellula.webp" alt="Prof. T biologo"><div class="fumetto" aria-live="polite"><h2 id="infoT3"></h2><p id="infoD3"></p></div></div>
+    <div class="card scelta"><div class="sect">Sostanza</div><div class="modalita" id="mSos" role="group" aria-label="Sostanza"><button data-m="a" aria-pressed="true">Amido</button><button data-m="p" aria-pressed="false">Proteine</button><button data-m="g" aria-pressed="false">Grassi</button></div>
+     <div class="sect">Luogo</div><div class="modalita" id="mLuo" role="group" aria-label="Luogo"><button data-m="b" aria-pressed="true">Bocca</button><button data-m="s" aria-pressed="false">Stomaco</button><button data-m="i" aria-pressed="false">Tenue</button></div></div>
+   </div>
+   <div class="k-dx">
+    <div class="csel solo-intero" id="cr3"><button class="freccia" aria-label="Luogo precedente"><span>‹</span></button><span class="cnome"></span><button class="freccia" aria-label="Luogo successivo"><span>›</span></button></div>
+    <details class="tendina" open><summary><b>Quaderno</b><i id="somQ"></i></summary><div class="dentro"><table class="tab" id="quaderno"></table><p class="nota" id="fineQ"></p></div></details>
+   </div>
+   <div class="anchor solo-pagina">Un enzima è come una forbice che riconosce una sola forma. Taglia, lascia i pezzi e torna subito al lavoro, senza consumarsi.</div>
+  </aside>
+ </div>
+</section>
+
+<!-- 04 I villi -->
+<section id="p-04" class="hide">
+ <div class="layout con tempo play" id="bV" data-intero>
+  <div>
+   <div class="stage film" id="stage4">
+    <button class="comando-scena" id="bInteroV" style="right:8px;top:8px;z-index:3"></button>
+    <button class="comando-scena" id="bResetV" aria-label="Reset vista" title="Reset vista" style="right:8px;top:50px;z-index:3">&#10226;</button>
+    <button class="comando-scena" id="bPiuV" aria-label="Avvicina" title="Avvicina" style="right:8px;top:92px;z-index:3">+</button>
+    <button class="comando-scena" id="bMenoV" aria-label="Allontana" title="Allontana" style="right:8px;top:134px;z-index:3">&minus;</button>
+    <button class="comando-scena" id="bSpostaV" aria-label="Sposta la vista" title="Sposta la vista" aria-pressed="false" style="right:8px;top:176px;z-index:3"><svg class="icona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+    <div id="righello"><span></span></div>
+   </div>
+   <div class="k-bar"><button class="azione primaria k-play" id="bPlay4">Riproduci</button><div class="barra"><div class="capitoli" id="cap4"></div><input type="range" id="rg4" min="0" max="3" step="0.002" value="0" aria-label="Ingrandimento, dal tubo ai microvilli"></div></div>
+   <p class="hint solo-pagina">Forme modellate, misure vere. Le molecole sono molto ingrandite. I villi sono disegnati solo vicino al punto che si ingrandisce.</p>
+  </div>
+  <aside data-tendine>
+   <div class="k-sx">
+    <div class="proft parla"><img src="../immagini/prof_t/prof_t_biologo_microscopio.webp" alt="Prof. T biologo"><div class="fumetto" aria-live="polite"><h2 id="infoT4"></h2><p id="infoD4"></p></div></div>
+    <div class="card" id="leg4"><div class="leg"><span><i style="--c:#79bdff"></i>zuccheri</span><span><i style="--c:#ff7f6e"></i>amminoacidi</span><span><i style="--c:#ffd24a"></i>grassi</span></div></div>
+   </div>
+   <div class="k-dx">
+    <div class="csel solo-intero" id="cr4"><button class="freccia" aria-label="Meno ingrandito"><span>‹</span></button><span class="cnome"></span><button class="freccia" aria-label="Più ingrandito"><span>›</span></button></div>
+    <details class="tendina" open><summary><b>Quanta superficie</b><i>circa 32 m²</i></summary><div class="dentro"><p style="margin:0 0 8px;line-height:1.42">Le pieghe aumentano la superficie di circa 1,6 volte, villi e microvilli insieme da 60 a 120 volte. Tutto il canale digerente arriva in media a 32 metri quadrati, quasi tutti nell'intestino tenue.</p><p style="margin:0;line-height:1.42">È circa metà di un campo da badminton. Molti libri parlano ancora di un campo da tennis, una stima che le misure del 2014 hanno corretto.</p></div></details>
+   </div>
+   <div class="anchor solo-pagina">Più superficie vuol dire più posto per assorbire. Un tubo liscio della stessa lunghezza non basterebbe.</div>
+  </aside>
+ </div>
+</section>
+
+<section id="p-05" class="hide">
+ <div class="card quiz" id="quiz"></div>
+</section>
+</div>
+
+<script src="../lib/three/three_r187.min.js"></script>
+<script src="../lib/kit_luce.js"></script>
+<script src="../animazioni.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- schede ---- */
+var SUB={'01':'Gira il modello e scegli un organo per scoprire che cosa fa.','02':'Premi Riproduci e segui un boccone dalla bocca al retto. Puoi fermarti, ruotare e ingrandire quando vuoi.','03':'Scegli una sostanza e un luogo, poi guarda quale enzima riesce a tagliarla.','04':'Da un pezzo di intestino fino alla superficie di una cellula, con un unico ingrandimento.','05':'Dieci domande per verificare quello che hai imparato.'};
+function vaiScheda(p){
+ document.querySelectorAll('.scheda').forEach(function(x){x.setAttribute('aria-selected',x.dataset.p===p);});
+ document.querySelectorAll('section[id^="p-"]').forEach(function(s){s.classList.toggle('hide',s.id!=='p-'+p);});
+ $('sub').textContent=SUB[p];centraScheda(document.querySelector('.schede'));
+ if(p!=='02')fermaF();if(p!=='04')ferma4();
+ if(p==='01')iniCorpo();if(p==='02')iniFilm();if(p==='03')iniLab();if(p==='04')iniVilli();if(p==='05'&&!Q.round)avviaQuiz();
+ if(Mo){var v={'01':corpo,'02':film,'03':lab,'04':villi}[p];Mo.attiva(v?v.v:null);}}
+document.querySelectorAll('.scheda').forEach(function(t){t.addEventListener('click',function(){vaiScheda(t.dataset.p);});});
+
+/* tempo di lettura di una spiegazione */
+var MS_CARATTERE=65,MS_BASE=1500;
+function tLettura(t){return Math.max(5000,MS_BASE+t.length*MS_CARATTERE);}
+/* croce della console, le frecce scorrono le voci della scheda */
+function croce(id,vai){var b=$(id).querySelectorAll('.freccia');b[0].onclick=function(){vai(-1);};b[1].onclick=function(){vai(1);};}
+function nomeCroce(id,t){$(id).querySelector('.cnome').textContent=t;}
+/* tendine, aprendone una si chiudono le altre dello stesso gruppo */
+document.querySelectorAll('[data-tendine]').forEach(function(g){g.addEventListener('click',function(e){var m=e.target.closest('summary');if(!m)return;g.querySelectorAll('details').forEach(function(d){if(d!==m.parentNode)d.open=false;});});});
+function chipsHTML(lista,sel){return lista.map(function(p){return '<button class="chip'+(p.id===sel?' attivo':'')+'" data-k="'+p.id+'" style="--chip:'+p.c+'">'+p.n+'</button>';}).join('');}
+
+/* ================= MOTORE 3D =================
+   Un solo disegnatore (renderer) per tutta la pagina: la tela si sposta nella scheda aperta, così il telefono non deve tenere
+   in memoria più scene 3D accese. Ogni scheda è una "vista" con la sua scena e la sua camera.
+   La camera finale è la somma di due parti: B, scelta dalla pagina (per esempio il film che segue il boccone),
+   e U, ciò che ha aggiunto chi guarda ruotando, spostando o ingrandendo. Reset riporta U a zero. */
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));},sm=function(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);},lerp=function(a,b,x){return a+(b-a)*x;};
+function caso(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+var LEGGERO=window.matchMedia&&matchMedia('(pointer:coarse)').matches;   /* telefoni e tablet: meno oggetti */
+var T_VISTA=700;                                                          /* millisecondi per spostare la camera su una parte */
+var Mo=(function(){
+ if(typeof THREE==='undefined')return null;
+ var R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){return null;}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ var cam=new THREE.PerspectiveCamera(36,1,.1,100),cv=R.domElement,att=null,last=performance.now(),sporco=true;
+ function misura(){if(!att)return;var w=att.el.clientWidth,h=att.el.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;
+  att.fit=Math.max(1,(cam.aspect<.95&&innerHeight>innerWidth?(att.fv||.82):(att.fo||1.05))/cam.aspect);sporco=true;}
+ if(window.ResizeObserver){var ro=new ResizeObserver(misura);}else window.addEventListener('resize',misura);
+ function vista(o){
+  var v={el:o.el,scena:new THREE.Scene(),B:o.B,U:{x:0,y:0,z:0,th:0,ph:0,m:1},fit:1,agg:o.agg||null,mano:false,min:o.min||.3,max:o.max||3,lim:o.lim||3,va:null,tocco:null,fv:o.fv,fo:o.fo};
+  KitLuce(R,v.scena,{ambiente:.3,hemi:.3,key:.8,fill:.3,esposizione:.95,ombra:false});
+  /* la camera scivola: base verso b, aggiunte di chi guarda verso zero */
+  v.verso=function(b){var U=v.U;v.va={a:[v.B.x,v.B.y,v.B.z,v.B.rad,v.B.th,v.B.ph,U.x,U.y,U.z,U.th,U.ph,U.m],b:[b.x,b.y,b.z,b.rad,b.th==null?v.B.th+U.th:b.th,b.ph==null?clamp(v.B.ph+U.ph,.2,2.94):b.ph,0,0,0,b.th==null?0:0,0,1],t:performance.now()};
+   if(b.th==null){v.va.a[4]=v.B.th+U.th;v.va.a[5]=clamp(v.B.ph+U.ph,.2,2.94);v.va.a[9]=0;v.va.a[10]=0;}sporco=true;};
+  v.zero=function(){v.va=null;v.U={x:0,y:0,z:0,th:0,ph:0,m:1};sporco=true;};
+  v.zoom=function(f){v.U.m=clamp(v.U.m*f,v.min,v.max);sporco=true;};
+  return v;}
+ function posa(v,t){var B=v.B,U=v.U;
+  if(v.va){var u=reduce?1:clamp((t-v.va.t)/T_VISTA,0,1),k=u*u*(3-2*u),q=v.va.a.map(function(a,i){return a+(v.va.b[i]-a)*k;});
+   B.x=q[0];B.y=q[1];B.z=q[2];B.rad=q[3];B.th=q[4];B.ph=q[5];U.x=q[6];U.y=q[7];U.z=q[8];U.th=q[9];U.ph=q[10];U.m=q[11];if(u>=1)v.va=null;sporco=true;}
+  var d=B.rad*U.m*v.fit,th=B.th+U.th,ph=clamp(B.ph+U.ph,.12,Math.PI-.12),x=B.x+U.x,y=B.y+U.y,z=B.z+U.z;
+  cam.near=d*.02;cam.far=d*30+(v.lontano||0);cam.updateProjectionMatrix();
+  cam.position.set(x+d*Math.sin(ph)*Math.sin(th),y+d*Math.cos(ph),z+d*Math.sin(ph)*Math.cos(th));cam.lookAt(x,y,z);v.d=d;}
+ function sposta(dx,dy){var v=att,k=v.B.rad*v.U.m*v.fit*.65/Math.max(200,v.el.clientHeight),th=v.B.th+v.U.th,ph=v.B.ph+v.U.ph,L=v.lim*Math.min(1,v.B.rad/4);
+  v.U.x=clamp(v.U.x-dx*k*Math.cos(th),-L,L);v.U.z=clamp(v.U.z+dx*k*Math.sin(th),-L,L);v.U.y=clamp(v.U.y+dy*k*Math.sin(ph),-L*1.4,L*1.4);}
+ var ptr=new Map(),pd=0,mosso=0,t0=0;
+ cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1)mosso=0;t0=performance.now();});
+ cv.addEventListener('contextmenu',function(e){e.preventDefault();});
+ cv.addEventListener('pointermove',function(e){if(!ptr.has(e.pointerId)||!att)return;var o=ptr.get(e.pointerId),n=[e.clientX,e.clientY],dx=n[0]-o[0],dy=n[1]-o[1],U=att.U;
+  if(ptr.size===1){mosso+=Math.abs(dx)+Math.abs(dy);if(mosso<4)return ptr.set(e.pointerId,n);att.va=null;
+   if(att.mano||e.shiftKey||e.buttons===2)sposta(dx,dy);else{U.th-=dx*.008;U.ph=clamp(att.B.ph+U.ph-dy*.008,.2,Math.PI-.2)-att.B.ph;}}
+  else if(ptr.size===2){att.va=null;sposta(dx/2,dy/2);}
+  ptr.set(e.pointerId,n);
+  if(ptr.size===2){var a=Array.from(ptr.values()),d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd)U.m=clamp(U.m*pd/d,att.min,att.max);pd=d;mosso+=10;}
+  sporco=true;});
+ var su=function(e){var era=ptr.size;ptr.delete(e.pointerId);pd=0;if(e.type==='pointerup'&&era===1&&mosso<6&&performance.now()-t0<500&&att&&att.tocco){
+   var r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);att.tocco(ray);}};
+ var ray=new THREE.Raycaster(),v2=new THREE.Vector2();
+ cv.addEventListener('pointerup',su);cv.addEventListener('pointercancel',su);
+ cv.addEventListener('wheel',function(e){e.preventDefault();if(!att)return;att.U.m=clamp(att.U.m*(1+e.deltaY*.001),att.min,att.max);sporco=true;},{passive:false});
+ (function giro(now){requestAnimationFrame(giro);var t=performance.now(),dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;
+  if(!att||att.el.offsetParent===null&&!att.el.closest('.intero'))return;
+  if(att.agg&&att.agg(dt))sporco=true;if(att.va)sporco=true;if(!sporco)return;sporco=false;posa(att,t);if(att.dopo)att.dopo(cam);R.render(att.scena,cam);})();
+ return {R:R,cam:cam,vista:vista,ridisegna:function(){sporco=true;},misura:misura,
+  attiva:function(v){if(att===v)return misura();if(ro&&att)ro.unobserve(att.el);att=v;if(!v)return;v.el.insertBefore(cv,v.el.firstChild);if(ro)ro.observe(v.el);misura();sporco=true;}};
+})();
+function senza3D(el){el.insertAdjacentHTML('beforeend','<div class="fail">Questo browser non riesce a mostrare la scena 3D. Il testo e gli esercizi funzionano lo stesso.</div>');}
+/* collega i cinque comandi della vista di una scheda */
+function comandi(k,blocco,v,reset){
+ schermoIntero($(blocco),$('bIntero'+k),function(){setTimeout(function(){Mo.misura();},30);});
+ $('bReset'+k).onclick=reset;$('bPiu'+k).onclick=function(){v.zoom(.8);};$('bMeno'+k).onclick=function(){v.zoom(1.25);};
+ $('bSposta'+k).onclick=function(){v.mano=!v.mano;this.setAttribute('aria-pressed',v.mano);};}
+
+/* ---- lettura dei modelli .bin (4 byte con la lunghezza, indice in JSON, poi i dati) ---- */
+var LINEARE=[];for(var li=0;li<256;li++){var lc=li/255;LINEARE[li]=lc<=.04045?lc/12.92:Math.pow((lc+.055)/1.055,2.4);}
+function leggiBin(file){return fetch(file).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(buf){
+  var nj=new DataView(buf).getUint32(0,true),M=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,nj))),o=4+nj,q4=function(n){return (n+3)&~3;},G={};
+  M.parti.forEach(function(p){
+   var q=new Int16Array(buf,o,p.nv*3);o+=q4(p.nv*6);var nn=new Int8Array(buf,o,p.nv*3);o+=q4(p.nv*3);var cc=new Uint8Array(buf,o,p.nv*3);o+=q4(p.nv*3);var ix=new Uint16Array(buf,o,p.ni);o+=q4(p.ni*2);
+   var P=new Float32Array(p.nv*3),N=new Float32Array(p.nv*3),C=new Float32Array(p.nv*3),k;
+   for(k=0;k<p.nv*3;k++){var a=k%3;P[k]=p.k?q[k]/32767*p.k:M.min[a]+(q[k]+32767)/65534*(M.max[a]-M.min[a]);N[k]=nn[k]/127;C[k]=LINEARE[cc[k]];}
+   var ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(P,3));ge.setAttribute('normal',new THREE.BufferAttribute(N,3));ge.setAttribute('color',new THREE.BufferAttribute(C,3));ge.setIndex(new THREE.BufferAttribute(ix,1));
+   var S=new Float32Array(p.nv);if(p.s){var qs=new Uint16Array(buf,o,p.nv);o+=q4(p.nv*2);for(k=0;k<p.nv;k++)S[k]=qs[k]/65535*M.smax;}
+   ge.setAttribute('aS',new THREE.BufferAttribute(S,1));ge.userData=p;G[p.n]=ge;});
+  if(M.np)M.percorso=new Float32Array(buf,o,M.np*5);M.G=G;return M;});}
+/* piccoli rilievi e variazioni di colore del tessuto, calcolati dalla scheda grafica */
+function TESSUTO(m,scala,forza,extra){var k=(scala||1.2).toFixed(2),f=(forza==null?.55:forza).toFixed(2);m.onBeforeCompile=function(s){
+ s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOP=position*'+k+';');
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOP;uniform mat3 normalMatrix;\nfloat h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}\nfloat tes(vec3 p){return n3(p*16.+40.)*.6+n3(p*36.8+90.)*.4;}')
+  .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float e=.012,h0=tes(vOP);vec3 gd=vec3(tes(vOP+vec3(e,0,0)),tes(vOP+vec3(0,e,0)),tes(vOP+vec3(0,0,e)))-h0;normal=normalize(normal-normalMatrix*gd*'+f+');}')
+  .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=.9+.2*tes(vOP*.6+3.);');
+ if(extra)extra(s);};
+ m.customProgramCacheKey=function(){return 'tessuto'+k+f+(extra?extra.nome||'x':'');};return m;}
+function carne(c,o){o=o||{};var op=o.op==null?1:o.op;return new THREE.MeshPhysicalMaterial({color:c,vertexColors:!!o.vc,sheen:.4,sheenRoughness:.55,sheenColor:0xffd9cc,clearcoat:o.cc==null?.45:o.cc,clearcoatRoughness:.25,roughness:o.r==null?.46:o.r,transparent:op<1,opacity:op,side:o.side||THREE.FrontSide,depthWrite:op>=1});}
+var digerente=Mo?leggiBin('modelli/digerente.bin'):null;
+function avvisoCarico(el,t){var a=document.createElement('div');a.className='film-clock carico';a.textContent=t||'Carico il modello…';el.appendChild(a);return a;}
+var ERR_CARICO='Il modello non si è caricato. Controlla la connessione e ricarica la pagina.';
+
+/* ================= 01 GLI ORGANI ================= */
+/* pezzi del modello che formano ogni voce; g 'c' canale, 'a' organi annessi, 'x' solo per orientarsi */
+var ORG={
+ bocca:{n:'Bocca',g:'c',c:'#e58f9a',p:['lingua','denti_s_l','denti_s_r','denti_i_l','denti_i_r','gengiva_s_l','gengiva_s_r','gengiva_i_l','gengiva_i_r','mandibola_l','mandibola_r'],d:'I denti tagliano e triturano il cibo, la lingua lo mescola alla saliva. Si forma il bolo, un boccone morbido pronto da inghiottire. Un adulto ha 32 denti, qui mancano i quattro denti del giudizio.'},
+ faringe:{n:'Faringe',g:'c',c:'#d4605a',p:['faringe','epiglottide'],d:'Il passaggio tra bocca ed esofago, usato anche dall\'aria. Mentre inghiottiamo una piccola linguetta, l\'epiglottide, si abbassa e chiude la via verso i polmoni.'},
+ esofago:{n:'Esofago',g:'c',c:'#e08a7c',p:['esofago'],d:'Un tubo muscolare lungo circa 25 cm, dietro la trachea. I suoi muscoli si stringono dietro al bolo e lo spingono giù, è la peristalsi.'},
+ stomaco:{n:'Stomaco',g:'c',c:'#ee9aa2',p:['stomaco'],d:'Una sacca elastica di muscoli. Rimescola il cibo con il succo gastrico, che contiene acido cloridrico e pepsina, e lo trasforma in una crema chiamata chimo. Il muco protegge la parete dall\'acido.'},
+ duodeno:{n:'Duodeno',g:'c',c:'#f0b36a',p:['duodeno'],d:'Il primo tratto dell\'intestino tenue, circa 25 cm a forma di C. Qui arrivano la bile e il succo del pancreas. Sta dietro al colon, toccalo nell\'elenco per vederlo.'},
+ tenue:{n:'Digiuno e ileo',g:'c',c:'#f2a08f',p:['tenue'],d:'Il resto dell\'intestino tenue. In una persona viva il tenue è lungo circa 3 metri e largo 2 o 3 cm. Qui finisce la digestione e le sostanze nutritive passano nel sangue e nella linfa.'},
+ colon:{n:'Cieco e colon',g:'c',c:'#d99a70',p:['colonA','colonT','colonD','tenie'],d:'La parte principale dell\'intestino crasso, più corto ma più largo del tenue. Assorbe acqua e sali e ospita moltissimi batteri utili. Le strisce chiare sono fasci di muscolo, le tenie.'},
+ appendice:{n:'Appendice',g:'c',c:'#e3a78f',p:['appendice'],d:'Un tubicino chiuso in fondo, attaccato al cieco, lungo circa 7 o 8 cm. Il cibo non ci passa. Contiene tessuto del sistema immunitario.'},
+ retto:{n:'Retto',g:'c',c:'#c97b66',p:['retto'],d:'L\'ultimo tratto del canale. Raccoglie le feci finché vengono eliminate attraverso l\'ano.'},
+ salivari:{n:'Ghiandole salivari',g:'a',c:'#f0c08a',p:['parotidi','sottomandibolari','sottolinguali'],d:'Tre coppie principali, parotidi, sottomandibolari e sottolinguali. Producono da 1 a 1,5 litri di saliva al giorno, che bagna il cibo e comincia a digerire l\'amido.'},
+ fegato:{n:'Fegato',g:'a',c:'#b8604f',p:['fegato'],d:'La ghiandola più grande del corpo, quasi un chilo e mezzo. Produce la bile e riceve dall\'intestino il sangue carico di sostanze nutritive, che trasforma, conserva e distribuisce.'},
+ cistifellea:{n:'Cistifellea',g:'a',c:'#9cc06a',p:['cistifellea','vie_biliari'],d:'Una piccola sacca sotto il fegato. Conserva e concentra la bile e la versa nel duodeno quando arrivano i grassi. In verde anche i condotti della bile.'},
+ pancreas:{n:'Pancreas',g:'a',c:'#f2cf7e',p:['pancreas'],d:'Una ghiandola dietro lo stomaco. Manda nel duodeno un succo con enzimi per carboidrati, proteine e grassi e con bicarbonato, che neutralizza l\'acido dello stomaco. Produce anche l\'insulina.'}};
+var CANALE=['bocca','faringe','esofago','stomaco','duodeno','tenue','colon','appendice','retto'],ANNESSI=['salivari','fegato','cistifellea','pancreas'];
+var DI={};Object.keys(ORG).forEach(function(k){ORG[k].p.forEach(function(p){DI[p]=k;});});
+var S1={sel:null,solo:false,sf:null},corpo=null;
+var B1={x:0,y:.08,z:0,th:.22,ph:1.5,rad:12.5};
+function Corpo(el){
+ var v=Mo.vista({el:el,B:Object.assign({},B1),min:.18,max:1.6,lim:4,fv:.62,fo:.9}),parti={},pronto=false,centri={},av=avvisoCarico(el);
+ digerente.then(function(M){
+  Object.keys(M.G).forEach(function(n){var id=DI[n]||'ctx',m=TESSUTO(carne(0xffffff,{vc:1,side:n==='faringe'?THREE.DoubleSide:THREE.FrontSide,r:/denti/.test(n)?.28:.46}),2.2,/denti|mandib|ioide|trachea|laringe/.test(n)?.12:.42);
+   var me=new THREE.Mesh(M.G[n],m);me.userData.id=id;v.scena.add(me);(parti[id]=parti[id]||[]).push(me);
+   if(id!=='ctx'){me.geometry.computeBoundingBox();(centri[id]=centri[id]||new THREE.Box3()).union(me.geometry.boundingBox);}});
+  av.remove();pronto=true;stile();if(S1.sel)inquadra(S1.sel);}).catch(function(){av.textContent=ERR_CARICO;});
+ function stile(){Object.keys(parti).forEach(function(k){var on=S1.sel===k,nasc=S1.solo&&(k==='ctx'||ORG[k].g==='a')&&!on;
+   parti[k].forEach(function(o){var m=o.material,b=k==='ctx'?(S1.sel?.06:1):S1.sel&&!on?.1:1;o.visible=!nasc;m.opacity=b;var tr=b<1;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true;}m.depthWrite=!tr;o.renderOrder=on?0:1;
+    m.emissive.setHex(0);if(on)m.emissive.setRGB(.05,.03,.03);});});Mo.ridisegna();}
+ var DIETRO={duodeno:2.7,pancreas:2.75,appendice:.1,cistifellea:.15,retto:1.1,bocca:.5,faringe:2.2,salivari:.9};
+ function inquadra(id){if(!pronto)return;if(!id)return v.verso(B1);var b=centri[id],s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());v.verso({x:c.x,y:c.y,z:c.z,rad:clamp(Math.max(s.x*1.15,s.y)*2+1.1,2.6,10),th:DIETRO[id]==null?.25:DIETRO[id],ph:1.45});}
+ v.tocco=function(ray){if(!pronto)return;var L=[];Object.keys(parti).forEach(function(k){if(k!=='ctx')parti[k].forEach(function(o){if(o.visible)L.push(o);});});
+  var h=ray.intersectObjects(L,false),x=h.filter(function(q){return q.object.userData.id===S1.sel;})[0]||h[0];tocca1(x?x.object.userData.id:null);};
+ return {v:v,stile:stile,inquadra:inquadra};}
+function info1(){var p=S1.sel&&ORG[S1.sel];
+ $('infoT1').textContent=S1.sf&&!S1.sf.ok?'Dov\'è?':p?p.n:'L\'apparato digerente';
+ $('infoD1').textContent=S1.sf&&!S1.sf.ok?'Trova '+S1.sf.nome+' e toccalo nel modello.':p?p.d:'Un tubo lungo parecchi metri, dalla bocca all\'ano, con alcune ghiandole intorno. Tocca un organo nel modello o nell\'elenco per scoprire che cosa fa. Poi prova la modalità console.';
+ nomeCroce('cr1',p?p.n:'Scegli un organo');}
+function lista1(){[['chips1',CANALE],['chips1b',ANNESSI]].forEach(function(x){$(x[0]).innerHTML=chipsHTML(x[1].map(function(k){return {id:k,n:ORG[k].n,c:ORG[k].c};}),S1.sel);});}
+function scegli1(id){S1.sel=id;lista1();info1();if(corpo){corpo.stile();corpo.inquadra(id);}}
+/* un tocco sul modello: durante la sfida è una risposta, altrimenti sceglie l'organo */
+function tocca1(id){if(S1.sf&&!S1.sf.ok){if(!id)return;if(id===S1.sf.id){S1.sf.ok=true;S1.punti=(S1.punti||0)+1;scegli1(id);$('fbO').innerHTML='<b class="si">Esatto.</b> Organi trovati '+S1.punti+'.';$('bSfO').textContent='Un altro organo';}
+  else{$('fbO').innerHTML='<b class="no">Questo è '+ARTI[id]+'.</b> Riprova.';}return;}
+ scegli1(id&&S1.sel!==id?id:null);}
+var ARTI={bocca:'la bocca',faringe:'la faringe',esofago:'l\'esofago',stomaco:'lo stomaco',duodeno:'il duodeno',tenue:'l\'intestino tenue',colon:'il colon',appendice:'l\'appendice',retto:'il retto',salivari:'una ghiandola salivare',fegato:'il fegato',cistifellea:'la cistifellea',pancreas:'il pancreas'};
+function sfidaO(){var K=Object.keys(ARTI).filter(function(k){return k!==S1.ultimo&&!(S1.solo&&ORG[k].g==='a');}),id=K[Math.floor(Math.random()*K.length)];S1.ultimo=id;S1.sf=null;scegli1(null);S1.sf={id:id,nome:ARTI[id],ok:false};info1();
+ $('fbO').textContent='Cerca '+ARTI[id]+'. Alcuni organi si vedono solo girando il modello.';$('bSfO').textContent='Cambia organo';}
+function iniCorpo(){if(corpo)return;if(!Mo)return senza3D($('stage1'));corpo=Corpo($('stage1'));comandi('A','bA',corpo.v,function(){if(!S1.sf||S1.sf.ok)scegli1(null);corpo.v.verso(B1);});}
+['chips1','chips1b'].forEach(function(c){$(c).addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;S1.sf=null;$('fbO').textContent='';scegli1(S1.sel===b.dataset.k?null:b.dataset.k);});});
+croce('cr1',function(d){var L=CANALE.concat(S1.solo?[]:ANNESSI),i=L.indexOf(S1.sel);S1.sf=null;scegli1(L[i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length]);});
+$('mSolo').addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(!b)return;S1.solo=b.dataset.m==='1';Array.prototype.forEach.call($('mSolo').children,function(x){x.setAttribute('aria-pressed',x===b);});
+ if(S1.solo&&S1.sel&&ORG[S1.sel].g==='a')scegli1(null);else if(corpo)corpo.stile();$('grAnn').classList.toggle('hide',S1.solo);});
+$('bSfO').onclick=sfidaO;
+
+/* ================= 02 IL VIAGGIO DEL CIBO =================
+   Una sola linea del tempo x, da 0 a 8: la parte intera è la tappa, la parte decimale quanto se n'è percorso.
+   Ogni tappa dura quanto serve per leggere la sua spiegazione. Le durate vere sono nella tendina, qui sarebbero ore. */
+var RITMO_VIAGGIO=.75;   /* più piccolo, più veloce */
+var COLN={a:'#79bdff',p:'#ff7f6e',g:'#ffd24a',f:'#8fce72',w:'#d5f0ff'};   /* carboidrati, proteine, grassi, fibre, acqua: colori inventati, uguali in tutte le schede */
+var TAP=[
+ {n:'Bocca',b:'Bocca',c:'#e58f9a',h:'',d:'I denti triturano il cibo e la saliva lo bagna. Un enzima della saliva, l\'amilasi, comincia a spezzare l\'amido. Metà della bocca è nascosta per guardare dentro.'},
+ {n:'Deglutizione',b:'Gola',c:'#d4605a',h:'Pochi secondi',d:'La lingua spinge indietro il bolo. La laringe sale e l\'epiglottide si abbassa come un coperchio sulla trachea, così il cibo prende la strada giusta.'},
+ {n:'Esofago',b:'Esofago',c:'#e08a7c',h:'Pochi secondi',d:'I muscoli si stringono dietro al bolo e lo spingono verso lo stomaco. È la peristalsi, e funziona anche da sdraiati perché non è la gravità a far scendere il cibo.'},
+ {n:'Stomaco',b:'Stomaco',c:'#ee9aa2',h:'Di solito da 2 a 5 ore',d:'Le pareti rimescolano il cibo e le ghiandole versano il succo gastrico. L\'acido uccide molti batteri e srotola le proteine, la pepsina le taglia. Il cibo diventa chimo.'},
+ {n:'Duodeno',b:'Duodeno',c:'#f0b36a',h:'',d:'Il chimo esce dallo stomaco poco alla volta. La cistifellea versa la bile, in verde, e il pancreas il suo succo ricco di enzimi, in giallo chiaro. L\'acido viene neutralizzato.'},
+ {n:'Digiuno e ileo',b:'Tenue',c:'#f2a08f',h:'Di solito da 2 a 6 ore in tutto il tenue',d:'Il cibo è ormai ridotto a piccole molecole, che attraversano la parete dell\'intestino. Zuccheri e amminoacidi vanno al fegato con il sangue, quasi tutti i grassi partono con la linfa.'},
+ {n:'Intestino crasso',b:'Crasso',c:'#d99a70',h:'Di solito da 10 a 59 ore',d:'Restano soprattutto fibre e acqua. L\'acqua torna nel sangue e i batteri, i bastoncini verdi, si nutrono di una parte delle fibre e producono sostanze utili, come la vitamina K.'},
+ {n:'Retto',b:'Retto',c:'#c97b66',h:'',d:'Ciò che non è stato digerito, insieme a molti batteri, forma le feci. Il retto le raccoglie finché vengono eliminate attraverso l\'ano.'}];
+var NT=TAP.length,Fx={x:0,play:false},film=null,ultT=-1;
+var tappaDi=function(x){return Math.min(NT-1,Math.floor(x+1e-6));};
+/* dove si trova il cibo lungo il canale (in decimetri dalle labbra) e quanto è sparso, all'inizio e alla fine di ogni tappa */
+var DOVE=[[.42,.2],[.5,.12],[1.42,.14],[4.55,.15],[6.0,.6],[8.3,.75],[35.7,2.0],[43.7,.95],[45.0,.45]];
+function Film(el){
+ var v=Mo.vista({el:el,B:{x:0,y:3.3,z:.2,th:1.3,ph:1.4,rad:3.4},min:.3,max:3,lim:4,fv:.84,fo:.95}),S=v.scena,av=avvisoCarico(el),M=null,parti={},T=0,rnd=caso(5),ult=-1;
+ var UN={uS:{value:0},uW:{value:.2},uT:{value:0}};
+ /* onda di muscoli: la parete si allarga attorno al cibo e si stringe dove serve. Il tipo di movimento cambia da organo a organo */
+ var ONDA={esofago:'.06*gg(aS-uS,.10)-.055*gg(aS-uS+.24,.10)',
+  stomaco:'.03-.15*smoothstep(5.1,6.,aS)*(1.-.5*smoothstep(6.0,6.6,aS))*pow(max(0.,sin(aS*4.2-uT*1.15)),8.)',
+  tenue:'gg(aS-uS,uW*1.3+.3)*(.018-.05*pow(max(0.,sin(aS*11.+1.57*sign(sin(uT*.9)))),4.)*abs(sin(uT*.9)))',
+  colon:'gg(aS-uS,uW*1.3+.4)*-.05*pow(max(0.,sin(aS*3.-uT*.8)),4.)'};
+ function velo(tipo){var f=function(s){Object.assign(s.uniforms,UN);
+   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float aS;uniform float uS,uW,uT;\nfloat gg(float d,float w){return exp(-d*d/(2.*w*w));}');
+   if(tipo)s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=objectNormal*('+ONDA[tipo]+');');
+   s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','if(opacity<.97){float bo=1.-abs(dot(normal,normalize(vViewPosition)));diffuseColor.a*=clamp(.55+1.5*bo*bo,0.,1.6);}\n#include <opaque_fragment>');};
+  f.nome='velo'+(tipo||'');return f;}
+ var TIPO={esofago:'esofago',stomaco:'stomaco',duodeno:'tenue',tenue:'tenue',colonA:'colon',colonT:'colon',colonD:'colon',retto:'colon'};
+ /* opacità di ogni pezzo nelle otto tappe; ciò che non è nominato resta un velo appena visibile */
+ var TESTA={denti_s_r:1,denti_i_r:1,gengiva_s_r:1,gengiva_i_r:1,mandibola_r:1,denti_s_l:0,denti_i_l:0,gengiva_s_l:0,gengiva_i_l:0,mandibola_l:0,lingua:1,faringe:.42,epiglottide:1,laringe:.5,trachea:.55,ioide:.6,esofago:.5,parotidi:.3,sottomandibolari:.9,sottolinguali:.9};
+ var OP=[TESTA,Object.assign({},TESTA,{parotidi:.12,sottomandibolari:.4,sottolinguali:.4}),
+  {esofago:.5,stomaco:.34,trachea:.3,laringe:.3,faringe:.25,fegato:.08},{stomaco:.46,esofago:.35,duodeno:.35,fegato:.05,pancreas:.12},
+  {duodeno:.5,stomaco:.36,pancreas:.5,cistifellea:.75,vie_biliari:.95,fegato:.12,tenue:.12,colonT:.05,tenie:.03,colonA:.06},{tenue:.4,duodeno:.35,fegato:.4,stomaco:.12,colonA:.1,colonT:.08,colonD:.1,tenie:.04},
+  {colonA:.46,colonT:.46,colonD:.46,tenie:.4,retto:.36,appendice:.6,tenue:.07,fegato:.05},{retto:.48,colonD:.36,tenie:.2,tenue:.05}];
+ var VELI={bocca:.14};
+ /* camera di ogni tappa */
+ var CAM=[{x:0,y:3.33,z:.18,th:1.12,ph:1.33,rad:2.7},{x:0,y:3.05,z:.12,th:1.42,ph:1.45,rad:3.3},{segui:1,th:.95,ph:1.42,rad:4.2},{x:.32,y:-.3,z:.25,th:.3,ph:1.42,rad:4.4},{x:-.1,y:-.78,z:.15,th:-.12,ph:1.4,rad:4.1},{x:0,y:-1.55,z:.1,th:.18,ph:1.45,rad:7},{x:0,y:-1.95,z:0,th:.15,ph:1.45,rad:7.2},{x:0,y:-2.85,z:-.5,th:.75,ph:1.45,rad:4.4}];
+ /* ---- percorso: 2400 punti equidistanti con il loro sistema di riferimento ---- */
+ var NL=2400,LP=new Float32Array(NL*3),LU=new Float32Array(NL*3),LW=new Float32Array(NL*3),LR=new Float32Array(NL),smax=1;
+ function traccia(){var q=M.percorso,n=M.np,i,j=0;smax=q[(n-1)*5+4];
+  for(i=0;i<NL;i++){var s=i/(NL-1)*smax;while(j<n-2&&q[(j+1)*5+4]<s)j++;var a=j*5,b=a+5,u=clamp((s-q[a+4])/(q[b+4]-q[a+4]),0,1);for(var k=0;k<3;k++)LP[i*3+k]=lerp(q[a+k],q[b+k],u);LR[i]=lerp(q[a+3],q[b+3],u);}
+  var t=new THREE.Vector3(),u0=new THREE.Vector3(1,0,0),w=new THREE.Vector3();
+  for(i=0;i<NL;i++){var i0=Math.max(0,i-1),i1=Math.min(NL-1,i+1);t.set(LP[i1*3]-LP[i0*3],LP[i1*3+1]-LP[i0*3+1],LP[i1*3+2]-LP[i0*3+2]).normalize();u0.addScaledVector(t,-u0.dot(t)).normalize();w.crossVectors(t,u0);u0.toArray(LU,i*3);w.toArray(LW,i*3);}}
+ var pt=new THREE.Vector3();
+ function punto(s,r,f,out){var i=clamp(Math.round(s/smax*(NL-1)),0,NL-1),a=i*3,q=r*LR[i],c=Math.cos(f)*q,d=Math.sin(f)*q;return out.set(LP[a]+LU[a]*c+LW[a]*d,LP[a+1]+LU[a+1]*c+LW[a+1]*d,LP[a+2]+LU[a+2]*c+LW[a+2]*d);}
+ /* ---- il cibo ---- */
+ var N=LEGGERO?300:460,pez=[],gp=new THREE.IcosahedronGeometry(1,1),pp=gp.attributes.position;
+ for(var i=0;i<pp.count;i++){pt.fromBufferAttribute(pp,i);pt.multiplyScalar(.82+.3*Math.abs(Math.sin(pt.x*3.1+pt.y*4.7+pt.z*2.3)));pp.setXYZ(i,pt.x,pt.y,pt.z);}gp.computeVertexNormals();
+ var cibo=new THREE.InstancedMesh(gp,new THREE.MeshPhysicalMaterial({roughness:.5,clearcoat:.5,clearcoatRoughness:.3}),N);cibo.frustumCulled=false;S.add(cibo);
+ var TT=['a','a','a','p','p','g','g','f','f','w'],col={},cc=new THREE.Color(),chimo=new THREE.Color('#d9b878'),feci=new THREE.Color('#6b4526');Object.keys(COLN).forEach(function(k){col[k]=new THREE.Color(COLN[k]);});
+ for(i=0;i<N;i++){var tp=TT[i%TT.length],g=(rnd()+rnd()+rnd())/1.5-1;
+  pez.push({t:tp,u:g,r:Math.sqrt(rnd())*.82,f:rnd()*6.283,k:.7+rnd()*.7,w:rnd()*6.28,a:tp==='f'?9:tp==='w'?6.05+rnd()*.85:5.04+rnd()*.84,rx:rnd()*6,ry:rnd()*6});}
+ /* ---- succhi digestivi e batteri ---- */
+ var NG=LEGGERO?90:150,succo=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),new THREE.MeshPhysicalMaterial({roughness:.15,clearcoat:1,transparent:true,opacity:.92}),NG),go=[];succo.frustumCulled=false;S.add(succo);
+ for(i=0;i<NG;i++)go.push({f:rnd(),k:rnd(),x:rnd()-.5,y:rnd()-.5,z:rnd()-.5,v:0});
+ var NB=LEGGERO?50:90,batt=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.011,.03,4,8),new THREE.MeshPhysicalMaterial({color:0x3f9f4f,roughness:.5}),NB),bt=[];batt.frustumCulled=false;S.add(batt);
+ for(i=0;i<NB;i++)bt.push({u:rnd()*2-1,r:.35+.55*rnd(),f:rnd()*6.28,a:rnd()*6,b:rnd()*6});
+ var VB=[],VP=[],GS=[],FE=new THREE.Vector3(-.3,-.25,.25),parete=null;
+ function via(L,u,out){var a=u*(L.length-1),j=Math.min(L.length-2,Math.floor(a));return out.copy(L[j]).lerp(L[j+1],a-j);}
+ var V3=function(x,y,z){return new THREE.Vector3(x,y,z);};
+ var masc=new THREE.Group(),lar=new THREE.Group(),epi=new THREE.Group();masc.position.set(0,3.72,-.2);epi.position.set(0,2.86,-.06);S.add(masc);S.add(lar);lar.add(epi);
+ var INM=/^(denti_i|gengiva_i|mandibola|sottomand|sottoling|lingua)/,INL=/^(laringe|trachea|ioide)$/;
+ digerente.then(function(m){M=m;traccia();
+  Object.keys(M.G).forEach(function(n){var ma=carne(0xffffff,{vc:1,op:.5,side:n==='faringe'||/_r$/.test(n)?THREE.DoubleSide:THREE.FrontSide});TESSUTO(ma,2.2,/denti|mandib|ioide|trachea|laringe/.test(n)?.12:.36,velo(TIPO[n]));
+   var me=new THREE.Mesh(M.G[n],ma);me.frustumCulled=false;me.renderOrder=/fegato/.test(n)?6:/colon|tenie/.test(n)?5:4;me.userData.o=0;
+   var g=INM.test(n)?masc:INL.test(n)?lar:n==='epiglottide'?epi:S;g.add(me);if(g===masc)me.position.copy(masc.position).negate();if(g===epi)me.position.copy(epi.position).negate();parti[n]=me;});
+  /* condotti della bile e del pancreas, dai punti del modello */
+  VB=[V3(-.45,-.54,.4),V3(-.3,-.42,.22),V3(-.24,-.5,.12),V3(-.3,-.75,-.02),V3(-.44,-1.0,.02)];VP=[V3(.55,-.62,-.02),V3(.2,-.7,.05),V3(-.1,-.85,.12),V3(-.44,-1.0,.02)];
+  GS=[['parotidi',V3(.5,3.43,-.28),V3(.34,3.5,.3)],['parotidi',V3(-.5,3.43,-.28),V3(-.34,3.5,.3)],['s',V3(-.2,3.25,.12),V3(-.06,3.36,.42)],['s',V3(.2,3.25,.12),V3(.06,3.36,.42)]];
+  parete=M.G.stomaco.attributes.position;av.remove();ult=-1;aggFilm();Mo.ridisegna();}).catch(function(){av.textContent=ERR_CARICO;});
+ var ma4=new THREE.Matrix4(),qu=new THREE.Quaternion(),eu=new THREE.Euler(),sc=new THREE.Vector3(),p2=new THREE.Vector3();
+ function metti(im,i,p,k){ma4.compose(p,qu,sc.setScalar(k));im.setMatrixAt(i,ma4);}
+ function cam(x){var c=tappaDi(x),u=x-c,A=CAM[Math.max(0,c-1)],Z=CAM[c],k=c?sm(0,.22,u):1,s=sAt(x).s,q=function(C){return C.segui?punto(Math.max(1.5,Math.min(5,s)),0,0,new THREE.Vector3()):C;},a=q(A),z=q(Z),B=v.B;
+  B.x=lerp(a.x,z.x,k);B.y=lerp(a.y,z.y,k);B.z=lerp(a.z,z.z,k);B.th=lerp(A.th,Z.th,k);B.ph=lerp(A.ph,Z.ph,k);B.rad=lerp(A.rad,Z.rad,k);}
+ function sAt(x){var c=tappaDi(x),u=clamp(x-c,0,1),a=DOVE[c],b=DOVE[c+1],k=c===0?sm(.8,1,u):c===1?sm(.3,.95,u):c===3?(u<.2?.28*sm(0,.2,u):.28+.72*sm(.45,1,u)):c===2?u:u;
+  var kw=c===3?sm(.08,.4,u):k;return {c:c,u:u,s:lerp(a[0],b[0],k),w:lerp(a[1],b[1],kw)};}
+ v.agg=function(dt){
+  if(!M)return false;if(!reduce||Fx.play)T+=dt;
+  if(Fx.play){var c0=tappaDi(Fx.x);Fx.x=Math.min(NT,Fx.x+dt*1000/(tLettura(TAP[c0].d)*RITMO_VIAGGIO));if(Fx.x>=NT)Fx.play=false;battitoF();}
+  var q=sAt(Fx.x),c=q.c,u=q.u,i,s,o;UN.uS.value=q.s;UN.uW.value=q.w;UN.uT.value=T;
+  Object.keys(parti).forEach(function(n){var me=parti[n],b=OP[c][n];if(b==null)b=c<2?(/fegato|stomaco|colon|tenue|retto|tenie|duodeno|pancreas|cist|vie|append/.test(n)?0:.1):(DI[n]==='bocca'||/mandib|ioide|salivari/.test(n)?.1:/colon|tenie|tenue/.test(n)?.07:.06);
+   var d=b-me.userData.o;me.userData.o=Math.abs(d)<.004||ult<0?b:me.userData.o+d*(1-Math.exp(-dt/.22));var op=me.userData.o,m=me.material,tr=op<.97;me.visible=op>.012;m.opacity=op;if(m.transparent!==tr){m.transparent=tr;m.needsUpdate=true;}m.depthWrite=!tr;});ult=c;
+  cam(Fx.x);
+  /* mandibola che mastica, poi laringe ed epiglottide che chiudono la trachea */
+  var mast=c===0?.17*(.5-.5*Math.cos(T*5.2))*(1-sm(.8,.95,u))+.01:0;masc.rotation.x=mast;
+  var giu=c===1?sm(.34,.5,u)*(1-sm(.85,1,u)):0;lar.position.y=.13*giu;epi.rotation.x=-1.75*giu;
+  /* cibo */
+  var gr=c===0?lerp(.05,.03,sm(0,.9,u)):c<3?.03:c===3?lerp(.032,.021,u):c===4?.019:c===5?.019:c===6?.034:.046;
+  for(i=0;i<N;i++){o=pez[i];var k=gr*o.k,r=o.r,f=o.f,vivo=1;
+   if(c===0){var e=1-sm(.75,1,u);p2.set((o.u>0?1:-1)*(.05+.22*Math.abs(Math.sin(o.f*3)))*e*-1,0,0);punto(.46+.26*o.u*e,r*1.1,f+T*.4*o.u,pt);pt.x=pt.x-Math.abs(o.u)*.3*e;pt.y+=-.035*e-.3*mast*(.5+r)+.02*Math.sin(T*5.2+o.w)*e;}
+   else{s=q.s+q.w*o.u;if(c===3){r=Math.min(.86,r*(1.05+.12*Math.sin(T*.9+o.w)));f+=T*.25*(o.k-.9)*3;s=clamp(s+.12*Math.sin(T*.8+o.w),4.5,c===3&&u<.6?6.5:6.75);}
+    if(c>=4)f+=T*.12*(o.k-1);if(c===7)r*=.85;s=clamp(s,.3,smax-.12);punto(s,c===1||c===2?r*.72:r,f,pt);
+    if(c>=5&&o.t!=='f'){var h=(Fx.x-o.a)/.14;if(h>=1)vivo=0;else if(h>0){/* assorbito: zuccheri, amminoacidi e acqua verso il fegato, grassi con la linfa */
+      punto(lerp(8.9,36.2,clamp(o.a-5,0,1)),.9,f,pt);if(o.t==='w')punto(lerp(36.8,43.9,clamp(o.a-6,0,1)),1,f,pt);
+      if(o.t==='g')p2.set(.05,.9,-.45);else p2.copy(FE);var hh=sm(0,1,h);pt.lerp(p2,hh);pt.z+=Math.sin(hh*3.14)*(o.t==='g'?-.5:-.25);k=.026*(h>.9?(1-h)*10:1);}}
+   }
+   eu.set(o.rx+T*.3,o.ry,0);qu.setFromEuler(eu);metti(cibo,i,pt,vivo?k:0);
+   cc.copy(col[o.t]);if(c>=3)cc.lerp(chimo,c===3?.4*u:c===4?.4:c===5?.25:.4);if(c>=6&&(o.t==='f'||o.a>Fx.x))cc.lerp(feci,c===6?.15+.75*u:.9);cibo.setColorAt(i,cc);}
+  cibo.instanceMatrix.needsUpdate=true;if(cibo.instanceColor)cibo.instanceColor.needsUpdate=true;
+  /* succhi */
+  var vis=c===0||c===3||c===4;succo.visible=vis;if(vis){qu.identity();for(i=0;i<NG;i++){o=go[i];var t=(o.f+T*(c===3?.22:.16))%1,z;
+    if(c===0){z=GS[i%4];pt.copy(z[1]).lerp(z[2],t);pt.y+=Math.sin(t*3.1)*.04;pt.x+=o.x*.05;pt.z+=o.z*.05;k=.014*Math.sin(t*3.14);cc.set('#bfe6ff');}
+    else if(c===3){var j=Math.floor(o.k*parete.count);pt.fromBufferAttribute(parete,j);punto(clamp(4.9+((i*.618)%1)*1.75,4.9,6.6),0,0,p2);pt.lerp(p2,.06+t*.55);k=.02*Math.sin(t*3.14)*sm(.1,.3,u);cc.set('#dcf36a');}
+    else{var bile=i%2;via(bile?VB:VP,t,pt);pt.x+=o.x*.035;pt.y+=o.y*.035;pt.z+=o.z*.035;k=.02*(t>.95?(1-t)*20:1);cc.set(bile?'#7fae34':'#ffe9a8');}
+    metti(succo,i,pt,k);succo.setColorAt(i,cc);}succo.instanceMatrix.needsUpdate=true;if(succo.instanceColor)succo.instanceColor.needsUpdate=true;}
+  batt.visible=c>=6;if(c>=6)for(i=0;i<NB;i++){o=bt[i];punto(clamp(q.s+q.w*o.u,36.9,smax-.2),o.r,o.f+T*.15*o.u,pt);eu.set(o.a+T*.4,o.b+T*.3,0);qu.setFromEuler(eu);metti(batt,i,pt,c===6?sm(0,.15,u):1);}
+  batt.instanceMatrix.needsUpdate=true;
+  return true;};
+ return {v:v};}
+/* ---- comandi e testi ---- */
+function aggFilm(){var c=tappaDi(Fx.x),t=TAP[c];$('infoT2').textContent=t.n;$('infoD2').textContent=t.d;$('clk2').textContent=t.h;$('clk2').classList.toggle('hide',!t.h);nomeCroce('cr2',t.n);ultT=c;
+ Array.prototype.forEach.call($('cap2').children,function(b,i){b.classList.toggle('qui',i===c);});$('rg2').value=Fx.x;etichettaF();}
+function battitoF(){$('rg2').value=Fx.x;if(tappaDi(Fx.x)!==ultT||!Fx.play)aggFilm();}
+function etichettaF(){$('bPlay2').textContent=Fx.play?'Pausa':Fx.x>=NT?'Ricomincia':'Riproduci';}
+function fermaF(){Fx.play=false;etichettaF();}
+function vaiF(x){Fx.play=false;Fx.x=clamp(x,0,NT);if(film)film.v.zero();aggFilm();}
+$('cap2').innerHTML=TAP.map(function(t,i){return '<button style="background:'+t.c+'" data-i="'+i+'" title="'+t.n+'">'+t.b+'</button>';}).join('');
+$('cap2').onclick=function(e){var b=e.target.closest('[data-i]');if(b)vaiF(+b.dataset.i+.24);};
+$('rg2').max=NT;$('rg2').oninput=function(){Fx.play=false;Fx.x=+this.value;aggFilm();};
+$('bPlay2').onclick=function(){if(Fx.x>=NT)Fx.x=0;Fx.play=!Fx.play;aggFilm();};
+croce('cr2',function(d){vaiF(clamp(tappaDi(Fx.x)+d,0,NT-1)+.24);});
+function iniFilm(){if(film)return;if(!Mo)return senza3D($('stage2'));film=Film($('stage2'));comandi('F','bF',film.v,function(){film.v.zero();});aggFilm();}
+/* tempi veri, in ore */
+var ORE=[['Stomaco',2,5,'#ee9aa2'],['Intestino tenue',2,6,'#f2a08f'],['Intestino crasso',10,59,'#d99a70']];
+$('tempi').innerHTML=ORE.map(function(r){return '<div class="rt"><span>'+r[0]+'</span><i><u style="left:'+(r[1]/60*100)+'%;width:'+((r[2]-r[1])/60*100)+'%;background:'+r[3]+'"></u></i><b>da '+r[1]+' a '+r[2]+' ore</b></div>';}).join('');
+
+/* ================= 03 GLI ENZIMI =================
+   Laboratorio: si sceglie una sostanza e il luogo, e si guarda se gli enzimi riescono a tagliarla.
+   Gli enzimi hanno la forma vera, ricavata dal Protein Data Bank. 1 unità della scena = 1 nanometro. */
+var SOST={a:{n:'Amido',c:COLN.a},p:{n:'Proteine',c:COLN.p},g:{n:'Grassi',c:COLN.g}},LUO={b:'Bocca',s:'Stomaco',i:'Intestino tenue'};
+var PROVE={
+ ab:{e:1,enz:[['amilasi',1]],tagli:3,t:'L\'amilasi taglia l\'amido',d:'L\'amilasi della saliva taglia la lunga catena dell\'amido in pezzi più corti. Il lavoro comincia qui, ma il cibo resta in bocca troppo poco per finirlo.'},
+ as:{e:0,enz:[['amilasi',0]],acido:1,t:'L\'amilasi si ferma',d:'Nello stomaco l\'acido rovina la forma dell\'amilasi, che smette di funzionare. L\'amido rimasto aspetta l\'intestino.'},
+ ai:{e:2,enz:[['amilasi',1],['maltasi',1]],tagli:99,t:'Dall\'amido al glucosio',d:'L\'amilasi del pancreas riprende a tagliare. Poi la maltasi, sulla parete dell\'intestino, separa gli ultimi pezzi. Resta il glucosio, abbastanza piccolo da essere assorbito.'},
+ pb:{e:0,enz:[['amilasi',0]],gira:1,t:'Nessun taglio',d:'L\'amilasi riconosce solo l\'amido. La proteina non ha la forma adatta al suo sito attivo, quindi resta intera. Ogni enzima lavora su una sostanza precisa.'},
+ ps:{e:1,enz:[['pepsina',1]],acido:1,srotola:1,tagli:4,t:'La pepsina comincia',d:'L\'acido srotola la proteina e la pepsina la taglia in pezzi. È uno dei pochi enzimi che lavorano bene in un ambiente molto acido.'},
+ pi:{e:2,enz:[['tripsina',1],['tripsina',1]],srotola:1,tagli:99,t:'Dalle proteine agli amminoacidi',d:'La tripsina e altri enzimi del pancreas e della parete dell\'intestino finiscono il lavoro. Restano gli amminoacidi, pronti per essere assorbiti.'},
+ gb:{e:0,enz:[['amilasi',0]],gira:1,t:'Quasi nulla',d:'In acqua i grassi si riuniscono in una goccia. L\'amilasi non li riconosce, e la poca lipasi prodotta in bocca agisce soprattutto più avanti.'},
+ gs:{e:1,enz:[['lipasi',1]],acido:1,tagli:2,t:'Pochi tagli',d:'Nello stomaco c\'è un po\' di lipasi, ma lavora solo sulla superficie della goccia. Quasi tutti i grassi arrivano intatti nell\'intestino.'},
+ gi:{e:2,enz:[['lipasi',1],['lipasi',1]],bile:1,tagli:99,t:'Prima la bile, poi la lipasi',d:'La bile non è un enzima. Divide la goccia in goccioline, così la superficie aumenta. La lipasi del pancreas stacca gli acidi grassi e lascia i monogliceridi.'}};
+var ESITO=['non digerito','comincia','digerito'],SEGNO=['✕','½','✓'];   /* in console, dove lo spazio è poco, il segno al posto della parola */
+var S3={s:'a',l:'b',fatte:{}},lab=null,enzimi=null;
+function Lab(el){
+ var v=Mo.vista({el:el,B:{x:0,y:0,z:0,th:.25,ph:1.4,rad:27},min:.35,max:1.6,lim:6,fv:1.02,fo:.95}),S=v.scena,av=avvisoCarico(el,'Carico gli enzimi…'),E3=null,rnd=caso(9);
+ var MAX=190,sf=new THREE.InstancedMesh(new THREE.SphereGeometry(1,LEGGERO?14:20,LEGGERO?10:14),new THREE.MeshPhysicalMaterial({roughness:.35,clearcoat:.6,clearcoatRoughness:.2}),MAX),lg=new THREE.InstancedMesh(new THREE.CylinderGeometry(.13,.13,1,8),new THREE.MeshPhysicalMaterial({color:0xdfe6f0,roughness:.5}),MAX);
+ sf.frustumCulled=lg.frustumCulled=false;S.add(sf);S.add(lg);
+ var lampo=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));S.add(lampo);var lu=0;
+ var X=[],L=[],ENZ=[],P=null,t=0,tagli=0,goal=0,gocce=[];
+ var V3=function(x,y,z){return new THREE.Vector3(x,y,z);},cA=new THREE.Color(),PAL=['#ff7f6e','#e85a6a','#ffab8c','#f4729a','#d9482f'];
+ function palla(x,y,z,r,c,tipo){X.push({p:V3(x,y,z),v:V3(0,0,0),r:r,c:new THREE.Color(c),t:tipo||0,g:0});return X.length-1;}
+ function lega(a,b,l,tag){L.push({a:a,b:b,l:l,tag:!!tag});}
+ function nuova(){X=[];L=[];t=0;tagli=0;lu=0;rnd=caso(9);P=PROVE[S3.s+S3.l];gocce=[V3(0,-1.2,0)];var i,j,k;
+  ENZ.forEach(function(e){S.remove(e.m);e.m.material.dispose();});ENZ=[];
+  if(S3.s==='a'){var n=22;for(i=0;i<n;i++){var a=i*.62;palla((i-n/2)*.56,-1.2+Math.cos(a)*1.0,Math.sin(a)*1.0,.43,COLN.a);if(i)lega(i-1,i,.8,true);}var q=palla(-1.6,-3,.2,.43,COLN.a);lega(8,q,.8,true);for(i=0;i<5;i++){palla(-1.8-i*.55,-3.6-i*.3,.4,.43,COLN.a);lega(X.length-2,X.length-1,.8,true);}}
+  else if(S3.s==='p'){var m=26,cu=V3(0,-1.2,0),d=V3(1,0,0);for(i=0;i<m;i++){palla(cu.x,cu.y,cu.z,.4,PAL[Math.floor(rnd()*5)]);d.set(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar(.6).addScaledVector(V3(0,-1.2,0).sub(cu),.35).normalize();cu.addScaledVector(d,.76);if(i)lega(i-1,i,.76,true);}}
+  else{var NT3=LEGGERO?9:12;for(k=0;k<NT3;k++){var u=V3(rnd()-.5,rnd()-.5,rnd()-.5).normalize(),c0=V3(0,-1.2,0).addScaledVector(u,2.1),h=palla(c0.x,c0.y,c0.z,.36,'#f4f0e0',1);X[h].g=k%4;
+    for(j=0;j<3;j++){var pr=h;for(i=0;i<3;i++){var w=palla(c0.x-u.x*(i+1)*.5+(rnd()-.5)*.7,c0.y-u.y*(i+1)*.5+(rnd()-.5)*.7,c0.z-u.z*(i+1)*.5+(rnd()-.5)*.7,.33,COLN.g,2);X[w].g=k%4;lega(pr,w,i?.55:.62,i===0&&j!==1);pr=w;}}}
+   if(P.bile)for(i=0;i<36;i++){u=V3(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar(9);var b=palla(u.x,u.y,u.z,.3,'#8fbf3a',3);X[b].g=i%4;}}
+  if(P.acido)for(i=0;i<16;i++)palla((rnd()-.5)*18,(rnd()-.5)*11,(rnd()-.5)*8,.14,'#dcf36a',4);
+  P.enz.forEach(function(e,i){var ge=E3.G[e[0]],ma=TESSUTO(carne(0xffffff,{vc:1,cc:.3,r:.5}),1,.08),me=new THREE.Mesh(ge,ma);me.scale.setScalar(.82);S.add(me);
+   ENZ.push({m:me,ok:e[1],nome:e[0],sito:V3().fromArray(ge.userData.sito).multiplyScalar(.82),p:V3(i?11:-11,5.5,0),lega:null,att:0,q:i*2.1,via:0});me.position.copy(ENZ[i].p);});
+  goal=P.tagli||0;Mo.ridisegna();}
+ var d1=V3(),q1=new THREE.Quaternion(),m4=new THREE.Matrix4(),s3=V3(),YY=V3(0,1,0),me1=V3();
+ /* un passo di fisica: molle tra le palline legate, spinta tra quelle che si toccano, un po' di agitazione */
+ function passo(h){var i,j,a,b,l,f,n=X.length,srot=P.srotola?sm(.3,3.2,t):0,bile=P.bile?sm(1.5,4.5,t):0,C4=[[-5.2,-2.6,0],[-1.7,-1.0,1.5],[2.0,-3.0,-.8],[5.2,-.8,.4]];
+  for(i=0;i<n;i++){a=X[i];var ag=a.t===4?14:a.solo?11:6;a.v.x+=(rnd()-.5)*ag*h*2;a.v.y+=(rnd()-.5)*ag*h*2;a.v.z+=(rnd()-.5)*ag*h*2;
+   if(a.t===4)d1.set(0,0,0).sub(a.p).multiplyScalar(.15);
+   else if(S3.s==='g'){var c=C4[a.g];if(a.t===3){if(t<1)d1.set(0,-1.2,0).sub(a.p).multiplyScalar(.5);else{d1.set(lerp(0,c[0],bile),lerp(-1.2,c[1],bile),lerp(0,c[2],bile)).sub(a.p);var R=d1.length(),rg=lerp(3.1,2.0,bile);d1.multiplyScalar((R-rg)/R*5);}}
+     else if(a.solo){d1.set(a.p.x>0?9:-9,a.p.y>-1?1:-4.5,0).sub(a.p).multiplyScalar(.14);}
+     else{d1.set(lerp(0,c[0],bile),lerp(-1.2,c[1],bile),lerp(0,c[2],bile)).sub(a.p);d1.multiplyScalar(a.t===2?4.2:.9);}}
+   else if(S3.s==='p'&&!srot)d1.set(0,-1.2,0).sub(a.p).multiplyScalar(2.6);
+   else if(S3.s==='p'&&!a.solo)d1.set(lerp(0,(i/25-.5)*17,srot),-2.0,0).sub(a.p).multiplyScalar(lerp(2.4,.9,srot));
+   else d1.set(a.solo?a.p.x*.9:(i<22?(i/21-.5)*15:-4),a.solo?-3.2:i<22?-1.8:-4.2,0).sub(a.p).multiplyScalar(.5);
+   a.v.addScaledVector(d1,h);}
+  for(i=0;i<n;i++){a=X[i];if(a.t===4)continue;for(j=i+1;j<n;j++){b=X[j];if(b.t===4)continue;var dx=b.p.x-a.p.x;if(dx>1.1||dx<-1.1)continue;var dy=b.p.y-a.p.y;if(dy>1.1||dy<-1.1)continue;var dz=b.p.z-a.p.z,dd=dx*dx+dy*dy+dz*dz,mi=a.t===3&&b.t===3?1.08:(a.r+b.r)*.98;if(dd<mi*mi&&dd>1e-6){dd=Math.sqrt(dd);f=(mi-dd)/dd*55*h;a.v.x-=dx*f;a.v.y-=dy*f;a.v.z-=dz*f;b.v.x+=dx*f;b.v.y+=dy*f;b.v.z+=dz*f;}}}
+  for(i=0;i<L.length;i++){l=L[i];a=X[l.a];b=X[l.b];d1.copy(b.p).sub(a.p);dd=d1.length()||1e-3;f=(dd-l.l)/dd*130*h;a.v.addScaledVector(d1,f);b.v.addScaledVector(d1,-f);}
+  var fr=Math.exp(-3.2*h);for(i=0;i<n;i++){a=X[i];a.v.multiplyScalar(fr);if(a.v.lengthSq()>400)a.v.setLength(20);a.p.addScaledVector(a.v,h);a.p.z=clamp(a.p.z,-4,4);}}
+ function pezziSoli(){var g=X.map(function(){return 0;});L.forEach(function(l){g[l.a]++;g[l.b]++;});X.forEach(function(x,i){if(x.t<3&&!g[i])x.solo=1;});
+  if(S3.s==='g'){/* acidi grassi staccati: le code senza più la testa */var su={};L.forEach(function(l){if(X[l.a].t===1)su[l.b]=1;});for(var k=0;k<4;k++)L.forEach(function(l){if(su[l.a])su[l.b]=1;});X.forEach(function(x,i){if(x.t===2&&!su[i])x.solo=1;});}}
+ function enzima(e,i,h){var inizio=(P.bile?5:P.srotola&&P.acido?3.4:1.2)+i*1.0,l,best=1e9;
+  e.q+=h;
+  if(!e.ok){/* non lavora: si avvicina, prova, poi si allontana. Nell'acido perde la forma */
+    var x=P.acido?sm(2,5,t):0,g=P.acido?0:Math.sin(Math.min(t,9)*.7);d1.set(P.acido?lerp(-4,2.5,sm(0,4,t)):Math.sin(t*.45)*5,P.acido?3.2:2.9+1.6*Math.cos(t*.9),0);e.p.lerp(d1,1-Math.exp(-h*1.2));
+    e.m.scale.set(.82*(1+.35*x),.82*(1-.32*x),.82*(1+.15*x));e.m.material.color.setRGB(1-.45*x,1-.35*x,1-.45*x);e.m.rotation.set(.3*Math.sin(t*.8)+x*.9,t*.15,.25*Math.sin(t*.6)+x*.7);e.m.position.copy(e.p);return;}
+  if(t>inizio&&tagli<goal&&!e.lega&&e.via<=0){/* sceglie il prossimo legame da tagliare */
+    var mal=e.nome==='maltasi',lib=L.filter(function(q){return q.tag&&!q.preso;});
+    if(S3.s==='a'&&P.e===2&&!mal){lib=lib.filter(function(q){var A=L.indexOf(q);return lunga(q)>3;});}
+    if(mal&&tagli<5)lib=[];
+    if(S3.s!=='g'&&P.e===1)lib=lib.filter(function(q){return lunga(q)>6;});
+    lib.forEach(function(q){var dd=X[q.a].p.distanceTo(e.p)+rnd()*(P.e===1?14:4);if(dd<best){best=dd;l=q;}});if(l){l.preso=1;e.lega=l;e.att=0;}}
+  e.via-=h;
+  if(e.lega){me1.copy(X[e.lega.a].p).add(X[e.lega.b].p).multiplyScalar(.5);q1.copy(e.m.quaternion);d1.copy(e.sito).applyQuaternion(q1);d1.subVectors(me1,d1);e.p.lerp(d1,1-Math.exp(-h*(2.2+e.att*5)));
+    if(e.p.distanceTo(d1)<.7)e.att+=h;if(e.att>.32){L.splice(L.indexOf(e.lega),1);tagli++;lampo.position.copy(me1);lu=1;X[e.lega.a].v.x-=5;X[e.lega.b].v.x+=5;e.lega=null;e.via=.12;pezziSoli();}}
+  else{d1.set((i?1:-1)*(tagli>=goal||t<inizio?6.2:4),4.3+.5*Math.sin(e.q),0);e.p.lerp(d1,1-Math.exp(-h*1.1));}
+  /* due enzimi non si sovrappongono, e chi lavora diventa un po' trasparente per far vedere il taglio */
+  ENZ.forEach(function(a){if(a!==e){d1.subVectors(e.p,a.p);d1.z*=.2;var q=d1.length();if(q<6.4&&q>.01)e.p.addScaledVector(d1,(6.4-q)/q*(a.lega&&!e.lega?.12:.03));}});
+  e.op=lerp(e.op||1,e.lega&&e.p.y<1.6?.55:1,1-Math.exp(-h*5));var tr=e.op<.98;if(e.m.material.transparent!==tr){e.m.material.transparent=tr;e.m.material.needsUpdate=true;}e.m.material.opacity=e.op;e.m.renderOrder=5;
+  e.m.rotation.set(.12*Math.sin(e.q*1.3),.5*Math.sin(e.q*.4),.12*Math.sin(e.q));e.m.position.copy(e.p);}
+ function lunga(q){/* quante palline ha il pezzo che contiene il legame q */var vis={},coda=[q.a],n=0;vis[q.a]=1;while(coda.length){var a=coda.pop();n++;L.forEach(function(l){var b=l.a===a?l.b:l.b===a?l.a:-1;if(b>=0&&!vis[b]){vis[b]=1;coda.push(b);}});}return n;}
+ v.agg=function(dt){if(!E3||!P)return false;var k=3,i,a,b;for(i=0;i<k;i++){t+=dt/k;if(dt>0)passo(dt/k);}ENZ.forEach(function(e,j){enzima(e,j,dt);});
+  for(i=0;i<MAX;i++){a=X[i];if(a){m4.makeScale(a.r,a.r,a.r);m4.setPosition(a.p);sf.setColorAt(i,a.c);}else m4.makeScale(0,0,0);sf.setMatrixAt(i,m4);
+   var l=L[i];if(l){a=X[l.a].p;b=X[l.b].p;d1.subVectors(b,a);var d=d1.length()||1e-3;q1.setFromUnitVectors(YY,d1.multiplyScalar(1/d));m4.compose(me1.copy(a).add(b).multiplyScalar(.5),q1,s3.set(1,d,1));}else m4.makeScale(0,0,0);lg.setMatrixAt(i,m4);}
+  sf.instanceMatrix.needsUpdate=lg.instanceMatrix.needsUpdate=true;if(sf.instanceColor)sf.instanceColor.needsUpdate=true;
+  lu=Math.max(0,lu-dt*3.5);lampo.material.opacity=.7*lu;lampo.scale.setScalar(.4+1.4*(1-lu));lampo.visible=lu>0;
+  if(!v.fatto&&t>(P.e?P.bile?7.5:5.5:5)&&(!P.e||tagli>0)){v.fatto=true;scopri();}
+  return true;};
+ (enzimi=enzimi||leggiBin('modelli/enzimi.bin')).then(function(m){E3=m;av.remove();v.ricomincia();}).catch(function(){av.textContent=ERR_CARICO;});
+ v.ricomincia=function(){if(E3){v.fatto=false;nuova();}};
+ return {v:v,stato:function(){return {t:t,tagli:tagli,n:X.length,l:L.length};}};}
+/* il quaderno si riempie con le prove già viste */
+function quaderno(){var n=Object.keys(S3.fatte).length;$('somQ').textContent=n+(n===1?' prova su 9':' prove su 9');
+ $('quaderno').innerHTML='<thead><tr><th></th>'+Object.keys(LUO).map(function(l){return '<th>'+(l==='i'?'Tenue':LUO[l])+'</th>';}).join('')+'</tr></thead><tbody>'+Object.keys(SOST).map(function(s){return '<tr><td style="color:'+SOST[s].c+'">'+SOST[s].n+'</td>'+Object.keys(LUO).map(function(l){var k=s+l,f=S3.fatte[k];
+   return '<td><button aria-label="'+SOST[s].n+', '+LUO[l]+(f?', '+ESITO[PROVE[k].e]:'')+'" data-k="'+k+'" class="e'+(f?PROVE[k].e:'x')+(S3.s+S3.l===k?' qui':'')+'">'+(f?'<span class="solo-pagina">'+ESITO[PROVE[k].e]+'</span><span class="solo-intero">'+SEGNO[PROVE[k].e]+'</span>':'?')+'</button></td>';}).join('')+'</tr>';}).join('')+'</tbody>';
+ $('fineQ').textContent=n===9?'Hai visto tutto. Ogni sostanza ha i suoi enzimi, e quasi tutto il lavoro si conclude nell\'intestino tenue.':'Tocca una casella con il punto interrogativo per fare quella prova.';}
+function scopri(){S3.fatte[S3.s+S3.l]=1;quaderno();}
+function mostra3(){var p=PROVE[S3.s+S3.l];$('infoT3').textContent=p.t;$('infoD3').textContent=p.d;nomeCroce('cr3',LUO[S3.l]);
+ [['mSos','s'],['mLuo','l']].forEach(function(x){Array.prototype.forEach.call($(x[0]).children,function(b){b.setAttribute('aria-pressed',b.dataset.m===S3[x[1]]);});});
+ var L=['<i style="--c:'+SOST[S3.s].c+'"></i>'+{a:'glucosio',p:'amminoacidi',g:'acidi grassi'}[S3.s]];p.enz.forEach(function(e,i){if(i&&p.enz[i-1][0]===e[0])return;L.push('<i style="--c:'+{amilasi:'#967ae8',maltasi:'#c492f0',pepsina:'#e2609e',tripsina:'#f084ba',lipasi:'#58bcb2'}[e[0]]+'"></i>'+e[0]);});
+ if(p.bile)L.push('<i style="--c:#8fbf3a"></i>bile');if(p.acido)L.push('<i style="--c:#dcf36a"></i>acido');$('leg3').innerHTML=L.map(function(h){return '<span>'+h+'</span>';}).join('');quaderno();}
+function prova(s,l){S3.s=s;S3.l=l;mostra3();if(lab)lab.v.ricomincia();}
+$('mSos').onclick=function(e){var b=e.target.closest('[data-m]');if(b)prova(b.dataset.m,S3.l);};
+$('mLuo').onclick=function(e){var b=e.target.closest('[data-m]');if(b)prova(S3.s,b.dataset.m);};
+$('quaderno').onclick=function(e){var b=e.target.closest('[data-k]');if(b)prova(b.dataset.k[0],b.dataset.k[1]);};
+$('bPlay3').onclick=function(){if(lab)lab.v.ricomincia();};
+croce('cr3',function(d){var K=Object.keys(LUO);prova(S3.s,K[(K.indexOf(S3.l)+d+3)%3]);});
+function iniLab(){if(lab)return;if(!Mo)return senza3D($('stage3'));lab=Lab($('stage3'));comandi('L','bL',lab.v,function(){lab.v.verso({x:0,y:0,z:0,th:.25,ph:1.4,rad:27});});}
+
+/* ================= 04 I VILLI =================
+   Un ingrandimento continuo, dal tubo aperto ai microvilli. Le misure sono vere: 1 unità = 1 millimetro.
+   L'origine è il punto dove cresce il villo aperto, così anche a 20 millesimi di millimetro i calcoli restano precisi. */
+var LIV=[
+ {n:'Il tubo aperto',b:'Intestino',c:'#f2a08f',d:'Un pezzo di intestino tenue aperto a metà, largo circa 2,5 cm. Dentro non è liscio, la parete forma grandi pieghe ad anello che restano anche quando è pieno.'},
+ {n:'Le pieghe',b:'Pieghe',c:'#ee9aa2',d:'Da vicino la superficie sembra velluto. Sono i villi, sporgenze alte da mezzo millimetro a un millimetro, da 20 a 40 in ogni millimetro quadrato.'},
+ {n:'Un villo',b:'Villi',c:'#e0847f',d:'Un villo aperto a metà. Uno strato di cellule lo riveste. Zuccheri e amminoacidi entrano nei capillari, quasi tutti i grassi nel vaso chilifero, il canale chiaro al centro che porta la linfa.'},
+ {n:'I microvilli',b:'Microvilli',c:'#c98be0',d:'Ogni cellula ha sul bordo migliaia di microvilli, alti circa un millesimo di millimetro. Qui avvengono gli ultimi tagli degli enzimi e le molecole entrano nella cellula.'}];
+var S4={x:0,play:false,sosta:0},villi=null,ult4=-1;
+var RITMO_ZOOM=.9,T_ZOOM=5;   /* la sosta su ogni livello dipende dal testo, T_ZOOM sono i secondi per passare al livello dopo */
+function Villi(el){
+ var v=Mo.vista({el:el,B:{x:0,y:3,z:0,th:.5,ph:.75,rad:62},min:.35,max:2,lim:40,fv:.95,fo:.95}),S=v.scena,rnd=caso(21),i,j,k,T=0;v.lontano=120;var tuboG=new THREE.Group();S.add(tuboG);
+ var V3=function(x,y,z){return new THREE.Vector3(x,y,z);},PI=Math.PI,R0=12.5;
+ var PG=[];for(k=-5;k<=5;k++)PG.push(k);
+ var amp=function(k,a){return k===0?3.6*(.86+.14*Math.cos(a*2)):3.5*(.7+.3*Math.cos(a*1.6+k*1.7))*(.85+.15*Math.sin(k*5.1));},ond=function(k,a){return k===0?.7*Math.sin(a*2):.8*Math.sin(a*2+k*1.3);};
+ function alt(x,a){var h=0;PG.forEach(function(k){var d=(x-5.4*k-ond(k,a))/.78;d*=d;if(d<16)h=Math.max(h,amp(k,a)*Math.exp(-d*.8))+.12*Math.exp(-d*.2);});return h;}
+ var Y0=R0-alt(0,0);
+ function sup(x,a,o){var r=R0-alt(x,a);return o.set(x,Y0-r*Math.cos(a),r*Math.sin(a));}
+ /* ---- parete interna ---- */
+ var nx=LEGGERO?230:330,na=LEGGERO?70:100,P=[],C=[],I=[],p=V3(),c=new THREE.Color(),c1=new THREE.Color('#c9665c'),c2=new THREE.Color('#f0a093');
+ for(i=0;i<=nx;i++)for(j=0;j<=na;j++){var x=(i/nx-.5)*56,a=(j/na-.5)*PI;sup(x,a,p);P.push(p.x,p.y,p.z);c.copy(c1).lerp(c2,clamp(alt(x,a)/3.4,0,1));C.push(c.r,c.g,c.b);if(i<nx&&j<na){var q=i*(na+1)+j;I.push(q,q+1,q+na+1,q+1,q+na+2,q+na+1);}}
+ function geo(P,C,I,N){var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));if(C)g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);if(N)g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));else g.computeVertexNormals();return g;}
+ var muc=new THREE.Mesh(geo(P,C,I),TESSUTO(carne(0xffffff,{vc:1,side:THREE.DoubleSide,cc:.5}),.36,.5));tuboG.add(muc);
+ /* ---- spessore della parete: mucosa, sottomucosa, due strati di muscolo ---- */
+ var STR=[[0,'#e88d80'],[.5,'#e88d80'],[.52,'#f6cdbb'],[1.0,'#f2c3b0'],[1.02,'#c05f56'],[1.9,'#b5564e'],[1.92,'#a04a44'],[2.5,'#96443f']];P=[];C=[];I=[];
+ function striscia(n,f){var b=P.length/3;for(var i=0;i<=n;i++)STR.forEach(function(s){f(i/n,s[0],p);P.push(p.x,p.y,p.z);c.set(s[1]);C.push(c.r,c.g,c.b);});var w=STR.length;for(i=0;i<n;i++)for(var j=0;j<w-1;j++){var q=b+i*w+j;I.push(q,q+1,q+w,q+1,q+w+1,q+w);}}
+ [-1,1].forEach(function(s){striscia(nx,function(u,d,o){var x=(u-.5)*56,r=lerp(R0-alt(x,s*PI/2),R0+2.5,d/2.5);o.set(x,Y0,s*r);});striscia(na,function(u,d,o){var a=(u-.5)*PI,r=lerp(R0-alt(s*28,a),R0+2.5,d/2.5);o.set(s*28,Y0-r*Math.cos(a),r*Math.sin(a));});});
+ tuboG.add(new THREE.Mesh(geo(P,C,I),TESSUTO(carne(0xffffff,{vc:1,side:THREE.DoubleSide,cc:.3}),.5,.3)));
+ var fuori=new THREE.Mesh(new THREE.CylinderGeometry(R0+2.5,R0+2.5,56,70,1,true,0,PI),TESSUTO(carne(0xe09a88,{side:THREE.DoubleSide}),.3,.4));fuori.rotation.set(0,0,PI/2);fuori.position.y=Y0;fuori.rotation.order='ZYX';tuboG.add(fuori);
+ /* il mezzo cilindro deve stare sotto: si controlla il segno e si gira se serve */
+ fuori.geometry.applyMatrix4(new THREE.Matrix4().makeRotationY(-PI));
+ /* ---- villi intorno, forma a dito ---- */
+ var H=.8,RV=.085,prof=function(y){return y>H-RV?RV*Math.sqrt(Math.max(0,1-Math.pow((y-H+RV)/RV,2))):RV*(1+.45*Math.exp(-y/.05));};
+ var pr=[];for(i=0;i<=14;i++){var yy=H*Math.sin(i/14*PI/2);pr.push(new THREE.Vector2(Math.max(.0004,prof(yy)*.94),yy));}
+ var gv=new THREE.LatheGeometry(pr,LEGGERO?9:12),vp=gv.attributes.position,vc=[];var b1=new THREE.Color('#b9564f'),b2=new THREE.Color('#f3aa9c');
+ for(i=0;i<vp.count;i++){var y=vp.getY(i);vp.setX(i,vp.getX(i)*1.25+.06*Math.pow(y/H,2));c.copy(b1).lerp(b2,clamp(y/H*1.3,0,1));vc.push(c.r,c.g,c.b);}gv.computeVertexNormals();gv.setAttribute('color',new THREE.Float32BufferAttribute(vc,3));
+ var PV=[],n1=V3(),p1=V3(),p3=V3(),p2b=V3(),p4b=V3(),ps=.205;
+ /* si cammina sulla parete a passi uguali, così i villi sono fitti anche sui fianchi delle pieghe. Lontano bastano coni semplici */
+ var PL=[],VIC=LEGGERO?3:4.2,LON=LEGGERO?7:11.5;
+ function semina(x,an,lista,lim){sup(x,an,p);sup(x+.02,an,p1).sub(p);sup(x,an+.002,p3).sub(p);n1.crossVectors(p3,p1).normalize();if(n1.y*Math.cos(an)-n1.z*Math.sin(an)<0)n1.negate();var oz=p.z,rr=Math.hypot(p.x,oz);
+  var vic=rr<VIC;if(rr<.17&&p.y>-.3||rr>LON)return;(vic?PV:PL).push({p:p.clone().addScaledVector(n1,-.03),n:n1.clone(),k:(.8+rnd()*.4)*sm(LON,LON-1.5,rr),r:rnd()*6.28,davanti:vic&&oz>0&&oz<1.9&&Math.abs(p.x)<.2+oz*.55&&p.y>-1});}
+ for(j=-62;j<=62;j++){var an0=j*ps*.9/(R0-3.6);if(Math.abs(an0)>1.5)continue;[1,-1].forEach(function(v1){var x=v1>0?(j&1)*.1:-.205+(j&1)*.1,s=0;sup(x,an0,p2b);while(Math.abs(x)<LON){semina(x+(rnd()-.5)*.05,an0+(rnd()-.5)*.007,PV);s=0;while(s<ps){var x0=x;x+=v1*.03;sup(x,an0,p4b);s+=p4b.distanceTo(p2b);p2b.copy(p4b);}}});}
+ var gl=new THREE.CylinderGeometry(.045,.085,H,5,2);gl.translate(0,H/2,0);(function(){var a=gl.attributes.position,C=[];for(var i=0;i<a.count;i++){var t=a.getY(i)/H;if(t>.3&&t<.7){a.setY(i,H*.88);a.setX(i,a.getX(i)*1.25);a.setZ(i,a.getZ(i)*1.25);t=.88;}c.copy(b1).lerp(b2,clamp(t*1.3,0,1));C.push(c.r,c.g,c.b);}gl.computeVertexNormals();gl.setAttribute('color',new THREE.Float32BufferAttribute(C,3));})();
+ var vil=new THREE.InstancedMesh(gv,TESSUTO(carne(0xffffff,{vc:1}),6,.3),PV.length),vlo=new THREE.InstancedMesh(gl,carne(0xffffff,{vc:1,cc:.2}),Math.max(1,PL.length));vil.frustumCulled=vlo.frustumCulled=false;S.add(vil);tuboG.add(vlo);
+ /* ---- il villo aperto ---- */
+ var G=new THREE.Group();S.add(G);var EP=.026;
+ var PF=[];(function(){var n=64;for(var i=0;i<=n;i++){var y=i<36?i/36*(H-RV):H-RV+RV*Math.sin((i-36)/(n-36)*PI/2);PF.push([prof(y),y]);}})();
+ function mezzo(off,c0,c3,lato){/* mezza superficie, dietro il piano del taglio */var P=[],C=[],I=[],m=30,A=new THREE.Color(c0),B=new THREE.Color(c3);PF.forEach(function(q,i){var r=Math.max(0,q[0]-off),y=q[1]>H-RV?H-RV+(q[1]-H+RV)*(RV-off)/RV:q[1];for(var j=0;j<=m;j++){var a=PI+j/m*PI;P.push(r*Math.cos(a),y,r*Math.sin(a)*.85);c.copy(A).lerp(B,y/H);C.push(c.r,c.g,c.b);if(i<PF.length-1&&j<m){var w=i*(m+1)+j;I.push(w,w+m+1,w+1,w+1,w+m+1,w+m+2);}}});
+  var me=new THREE.Mesh(geo(P,C,I),TESSUTO(carne(0xffffff,{vc:1,side:THREE.DoubleSide,cc:.3}),lato,.35));G.add(me);return me;}
+ mezzo(0,'#c9665c','#f3aa9c',9);mezzo(EP,'#d98a86','#eda79f',7);
+ /* epitelio sul taglio: cellule alte e strette, con nucleo in basso, orlo a spazzola e ogni tanto una cellula che produce muco */
+ var cv=document.createElement('canvas');cv.width=2048;cv.height=256;var g=cv.getContext('2d'),W=128;
+ for(i=0;i<16;i++){var X=i*W,gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#f0a9b4');gr.addColorStop(.75,'#f7c9cf');gr.addColorStop(1,'#eaa0ac');g.fillStyle=gr;g.fillRect(X,0,W,256);
+  g.fillStyle='rgba(170,70,100,.16)';for(k=0;k<26;k++){g.beginPath();g.ellipse(X+14+rnd()*100,40+rnd()*200,5,10,0,0,7);g.fill();}
+  if(i===5||i===12){g.fillStyle='#cfe3f7';g.beginPath();g.moveTo(X+44,14);g.quadraticCurveTo(X-6,90,X+52,150);g.lineTo(X+76,150);g.quadraticCurveTo(X+134,90,X+84,14);g.fill();g.fillStyle='#9fc2e6';for(k=0;k<22;k++){g.beginPath();g.arc(X+36+rnd()*56,40+rnd()*90,7,0,7);g.fill();}}
+  var ny=(i===5||i===12)?196:172+rnd()*18;g.fillStyle='#7b4aa0';g.beginPath();g.ellipse(X+64,ny,27,(i===5||i===12)?22:36,0,0,7);g.fill();g.fillStyle='#a57bc8';g.beginPath();g.ellipse(X+56,ny-8,9,11,0,0,7);g.fill();
+  g.fillStyle='#b0566c';g.fillRect(X,0,3,256);g.fillRect(X+W-3,0,3,256);if(!(i===5||i===12)){g.fillStyle='#a8455f';g.fillRect(X,0,W,9);}}
+ var tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;tx.wrapS=THREE.RepeatWrapping;tx.anisotropy=8;
+ (function(){var P=[],U=[],I=[],n=0,s=0,L=[];PF.forEach(function(q){L.push([q[0],q[1]]);});var giro=L.concat(L.slice(0,-1).reverse().map(function(q){return [-q[0],q[1]];}));giro.forEach(function(q,i){if(i)s+=Math.hypot(q[0]-giro[i-1][0],q[1]-giro[i-1][1]);var r=Math.max(0,Math.abs(q[0])-EP)*(q[0]<0?-1:1),y=q[1]>H-RV?H-RV+(q[1]-H+RV)*(RV-EP)/RV:q[1];
+   P.push(q[0],q[1],.0002,r,y,.0002);U.push(s/(.0075*16),1,s/(.0075*16),0);if(i){n=i*2;I.push(n-2,n-1,n,n-1,n+1,n);}});
+  var ge=geo(P,null,I);ge.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));var m=carne(0xffffff,{side:THREE.DoubleSide,cc:.2,r:.6});m.map=tx;m.sheen=0;G.add(new THREE.Mesh(ge,m));})();
+ /* ---- vasi: arteriola rossa, venula viola, rete di capillari, vaso chilifero chiaro ---- */
+ function tubo(L,r,col,col2,sg){var cu=new THREE.CatmullRomCurve3(L),ge=new THREE.TubeGeometry(cu,sg||40,r,8,false),n=ge.attributes.position.count,C=[],A=new THREE.Color(col),B=new THREE.Color(col2||col);for(var i=0;i<n;i++){c.copy(A).lerp(B,Math.floor(i/9)/(sg||40));C.push(c.r,c.g,c.b);}ge.setAttribute('color',new THREE.Float32BufferAttribute(C,3));var m=new THREE.Mesh(ge,carne(0xffffff,{vc:1,cc:.7,r:.35}));G.add(m);return m;}
+ var ROS='#d8322e',VIO='#6a4fb8',ri=function(y){return Math.max(.004,(y>H-RV?Math.sqrt(Math.max(0,1-Math.pow((y-H+RV)/RV,2)))*(RV-EP):RV-EP)-.006);};
+ tubo([V3(-.036,-.05,-.012),V3(-.034,.2,-.014),V3(-.038,.45,-.012),V3(-.03,.66,-.012)],.0062,ROS);
+ tubo([V3(.036,-.05,-.012),V3(.034,.2,-.014),V3(.038,.45,-.012),V3(.03,.66,-.012)],.0078,VIO);
+ for(k=0;k<7;k++){var an=PI+(k+.5)/7*PI,L=[];for(i=0;i<=10;i++){var y=.03+i/10*(H-.075),r=ri(y),w=an+.12*Math.sin(i*1.9+k*2);L.push(V3(r*Math.cos(w),y,r*Math.sin(w)*.85));}tubo(L,.0034,k<3?ROS:'#a5416f',k<3?'#b23a55':VIO);}
+ for(k=0;k<11;k++){L=[];y=.06+k*.064;for(i=0;i<=12;i++){w=PI*1.02+i/12*PI*.96;r=ri(Math.min(y+.012*Math.sin(i*1.3+k),H-.05));L.push(V3(r*Math.cos(w),y+.012*Math.sin(i*1.3+k),r*Math.sin(w)*.85));}tubo(L,.003,ROS,VIO,48);}
+ tubo([V3(-.036,.64,-.012),V3(-.026,.7,-.012),V3(0,.725,-.012),V3(.026,.7,-.012),V3(.036,.64,-.012)],.0045,ROS,VIO);
+ var ch=tubo([V3(0,-.06,-.006),V3(.002,.2,-.008),V3(-.002,.45,-.006),V3(0,.655,-.006)],.0135,'#f1ebc4');var tap=new THREE.Mesh(new THREE.SphereGeometry(.0135,16,12),carne(0xf1ebc4,{cc:.7,r:.35}));tap.position.set(0,.655,-.006);G.add(tap);
+ /* ---- cellule con i microvilli, nel punto dove finisce l'ingrandimento ---- */
+ var M=new THREE.Group();M.position.set(RV,.42,.0035);G.add(M);var CL=.0072,CH=.0262,UM=.001;
+ var gc=(function(){var b=new THREE.BoxGeometry(CH-.0006,CL-.0005,CL-.0005,8,8,8),a=b.attributes.position,h=V3((CH-.0006)/2,(CL-.0005)/2,(CL-.0005)/2),r=.0012;for(var i=0;i<a.count;i++){p.fromBufferAttribute(a,i);p1.set(clamp(p.x,-h.x+r,h.x-r),clamp(p.y,-h.y+r,h.y-r),clamp(p.z,-h.z+r,h.z-r));p3.subVectors(p,p1);if(p3.lengthSq()>0)p3.setLength(r);p.addVectors(p1,p3);a.setXYZ(i,p.x,p.y,p.z);}b.computeVertexNormals();return b;})();
+ var mc=new THREE.MeshPhysicalMaterial({color:0xf3a9b6,transparent:true,opacity:.5,roughness:.35,clearcoat:.6,depthWrite:false}),mn=new THREE.MeshPhysicalMaterial({color:0x7b4aa0,roughness:.5,clearcoat:.4}),mt=new THREE.MeshPhysicalMaterial({color:0xe88a3c,roughness:.5,clearcoat:.4});
+ var CE=[];for(i=-2;i<=2;i++)for(j=0;j<2;j++)CE.push([i*CL,-j*CL]);
+ CE.forEach(function(q){var m=new THREE.Mesh(gc,mc);m.position.set(-CH/2,q[0],q[1]);m.renderOrder=3;M.add(m);var nu=new THREE.Mesh(new THREE.SphereGeometry(.0023,20,14),mn);nu.scale.x=1.7;nu.position.set(-CH*.68,q[0],q[1]);M.add(nu);
+  for(k=0;k<7;k++){var mi=new THREE.Mesh(new THREE.CapsuleGeometry(.00035,.0011,4,8),mt);mi.position.set(-CH*(.1+.42*rnd()),q[0]+(rnd()-.5)*CL*.65,q[1]+(rnd()-.5)*CL*.65);mi.rotation.set(rnd()*3,rnd()*3,rnd()*3);M.add(mi);}});
+ var pa=LEGGERO?.00031:.00021,ns=Math.floor((CL-.0006)/pa),gm=new THREE.CylinderGeometry(.00005,.00006,.001,6,1);gm.rotateZ(PI/2);var mv=new THREE.InstancedMesh(gm,new THREE.MeshPhysicalMaterial({color:0xe58bb0,roughness:.45,clearcoat:.5}),CE.length*ns*ns),n=0,m4=new THREE.Matrix4();
+ CE.forEach(function(q){for(i=0;i<ns;i++)for(j=0;j<ns;j++){m4.makeTranslation(.00022,q[0]-CL/2+.0003+(i+.5)*pa+(j&1)*pa*.5,q[1]-CL/2+.0003+(j+.5)*pa);mv.setMatrixAt(n++,m4);}});mv.frustumCulled=false;M.add(mv);
+ /* ---- molecole assorbite ---- */
+ var NM=LEGGERO?60:96,mo=new THREE.InstancedMesh(new THREE.SphereGeometry(1,10,8),new THREE.MeshPhysicalMaterial({roughness:.3,clearcoat:.7}),NM),mm=[],tipi=['a','p','g'],ct={a:new THREE.Color(COLN.a),p:new THREE.Color(COLN.p),g:new THREE.Color(COLN.g)};mo.frustumCulled=false;S.add(mo);
+ for(i=0;i<NM;i++){mm.push({t:tipi[i%3],f:rnd(),y:.14+rnd()*.56,s:rnd()<.5?-1:1,a:rnd(),b:rnd()});mo.setColorAt(i,ct[mm[i].t]);}
+ var ND=LEGGERO?50:80,mu=new THREE.InstancedMesh(new THREE.SphereGeometry(1,10,8),mo.material,ND),md=[];mu.frustumCulled=false;M.add(mu);for(i=0;i<ND;i++){md.push({f:rnd(),y:(rnd()-.5)*.03,z:-.0035+rnd()*.007,a:rnd()*6});mu.setColorAt(i,ct[tipi[i%3]]);}
+ /* ---- camera: la distanza scende sempre della stessa proporzione, e il bersaglio si sposta quanto basta ---- */
+ var K=[{x:0,y:-3,z:0,th:.5,ph:.74,rad:92},{x:0,y:-.7,z:0,th:.5,ph:.98,rad:15},{x:.0,y:.41,z:0,th:.1,ph:1.42,rad:1.55},{x:RV-.0045,y:.42,z:.0035,th:.62,ph:1.28,rad:.045}],ms=V3(),qn=new THREE.Quaternion(),q2=new THREE.Quaternion(),UP=V3(0,1,0),ul=-1;
+ function posa(x){var i=Math.min(2,Math.floor(x)),u=x-i,a=K[i],b=K[i+1],r=Math.exp(lerp(Math.log(a.rad),Math.log(b.rad),u)),w=(r-b.rad)/(a.rad-b.rad),B=v.B;B.rad=r;B.x=lerp(b.x,a.x,w);B.y=lerp(b.y,a.y,w);B.z=lerp(b.z,a.z,w);var e=sm(0,1,u);B.th=lerp(a.th,b.th,e);B.ph=lerp(a.ph,b.ph,e);}
+ v.agg=function(dt){T+=dt;var f4=S4.x,cambiato=false,o;
+  if(S4.play){if(S4.sosta>0)S4.sosta-=dt*1000;else{var da=Math.floor(S4.x+1e-6);S4.x=Math.min(3,S4.x+dt/T_ZOOM);if(Math.floor(S4.x+1e-6)>da){S4.x=Math.floor(S4.x+1e-6);S4.sosta=tLettura(LIV[S4.x].d)*RITMO_ZOOM;if(S4.x>=3)S4.play=false;}}battito4();}
+  f4=S4.x;posa(f4);
+  /* i villi crescono avvicinandosi, quelli davanti si abbassano per lasciar vedere il villo aperto */
+  if(f4!==ul){ul=f4;var cr=sm(.2,.85,f4),ap=1-sm(1.15,1.6,f4);[[PV,vil],[PL,vlo]].forEach(function(z){if(z[1]===vlo&&f4>=1&&vlo.userData.pieno)return;for(var i=0;i<z[0].length;i++){var o=z[0][i],h=o.k*cr*(o.davanti?ap:1);qn.setFromUnitVectors(UP,o.n);q2.setFromAxisAngle(UP,o.r);qn.multiply(q2);m4.compose(o.p,qn,ms.set(h?Math.max(.3,o.k):0,h,h?Math.max(.3,o.k):0));z[1].setMatrixAt(i,m4);}z[1].instanceMatrix.needsUpdate=true;});vlo.userData.pieno=f4>=1;
+   G.visible=f4>.45;G.scale.set(1,Math.max(.01,sm(.45,1,f4)),1);M.visible=f4>1.7;tuboG.visible=f4<2.35;v.lontano=f4<2?120:0;cambiato=true;}
+  mo.visible=f4>1.35;if(mo.visible){var kk=.0052*sm(1.35,1.7,f4)*(1-sm(2.3,2.75,f4));for(i=0;i<NM;i++){o=mm[i];var t=(o.f+T*.055)%1,xe=prof(o.y),x,y=o.y,z=.006+.01*o.b,sg=o.s;
+    if(t<.34){var u=t/.34;x=lerp(xe+.07+.16*o.a,xe+.004,sm(0,1,u))+.012*Math.sin(T*1.3+o.a*9)*(1-u);y=o.y+(.1*o.b+.03*Math.sin(T+o.b*9))*(1-u);z=lerp(.05*o.b,.004,u);}
+    else if(t<.5){u=(t-.34)/.16;x=lerp(xe+.004,xe-EP-.004,u);z=.004;}
+    else{u=(t-.5)/.5;var me=o.t==='g'?0:.036*(sg>0?1:-1),en=sm(0,.25,u);x=lerp(xe-EP-.004,Math.abs(me),en);y=lerp(o.y,-.05,Math.max(0,(u-.2)/.8));z=lerp(.004,o.t==='g'?.009:-.003,en);if(o.t!=='g')z=lerp(.004,.0,en);}
+    var fa=t<.05?t*20:t>.96?(1-t)*25:1;m4.makeScale(kk*fa,kk*fa,kk*fa);m4.setPosition(x*sg,y,z);mo.setMatrixAt(i,m4);}mo.instanceMatrix.needsUpdate=true;}
+  mu.visible=f4>2.4;if(mu.visible){for(i=0;i<ND;i++){o=md[i];t=(o.f+T*.05)%1;x=lerp(.0075,-.024,t);var fu=x>.0012?1:.25;y=o.y+.0006*Math.sin(T*1.1+o.a)*fu;z=o.z+.0005*Math.cos(T+o.a)*fu;var q=.00026*(t<.08?t*12:t>.92?(1-t)*12:1)*sm(2.4,2.8,f4);m4.makeScale(q,q,q);m4.setPosition(x,y,z);mu.setMatrixAt(i,m4);}mu.instanceMatrix.needsUpdate=true;}
+  return cambiato||f4>1.35;};
+ /* riga graduata: si sceglie la lunghezza tonda più comoda */
+ v.dopo=function(cam){var h=el.clientHeight,mmpx=2*v.d*Math.tan(cam.fov*PI/360)/h,L=[20,10,5,2,1,.5,.2,.1,.05,.02,.01,.005,.002,.001],s=L.filter(function(a){return a/mmpx<=Math.min(150,h*.3);})[0]||.001,r=$('righello');r.style.width=Math.round(s/mmpx)+'px';var t=s>=10?(s/10)+' cm':s>=1?s+' mm':s>=.1?String(s).replace('.',',')+' mm':Math.round(s*1000)+' µm';if(r.firstChild.textContent!==t)r.firstChild.textContent=t;};
+ return {v:v};}
+function livDi(x){return clamp(Math.round(x),0,3);}
+function agg4(){var i=livDi(S4.x),l=LIV[i];ult4=i;$('infoT4').textContent=l.n;$('infoD4').textContent=l.d;nomeCroce('cr4',l.n);$('leg4').classList.toggle('hide',i<2);
+ Array.prototype.forEach.call($('cap4').children,function(b,k){b.classList.toggle('qui',k===i);});$('rg4').value=S4.x;$('bPlay4').textContent=S4.play?'Pausa':S4.x>=3?'Ricomincia':'Riproduci';}
+function battito4(){$('rg4').value=S4.x;if(livDi(S4.x)!==ult4||!S4.play)agg4();}
+function ferma4(){S4.play=false;if(ult4>=0)agg4();}
+function vai4(i){/* la camera scorre fino al livello scelto */if(villi)villi.v.zero();S4.play=false;var a=S4.x,b=clamp(i,0,3),t0=performance.now(),d=reduce?1:900*Math.max(1,Math.abs(b-a)),io=vai4.n=(vai4.n||0)+1;(function f(){if(io!==vai4.n)return;var u=clamp((performance.now()-t0)/d,0,1);S4.x=u>=1?b:lerp(a,b,sm(0,1,u));agg4();if(u<1)requestAnimationFrame(f);})();}
+$('cap4').innerHTML=LIV.map(function(l,i){return '<button style="background:'+l.c+'" data-i="'+i+'">'+l.b+'</button>';}).join('');
+$('cap4').onclick=function(e){var b=e.target.closest('[data-i]');if(b)vai4(+b.dataset.i);};
+$('rg4').oninput=function(){vai4.n=(vai4.n||0)+1;S4.play=false;S4.x=+this.value;agg4();};
+$('bPlay4').onclick=function(){vai4.n=(vai4.n||0)+1;if(S4.x>=3)S4.x=0;S4.play=!S4.play;S4.sosta=S4.play&&Math.abs(S4.x-Math.round(S4.x))<.01?tLettura(LIV[livDi(S4.x)].d)*RITMO_ZOOM*.6:0;agg4();};
+croce('cr4',function(d){vai4(livDi(S4.x)+d);});
+function iniVilli(){if(villi)return;if(!Mo)return senza3D($('stage4'));villi=Villi($('stage4'));comandi('V','bV',villi.v,function(){villi.v.zero();});agg4();}
+
+/* ---- quiz ---- */
+var Q={round:null,i:0,punti:0};
+var PT='../immagini/prof_t/prof_t_biologo_',IMG={hi:PT+'saluto.webp',idle:PT+'alimenti.webp',ok:PT+'occhiolino_indica.webp',ko:PT+'vetrino_pensieroso.webp',fine:PT+'provetta_trionfo.webp'};
+precarica(IMG);
+var DOMANDE=[   /* l = difficoltà (1 facile, 3 difficile); q = domanda; o = risposte, la prima è la giusta; d = perché le altre sono sbagliate */
+ {l:1,q:'Qual è l\'ordine giusto?',o:['Bocca, esofago, stomaco, intestino tenue, intestino crasso','Bocca, stomaco, esofago, intestino crasso, intestino tenue','Bocca, esofago, intestino tenue, stomaco, intestino crasso'],d:['','L\'esofago viene prima dello stomaco, perché collega la gola allo stomaco.','Lo stomaco viene prima dell\'intestino tenue.']},
+ {l:1,q:'Che cosa fa la saliva?',o:['Bagna il cibo e comincia a digerire l\'amido','Digerisce le proteine','Assorbe l\'acqua'],d:['','Le proteine cominciano a essere digerite nello stomaco.','L\'acqua si assorbe nell\'intestino.']},
+ {l:1,q:'Dove passa la maggior parte delle sostanze nutritive nel sangue?',o:['Nell\'intestino tenue','Nello stomaco','Nell\'intestino crasso'],d:['','Lo stomaco rimescola e digerisce, ma assorbe pochissimo.','Il crasso assorbe soprattutto acqua e sali.']},
+ {l:1,q:'Quale di questi organi il cibo non attraversa mai?',o:['Il fegato','Il duodeno','L\'esofago'],d:['','Il duodeno è il primo tratto dell\'intestino tenue.','L\'esofago porta il cibo dalla gola allo stomaco.']},
+ {l:1,q:'Come si chiama il boccone masticato e bagnato di saliva?',o:['Bolo','Chimo','Bile'],d:['','Il chimo è la crema che esce dallo stomaco.','La bile è un liquido prodotto dal fegato.']},
+ {l:1,q:'Che cosa assorbe soprattutto l\'intestino crasso?',o:['Acqua e sali','Glucosio','Grassi'],d:['','Il glucosio viene assorbito nell\'intestino tenue.','I grassi vengono assorbiti nell\'intestino tenue.']},
+ {l:2,q:'Quale organo produce la bile?',o:['Il fegato','La cistifellea','Il pancreas'],d:['','La cistifellea la conserva e la concentra, ma non la produce.','Il pancreas produce un succo ricco di enzimi.']},
+ {l:2,q:'A che cosa serve l\'epiglottide?',o:['A chiudere la trachea mentre inghiottiamo','A spingere il cibo nell\'esofago','A produrre la saliva'],d:['','A spingere il cibo sono i muscoli, con la peristalsi.','La saliva viene dalle ghiandole salivari.']},
+ {l:2,q:'Perché il cibo arriva nello stomaco anche se siamo sdraiati?',o:['Perché i muscoli dell\'esofago lo spingono','Perché lo stomaco lo risucchia','Perché il cibo è pesante'],d:['','Lo stomaco non aspira il cibo.','Da sdraiati il peso non aiuta, eppure il cibo arriva lo stesso.']},
+ {l:2,q:'Quale sostanza comincia a essere digerita nello stomaco?',o:['Le proteine','L\'amido','Le fibre'],d:['','L\'amido comincia a essere digerito in bocca.','Le fibre arrivano quasi intatte all\'intestino crasso.']},
+ {l:2,q:'Che cosa fa l\'acido cloridrico dello stomaco?',o:['Srotola le proteine e uccide molti batteri','Digerisce l\'amido','Assorbe le vitamine'],d:['','L\'acido ferma l\'amilasi, quindi l\'amido non viene digerito qui.','L\'acido non assorbe nulla.']},
+ {l:2,q:'Dove arrivano la bile e il succo del pancreas?',o:['Nel duodeno','Nello stomaco','Nel colon'],d:['','Arrivano subito dopo lo stomaco.','Il colon viene dopo tutto l\'intestino tenue.']},
+ {l:2,q:'Da quali pezzi è formato l\'amido?',o:['Da molecole di glucosio','Da amminoacidi','Da acidi grassi'],d:['','Gli amminoacidi formano le proteine.','Gli acidi grassi fanno parte dei grassi.']},
+ {l:2,q:'In quale parte del canale il cibo resta di solito più a lungo?',o:['Nell\'intestino crasso','Nello stomaco','Nell\'esofago'],d:['','Nello stomaco resta di solito da 2 a 5 ore, nel crasso molto di più.','L\'esofago si attraversa in pochi secondi.']},
+ {l:2,q:'Che cosa sono i villi?',o:['Piccole sporgenze della parete dell\'intestino','Batteri dell\'intestino crasso','Ghiandole dello stomaco'],d:['','I batteri sono esseri viventi, i villi fanno parte della parete.','I villi sono nell\'intestino tenue.']},
+ {l:3,q:'Che cosa fa la bile ai grassi?',o:['Divide le gocce in goccioline più piccole','Li taglia in acidi grassi','Li trasforma in zuccheri'],d:['','A tagliarli è la lipasi. La bile non è un enzima.','I grassi non diventano zuccheri nell\'intestino.']},
+ {l:3,q:'Perché l\'amilasi non taglia le proteine?',o:['Perché la proteina non ha la forma adatta al suo sito attivo','Perché è troppo piccola','Perché le proteine sono troppo dure'],d:['','Non conta la grandezza, conta la forma.','La durezza non c\'entra, ogni enzima riconosce la sua sostanza.']},
+ {l:3,q:'Dove entrano quasi tutti i grassi digeriti?',o:['Nel vaso chilifero, che porta la linfa','Nei capillari che vanno al fegato','Nella cistifellea'],d:['','Nei capillari entrano zuccheri e amminoacidi.','La cistifellea conserva la bile.']},
+ {l:3,q:'Perché l\'intestino tenue ha pieghe, villi e microvilli?',o:['Per avere una superficie molto più grande','Per far scorrere il cibo più in fretta','Per trattenere le feci'],d:['','Servono ad assorbire meglio, non ad andare più veloci.','Le feci si formano nel crasso.']},
+ {l:3,q:'Quanto misura in media tutta la superficie interna del canale digerente?',o:['Circa 32 metri quadrati','Circa 3 metri quadrati','Circa 300 metri quadrati'],d:['','È circa dieci volte tanto, grazie a pieghe, villi e microvilli.','Era la stima dei vecchi libri, un campo da tennis. Le misure più recenti dicono molto meno.']},
+ {l:3,q:'Che cosa rende di nuovo poco acido il chimo nel duodeno?',o:['Il bicarbonato del succo pancreatico','La pepsina','L\'acqua bevuta a tavola'],d:['','La pepsina è un enzima e lavora in ambiente acido.','L\'acqua da sola non basta a neutralizzare l\'acido.']},
+ {l:3,q:'In quale vaso passano glucosio e amminoacidi per arrivare al fegato?',o:['Nei capillari, e poi nella vena porta','Nel vaso chilifero','Nel dotto della bile'],d:['','Il vaso chilifero raccoglie quasi tutti i grassi.','Il dotto della bile porta la bile dal fegato al duodeno.']}];
+var PER_GIRO=10;
+function mescola(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+/* dieci domande, dalle più facili alle più difficili */
+function avviaQuiz(){var L=function(l,n){return mescola(DOMANDE.filter(function(x){return x.l===l;})).slice(0,n);};Q.round=L(1,3).concat(L(2,4),L(3,3));Q.i=0;Q.punti=0;domanda();}
+function domanda(){
+ var D=Q.round[Q.i],ord=mescola(D.o.map(function(t,k){return k;}));
+ $('quiz').innerHTML='<div class="qhead"><span>Domanda '+(Q.i+1)+' di '+Q.round.length+'</span><span>Punti '+Q.punti+'</span></div>'
+  +'<div class="qwrap"><div><p class="qq">'+D.q+'</p><div class="opts">'
+  +ord.map(function(k){return '<button class="opt" data-k="'+k+'">'+D.o[k]+'</button>';}).join('')
+  +'</div><div class="fb" id="qfb" aria-live="polite">'+(Q.i?'':'Gli esercizi diventano più difficili man mano che li risolvi.')+'</div><div class="azioni" id="qaz"></div></div><img id="qimg" src="'+IMG.idle+'" alt="Prof. T"></div>';
+ $('quiz').querySelector('.opts').onclick=function(e){
+  var b=e.target.closest('.opt');if(!b)return;var k=+b.dataset.k,giusta=k===0;
+  this.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(+x.dataset.k===0)x.classList.add('ok');});
+  if(giusta){Q.punti++;$('qfb').innerHTML='<b>Esatto.</b>';$('qimg').src=IMG.ok;}
+  else{b.classList.add('ko');$('qfb').innerHTML='<b>Non proprio.</b> '+D.d[k];$('qimg').src=IMG.ko;}
+  var ultima=Q.i+1>=Q.round.length;
+  $('qaz').innerHTML='<button class="azione primaria" id="qNext" style="flex:none;padding:10px 30px">'+(ultima?'Vedi il risultato':'Avanti')+'</button>';
+  $('qNext').onclick=function(){if(ultima)fine();else{Q.i++;domanda();}};};}
+function fine(){
+ $('quiz').innerHTML='<div class="qwrap"><div><p class="qq">Hai fatto '+Q.punti+' su '+Q.round.length+'.</p>'
+  +'<div class="azioni"><button class="azione primaria" id="qAgain" style="flex:none;padding:10px 30px">↻ Ricomincia</button></div></div><img src="'+(Q.punti>7?IMG.fine:IMG.hi)+'" alt="Prof. T"></div>';
+ $('qAgain').onclick=avviaQuiz;}
+
+
+/* ---- avvio ---- */
+lista1();info1();aggFilm();mostra3();agg4();vaiScheda('01');
+})();
+</script>
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">L'apparato digerente in 3D, dalla bocca al retto, con fegato, pancreas e cistifellea. Il viaggio del cibo tappa per tappa, gli enzimi che digeriscono amido, proteine e grassi, i villi intestinali e l'assorbimento. Le sostanze del cibo sono spiegate in <a href="../biologia/biomolecole.html" style="color:#8ee0a6">Le biomolecole</a>, l'acido dello stomaco in <a href="../chimica/acidi_basi.html" style="color:#8ee0a6">Acidi, basi e pH</a>.</p>
+<p class="riga-fb"><a class="link-fb" href="https://www.facebook.com/scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sulla Pagina Facebook del progetto" title="Novità sulla Pagina Facebook del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg></a> <a class="link-fb link-yt" href="https://www.youtube.com/@scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sul canale YouTube del progetto" title="Novità sul canale YouTube del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" transform="translate(1.2 1.2) scale(.9)" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.2V8.8l5.8 3.2z"/></svg></a></p>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Canale digerente e organi annessi, compiti di ogni organo, assorbimento nel sangue e nella linfa, batteri che producono vitamina K. <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works" target="_blank" rel="noopener">NIDDK, Your digestive system</a></li><li>32 denti, saliva da 1 a 1,5 litri al giorno, amilasi e lipasi della saliva, epiglottide che chiude la laringe, deglutizione in pochi secondi, esofago di circa 25 cm. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-3-the-mouth-pharynx-and-esophagus" target="_blank" rel="noopener">OpenStax, The mouth, pharynx, and esophagus</a></li><li>Stomaco, acido cloridrico che uccide batteri e srotola le proteine, pepsina, muco che protegge la parete, pasti grassi che restano più a lungo. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach" target="_blank" rel="noopener">OpenStax, The stomach</a></li><li>Intestino tenue lungo circa 3 m in una persona viva, duodeno di circa 25 cm, appendice di circa 7,6 cm, villi di 0,5-1 mm con 20-40 per mm², microvilli di circa 1 µm, crasso che assorbe acqua e sali. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines" target="_blank" rel="noopener">OpenStax, The small and large intestines</a></li><li>Fegato di quasi un chilo e mezzo che produce la bile, cistifellea che la conserva e la concentra, succo pancreatico con enzimi e bicarbonato. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder" target="_blank" rel="noopener">OpenStax, Accessory organs in digestion</a></li><li>Quale enzima agisce su amido, proteine e grassi e dove, zuccheri e amminoacidi nel sangue verso il fegato, quasi tutti i grassi nei vasi chiliferi. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look" target="_blank" rel="noopener">OpenStax, Chemical digestion and absorption</a></li><li>Tempi normali di 2-5 ore nello stomaco, 2-6 nel tenue, 10-59 nel crasso, 10-73 in tutto. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4015195" target="_blank" rel="noopener">Lee, Erdogan e Rao, 2014</a></li><li>Superficie interna di circa 32 m², di cui 2 nel crasso, pieghe che la aumentano di circa 1,6 volte, villi e microvilli di 60-120 volte, tenue largo in media 2,5 cm. <a href="https://www.tandfonline.com/doi/full/10.3109/00365521.2014.898326" target="_blank" rel="noopener">Helander e Fändriks, 2014</a></li><li>Confronto con metà campo da badminton al posto del campo da tennis. <a href="https://www.eurekalert.org/news-releases/712384" target="_blank" rel="noopener">Università di Göteborg</a></li><li>Pieghe circolari che restano anche quando l'intestino è disteso. <a href="https://en.wikipedia.org/wiki/Circular_folds" target="_blank" rel="noopener">Wikipedia, Circular folds</a></li><li>Forma degli enzimi, amilasi salivare umana 1SMD, pepsina di maiale 4PEP, tripsina bovina 2PTN, lipasi pancreatica umana con colipasi di maiale 1LPB, maltasi-glucoamilasi umana 2QLY. <a href="https://www.rcsb.org/structure/1SMD" target="_blank" rel="noopener">1SMD</a>, <a href="https://www.rcsb.org/structure/4PEP" target="_blank" rel="noopener">4PEP</a>, <a href="https://www.rcsb.org/structure/2PTN" target="_blank" rel="noopener">2PTN</a>, <a href="https://www.rcsb.org/structure/1LPB" target="_blank" rel="noopener">1LPB</a>, <a href="https://www.rcsb.org/structure/2QLY" target="_blank" rel="noopener">2QLY</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Organi da <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, CC BY 4.0, lisciati, semplificati e colorati; anse del tenue rese continue, parotidi aggiunte. Strutture degli enzimi dal <a href="https://www.rcsb.org/" target="_blank" rel="noopener">RCSB Protein Data Bank</a>, CC0. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6fd08c!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(111,208,140,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
+<a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Anatomia</a>
+<script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
