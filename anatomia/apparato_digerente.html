@@ -362,9 +362,12 @@ var Mo=(function(){
  var ray=new THREE.Raycaster(),v2=new THREE.Vector2();
  cv.addEventListener('pointerup',su);cv.addEventListener('pointercancel',su);
  cv.addEventListener('wheel',function(e){e.preventDefault();if(!att)return;att.U.m=clamp(att.U.m*(1+e.deltaY*.001),att.min,att.max);sporco=true;},{passive:false});
- (function giro(now){requestAnimationFrame(giro);var t=performance.now(),dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;
+ /* se il dispositivo è lento la risoluzione scende a gradini, mai sotto 0,8 */
+ var PR=Math.min(devicePixelRatio,2),lenti=0,contati=0;
+ function passoLento(ms){if(ms>400)return;contati++;if(ms>42)lenti++;if(contati>=40){if(lenti>24&&PR>.8){PR=Math.max(.8,PR-.3);R.setPixelRatio(PR);misura();}contati=lenti=0;}}
+ (function giro(now){requestAnimationFrame(giro);var t=performance.now(),ms=Math.max(0,t-last),dt=Math.min(.05,ms/1000);last=t;
   if(!att||att.el.offsetParent===null&&!att.el.closest('.intero'))return;
-  if(att.agg&&att.agg(dt))sporco=true;if(att.va)sporco=true;if(!sporco)return;sporco=false;posa(att,t);if(att.dopo)att.dopo(cam);R.render(att.scena,cam);})();
+  if(att.agg&&att.agg(dt))sporco=true;if(att.va)sporco=true;if(!sporco)return;sporco=false;passoLento(ms);posa(att,t);if(att.dopo)att.dopo(cam);R.render(att.scena,cam);})();
  return {R:R,cam:cam,vista:vista,ridisegna:function(){sporco=true;},misura:misura,
   attiva:function(v){if(att===v)return misura();if(ro&&att)ro.unobserve(att.el);att=v;if(!v)return;v.el.insertBefore(cv,v.el.firstChild);if(ro)ro.observe(v.el);misura();sporco=true;}};
 })();
