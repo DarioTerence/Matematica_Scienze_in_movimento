@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Prof. T">
+<!-- © 2026 Prof. T. Tutti i diritti riservati. -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proporzionalità diretta e inversa - Scienza in Movimento</title>
+<meta name="description" content="Proporzionalità diretta e inversa con tabella, grafico e formula. La retta y = ax e l'iperbole y = a/x da muovere, un gioco per riconoscerle ed esercizi.">
+<link rel="canonical" href="https://scienzainmovimento.it/algebra/proporzionalita_diretta_inversa.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scienza in Movimento">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Proporzionalità diretta e inversa - Scienza in Movimento">
+<meta property="og:description" content="Proporzionalità diretta e inversa con tabella, grafico e formula. La retta y = ax e l'iperbole y = a/x da muovere, un gioco per riconoscerle ed esercizi.">
+<meta property="og:url" content="https://scienzainmovimento.it/algebra/proporzionalita_diretta_inversa.html">
+<meta property="og:image" content="https://scienzainmovimento.it/og_image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prof. T - La Matematica e le Scienze in Movimento">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+/* ---- base della pagina (uguale in tutte le animazioni) ---- */
+:root{--bg:#0a0f1a;--panel:#111a2b;--line:#22304a;--txt:#e6ecf5;--mut:#8fa0b8;--warn:#FF8A80}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(106,165,255,.14),transparent 60%),linear-gradient(rgba(143,160,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,160,184,.05) 1px,transparent 1px),#0a0f1a;background-size:auto,36px 36px,36px 36px;color:var(--txt);font-family:Calibri,Carlito,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 8px}
+.eyebrow{color:var(--disciplina);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font:700 clamp(24px,4vw,34px)/1.15 Cambria,Georgia,serif;margin:2px 0 4px;color:#fff}
+.sub{color:var(--mut);margin:0 0 4px}
+button,input{font-family:inherit}
+/* riquadro a sinistra, pannello a destra; sotto 760 px colonna unica: riquadro, pannello, Prof. T */
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:14px}
+.layout>*{min-width:0}
+@media(max-width:760px){.layout{display:flex;flex-direction:column}.layout>section,.layout>aside{display:contents}.stage{order:1}#panel{order:2;display:flex;flex-direction:column;margin-top:12px}#panel .anchor{order:2}.prof{order:3}}
+.stage{position:relative;background:linear-gradient(#0d1628,#080d18);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.card .h{font:700 17px Cambria,Georgia,serif;color:var(--disciplina);margin-bottom:6px}
+.txt{font-size:16px;line-height:1.45}
+.anchor{background:rgba(255,180,84,.12);border-left:4px solid #ffb454;padding:10px 12px;border-radius:0 8px 8px 0;margin-bottom:12px;line-height:1.45}
+/* Prof. T con il fumetto */
+.prof{display:flex;gap:12px;align-items:flex-end;position:relative;margin-bottom:12px}
+.prof img{height:150px;width:auto;flex:none}
+@media(max-width:760px){.prof{margin-top:12px}.prof img{height:110px}}
+.prof img.pop{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.09) rotate(-2deg)}100%{transform:scale(1)}}
+.bubble{position:relative;flex:1;background:#17233a;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:16px;line-height:1.4;min-height:56px;margin-bottom:22px}
+.bubble::before{content:"";position:absolute;left:-8px;bottom:22px;border:8px solid transparent;border-left:0;border-right-color:#17233a}
+.confetto{position:absolute;top:-4px;width:8px;height:12px;border-radius:2px;animation:fall 1.2s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(200px) rotate(540deg);opacity:0}}
+/* Allenati */
+.stat{color:var(--mut);font-size:14px;margin-bottom:6px}
+.prob{font-size:16px;line-height:1.45;margin:2px 0 8px;padding:8px 10px;background:#0d1524;border-radius:8px}
+.q{font-size:18px;margin:4px 0 10px;line-height:1.35}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ans input{background:#0d1524;color:var(--txt);border:1px solid #3a4d70;border-radius:8px;padding:8px 10px;font-size:18px;width:110px}
+.fb{margin-top:10px;font-size:16px;line-height:1.4}
+.fb .ok{color:#8ee0a6;font-weight:700}
+.fb .no{color:var(--warn);font-weight:700}
+/* ---- stili propri dell'animazione ---- */
+.stage svg{user-select:none;-webkit-user-select:none}
+#sa{border-bottom:1px solid var(--line)}
+#sb.trascina{cursor:grab;touch-action:pan-y}#sb.libera{cursor:grab;touch-action:none}
+@media(max-width:760px){.stage svg.dopo{display:none}}
+/* pulsanti trasparenti sopra le colonne della tabella: si toccano e si usano anche da tastiera */
+.tavola{position:relative}
+#cols button{position:absolute;top:49%;height:33%;background:none;border:0;border-radius:8px;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+#cols button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.live{margin-top:8px;padding:8px 10px;background:#0d1524;border-radius:8px;font-size:16px;line-height:1.45}
+.live:empty{display:none}
+.m{font-family:Cambria,Georgia,serif;white-space:nowrap}
+.cx{color:#5fd3c6}.cy{color:#ff9a6b}.ca{color:#c9aaff}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.9em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.passoA{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:20px}
+.passoA b{min-width:84px;text-align:center}
+.scelte{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.scelte .azione{flex:1 1 auto}
+.scelte .azione.giusta:disabled{border-color:#8ee0a6;color:#8ee0a6;opacity:1}.scelte .azione.sbagliata:disabled{border-color:var(--warn);color:var(--warn);opacity:1}
+@media(prefers-reduced-motion:reduce){.prof img.pop{animation:none}}
+</style>
+<link rel="stylesheet" href="../animazioni.css">
+</head>
+<body style="--area:#6aa5ff;--disciplina:#6aa5ff">
+<div class="preparo" role="status">Sto preparando l'animazione…</div>
+<div class="wrap">
+<div class="eyebrow">Algebra</div>
+<h1>Proporzionalità diretta e inversa</h1>
+<p class="sub" id="sub"></p>
+
+<nav class="schede" id="tabs" role="tablist" aria-label="Schede"></nav>
+
+<div class="layout">
+<section>
+ <div class="stage">
+  <div class="tavola">
+   <svg id="sa" viewBox="0 0 560 204" role="img" aria-label="La situazione disegnata e la tabella con i valori di x e di y"></svg>
+   <div id="cols"></div>
+  </div>
+  <svg id="sb" viewBox="0 0 560 296" role="img" aria-label="Grafico cartesiano con i punti della tabella"></svg>
+ </div>
+</section>
+<aside>
+ <div class="prof" id="prof"><img id="profImg" alt="Prof. T"><div class="bubble" id="bubble"></div></div>
+ <div id="panel"></div>
+</aside>
+</div>
+</div>
+
+<script src="../animazioni.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* TEMPI UNIFORMI (millisecondi): per rallentare o accelerare tutto si cambiano solo queste costanti */
+var T_ARROW=1600,  // una linea che si disegna (retta, iperbole)
+    T_SHOW=1200,   // comparsa di frecce, riga in più, rettangolo
+    T_TAP=500;     // spostamento dopo un tocco, ritorno a un passo precedente
+
+/* Prof. T (file in immagini/prof_t/) */
+var P='../immagini/prof_t/prof_t_maglietta_verde_';
+var IMG={hi:P+'saluto.webp',idle:P+'mani_in_tasca.webp',ok:P+'occhiolino_indica.webp',ko:P+'braccia_conserte.webp'};
+precarica(IMG);
+var lastImg='';
+function say(testo,posa,festa){
+ var img=$('profImg');posa=posa||'idle';
+ if(lastImg!==posa){img.src=IMG[posa];lastImg=posa;}
+ $('bubble').innerHTML=testo;
+ if(festa&&!reduce){img.classList.remove('pop');void img.offsetWidth;img.classList.add('pop');coriandoli();}}
+function coriandoli(){
+ var w=$('prof'),cols=['#6aa5ff','#ffb454','#6fd08c','#ff8a80','#c9aaff'];
+ for(var i=0;i<16;i++){var s=document.createElement('span');s.className='confetto';
+  s.style.left=(5+Math.random()*90)+'%';s.style.background=cols[i%cols.length];s.style.animationDelay=(Math.random()*.25)+'s';
+  w.appendChild(s);(function(el){setTimeout(function(){el.remove();},1600);})(s);}}
+
+/* ---------- piccoli aiuti ---------- */
+var R=function(a,b){return a+Math.floor(Math.random()*(b-a+1));};
+var pick=function(a){return a[Math.floor(Math.random()*a.length)];};
+function mescola(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(0,i),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function tondo(v){return Math.round(v*100)/100;}
+function esatto(v){return Math.abs(v-tondo(v))<1e-9;}
+function it(v){return (v<0?'−':'')+String(Math.abs(tondo(v))).replace('.',',');}   // numero all'italiana, al massimo due decimali
+function ca(v){return (esatto(v)?'':'≈ ')+it(v);}                                   // ≈ davanti ai valori arrotondati
+function euro(v){return esatto(v)&&v%1===0?it(v):v.toFixed(2).replace('.',',');}    // 1,50 e non 1,5
+function fattore(k){return k>=1?'· '+it(k):': '+it(1/k);}
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+function X(s){return '<span class="m cx">'+s+'</span>';}
+function Y(s){return '<span class="m cy">'+s+'</span>';}
+function A(s){return '<span class="m ca">'+s+'</span>';}
+var ix=X('<i>x</i>'),iy=Y('<i>y</i>'),ia=A('<i>a</i>');
+function fraz(n,d){return '<span class="fr m"><span>'+n+'</span><span>'+d+'</span></span>';}
+
+/* colori con un significato: x verde acqua, y arancione, la costante a viola, retta azzurra, iperbole rosa */
+var INK='#e6ecf5',MUT='#8fa0b8',LIN='#22304a',CX='#5fd3c6',CY='#ff9a6b',CA='#c9aaff',HL='#ffb454',OK='#8ee0a6',DIR='#6aa5ff',INV='#f08fc0';
+var SERIF='Cambria,Caladea,Georgia,serif',SANS='Calibri,Carlito,sans-serif';
+function txt(x,y,s,o){o=o||{};
+ return '<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" text-anchor="'+(o.an||'middle')+'" font-family="'+(o.sans?SANS:SERIF)+'" font-size="'+(o.sz||20)+'" font-weight="'+(o.w||700)+'"'+(o.i?' font-style="italic"':'')+' fill="'+(o.c||INK)+'" opacity="'+(o.op==null?1:o.op).toFixed(3)+'">'+s+'</text>';}
+
+/* =========================================================
+   STATO DEL DISEGNO E MOTORE
+   V contiene i numeri che cambiano in modo continuo. vai(mete, durate) li porta ai nuovi valori,
+   a ogni fotogramma si ridisegna tutto a partire da V.
+   x valore scelto, a costante, cur retta o iperbole disegnata (0-1), fre frecce della tabella,
+   r3 terza riga, ret rettangolo sotto il punto, for formula nel grafico
+   ========================================================= */
+var V={x:2,a:2,cur:0,fre:0,r3:0,ret:0,for:0},mosse={},raf=0,last=0;
+function vai(mete,ms){
+ for(var k in mete){if(reduce||!ms){V[k]=mete[k];delete mosse[k];}else if(Math.abs(V[k]-mete[k])>1e-6)mosse[k]={da:V[k],a:mete[k],t:0,ms:ms};else delete mosse[k];}
+ if(Object.keys(mosse).length){if(!raf){last=performance.now();raf=requestAnimationFrame(passoAnim);}}
+ draw();}
+function passoAnim(now){
+ var dt=Math.max(0,Math.min(50,now-last));last=now;raf=0;
+ for(var k in mosse){var m=mosse[k];m.t=clamp(m.t+dt/m.ms,0,1);
+  var e=m.t<.5?2*m.t*m.t:1-Math.pow(-2*m.t+2,2)/2;V[k]=m.da+(m.a-m.da)*e;if(m.t>=1){V[k]=m.a;delete mosse[k];}}
+ draw();
+ if(Object.keys(mosse).length)raf=requestAnimationFrame(passoAnim);}
+
+/* =========================================================
+   TABELLA (riquadro in alto)
+   o.cols = [{x,y,r}] con testi, oppure {box:'cur'|'off'|'ok',v} per le caselle da riempire
+   ========================================================= */
+var TX=112,TW=440,RY=[104,134,166];   // inizio e larghezza delle colonne, altezza delle tre righe
+function cella(c,cx,y,col,op){
+ if(c&&c.box){
+  var on=c.box==='cur',ok=c.box==='ok';
+  return (ok?'':'<rect x="'+(cx-30)+'" y="'+(y+2)+'" width="60" height="26" rx="6" fill="'+(on?'rgba(255,180,84,.16)':'#0d1524')+'" stroke="'+(on?HL:'#3a4d70')+'" stroke-width="'+(on?2.2:1.2)+'"/>')
+   +txt(cx,y+22,c.v||'?',{c:ok?OK:(on?'#fff':MUT),op:op});}
+ return txt(cx,y+22,c==null?'':c,{c:c==='?'?MUT:col,op:op});}
+function tabella(o){
+ var n=o.cols.length,w=TW/n,h='',k;
+ var cen=function(i){return TX+w*(i+.5);};
+ var fine=o.r3op>0?3:2;
+ if(o.sel!=null)h+='<rect x="'+(TX+w*o.sel+2).toFixed(1)+'" y="'+(RY[0]-1)+'" width="'+(w-4).toFixed(1)+'" height="62" rx="8" fill="rgba(106,165,255,.16)" stroke="#6aa5ff" stroke-width="1.6"/>';
+ if(o.base!=null&&o.fre>0)h+='<rect x="'+(TX+w*o.base+2).toFixed(1)+'" y="'+(RY[0]-1)+'" width="'+(w-4).toFixed(1)+'" height="62" rx="8" fill="none" stroke="'+HL+'" stroke-width="1.6" opacity="'+o.fre.toFixed(3)+'"/>';
+ h+='<path d="M8 '+RY[1]+'H552" stroke="#3a4d70" stroke-width="1.2"/><path d="M'+(TX-4)+' '+RY[0]+'V'+(RY[1]+30)+'" stroke="#3a4d70" stroke-width="1.2"/>';
+ h+=testa('x',o.ux,RY[0],CX)+testa('y',o.uy,RY[1],CY);
+ for(k=0;k<n;k++)h+=cella(o.cols[k].x,cen(k),RY[0],CX,1)+cella(o.cols[k].y,cen(k),RY[1],CY,1);
+ if(fine===3){
+  h+='<rect x="8" y="'+(RY[2]+1)+'" width="544" height="30" rx="8" fill="rgba(201,170,255,.12)" opacity="'+o.r3op.toFixed(3)+'"/>'
+   +txt(14,RY[2]+23,o.r3,{an:'start',c:CA,sz:19,i:1,op:o.r3op});
+  for(k=0;k<n;k++){var q=clamp(o.r3op*n-k,0,1);h+=cella(o.cols[k].r,cen(k),RY[2]+1,CA,q);}}
+ if(o.fre>0&&o.sel!=null&&o.sel!==o.base){h+=freccia(cen(o.base),cen(o.sel),RY[0]-3,-1,o.f1,CX,o.fre)+freccia(cen(o.base),cen(o.sel),RY[1]+33,1,o.f2,CY,o.fre);}
+ return h;}
+function testa(l,u,y,c){return '<text x="14" y="'+(y+22)+'" font-family="'+SERIF+'" font-size="20" font-weight="700" fill="'+c+'"><tspan font-style="italic">'+l+'</tspan><tspan font-family="'+SANS+'" font-size="16" font-weight="400" fill="'+MUT+'" dx="7">'+(u||'')+'</tspan></text>';}
+function freccia(x1,x2,y,verso,lab,c,op){   // arco tra due colonne con l'operazione al centro
+ var xm=(x1+x2)/2,yc=y+verso*26,w=18+lab.length*8.5,d=x2>x1?1:-1;
+ return '<g opacity="'+op.toFixed(3)+'"><path d="M'+x1.toFixed(1)+' '+y+'Q'+xm.toFixed(1)+' '+yc+' '+x2.toFixed(1)+' '+y+'" fill="none" stroke="'+c+'" stroke-width="2"/>'
+  +'<path d="M'+x2.toFixed(1)+' '+y+'l'+(-10*d)+' '+(verso*1)+'l'+(5*d)+' '+(verso*8)+'z" fill="'+c+'"/>'
+  +'<rect x="'+(xm-w/2).toFixed(1)+'" y="'+(y+verso*13-10)+'" width="'+w.toFixed(1)+'" height="20" rx="10" fill="#0d1628" stroke="'+c+'" stroke-width="1.2"/>'
+  +txt(xm,y+verso*13+6,lab,{sz:17,c:c})+'</g>';}
+
+/* =========================================================
+   GRAFICO (riquadro in basso)
+   g = {xm,ym massimi degli assi, tx,ty distanza tra i numeri, nx,ny nomi degli assi}
+   ========================================================= */
+var GL=50,GR=534,GT=30,GB=246;
+function scala(g){return {X:function(v){return GL+v/g.xm*(GR-GL);},Y:function(v){return GB-v/g.ym*(GB-GT);},
+ ix:function(p){return (p-GL)/(GR-GL)*g.xm;},iy:function(p){return (GB-p)/(GB-GT)*g.ym;}};}
+function assi(g){
+ var s=scala(g),h='<defs><clipPath id="cl"><rect x="'+GL+'" y="'+GT+'" width="'+(GR-GL)+'" height="'+(GB-GT)+'"/></clipPath></defs>',v;
+ for(v=g.tx;v<=g.xm+1e-9;v+=g.tx)h+='<path d="M'+s.X(v).toFixed(1)+' '+GT+'V'+GB+'" stroke="'+LIN+'"/>'+txt(s.X(v),GB+20,it(v),{sz:16,w:400,c:MUT,sans:1});
+ for(v=g.ty;v<=g.ym+1e-9;v+=g.ty)h+='<path d="M'+GL+' '+s.Y(v).toFixed(1)+'H'+GR+'" stroke="'+LIN+'"/>'+txt(GL-8,s.Y(v)+5,it(v),{sz:16,w:400,c:MUT,an:'end',sans:1});
+ h+='<path d="M'+GL+' '+(GT-10)+'V'+GB+'H'+(GR+12)+'" fill="none" stroke="'+MUT+'" stroke-width="1.8"/>'
+  +'<path d="M'+(GL-5)+' '+(GT-8)+'L'+GL+' '+(GT-18)+'L'+(GL+5)+' '+(GT-8)+'zM'+(GR+10)+' '+(GB-5)+'L'+(GR+20)+' '+GB+'L'+(GR+10)+' '+(GB+5)+'z" fill="'+MUT+'"/>'
+  +txt(GL-8,GB+20,'0',{sz:16,w:400,c:MUT,sans:1})
+  +'<text x="'+(GL+12)+'" y="17" font-family="'+SANS+'" font-size="17" fill="'+CY+'">'+g.ny+'</text>'
+  +'<text x="'+(GR+14)+'" y="'+(GB+41)+'" text-anchor="end" font-family="'+SANS+'" font-size="17" fill="'+CX+'">'+g.nx+'</text>';
+ return h;}
+function curva(g,f,da,a,p,col,tratto){   // p = parte già disegnata, da 0 a 1
+ if(p<=0)return '';
+ var s=scala(g),d='',n=120,i;
+ for(i=0;i<=n*p;i++){var v=da+(a-da)*i/n,y=f(v);if(!isFinite(y))continue;y=Math.min(y,g.ym*3);d+=(d?'L':'M')+s.X(v).toFixed(1)+' '+s.Y(y).toFixed(1);}
+ return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round" clip-path="url(#cl)"'+(tratto?' stroke-dasharray="7 6"':'')+'/>';}
+function punto(g,x,y,col,grande){
+ if(x>g.xm*1.001||y>g.ym*1.001)return '';
+ var s=scala(g),a=s.X(x).toFixed(1),b=s.Y(y).toFixed(1);
+ return (grande?'<circle cx="'+a+'" cy="'+b+'" r="17" fill="'+col+'" opacity=".22"/>':'')+'<circle cx="'+a+'" cy="'+b+'" r="'+(grande?8:5.5)+'" fill="'+col+'" stroke="#0a0f1a" stroke-width="1.5"/>';}
+
+/* =========================================================
+   01 e 02: LE SITUAZIONI
+   ========================================================= */
+var SIT={
+ d:[
+  {a:2,ux:'kg',uy:'€',nx:'kg di pere',ny:'costo in €',ic:'pera',et:function(a){return euro(a)+' €';},
+   sit:'Le pere costano 2 € al chilo.',costa:'il prezzo di un chilo',cx:'i chili',cy:'il costo',
+   fr:function(x,y){return it(x)+' kg di pere '+(x===1?'costa':'costano')+' '+euro(y)+' €';}},
+  {a:3,ux:'min',uy:'L',nx:'minuti',ny:'litri',ic:'secchio',et:function(a){return it(a)+' L';},
+   sit:'Da un rubinetto aperto escono 3 litri di acqua ogni minuto.',costa:'i litri che escono in un minuto',cx:'i minuti',cy:'l\'acqua',
+   fr:function(x,y){return 'In '+it(x)+' min '+(y===1?'esce':'escono')+' '+it(y)+' L di acqua';}},
+  {a:1.5,ux:'m',uy:'€',nx:'metri di nastro',ny:'costo in €',ic:'nastro',et:function(a){return euro(a)+' €';},
+   sit:'Un nastro costa 1,50 € al metro.',costa:'il prezzo di un metro',cx:'i metri',cy:'il costo',
+   fr:function(x,y){return it(x)+' m di nastro '+(x===1?'costa':'costano')+' '+euro(y)+' €';}}],
+ i:[
+  {a:12,ux:'km/h',uy:'h',nx:'velocità in km/h',ny:'ore di viaggio',xs:[1,2,3,4,6,12],x0:3,largo:'x',pz:'1 h',
+   sit:'Un sentiero è lungo 12 km. Ogni pezzo è la strada fatta in un\'ora.',costa:'i chilometri del sentiero',cx:'la velocità',cy:'il tempo',
+   intero:function(a){return it(a)+' km';},
+   fr:function(x,y){return 'A '+it(x)+' km/h '+(y===1?'serve 1 ora':(esatto(y)?'servono ':'servono circa ')+it(y)+' ore');}},
+  {a:24,ux:'amici',uy:'pezzi',nx:'numero di amici',ny:'quadretti a testa',xs:[2,3,4,6,8,12],x0:3,largo:'y',pz:'',
+   sit:'Una tavoletta di cioccolato ha 24 quadretti, da dividere in parti uguali.',costa:'i quadretti della tavoletta',cx:'gli amici',cy:'la parte di ognuno',
+   intero:function(a){return it(a)+' quadretti';},
+   fr:function(x,y){return 'Con '+it(x)+' amici '+(esatto(y)?'':'circa ')+it(y)+(y===1?' quadretto':' quadretti')+' a testa';}},
+  {a:18,ux:'L/min',uy:'min',nx:'litri al minuto',ny:'minuti',xs:[2,3,4,6,8,12],x0:3,largo:'x',pz:'1 min',
+   sit:'Un secchio grande contiene 18 litri. Ogni pezzo è l\'acqua che esce in un minuto.',costa:'i litri del secchio',cx:'l\'acqua al minuto',cy:'il tempo',
+   intero:function(a){return it(a)+' L';},
+   fr:function(x,y){return 'Con '+it(x)+' L al minuto '+(y===1?'serve 1 minuto':(esatto(y)?'servono ':'servono circa ')+it(y)+' minuti');}}]};
+SIT.d.forEach(function(s){s.xs=[1,2,3,4,6,8];s.x0=2;});
+var GR_D={xm:8,ym:24,tx:1,ty:4},GR_I={xm:12,ym:12,tx:1,ty:2};
+var BASE=2;   // valore di x da cui partono le frecce del passo 2
+
+/* un'icona per ogni pezzo della proporzionalità diretta, centrata in (x,y) */
+function icona(t,x,y){
+ var g='<g transform="translate('+x.toFixed(1)+' '+y+')">';
+ if(t==='pera')return g+'<path d="M0 -13C5 -13 5 -6 8 -1C13 7 8 14 0 14C-8 14 -13 7 -8 -1C-5 -6 -5 -13 0 -13Z" fill="#b9cf5a" stroke="#6f8228" stroke-width="1.4"/><path d="M0 -13Q1 -18 5 -19" fill="none" stroke="#8a6a3c" stroke-width="2.4" stroke-linecap="round"/></g>';
+ if(t==='secchio')return g+'<path d="M-12 -7Q0 -24 12 -7" fill="none" stroke="#8fa0b8" stroke-width="1.8"/><path d="M-13 -8H13L9 14H-9Z" fill="#33476b" stroke="#8fa0b8" stroke-width="1.4"/><path d="M-12 -3H12L9 14H-9Z" fill="#4aa3e0"/></g>';
+ return g+'<path d="M-29 -7H29V7H-29Z" fill="#d2557f" stroke="#8f2f52" stroke-width="1.2"/><path d="M-29 -7H29M-29 7H29" stroke="#f3a9c2" stroke-width="2"/></g>';}
+
+function striscia(c,tipo,x,a){   // la situazione disegnata sopra la tabella
+ var h='',i,w;
+ if(tipo==='d'){
+  w=68;
+  for(i=0;i<8;i++){var q=clamp(x-i,0,1),xx=8+i*w;
+   h+='<rect x="'+(xx+2)+'" y="27" width="'+(w-4)+'" height="50" rx="7" fill="'+(q>0?'#16233c':'none')+'" stroke="'+(q>.5?'#4a6596':LIN)+'" stroke-width="1.2"/>';
+   if(q>.02)h+='<g opacity="'+q.toFixed(3)+'">'+icona(c.ic,xx+w/2,45)+txt(xx+w/2,74,c.et(a),{sz:15,c:CY,sans:1})+'</g>';}
+  return h;}
+ var L=c.largo==='x'?x:a/x,u=544/a,p=0,k=0;
+ while(p<a-1e-6&&k<60){var l=Math.min(L,a-p),lw=l*u;
+  h+='<rect x="'+(8+p*u+1.2).toFixed(1)+'" y="30" width="'+Math.max(1,lw-2.4).toFixed(1)+'" height="38" rx="5" fill="'+(c.largo==='x'?(k%2?'#2c4a6e':'#36598a'):(k%2?'#6b4128':'#7d4d30'))+'" stroke="'+(c.largo==='x'?'#6f95c9':'#b98058')+'" stroke-width="1.2"/>';
+  if(c.largo==='y')for(i=1;i<l-1e-6;i++)h+='<path d="M'+(8+(p+i)*u).toFixed(1)+' 33V65" stroke="#4c2b18" stroke-width="1.4"/>';
+  var pieno=l>L-1e-6,lab=c.largo==='y'?'':(pieno?c.pz:'');
+  if(lab&&lw>34)h+=txt(8+p*u+lw/2,55,lab,{sz:17,c:'#fff',sans:1});
+  p+=l;k++;}
+ return h;}
+
+var S={scheda:'d'};
+function esplora(tipo,anchor,passi){
+ var O={tipo:tipo,n:-1,i:0,visti:{},c:null,x:0};
+ O.g=function(){var b=tipo==='d'?GR_D:GR_I;return {xm:b.xm,ym:b.ym,tx:b.tx,ty:b.ty,nx:O.c.nx,ny:O.c.ny};};
+ O.y=function(x,a){return tipo==='d'?a*x:a/x;};
+ O.mete=function(i){return {cur:i>=3?1:0,fre:i===1?1:0,r3:i>=2?1:0,ret:tipo==='i'&&i>=2?1:0,for:i===4?1:0};};
+ O.nuovo=function(){O.n=(O.n+1)%SIT[tipo].length;O.c=SIT[tipo][O.n];O.i=0;O.visti={};O.x=O.c.x0;O.a=O.c.a;O.visti[O.x]=1;
+  vai({x:O.x,a:O.a,cur:0,fre:0,r3:0,ret:0,for:0},0);O.pannello();};
+ O.vai=function(j){
+  var avanti=j>O.i;O.i=j;
+  if(j>0)O.c.xs.forEach(function(x){O.visti[x]=1;});
+  var m=O.mete(j);m.a=j===4?O.a:O.c.a;if(j<4)O.a=O.c.a;
+  if(j===1)O.x=O.x===BASE?BASE*2:O.x;                       // le frecce servono tra due colonne diverse
+  if(O.c.xs.indexOf(O.x)<0&&j<3)O.x=O.c.x0;
+  m.x=O.x;
+  var lento={},veloce={};for(var k in m)(k==='x'||k==='a'?veloce:lento)[k]=m[k];
+  vai(veloce,T_TAP);vai(lento,avanti?(j===3?T_ARROW:T_SHOW):T_TAP);
+  O.pannello();O.parla();};
+ O.scegli=function(x,subito){
+  if(O.x===x&&O.visti[x])return;
+  O.x=x;O.visti[x]=1;vai({x:x},subito?120:T_TAP);O.vivo();
+  if(O.i===0&&O.c.xs.every(function(v){return O.visti[v];})&&!O.detto){O.detto=1;say('Tabella completa! Tocca <b>Avanti</b>.','ok');}};
+ O.cambiaA=function(a){
+  a=tipo==='d'?clamp(Math.round(a*2)/2,.5,3):clamp(Math.round(a/6)*6,6,36);
+  if(a===O.a)return;O.a=a;vai({a:a},T_TAP);O.vivo();};
+ O.vivo=function(){   // la riga che cambia mentre si tocca
+  var el=$('live');if(!el)return;
+  var c=O.c,x=O.x,a=O.a,h='';
+  if(O.i===0)h='<b>'+c.fr(x,O.y(x,a))+'.</b>';
+  if(O.i===1){var k=x/BASE;
+   h=x===BASE?'Tocca un\'altra colonna, per confrontarla con quella bordata di giallo.'
+    :'Da '+X(it(BASE))+' a '+X(it(x))+' si fa '+X(fattore(k))+'. Nella riga di '+iy+' si fa '+Y(fattore(tipo==='d'?k:1/k))+'.';}
+  if(O.i===2)h=tipo==='d'?Y(it(a*x))+' : '+X(it(x))+' = '+A(it(a)):X(it(x))+' · '+Y(it(a/x))+' = '+A(it(a));
+  if(O.i===3)h='<b>'+c.fr(x,O.y(x,a))+'.</b>';
+  if(O.i===4){h=tipo==='d'?'Con '+ix+' = '+X(it(x))+' si ha '+iy+' = '+A(it(a))+' · '+X(it(x))+' = '+Y(ca(a*x))
+    :'Con '+ix+' = '+X(it(x))+' si ha '+iy+' = '+A(it(a))+' : '+X(it(x))+' = '+Y(ca(a/x));
+   if(O.y(x,a)>O.g().ym)h+='. Il punto è fuori dal grafico, scegli una '+ix+' più grande.';
+   $('aVal').innerHTML=ia+' = '+A(it(a));
+   $('aMeno').disabled=a<=(tipo==='d'?.5:6);$('aPiu').disabled=a>=(tipo==='d'?3:36);}
+  el.innerHTML=h;};
+ O.pannello=function(){
+  var p=passi[O.i],c=O.c,n=passi.length;
+  $('panel').innerHTML='<div class="anchor">'+anchor+'</div><div class="card"><div class="h">'+p.h+'</div><div class="txt">'+p.t(c)+'</div>'
+   +(O.i===4?'<div class="passoA"><button class="azione icona" id="aMeno" aria-label="Diminuisci a">−</button><b id="aVal"></b><button class="azione icona" id="aPiu" aria-label="Aumenta a">+</button></div>':'')
+   +'<div class="live" id="live" aria-live="polite"></div>'+passoHTML(O.i,n)+azioniHTML(O.i===0,O.i===n-1,'Nuovo esempio')+'</div>';
+  $('bPrev').onclick=function(){O.vai(O.i-1);};$('bNext').onclick=function(){O.vai(O.i+1);};
+  $('bNew').onclick=function(){O.nuovo();O.parla();};
+  if(O.i===4){var d=tipo==='d'?.5:6;$('aMeno').onclick=function(){O.cambiaA(O.a-d);};$('aPiu').onclick=function(){O.cambiaA(O.a+d);};}
+  colonne(c.xs);$('sb').setAttribute('class',O.i===4?'libera':'trascina');O.vivo();};
+ O.parla=function(){var p=passi[O.i];say(p.say,p.pose,O.i===4);};
+ O.mostra=function(){
+  if(O.n<0)O.nuovo();else{var m=O.mete(O.i);m.x=O.x;m.a=O.a;vai(m,0);O.pannello();}
+  O.parla();};
+ O.disegna=function(){
+  var c=O.c,g=O.g(),x=V.x,a=V.a,f=function(v){return O.y(v,a);},sel=c.xs.indexOf(O.x),s=scala(g),h,y=f(x);
+  /* riquadro in alto */
+  h=txt(tipo==='d'?280:8,20,c.fr(O.x,O.y(O.x,O.a)),{sz:19,c:INK,sans:1,an:tipo==='d'?'middle':'start'});
+  if(tipo==='i')h+=txt(552,20,'in tutto '+c.intero(O.a),{sz:17,c:CA,sans:1,an:'end',w:400});
+  h+=striscia(c,tipo,x,a);
+  var k=O.x/BASE;
+  h+=tabella({ux:c.ux,uy:c.uy,sel:sel<0?null:sel,base:c.xs.indexOf(BASE),fre:V.fre,f1:fattore(k),f2:fattore(tipo==='d'?k:1/k),r3:tipo==='d'?'y : x':'x · y',r3op:V.r3,
+   cols:c.xs.map(function(v){return {x:it(v),y:O.visti[v]?ca(O.y(v,O.a)):'?',r:it(O.a)};})});
+  $('sa').innerHTML=h;
+  /* grafico */
+  h=assi(g);
+  var px=s.X(x),py=s.Y(y);
+  if(y<=g.ym*1.001){
+   if(V.ret>0)h+='<rect x="'+GL+'" y="'+py.toFixed(1)+'" width="'+(px-GL).toFixed(1)+'" height="'+(GB-py).toFixed(1)+'" fill="'+CA+'" opacity="'+(.2*V.ret).toFixed(3)+'"/>';
+   h+='<path d="M'+px.toFixed(1)+' '+GB+'V'+py.toFixed(1)+'" stroke="'+CY+'" stroke-width="2" stroke-dasharray="5 4"/><path d="M'+GL+' '+py.toFixed(1)+'H'+px.toFixed(1)+'" stroke="'+CX+'" stroke-width="2" stroke-dasharray="5 4"/>';}
+  h+=tipo==='d'?curva(g,f,0,g.xm,V.cur,DIR):curva(g,f,g.xm/200,g.xm,V.cur,INV);
+  c.xs.forEach(function(v){if(O.visti[v])h+=punto(g,v,f(v),'#cfe0ff');});
+  if(tipo==='d'&&V.cur>0)h+=punto(g,0,0,DIR);
+  h+=punto(g,x,y,HL,true);
+  if(V.for>0){var F=tipo==='d'?'y = <tspan fill="'+CA+'">'+it(O.a)+'</tspan> · x':'y = <tspan fill="'+CA+'">'+it(O.a)+'</tspan> : x';
+   h+=tipo==='d'?txt(GL+18,62,F,{an:'start',sz:28,i:1,op:V.for}):txt(GR-8,62,F,{an:'end',sz:28,i:1,op:V.for});}
+  $('sb').innerHTML=h;};
+ O.tocca=function(p){   // dito o mouse sul grafico
+  var s=scala(O.g()),x=s.ix(p.x),y=s.iy(p.y);
+  if(O.i===4){if(x>.3&&y>0)O.cambiaA(tipo==='d'?y/x:x*y);return;}
+  if(O.i<3){var m=O.c.xs[0];O.c.xs.forEach(function(v){if(Math.abs(v-x)<Math.abs(m-x))m=v;});O.scegli(m,true);}
+  else O.scegli(clamp(Math.round(x),O.c.xs[0],O.g().xm),true);};
+ return O;}
+
+var DIRETTA=esplora('d','Diretta. Se '+ix+' raddoppia, '+iy+' raddoppia. Il rapporto '+iy+' : '+ix+' resta uguale.',[
+ {h:'Riempi la tabella',t:function(c){return c.sit+' Tocca le colonne della tabella, oppure trascina il punto giallo del grafico.';},
+  say:'Una situazione, tre modi di guardarla. Il disegno, la tabella e il grafico si muovono insieme.',pose:'hi'},
+ {h:'Raddoppia, triplica',t:function(c){return 'Partiamo dalla colonna bordata di giallo. Se '+c.cx+' raddoppiano, che cosa fa '+c.cy+'? Tocca le altre colonne.';},
+  say:'Guarda le due frecce. Dicono sempre la stessa cosa.',pose:'idle'},
+ {h:'Il rapporto non cambia',t:function(c){return 'Dividi '+iy+' per '+ix+' in ogni colonna. Viene sempre '+A(it(c.a))+', cioè '+c.costa+'. È la <b>costante di proporzionalità</b>, e la chiamiamo '+ia+'.';},
+  say:'Per sapere se è diretta fai questa divisione in tutte le colonne.',pose:'ok'},
+ {h:'I punti stanno su una retta',t:function(){return 'La retta passa per l\'<b>origine</b>, perché quando '+ix+' vale 0 anche '+iy+' vale 0. Trascina il punto e leggi anche i valori che non sono in tabella.';},
+  say:'Retta sì, ma deve passare per l\'origine. È il dettaglio che molti dimenticano.',pose:'idle'},
+ {h:'La formula',t:function(){return 'Tutta la tabella sta in una riga sola, '+iy+' = '+ia+' · '+ix+'. Cambia '+ia+' con i pulsanti o trascinando la retta.';},
+  say:'Più grande è <b>a</b>, più ripida è la retta. Ora prova la scheda <b>Inversa</b>.',pose:'ok'}]);
+var INVERSA=esplora('i','Inversa. Se '+ix+' raddoppia, '+iy+' si dimezza. Il prodotto '+ix+' · '+iy+' resta uguale.',[
+ {h:'Riempi la tabella',t:function(c){return c.sit+' Tocca le colonne della tabella, oppure trascina il punto giallo del grafico.';},
+  say:'Guarda la barra in alto. Cambiano i pezzi, ma la lunghezza totale è sempre quella.',pose:'hi'},
+ {h:'Una raddoppia, l\'altra si dimezza',t:function(){return 'Partiamo dalla colonna bordata di giallo. Tocca le altre colonne e confronta le due frecce.';},
+  say:'Sopra si moltiplica e sotto si divide, sempre per lo stesso numero.',pose:'idle'},
+ {h:'Il prodotto non cambia',t:function(c){return 'Moltiplica '+ix+' per '+iy+' in ogni colonna. Viene sempre '+A(it(c.a))+', cioè '+c.costa+'. Nel grafico è l\'<b>area del rettangolo</b> viola.';},
+  say:'Cambia colonna. Il rettangolo si allunga o si alza, ma la sua area resta uguale.',pose:'ok'},
+ {h:'I punti stanno su un\'iperbole',t:function(){return 'Non è una retta. Questa curva si chiama <b>iperbole</b>. Si avvicina sempre di più agli assi ma non li tocca mai. Trascina il punto lungo la curva.';},
+  say:'Scende in fretta all\'inizio, poi sempre più piano.',pose:'idle'},
+ {h:'La formula',t:function(){return 'Se '+ix+' · '+iy+' = '+ia+', allora '+iy+' = '+ia+' : '+ix+', che si scrive anche '+iy+' = '+fraz(ia,ix)+'. Cambia '+ia+' con i pulsanti o trascinando la curva.';},
+  say:'Ora sai riconoscerle tutte e due? Mettiti alla prova con la scheda <b>03</b>.',pose:'ok'}]);
+
+/* pulsanti trasparenti sopra le colonne della tabella */
+function colonne(xs){
+ var w=TW/xs.length;
+ $('cols').innerHTML=xs.map(function(x,i){return '<button type="button" data-x="'+x+'" aria-label="x = '+it(x)+'" style="left:'+((TX+w*i)/5.6).toFixed(2)+'%;width:'+(w/5.6).toFixed(2)+'%"></button>';}).join('');}
+$('cols').addEventListener('click',function(e){var b=e.target.closest('[data-x]');if(b&&ORA.scegli)ORA.scegli(+b.dataset.x);});
+var preso=false;
+function posto(e){var r=$('sb').getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*560,y:(e.clientY-r.top)/r.height*296};}
+$('sb').addEventListener('pointerdown',function(e){if(!ORA.tocca)return;preso=true;try{$('sb').setPointerCapture(e.pointerId);}catch(x){}ORA.tocca(posto(e));});
+$('sb').addEventListener('pointermove',function(e){if(preso&&ORA.tocca)ORA.tocca(posto(e));});
+['pointerup','pointercancel','lostpointercapture'].forEach(function(n){$('sb').addEventListener(n,function(){preso=false;});});
+
+/* =========================================================
+   03 DIRETTA O INVERSA?
+   tipo d diretta, i inversa, n nessuna delle due; f la funzione, t la spiegazione
+   ========================================================= */
+var CASI=[
+ {tipo:'d',q:'Un quaderno costa 3 €. Confronta il numero di quaderni e il costo.',ux:'quad.',uy:'€',nx:'quaderni',ny:'costo in €',xs:[1,2,3,4,5,6],f:function(x){return 3*x;},
+  t:'Il rapporto è sempre 3, il prezzo di un quaderno.'},
+ {tipo:'i',q:'Un percorso in bici è lungo 60 km. Confronta la velocità e il tempo.',ux:'km/h',uy:'h',nx:'velocità in km/h',ny:'ore',xs:[5,10,12,15,20,30],f:function(x){return 60/x;},
+  t:'Il prodotto è sempre 60, i chilometri del percorso.'},
+ {tipo:'n',q:'Un taxi chiede 4 € alla partenza e poi 2 € per ogni chilometro. Confronta i chilometri e il costo.',ux:'km',uy:'€',nx:'km',ny:'costo in €',xs:[1,2,3,4,5,6],f:function(x){return 4+2*x;},
+  t:'Crescono insieme, ma se i chilometri raddoppiano il costo non raddoppia. È una retta che non passa per l\'origine.'},
+ {tipo:'d',q:'Confronta il lato di un quadrato e il suo perimetro.',ux:'cm',uy:'cm',nx:'lato in cm',ny:'perimetro in cm',xs:[1,2,3,4,5,6],f:function(x){return 4*x;},
+  t:'Il rapporto è sempre 4, il numero dei lati.'},
+ {tipo:'n',q:'Confronta il lato di un quadrato e la sua area.',ux:'cm',uy:'cm²',nx:'lato in cm',ny:'area in cm²',xs:[1,2,3,4,5,6],f:function(x){return x*x;},
+  t:'Se il lato raddoppia, l\'area diventa 4 volte più grande. Il grafico è una curva che sale.'},
+ {tipo:'i',q:'Un sacchetto ha 24 caramelle, da dividere in parti uguali. Confronta i bambini e le caramelle di ognuno.',ux:'bambini',uy:'car.',nx:'bambini',ny:'caramelle a testa',xs:[1,2,3,4,6,8],f:function(x){return 24/x;},
+  t:'Il prodotto è sempre 24, le caramelle del sacchetto.'},
+ {tipo:'n',q:'Una candela alta 20 cm si accorcia di 2 cm ogni ora. Confronta le ore e l\'altezza.',ux:'h',uy:'cm',nx:'ore',ny:'altezza in cm',xs:[1,2,4,5,8,10],f:function(x){return 20-2*x;},
+  t:'Una cresce e l\'altra cala, ma il prodotto cambia. È una retta che scende fino a toccare l\'asse, non un\'iperbole.'},
+ {tipo:'i',q:'Tanti rettangoli con la stessa area, 36 cm². Confronta la base e l\'altezza.',ux:'cm',uy:'cm',nx:'base in cm',ny:'altezza in cm',xs:[1,2,3,4,6,9],f:function(x){return 36/x;},
+  t:'Il prodotto è sempre 36, l\'area.'},
+ {tipo:'n',q:'Due fratelli hanno 3 anni di differenza. Confronta le loro età.',ux:'anni',uy:'anni',nx:'età del più piccolo',ny:'età del più grande',xs:[1,2,3,4,6,9],f:function(x){return x+3;},
+  t:'Crescono insieme, ma qui resta uguale la differenza, non il rapporto.'},
+ {tipo:'d',q:'Una stampante stampa 20 pagine al minuto. Confronta i minuti e le pagine.',ux:'min',uy:'pagine',nx:'minuti',ny:'pagine',xs:[1,2,3,4,5,6],f:function(x){return 20*x;},
+  t:'Il rapporto è sempre 20, le pagine di un minuto.'},
+ {tipo:'i',q:'Un imbianchino da solo impiega 12 giorni. Se lavorano tutti allo stesso ritmo, confronta il numero di imbianchini e i giorni.',ux:'persone',uy:'giorni',nx:'imbianchini',ny:'giorni',xs:[1,2,3,4,6,12],f:function(x){return 12/x;},
+  t:'Il prodotto è sempre 12, le giornate di lavoro che servono in tutto.'}];
+var NOMI={d:'Diretta',i:'Inversa',n:'Nessuna delle due'};
+function passoAsse(m){var c=[1,2,5,10,20,50];for(var i=0;i<c.length;i++)if(m/c[i]<=7)return c[i];return 50;}
+var GIOCO={fila:null,k:0,ok:0,fatti:0,riga:null,risp:null,
+ caso:function(){return CASI[GIOCO.fila[GIOCO.k]];},
+ nuovo:function(){
+  if(!GIOCO.fila)GIOCO.fila=[0,1,2].concat(mescola([3,4,5,6,7,8,9,10]));   // i primi tre sono un esempio per tipo
+  else{GIOCO.k++;if(GIOCO.k>=GIOCO.fila.length){GIOCO.fila=mescola(GIOCO.fila);GIOCO.k=0;}}
+  GIOCO.risp=null;GIOCO.riga=null;},
+ mostra:function(){
+  $('cols').innerHTML='';$('sb').setAttribute('class','');
+  if(!GIOCO.fila){GIOCO.nuovo();say('Crescere insieme non basta. Calcola <b>y : x</b> oppure <b>x · y</b>, guarda se resta uguale e poi decidi.','hi');}
+  else say(GIOCO.risp?'Passa alla prossima situazione.':'Calcola, guarda se resta uguale e poi decidi.','idle');
+  vai({cur:GIOCO.risp?1:0,r3:GIOCO.riga?1:0},0);GIOCO.pannello();},
+ pannello:function(){
+  var c=GIOCO.caso(),r=GIOCO.risp,h='<div class="card"><div class="stat">'+(GIOCO.fatti?GIOCO.ok+(GIOCO.ok===1?' giusta su ':' giuste su ')+GIOCO.fatti:'Riconosci la proporzionalità')+'</div><div class="prob">'+c.q+'</div>'
+   +'<div class="chips" role="group" aria-label="Calcola nella tabella"><button class="chip" data-r="d" style="--chip:#c9aaff" aria-pressed="'+(GIOCO.riga==='d')+'">Calcola y : x</button><button class="chip" data-r="i" style="--chip:#c9aaff" aria-pressed="'+(GIOCO.riga==='i')+'">Calcola x · y</button></div>'
+   +'<div class="scelte">'+['d','i','n'].map(function(t){return '<button class="azione'+(r&&t===c.tipo?' giusta':(r===t?' sbagliata':''))+'" data-t="'+t+'"'+(r?' disabled':'')+'>'+NOMI[t]+'</button>';}).join('')+'</div>';
+  if(r)h+='<div class="fb">'+(r===c.tipo?'<span class="ok">Esatto!</span> ':'<span class="no">'+(c.tipo==='n'?'Non sono proporzionali.':'È '+NOMI[c.tipo].toLowerCase()+'.')+'</span> ')+c.t+'</div><div class="azioni"><button class="azione primaria" id="bNx">Prossima situazione</button></div>';
+  $('panel').innerHTML=h+'</div><div class="anchor">Diretta se '+iy+' : '+ix+' resta uguale. Inversa se '+ix+' · '+iy+' resta uguale.</div>';
+  Array.prototype.forEach.call($('panel').querySelectorAll('[data-r]'),function(b){b.onclick=function(){GIOCO.riga=b.dataset.r;V.r3=0;vai({r3:1},T_SHOW);GIOCO.pannello();};});
+  Array.prototype.forEach.call($('panel').querySelectorAll('[data-t]'),function(b){b.onclick=function(){GIOCO.rispondi(b.dataset.t);};});
+  if(r)$('bNx').onclick=function(){GIOCO.nuovo();vai({cur:0,r3:0},0);GIOCO.pannello();say('Calcola, guarda se resta uguale e poi decidi.','idle');};},
+ rispondi:function(t){
+  var c=GIOCO.caso(),giusto=t===c.tipo;GIOCO.risp=t;GIOCO.fatti++;if(giusto)GIOCO.ok++;
+  var riga=c.tipo==='n'?(GIOCO.riga||(t==='i'?'i':'d')):c.tipo;                 // mostra il conto che decide
+  if(riga!==GIOCO.riga){GIOCO.riga=riga;V.r3=0;vai({r3:1},T_SHOW);}
+  vai({cur:1},T_ARROW);GIOCO.pannello();
+  say(giusto?pick(['Esatto! Guarda il grafico.','Bravo, occhio allenato!','Giusto! Il grafico lo conferma.']):'Guarda la riga viola e il grafico, ti dicono perché.',giusto?'ok':'ko',giusto&&GIOCO.ok%5===0);},
+ disegna:function(){
+  var c=GIOCO.caso(),r=GIOCO.risp;
+  var h=txt(280,46,r?NOMI[c.tipo]:'Diretta, inversa o nessuna delle due?',{sz:r?30:25,c:r?(c.tipo==='d'?DIR:c.tipo==='i'?INV:HL):MUT,w:r?700:400});
+  h+=tabella({ux:c.ux,uy:c.uy,fre:0,r3:GIOCO.riga==='i'?'x · y':'y : x',r3op:GIOCO.riga?V.r3:0,cols:c.xs.map(function(x){var y=c.f(x);return {x:it(x),y:it(y),r:ca(GIOCO.riga==='i'?x*y:y/x)};})});
+  $('sa').innerHTML=h;
+  var xm=Math.max.apply(null,c.xs),ys=c.xs.map(c.f),ym=Math.max.apply(null,ys),tx=passoAsse(xm),ty=passoAsse(ym);
+  var g={xm:Math.ceil(xm/tx-1e-9)*tx,ym:Math.ceil(ym/ty-1e-9)*ty,tx:tx,ty:ty,nx:c.nx,ny:c.ny};
+  h=assi(g);
+  if(V.cur>0)h+=curva(g,c.f,c.tipo==='i'?g.xm/200:0,g.xm,V.cur,c.tipo==='d'?DIR:c.tipo==='i'?INV:HL,c.tipo==='n');
+  c.xs.forEach(function(x){h+=punto(g,x,c.f(x),'#cfe0ff');});
+  $('sb').innerHTML=h;}};
+
+/* =========================================================
+   04 ALLENATI: una casella alla volta, difficoltà che cresce da sola
+   1 tabella diretta, 2 tabella inversa, 3 costante e poi valore, 4 problemi, 5 trovare x, 6 dal grafico alla formula
+   Un esercizio: tipo, a, cols = coppie [x,y], manca = {k colonna, r 'x' o 'y'}, passi = domande in ordine
+   ========================================================= */
+var DIV={12:[1,2,3,4,6,12],18:[1,2,3,6,9],20:[1,2,4,5,10,20],24:[2,3,4,6,8,12],30:[2,3,5,6,10,15],36:[2,3,4,6,9,12],60:[3,4,5,6,10,12]};
+function inOrdine(a){return a.sort(function(p,q){return p-q;});}
+function scegliN(a,n){return inOrdine(mescola(a).slice(0,n));}
+function pAltro(E){   // domanda sul valore mancante, con la diagnosi degli errori tipici
+ var k=E.manca.k,r=E.manca.r,noto=E.cols[k===0?1:0],qui=E.cols[k],d=E.tipo==='d',a=E.a,ans=r==='y'?qui[1]:qui[0];
+ var conto=r==='y'?(d?it(a)+' · '+it(qui[0]):it(a)+' : '+it(qui[0])):(d?it(qui[1])+' : '+it(a):it(a)+' : '+it(qui[1]));
+ return {id:'v',q:E.domanda||('Quanto vale '+(r==='y'?iy+' quando '+ix+' è '+X(it(qui[0])):ix+' quando '+iy+' è '+Y(it(qui[1])))+'?'),ans:ans,
+  check:function(v){
+   var somma=r==='y'?noto[1]+(d?1:-1)*(qui[0]-noto[0]):noto[0]+(d?1:-1)*(qui[1]-noto[1]);
+   var altra=r==='y'?(d?noto[1]*noto[0]/qui[0]:noto[1]*qui[0]/noto[0]):(d?noto[0]*noto[1]/qui[1]:noto[0]*qui[1]/noto[1]);
+   if(Math.abs(v-altra)<.011)return d?'Questa sarebbe l\'inversa. Nella diretta se una cresce cresce anche l\'altra. Calcola '+conto+'.':'Questa sarebbe la diretta. Nell\'inversa se una cresce l\'altra diminuisce. Calcola '+conto+'.';
+   if(Math.abs(v-somma)<.011)return 'Hai aggiunto o tolto la stessa quantità. Nella proporzionalità si moltiplica o si divide. Calcola '+conto+'.';
+   return (d?'Il rapporto '+iy+' : '+ix+' è sempre ':'Il prodotto '+ix+' · '+iy+' è sempre ')+A(it(a))+'. Calcola '+conto+'.';}};}
+function pCost(E){
+ var p=E.cols[E.manca.k===0?1:0],d=E.tipo==='d';
+ return {id:'a',q:E.graf?'Leggi il punto giallo. Quanto vale '+ia+'?':'Quanto vale la costante '+ia+'?',ans:E.a,
+  check:function(v){
+   if(d&&Math.abs(v-p[0]/p[1])<.011)return 'Hai diviso al contrario. Nella diretta '+ia+' = '+iy+' : '+ix+', cioè '+it(p[1])+' : '+it(p[0])+'.';
+   if(d&&Math.abs(v-p[0]*p[1])<.011)return 'Il prodotto resta uguale nell\'inversa. Nella diretta si divide, '+it(p[1])+' : '+it(p[0])+'.';
+   if(!d&&(Math.abs(v-p[1]/p[0])<.011||Math.abs(v-p[0]/p[1])<.011))return 'Il rapporto resta uguale nella diretta. Nell\'inversa si moltiplica, '+it(p[0])+' · '+it(p[1])+'.';
+   return d?'Dividi '+iy+' per '+ix+', '+it(p[1])+' : '+it(p[0])+'.':'Moltiplica '+ix+' per '+iy+', '+it(p[0])+' · '+it(p[1])+'.';}};}
+function pTipo(E){return {id:'t',q:E.graf?'Che cosa rappresenta il grafico?':'Le due grandezze come sono legate?',ans:E.tipo,scelta:true,
+ check:function(){return E.graf?(E.tipo==='d'?'È una retta che passa per l\'origine.':'È una curva che scende senza toccare gli assi, un\'iperbole.'):E.perche;}};}
+function coppie(tipo,a,xs){return xs.map(function(x){return [x,tipo==='d'?a*x:a/x];});}
+function tabD(n,as){return {tipo:'d',a:pick(as),xs:scegliN([1,2,3,4,5,6,8,10],n)};}
+function tabI(n){var a=pick([12,18,20,24,30,36,60]);return {tipo:'i',a:a,xs:scegliN(DIV[a],n)};}
+function completa(t,r,conCost){
+ var E={tipo:t.tipo,a:t.a,cols:coppie(t.tipo,t.a,t.xs),manca:{k:R(1,t.xs.length-1),r:r},titolo:t.tipo==='d'?'Proporzionalità diretta':'Proporzionalità inversa'};
+ E.passi=(conCost?[pCost(E)]:[]).concat([pAltro(E)]);return E;}
+var PROBLEMI=[
+ function(){var a=R(2,4),x=pick([2,3,4]),z=pick([5,6,7,9]);return {tipo:'d',a:a,x:x,z:z,ux:'quad.',uy:'€',testo:x+' quaderni uguali costano '+a*x+' €. Quanto costano '+z+' quaderni?',domanda:'Quanti euro costano '+z+' quaderni?',perche:'Se i quaderni raddoppiano, raddoppia anche il costo.'};},
+ function(){var a=R(3,5),x=pick([2,3]),z=pick([5,6,7]);return {tipo:'d',a:a,x:x,z:z,ux:'kg',uy:'pizze',testo:'Con '+x+' kg di farina un pizzaiolo prepara '+a*x+' pizze. Quante ne prepara con '+z+' kg?',domanda:'Quante pizze con '+z+' kg?',perche:'Se la farina raddoppia, raddoppiano anche le pizze.'};},
+ function(){var a=pick([4,5,15]),x=pick([2,3]),z=pick([4,5,6]);return {tipo:'d',a:a,x:x,z:z,ux:'h',uy:'km',testo:'Alla stessa velocità, in '+x+' ore si percorrono '+a*x+' km. Quanti chilometri si percorrono in '+z+' ore?',domanda:'Quanti chilometri in '+z+' ore?',perche:'Se il tempo raddoppia, raddoppia anche la strada.'};},
+ function(){var s=pick([[12,2,3],[12,3,4],[24,3,8],[24,4,6],[30,5,6],[18,3,6],[20,2,5]]);return {tipo:'i',a:s[0],x:s[1],z:s[2],ux:'persone',uy:'giorni',testo:s[1]+' imbianchini finiscono un lavoro in '+s[0]/s[1]+' giorni. Quanti giorni servono a '+s[2]+' imbianchini che lavorano allo stesso ritmo?',domanda:'Quanti giorni con '+s[2]+' imbianchini?',perche:'Con più persone servono meno giorni. Se le persone raddoppiano, i giorni si dimezzano.'};},
+ function(){var s=pick([[12,4,6],[12,3,4],[12,2,4],[20,4,5],[24,4,6]]);return {tipo:'i',a:s[0],x:s[1],z:s[2],ux:'km/h',uy:'h',testo:'Camminando a '+s[1]+' km/h un percorso richiede '+s[0]/s[1]+' ore. Quante ore servono a '+s[2]+' km/h?',domanda:'Quante ore a '+s[2]+' km/h?',perche:'Andando più veloci serve meno tempo. Se la velocità raddoppia, il tempo si dimezza.'};},
+ function(){var s=pick([[24,4,8],[24,3,6],[36,4,9],[36,6,9],[30,5,6],[20,4,5]]);return {tipo:'i',a:s[0],x:s[1],z:s[2],ux:'bambini',uy:'car.',testo:'Con un sacchetto di caramelle, '+s[1]+' bambini ne ricevono '+s[0]/s[1]+' a testa. Quante ne riceverebbero a testa '+s[2]+' bambini?',domanda:'Quante caramelle a testa con '+s[2]+' bambini?',perche:'Le caramelle sono sempre le stesse. Se i bambini raddoppiano, la parte di ognuno si dimezza.'};}];
+var ESERCIZI={
+ 1:function(){return completa(tabD(4,[2,3,4,5]),'y');},
+ 2:function(){return completa(tabI(4),'y');},
+ 3:function(){return completa(pick([0,1])?tabD(4,[1.5,2.5,6,7]):tabI(4),'y',true);},
+ 4:function(){var p=pick(PROBLEMI.filter(function(f){return f!==T.ult;}));T.ult=p;var E=p();
+  E.cols=coppie(E.tipo,E.a,[E.x,E.z]);E.manca={k:1,r:'y'};E.titolo='Problema';E.passi=[pTipo(E),pCost(E),pAltro(E)];return E;},
+ 5:function(){return completa(pick([0,1])?tabD(4,[3,4,6,1.5]):tabI(4),'x',true);},
+ 6:function(){
+  var d=pick([0,1]),E,s;
+  if(d){s=pick([[2,3,5],[3,2,4],[1.5,4,6],[.5,8,4],[2.5,4,2]]);E={tipo:'d',a:s[0]};}
+  else{s=pick([[12,3,6],[12,4,2],[24,4,6],[24,3,4],[18,3,9],[36,6,9],[20,4,5]]);E={tipo:'i',a:s[0]};}
+  E.graf=true;E.cols=coppie(E.tipo,E.a,[s[1],s[2]]);E.manca={k:1,r:'y'};E.titolo='Dal grafico alla formula';E.passi=[pTipo(E),pCost(E),pAltro(E)];return E;}};
+
+var T={lv:1,pulite:0,nelLv:0,fatti:0,E:null,k:0,prove:0,err:0,fb:'',finito:false,eco:'',got:{}};
+var LODI=['Esatto!','Giusto!','Perfetto!','Bene così!'];
+function attuale(){return T.E.passi[T.k];}
+function nuovoEsercizio(){
+ T.E=ESERCIZI[T.lv]();T.k=0;T.prove=0;T.err=0;T.fb='';T.finito=false;T.eco='';T.got={};
+ vai({cur:T.E.graf?1:0},0);pannelloAllenati();}
+function verifica(){
+ if(T.finito||!$('inA'))return;
+ var s=$('inA').value.trim().replace(',','.');
+ if(!/^\d+(\.\d+)?$/.test(s)){T.fb='<span class="no">Scrivi un numero, anche con la virgola.</span>';pannelloAllenati();return;}
+ giudica(+s,Math.abs(+s-attuale().ans)<1e-6);}
+function giudica(v,giusto){
+ var p=attuale();
+ if(giusto){T.fb='<span class="ok">'+pick(LODI)+'</span>';say(pick(LODI),'ok');avanza();return;}
+ T.err++;T.prove++;T.eco='';
+ var m=p.check(v);
+ if(T.prove>=2||p.scelta){
+  T.fb='<span class="no">Non ancora.</span> '+m+' La risposta è <b>'+(p.scelta?NOMI[p.ans].toLowerCase():it(p.ans))+'</b>.';
+  say('Ecco la risposta. Guarda lo schema e andiamo avanti.','ko');avanza();return;}
+ T.fb='<span class="no">Non ancora.</span> '+m;say('Quasi! Leggi il suggerimento e riprova.','ko');pannelloAllenati();draw();}
+function avanza(){
+ T.got[attuale().id]=1;T.prove=0;T.k++;T.eco='';
+ if(T.k>=T.E.passi.length){
+  T.finito=true;T.fatti++;T.nelLv++;T.pulite=T.err?0:T.pulite+1;
+  var su='';
+  if(T.lv<6&&(T.pulite>=2||T.nelLv>=3)){T.lv++;T.pulite=0;T.nelLv=0;su=' Il prossimo sarà un po\' più difficile.';}
+  say((T.err?'Esercizio completo.':'Esercizio completo, senza errori!')+su,'ok',!T.err);
+  vai({cur:1},T_ARROW);}
+ pannelloAllenati();draw();}
+function formula(E){return iy+' = '+A(it(E.a))+(E.tipo==='d'?' · ':' : ')+ix;}
+function pannelloAllenati(){
+ var E=T.E,p=T.finito?null:attuale(),b='';
+ $('sb').setAttribute('class',E.testo&&!T.finito?'dopo':'');   // sul telefono, nei problemi, il grafico arriva alla fine
+ if(E.testo)b+='<div class="prob">'+E.testo+'</div>';
+ if(T.finito)b+='<div class="q">La formula è '+formula(E)+'.</div><div class="azioni"><button class="azione primaria" id="bNx">Nuovo esercizio</button></div>';
+ else if(p.scelta)b+='<div class="q">'+p.q+'</div><div class="scelte"><button class="azione" data-t="d">Diretta</button><button class="azione" data-t="i">Inversa</button></div>';
+ else b+='<div class="q">'+p.q+'</div><div class="ans"><input id="inA" inputmode="decimal" autocomplete="off" aria-label="Risposta">'+(TOUCH?'':'<button class="azione primaria" id="bOk">Verifica</button>')+'</div>'+tastierinaHTML({virgola:true});
+ $('panel').innerHTML='<div class="card"><div class="stat">'+(T.fatti===1?'1 esercizio completato':T.fatti+' esercizi completati')+'</div>'+b+(T.fb?'<div class="fb">'+T.fb+'</div>':'')+'</div><div class="anchor">Diretta, '+iy+' : '+ix+' = '+ia+'. Inversa, '+ix+' · '+iy+' = '+ia+'.</div>';
+ if(T.finito){$('bNx').onclick=function(){nuovoEsercizio();say('Una casella alla volta, con calma.','idle');};
+  setTimeout(function(){if($('bNx'))$('bNx').focus({preventScroll:true});},300);return;}   // dopo l'Invio, così lo stesso tasto non apre subito un nuovo esercizio
+ if(p.scelta){Array.prototype.forEach.call($('panel').querySelectorAll('[data-t]'),function(x){x.onclick=function(){giudica(x.dataset.t,x.dataset.t===p.ans);};});return;}
+ var inp=$('inA');
+ if($('bOk'))$('bOk').onclick=verifica;
+ inp.onkeydown=function(e){if(e.key==='Enter')verifica();};
+ inp.addEventListener('input',function(){T.eco=inp.value.replace(/[^0-9.,]/g,'').slice(0,5);draw();});
+ if(TOUCH)tastierinaCollega($('pad'),inp,{max:5,alVerifica:verifica});
+ else if(document.activeElement&&document.activeElement.tagName!=='BODY'||T.k>0)inp.focus({preventScroll:true});}
+function casella(id,val){   // stato di una casella dello schema
+ if(T.got[id])return {box:'ok',v:it(val)};
+ var on=!T.finito&&attuale().id===id;return {box:on?'cur':'off',v:on&&T.eco?T.eco:'?'};}
+var ALLENATI={
+ mostra:function(){
+  $('cols').innerHTML='';$('sb').setAttribute('class','');
+  if(!T.E){nuovoEsercizio();say('Gli esercizi diventano più difficili man mano che li risolvi.','hi');}
+  else{vai({cur:T.E.graf||T.finito?1:0},0);pannelloAllenati();say(T.finito?'Tocca <b>Nuovo esercizio</b>.':'Una casella alla volta, con calma.','idle');}},
+ disegna:function(){
+  var E=T.E,h,noTipo=E.passi[0].id==='t'&&!T.got.t,conA=E.passi.some(function(p){return p.id==='a';});
+  h=txt(280,24,noTipo?E.titolo:(E.tipo==='d'?'Proporzionalità diretta':'Proporzionalità inversa'),{sz:20,sans:1,c:noTipo?MUT:(E.tipo==='d'?DIR:INV)});
+  if(conA&&!noTipo){   // riga della costante, per esempio a = y : x = [ ? ]
+   var s=E.tipo==='d'?'a = y : x =':'a = x · y =';
+   h+=txt(296,68,s,{an:'end',sz:24,i:1,c:CA})+cella(casella('a',E.a),340,45,CA,1);}
+  h+=tabella({ux:E.ux,uy:E.uy,fre:0,r3op:0,cols:E.cols.map(function(c,k){
+   var o={x:it(c[0]),y:it(c[1])};if(k===E.manca.k)o[E.manca.r]=casella('v',E.manca.r==='x'?c[0]:c[1]);return o;})});
+  $('sa').innerHTML=h;
+  var g;
+  if(E.graf)g={xm:12,ym:12,tx:1,ty:2,nx:'x',ny:'y'};
+  else{var xm=Math.max.apply(null,E.cols.map(function(c){return c[0];})),ym=Math.max.apply(null,E.cols.map(function(c){return c[1];})),tx=passoAsse(xm),ty=passoAsse(ym);
+   g={xm:Math.ceil(xm/tx-1e-9)*tx,ym:Math.ceil(ym/ty-1e-9)*ty,tx:tx,ty:ty,nx:'x '+(E.ux||''),ny:'y '+(E.uy||'')};}
+  var f=function(x){return E.tipo==='d'?E.a*x:E.a/x;};
+  h=assi(g)+curva(g,f,E.tipo==='d'?0:g.xm/200,g.xm,V.cur,E.tipo==='d'?DIR:INV);
+  E.cols.forEach(function(c,k){
+   if(k===E.manca.k){if(T.got.v)h+=punto(g,c[0],c[1],OK,true);return;}
+   if(E.graf){var q=scala(g);h+='<path d="M'+q.X(c[0]).toFixed(1)+' '+GB+'V'+q.Y(c[1]).toFixed(1)+'H'+GL+'" fill="none" stroke="'+HL+'" stroke-width="1.6" stroke-dasharray="5 4"/>';}
+   h+=punto(g,c[0],c[1],E.graf?HL:'#cfe0ff',E.graf);});
+  $('sb').innerHTML=h;}};
+
+/* ---------- schede ---------- */
+var SCHEDE=[
+ {id:'d',nome:'Diretta',sub:'Una grandezza raddoppia e raddoppia anche l\'altra.',o:DIRETTA},
+ {id:'i',nome:'Inversa',sub:'Una grandezza raddoppia e l\'altra si dimezza.',o:INVERSA},
+ {id:'g',nome:'Diretta o inversa?',sub:'Undici situazioni da riconoscere, attenzione a quelle che ingannano.',o:GIOCO},
+ {id:'a',nome:'Allenati',sub:'Esercizi guidati, una casella alla volta.',o:ALLENATI}];
+var ORA=DIRETTA;
+function draw(){if(ORA.disegna)ORA.disegna();}
+function disegnaSchede(){
+ var nav=$('tabs'),x0=nav.scrollLeft;
+ nav.innerHTML=SCHEDE.map(function(s,i){var on=s.id===S.scheda;
+  return '<button class="scheda'+(on?' attiva':'')+'" role="tab" aria-selected="'+on+'" data-s="'+s.id+'"><span class="num">0'+(i+1)+'</span>'+s.nome+'</button>';}).join('');
+ nav.scrollLeft=x0;centraScheda(nav);
+ $('sub').textContent=SCHEDE.filter(function(s){return s.id===S.scheda;})[0].sub;}
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b&&b.dataset.s!==S.scheda){S.scheda=b.dataset.s;mostra();}});
+function mostra(){
+ $('sb').setAttribute('class','');
+ cancelAnimationFrame(raf);raf=0;mosse={};preso=false;disegnaSchede();
+ ORA=SCHEDE.filter(function(s){return s.id===S.scheda;})[0].o;
+ var o=ORA;ORA={};o.mostra();ORA=o;draw();}   // finché la scheda prepara il suo stato non si disegna
+mostra();
+})();
+</script>
+<p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">La proporzionalità diretta e inversa con la stessa situazione raccontata a parole, in tabella, nel grafico e con la formula. Rapporto costante e retta per l'origine, prodotto costante e iperbole, un gioco per capire quando due grandezze non sono proporzionali ed esercizi guidati. Per risolvere le equazioni c'è <a href="equazioni_bilancia.html" style="color:#6aa5ff">Le equazioni con la bilancia</a>.</p>
+<p class="riga-fb"><a class="link-fb" href="https://www.facebook.com/scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sulla Pagina Facebook del progetto" title="Novità sulla Pagina Facebook del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg></a> <a class="link-fb link-yt" href="https://www.youtube.com/@scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sul canale YouTube del progetto" title="Novità sul canale YouTube del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" transform="translate(1.2 1.2) scale(.9)" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.2V8.8l5.8 3.2z"/></svg></a></p>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Materiali. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#6aa5ff!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(106,165,255,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
+<a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Algebra</a>
+<script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
