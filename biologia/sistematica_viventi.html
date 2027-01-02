@@ -880,7 +880,7 @@ function init3D(){
   document.getElementById('gNext').onclick=function(){var i=ORDER3D.indexOf(curGroup);setGroup(ORDER3D[(i+1)%ORDER3D.length],0)};
   document.addEventListener('click',function(e){if(!gp.hidden&&!g.contains(e.target))togglePanel(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!gp.hidden){togglePanel(false);document.getElementById('gOpen').focus()}});
-  setGroup(curGroup||'funghi',0);
+  setGroup(curGroup||'funghi',location.hash==='#polipo'&&curGroup==='cnidari'?1:0);
 }
 function setGroup(id,vi){
   if(!viewer||viewer.fail)return;
@@ -981,6 +981,8 @@ quizEl.addEventListener('click',function(e){if(e.target.closest('[data-next]'))q
 document.getElementById('m-gruppi').onclick=function(){startQuiz('gruppi')};
 document.getElementById('m-livelli').onclick=function(){startQuiz('livelli')};
 startQuiz('gruppi');
+/* indirizzo breve /polipo: apre la scheda 02 sul polipo */
+if(location.hash==='#polipo'){curGroup='cnidari';showTab('3d')}
 </script>
 <script>
 /* modalità console della scheda 02: la croce tocca il pulsante della struttura vicina nella scheda del gruppo */

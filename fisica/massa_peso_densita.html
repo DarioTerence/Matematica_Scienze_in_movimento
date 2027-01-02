@@ -48,7 +48,7 @@ header p{margin:2px 0 10px;color:var(--mute)}
 .formula{font-family:Cambria,Georgia,serif;font-size:1.05rem;margin:6px 0 0}
 .big{font-family:Cambria,Georgia,serif;font-size:1.9rem;color:var(--ink);line-height:1.1}
 .big small{font-size:1rem;color:var(--mute);font-family:Calibri,Carlito,Arial,sans-serif}
-.bars{display:grid;grid-template-columns:54px 1fr 74px;gap:4px 8px;align-items:center;margin-top:8px;font-size:.88rem}
+.bars{display:grid;grid-template-columns:86px 1fr 74px;gap:4px 8px;align-items:center;margin-top:8px;font-size:.88rem}
 .bars .tr{height:11px;border-radius:6px;background:#0d1626;border:1px solid var(--line);position:relative;overflow:hidden}
 .bars .fl{position:absolute;left:0;top:0;bottom:0;background:#3a4d70;border-radius:6px;transition:background .2s}
 .bars .on .fl{background:var(--acc)}
@@ -196,40 +196,44 @@ header p{margin:2px 0 10px;color:var(--mute)}
 
 <script src="../animazioni.js"></script>
 <script>
-const IMG_R="../immagini/prof_t/prof_t_maglietta_verde_in_piedi_gemini.webp", IMG_L="../immagini/prof_t/prof_t_maglietta_verde_saluto_gemini.webp";precarica([IMG_R,IMG_L]);
+const IMG_R="../immagini/prof_t/prof_t_maglietta_verde_in_piedi_gemini.webp", IMG_L="../immagini/prof_t/prof_t_maglietta_verde_saluto_gemini.webp", IMG_T="../immagini/prof_t/prof_t_tuta_argentata_equilibrio.webp";precarica([IMG_R,IMG_L,IMG_T]);
 (function(){
- const M=75, PX=100, GY=452, CX=430, PH=250, PW=PH*290/640, PX0=-PH*126/640, /* 126 = centro dei piedi nelle immagini 290x640 */ BX=CX+80, /* bordo sinistro del fumetto, oltre la mano che saluta */ V0=2.4, HDROP=700;
+ const M=75, PX=100, GY=452, CX=430, PH=250, PW=PH*290/640, PX0=-PH*126/640, /* 126 = centro dei piedi nelle immagini 290x640 */ BX=CX+80, /* bordo sinistro del fumetto, oltre la mano che saluta */ V0=2.4, HDROP=700,
+  TW=PH*392/640, TX0=-PH*196/640, /* tuta argentata, immagine 392x640 */ VG=150; /* velocità con cui si sprofonda nei corpi senza suolo, px al secondo */
  const fmt=(x,d=1)=>x.toLocaleString('it-IT',{maximumFractionDigits:d});
  const B=[
-  {id:'luna',n:'Luna',g:1.6,col:'#b7bac2',sky:['#05060A','#05060A'],sx:1,sy:1,say:'Che leggerezza!',
-   d:'Su un corpo piccolo come la Luna g è circa un sesto di quello terrestre: Prof. T pesa molto meno, ma ha la stessa quantità di materia.'},
-  {id:'marte',n:'Marte',g:3.7,col:'#c4593b',sky:['#05060A','#2a1510'],sx:1,sy:1,say:'Qui si salta bene!',
-   d:'Su Marte g è circa il 38% di quello terrestre, il peso di Prof. T è circa un terzo di quello sulla Terra.'},
+  {id:'luna',n:'Luna',g:1.6,col:'#b7bac2',sky:['#05060A','#05060A'],tuta:1,sx:1,sy:1,say:'Che leggerezza!',
+   d:'Su un corpo piccolo come la Luna g è circa un sesto di quello terrestre: Prof. T pesa molto meno, ma ha la stessa quantità di materia. Non c\'è aria da respirare, serve la tuta.'},
+  {id:'marte',n:'Marte',g:3.7,col:'#c4593b',sky:['#05060A','#2a1510'],tuta:1,sx:1,sy:1,say:'Qui si salta bene!',
+   d:'Su Marte g è circa il 38% di quello terrestre, il peso di Prof. T è poco più di un terzo di quello sulla Terra. L\'aria è quasi tutta anidride carbonica, serve la tuta.'},
   {id:'terra',n:'Terra',g:9.8,col:'#3f8f5a',sky:['#0b1f3d','#2a6aa8'],sx:1,sy:1,say:'Casa, dolce casa.',
    d:'Sulla Terra g vale circa 9,8 m/s²: è il valore di riferimento con cui di solito pensiamo al nostro peso.'},
-  {id:'giove',n:'Giove',g:23.1,col:'#c9a27a',sky:['#05060A','#33261a'],sx:1.03,sy:.94,say:'Uff, che peso!',
-   d:'Giove è un pianeta gassoso: non ha una superficie solida e il valore di g è riferito al livello delle nuvole. Prof. T pesa più del doppio.'},
-  {id:'sole',n:'Sole',g:274,col:'#ffb02e',sky:['#2a0c02','#b2420a'],sx:1.1,sy:.8,say:'Meglio non restare qui…',
-   d:'Esempio esagerato: sul Sole non si può stare, non c\'è una superficie solida e la temperatura supera i 5000 K. Qui g è circa 28 volte quello terrestre.'}];
+  {id:'giove',n:'Giove',g:23.1,col:'#c9a27a',sky:['#05060A','#33261a'],gas:1,tuta:1,say:'Qui si sprofonda!',
+   d:'Giove è un gigante gassoso: sotto le nuvole non c\'è un suolo su cui appoggiarsi, quindi Prof. T sprofonda e non può saltare. Il valore di g è riferito al livello delle nuvole: il peso è più del doppio di quello sulla Terra.'},
+  {id:'kepler',n:'Kepler-107 c',g:38,col:'#8a5a4a',sky:['#05060A','#3a1a10'],tuta:1,sx:1.04,sy:.92,say:'Mi stacco appena!',
+   d:'Kepler-107 c è un esopianeta, cioè un pianeta di un\'altra stella. È roccioso, quindi si può saltare, ma g è circa 4 volte quello terrestre (stima tra 31 e 46 m/s²). È anche rovente, circa 1100&nbsp;°C: la tuta argentata è di fantasia.'},
+  {id:'sole',n:'Sole',g:274,col:'#ffb02e',sky:['#2a0c02','#b2420a'],gas:1,tuta:1,say:'Scotta, scotta!',
+   d:'Il Sole è fatto di gas caldissimo: non c\'è un suolo, quindi Prof. T sprofonda. La temperatura supera i 5000 K e nessuna tuta reale resisterebbe. Qui g è circa 28 volte quello terrestre.'}];
  const sv=document.getElementById('sv');
  const stars=Array.from({length:70},(_,i)=>{const r=(i*9301+49297)%233280/233280,q=(i*7919+12345)%233280/233280;return `<circle cx="${(r*900).toFixed(0)}" cy="${(q*420).toFixed(0)}" r="${(.6+((i*13)%10)/9).toFixed(1)}" fill="#fff" opacity="${(.25+((i*7)%10)/14).toFixed(2)}"/>`}).join('');
  sv.innerHTML=`<defs>
   <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop id="sk0" offset="0" stop-color="#05060A"/><stop id="sk1" offset="1" stop-color="#05060A"/></linearGradient>
   <radialGradient id="sunG" cx=".5" cy=".12" r=".5"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#ffb02e"/><stop offset="1" stop-color="#e2540b"/></radialGradient>
   <linearGradient id="jupG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b48c"/><stop offset=".25" stop-color="#b98b62"/><stop offset=".5" stop-color="#e0c3a0"/><stop offset=".75" stop-color="#a97b55"/><stop offset="1" stop-color="#cfa97f"/></linearGradient>
-  <filter id="bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter></defs>
-  <rect width="900" height="520" fill="url(#sk)"/><g id="st">${stars}</g>
-  <g id="halo"></g><g id="gr"></g><g id="deco"></g>
-  <ellipse cx="${CX}" cy="${GY+3}" rx="${PW*.6}" ry="7" fill="#000" opacity=".35"/>
-  <g id="prof"><image id="pR" x="${PX0}" y="${-PH}" width="${PW}" height="${PH}"/><image id="pL" x="${PX0}" y="${-PH}" width="${PW}" height="${PH}" style="display:none"/></g>
+  <filter id="bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter><filter id="fu" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter><filter id="nu" x="-20%" y="-90%" width="140%" height="280%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+  <rect id="ck0" x="-900" y="-900" width="2700" height="901"/><rect id="ck1" x="-900" y="519" width="2700" height="900"/><rect x="-900" width="2700" height="520" fill="url(#sk)"/><g id="st">${stars}</g>
+  <g id="mondo"><g id="halo"></g><g id="gr"></g><g id="deco"></g></g><g id="dietro"></g>
+  <ellipse id="om" cx="${CX}" cy="${GY+3}" rx="${PW*.6}" ry="7" fill="#000" opacity=".35"/>
+  <g id="prof"><image id="pR" x="${PX0}" y="${-PH}" width="${PW}" height="${PH}"/><image id="pL" x="${PX0}" y="${-PH}" width="${PW}" height="${PH}" style="display:none"/><image id="pT" x="${TX0}" y="${-PH}" width="${TW}" height="${PH}" style="display:none"/></g>
+  <g id="davanti"></g>
   <g id="bub"><rect x="${BX}" y="122" width="250" height="44" rx="14" fill="#e6ecf5"/>
   <path d="M${BX} 154 l-14 12 l22 -6z" fill="#e6ecf5"/>
   <text id="bt" x="${BX+125}" y="150" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="19" fill="#0a0f1a"></text></g>`;
  const $=id=>document.getElementById(id), pR=$('pR'), pL=$('pL'), prof=$('prof');
- pR.setAttribute('href',IMG_R); pL.setAttribute('href',IMG_L);
- let cur=B[2], anim=null;
+ pR.setAttribute('href',IMG_R); pL.setAttribute('href',IMG_L); $('pT').setAttribute('href',IMG_T);
+ let cur=B[2], anim=null, giro=0, strati=[], fumi=[];
  function scene(b){
-  $('sk0').setAttribute('stop-color',b.sky[0]); $('sk1').setAttribute('stop-color',b.sky[1]);
+  $('sk0').setAttribute('stop-color',b.sky[0]); $('sk1').setAttribute('stop-color',b.sky[1]); $('ck0').setAttribute('fill',b.sky[0]); $('ck1').setAttribute('fill',b.sky[1]);
   $('st').style.opacity=b.id==='terra'?.25:(b.id==='sole'?.1:1);
   let fill=b.col, deco='', halo='';
   if(b.id==='sole'){fill='url(#sunG)'; halo=`<circle cx="${CX}" cy="${GY+700}" r="1100" fill="#ff8a1e" opacity=".55" filter="url(#bl)"/>`;
@@ -238,14 +242,39 @@ const IMG_R="../immagini/prof_t/prof_t_maglietta_verde_in_piedi_gemini.webp", IM
   if(b.id==='luna') deco=[[90,490,26],[250,504,16],[640,486,30],[790,502,18],[560,510,12]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.28}" fill="#8e929b" opacity=".7"/>`).join('');
   if(b.id==='marte') deco=[[110,492,22],[330,506,14],[700,490,28],[820,508,12]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.28}" fill="#9a3f28" opacity=".7"/>`).join('');
   if(b.id==='terra') deco=[[120,486,50],[260,500,36],[680,488,60],[800,504,38]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.16}" fill="#2f7347" opacity=".9"/>`).join('');
+  if(b.id==='kepler'){halo=`<circle cx="150" cy="130" r="86" fill="#ffd9a0" opacity=".35" filter="url(#bl)"/><circle cx="150" cy="130" r="66" fill="#fff0cf"/>`;
+   deco=[[90,488,34],[280,506,20],[650,486,30],[790,502,24],[540,511,12]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.26}" fill="#5c3529" opacity=".8"/>`).join('');}
+  $('mondo').removeAttribute('transform'); $('om').style.display=b.gas?'none':'';
+  /* nuvole di Giove e gas del Sole: strati che salgono mentre Prof. T scende, alcuni davanti a lui */
+  $('dietro').innerHTML=$('davanti').innerHTML=''; strati=[]; fumi=[];
+  if(b.gas){const C=b.id==='giove'?['#e8cda9','#a87850','#f0dcc0','#8f6242']:['#fff0a0','#ff8a1e','#ffe070','#f0600c'];
+   for(let i=0;i<40;i++){const av=i%4===3, q=(i*7919+331)%997/997, e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    e.setAttribute('rx',170+q*190); e.setAttribute('ry',b.id==='giove'?12+q*20:16+q*26); e.setAttribute('fill',C[i%4]); e.setAttribute('filter','url(#nu)');
+    e.setAttribute('opacity',av?.42:.5); $(av?'davanti':'dietro').appendChild(e);
+    strati.push({e,x:(i*389+97)%1000-50,y:i*42,v:av?1.35:.6+q*.4});}
+   if(b.id==='sole') for(let i=0;i<9;i++){const e=document.createElementNS('http://www.w3.org/2000/svg','circle'); e.setAttribute('fill','#3b3230'); e.setAttribute('filter','url(#fu)'); $('davanti').appendChild(e); fumi.push({e,f:i/9,x:((i*37)%11-5)*9});}
+   gas(0);}
   $('halo').innerHTML=halo;
   $('gr').innerHTML=`<circle cx="${CX}" cy="${GY+1300}" r="1300" fill="${fill}"/>`;
   $('deco').innerHTML=deco;
  }
  function place(dy,pose){
-  const air=dy>.5, sx=air?1:cur.sx, sy=air?1:cur.sy;
+  const air=dy>.5||cur.gas, sx=air?1:cur.sx, sy=air?1:cur.sy;
   prof.setAttribute('transform',`translate(${CX},${GY-dy}) scale(${sx},${sy})`);
-  pR.style.display=pose==='L'?'none':''; pL.style.display=pose==='L'?'':'none';
+  pR.style.display=!cur.tuta&&pose!=='L'?'':'none'; pL.style.display=!cur.tuta&&pose==='L'?'':'none'; $('pT').style.display=cur.tuta?'':'none';
+ }
+ /* corpi senza suolo: la vista segue Prof. T, quindi è il mondo a salire. t = secondi dall'ingresso nel gas */
+ function gas(t){
+  const w=VG*t*t/(t+.8), q=Math.min(1,t/1.2);
+  $('mondo').setAttribute('transform',`translate(0,${-Math.min(w,1250)})`);
+  strati.forEach(o=>{const y=GY+70+o.y-w*o.v, H=1680, A=620, yy=y>-A?y:((y+A)%H+H)%H-A; /* fino a -620: in console verticale si vede anche sopra il riquadro */
+   o.e.setAttribute('cx',o.x+Math.sin(t*.5+o.y)*18); o.e.setAttribute('cy',yy);});
+  fumi.forEach(o=>{const u=(o.f+t*.45)%1; o.e.setAttribute('cx',CX+o.x+Math.sin(u*6+o.x)*12); o.e.setAttribute('cy',GY-PH*.55-u*260); o.e.setAttribute('r',7+u*26); o.e.setAttribute('opacity',(q*.5*Math.sin(Math.PI*Math.min(1,u*1.05))).toFixed(3));});
+  if(t>0) prof.setAttribute('transform',`translate(${CX+Math.sin(t*.9)*7*q},${GY-34*q+Math.sin(t*1.7)*6*q}) rotate(${(Math.sin(t*1.2)*5*q).toFixed(2)},0,${-PH/2})`);
+ }
+ function sprofonda(t0,mio){
+  const ciclo=now=>{if(mio!==giro) return; if(sv.getClientRects().length) gas(Math.max(0,(now-t0)/1000)); requestAnimationFrame(ciclo);};
+  requestAnimationFrame(ciclo);
  }
  function loop(now){
   if(!anim) return;
@@ -253,20 +282,20 @@ const IMG_R="../immagini/prof_t/prof_t_maglietta_verde_in_piedi_gemini.webp", IM
   if(anim.k==='drop'){dy=HDROP-.5*cur.g*PX*t*t; if(dy<=0){dy=0;done=true}}
   else{dy=(V0*t-.5*cur.g*t*t)*PX; if(t>0&&dy<=0){dy=0;done=true}}
   place(Math.max(dy,0),done?'R':'L');
-  if(done){anim=null; $('bt').textContent=cur.say; $('bub').style.opacity=1; $('jump').disabled=false;}
+  if(done){anim=null; $('bt').textContent=cur.say; $('bub').style.opacity=1; if(cur.gas) sprofonda(now,giro); else $('jump').disabled=false;}
   else requestAnimationFrame(loop);
  }
  function start(k){anim={k,t0:performance.now()}; $('jump').disabled=true; requestAnimationFrame(loop);}
  function pick(b){
-  cur=b; scene(b); $('bub').style.opacity=0;
+  giro++; cur=b; scene(b); $('jump').title=b.gas?'Qui non c\'è un suolo da cui saltare':''; $('bub').style.opacity=0;
   document.querySelectorAll('#bodies .chip').forEach(p=>p.classList.toggle('attivo',p.dataset.id===b.id));
   const P=M*b.g;
   $('iT').textContent=b.n;
   $('iD').innerHTML=`<p style="margin:0">${b.d}</p><p class="note">g (accelerazione di gravità) = <b>${fmt(b.g)}</b> m/s²</p>`;
   $('wt').innerHTML=`${fmt(P)} <small>N</small>`;
   $('fx').innerHTML=`P = m × g = ${M} kg × ${fmt(b.g)} m/s² = <b>${fmt(P)} N</b>`;
-  $('bars').innerHTML=B.map(x=>{const p=M*x.g,on=x.id===b.id?' on':'',w=Math.min(1,p/2200)*100;
-   return `<span class="nm${on}">${x.n}</span><span class="tr${on}"><span class="fl" style="width:${w}%;${on?'background:#ffd08a':''}"></span>${p>2200?'<span style="position:absolute;right:8px;top:-2px;color:#05060A;font-weight:700;font-size:12px;letter-spacing:-1px">//</span>':''}</span><span class="v${on}">${fmt(p)} N</span>`}).join('');
+  $('bars').innerHTML=B.map(x=>{const p=M*x.g,on=x.id===b.id?' on':'',w=Math.min(1,p/3100)*100;
+   return `<span class="nm${on}">${x.n}</span><span class="tr${on}"><span class="fl" style="width:${w}%;${on?'background:#ffd08a':''}"></span>${p>3100?'<span style="position:absolute;right:8px;top:-2px;color:#05060A;font-weight:700;font-size:12px;letter-spacing:-1px">//</span>':''}</span><span class="v${on}">${fmt(p)} N</span>`}).join('');
   anim=null; place(HDROP,'L'); start('drop');
  }
  $('bodies').innerHTML=B.map(b=>`<button class="chip" data-id="${b.id}" style="--chip:${b.col}">${b.n}</button>`).join('');
@@ -593,7 +622,7 @@ const IMG_R="../immagini/prof_t/prof_t_maglietta_verde_in_piedi_gemini.webp", IM
 </script>
 <p class="di-cosa-parla" style="max-width:640px;margin:32px auto 0;padding:0 16px;text-align:center;font:13px/1.55 Calibri,Carlito,'Segoe UI',sans-serif;color:#8fa0b8">Due simulazioni: nella prima si confrontano massa e peso al variare del luogo, nella seconda densità e galleggiamento in una scena 3D.</p>
 <p class="riga-fb"><a class="link-fb" href="https://www.facebook.com/scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sulla Pagina Facebook del progetto" title="Novità sulla Pagina Facebook del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8h3.4z"/></svg></a> <a class="link-fb link-yt" href="https://www.youtube.com/@scienzainmovimento" target="_blank" rel="noopener" aria-label="Novità sul canale YouTube del progetto" title="Novità sul canale YouTube del progetto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" transform="translate(1.2 1.2) scale(.9)" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.2V8.8l5.8 3.2z"/></svg></a></p>
-<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Accelerazione di gravità g, Luna 1,6, Marte 3,7, Terra 9,8, Giove 23,1 m/s². <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html" target="_blank" rel="noopener">NASA, Planetary Fact Sheet</a></li><li>Sole, g di 274 m/s², circa 28 volte quello terrestre, temperatura superficiale oltre 5000 K (5772 K). <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" target="_blank" rel="noopener">NASA, Sun Fact Sheet</a></li><li>Densità in g/cm³, polistirolo espanso 0,03, sughero 0,24, ghiaccio 0,92 (0,917), granito 2,70, legno di pino 0,50, ebano 1,10 (1,11-1,33). <a href="https://www.engineeringtoolbox.com/density-solids-d_1265.html" target="_blank" rel="noopener">Engineering ToolBox, solidi</a>, <a href="https://www.engineeringtoolbox.com/wood-density-d_40.html" target="_blank" rel="noopener">Engineering ToolBox, legni</a></li><li>Ferro 7,87 g/cm³, piombo 11,34 g/cm³. <a href="https://en.wikipedia.org/wiki/Densities_of_the_elements_(data_page)" target="_blank" rel="noopener">Wikipedia, Densities of the elements</a></li><li>La pomice è una roccia piena di bolle di gas e galleggia sull'acqua. <a href="https://en.wikipedia.org/wiki/Pumice" target="_blank" rel="noopener">Wikipedia, Pumice</a></li><li>Acqua di mare con circa il 3,5% di sali, densità circa 1,025 g/cm³. Mar Morto con circa il 34% di sali, densità circa 1,24 g/cm³. <a href="https://en.wikipedia.org/wiki/Seawater" target="_blank" rel="noopener">Wikipedia, Seawater</a>, <a href="https://en.wikipedia.org/wiki/Dead_Sea" target="_blank" rel="noopener">Wikipedia, Dead Sea</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
+<div style="text-align:center;padding:4px 0 56px"><a class="firma-home" href="../index.html" aria-label="Vai alla home di Scienza in Movimento" title="Scienza in Movimento" style="display:inline-block;line-height:0"><img src="../firma.svg" alt="Prof. T" style="height:3rem;width:auto"></a><div style="margin-top:2px;font:12px Calibri,Carlito,'Segoe UI',sans-serif;color:#6f819c">© 2026 Prof. T · <details class="fonti"><summary>Fonti</summary><ul><li>Accelerazione di gravità g, Luna 1,6, Marte 3,7, Terra 9,8, Giove 23,1 m/s². <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html" target="_blank" rel="noopener">NASA, Planetary Fact Sheet</a></li><li>Luna quasi senza atmosfera, atmosfera di Marte con circa il 95% di anidride carbonica. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" target="_blank" rel="noopener">NASA, Moon Fact Sheet</a>, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" target="_blank" rel="noopener">NASA, Mars Fact Sheet</a></li><li>Sole, g di 274 m/s², circa 28 volte quello terrestre, temperatura superficiale oltre 5000 K (5772 K). <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" target="_blank" rel="noopener">NASA, Sun Fact Sheet</a></li><li>Kepler-107 c, massa circa 10 volte e raggio circa 1,6 volte quelli della Terra, da cui g circa 38 m/s² (tra 31 e 46), temperatura di equilibrio 1378 K, circa 1100 °C. <a href="https://arxiv.org/abs/2304.05773" target="_blank" rel="noopener">Bonomo e altri, Astronomy &amp; Astrophysics, 2023</a>. Composizione rocciosa con un grande nucleo di ferro. <a href="https://arxiv.org/abs/1902.01316" target="_blank" rel="noopener">Bonomo e altri, Nature Astronomy, 2019</a></li><li>Densità in g/cm³, polistirolo espanso 0,03, sughero 0,24, ghiaccio 0,92 (0,917), granito 2,70, legno di pino 0,50, ebano 1,10 (1,11-1,33). <a href="https://www.engineeringtoolbox.com/density-solids-d_1265.html" target="_blank" rel="noopener">Engineering ToolBox, solidi</a>, <a href="https://www.engineeringtoolbox.com/wood-density-d_40.html" target="_blank" rel="noopener">Engineering ToolBox, legni</a></li><li>Ferro 7,87 g/cm³, piombo 11,34 g/cm³. <a href="https://en.wikipedia.org/wiki/Densities_of_the_elements_(data_page)" target="_blank" rel="noopener">Wikipedia, Densities of the elements</a></li><li>La pomice è una roccia piena di bolle di gas e galleggia sull'acqua. <a href="https://en.wikipedia.org/wiki/Pumice" target="_blank" rel="noopener">Wikipedia, Pumice</a></li><li>Acqua di mare con circa il 3,5% di sali, densità circa 1,025 g/cm³. Mar Morto con circa il 34% di sali, densità circa 1,24 g/cm³. <a href="https://en.wikipedia.org/wiki/Seawater" target="_blank" rel="noopener">Wikipedia, Seawater</a>, <a href="https://en.wikipedia.org/wiki/Dead_Sea" target="_blank" rel="noopener">Wikipedia, Dead Sea</a></li><li>Materiali. <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a>, licenza MIT. Firma ricavata dal font Nothing You Could Do di Kimberly Geswein, SIL Open Font License 1.1.</li></ul></details></div></div>
 <style>.torna-sito{transition:box-shadow .2s,border-color .2s,color .2s}.torna-sito:hover,.torna-sito:focus-visible{border-color:#ffb454!important;color:#fff!important;box-shadow:0 0 14px 1px rgba(255,180,84,.55)!important;animation:torna-vibra .35s ease-in-out}@keyframes torna-vibra{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}@media (prefers-reduced-motion:reduce){.torna-sito:hover,.torna-sito:focus-visible{animation:none}}.firma-home img{transition:filter .2s}.firma-home:hover img,.firma-home:focus-visible img{filter:drop-shadow(0 0 8px rgba(106,165,255,.75))}</style>
 <a class="torna-sito" href="index.html" style="position:fixed;bottom:10px;left:10px;z-index:9999;padding:5px 12px;background:rgba(17,26,43,.95);color:#e6ecf5;border:1px solid #3a4d70;border-radius:999px;font:italic 700 15px Cambria,Georgia,serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">&larr; Fisica</a>
 <script data-goatcounter="https://scienzainmovimento.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
