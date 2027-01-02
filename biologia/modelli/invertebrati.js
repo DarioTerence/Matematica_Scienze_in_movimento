@@ -28,7 +28,7 @@ C.gambero=function(base){return K.leggi(base+'gambero.bin').then(function(h){
   F.tubo([V(s*.18,.52,1.54),V(s*.34,.72,1.9),V(s*.85,1.05,2.1),V(s*1.35,.95,1.5),V(s*1.55,.70,.5)],[.024,.004],banda,90,7);[0,1].forEach(function(i){F.tubo([V(s*.055,.57,1.46),V(s*(.10+.08*i),.70+.08*i,1.85),V(s*(.16+.20*i),.86+.10*i,2.35)],[.014,.003],banda,40,6)})});
  M.metti('antenne',F.geo(),M.mat({vertexColors:true,roughness:.4,clearcoat:.4}));return M})};
 C.polpo=function(base){return K.leggi(base+'polpo.bin').then(function(h){
- var moto='vec2 d=p.xz-vec2(0.,.28);float r=length(d);float w=smoothstep(.35,2.1,r);float a=atan(d.x,d.y);float k=.10*w*sin(uT*1.1+a*2.-r*1.6);p.xz+=vec2(d.y,-d.x)*k;p.y+=.07*w*(1.+sin(uT*1.3+a*3.-r*2.2));float g=smoothstep(1.2,1.7,p.y);float s=1.+.035*g*sin(uT*1.9);p.x*=s;p.z=(p.z+.4)*s-.4;return p;';
+ var moto='vec2 d=p.xz-vec2(0.,.28);float r=length(d);float w=smoothstep(.45,2.3,r);float a=atan(d.x,d.y);float f=a*2.;float k=.25*w*sin(uT*1.7+f-r*1.7);p.xz+=vec2(d.y,-d.x)*k;float s1=sin(uT*1.7+a*3.-r*2.0);p.xz-=d*.10*w*(.5+.5*s1);p.y+=w*w*(.34+.34*s1)+.05*smoothstep(.2,1.,p.y)*sin(uT*1.9);float g=smoothstep(1.2,1.7,p.y);float s=1.+.035*g*sin(uT*1.9);p.x*=s;p.z=(p.z+.4)*s-.4;return p;';
  var M=new K.Modello({moto:moto,cam:{th:.5,ph:1.12,dist:7.2,ty:.72},suolo:-.02,a:{mantello:[-.2,2.15,-.55],testa:[.85,1.25,.55],bracci:[1.55,.25,1.0],sifone:[.75,.72,1.15]}});
  K.scolpito(M,h,M.mat({vertexColors:true,roughness:.40,clearcoat:.55,clearcoatRoughness:.3,grana:'granuli',scala:13,forza:.9,tinta:.55}));
  var t=K.irideTex(['#f3d98c','#cf9a3a','#6e4414'],'#1a0e0a',88,24);[-1,1].forEach(function(s){K.occhio(M,'testa',V(s*.325,1.145,.435),V(s*1,.10,.42),.125,t,.72)});
