@@ -198,7 +198,7 @@ header p{margin:2px 0 10px;color:var(--mute)}
 <script>
 const IMG_R="../immagini/prof_t/prof_t_maglietta_verde_in_piedi_gemini.webp", IMG_L="../immagini/prof_t/prof_t_maglietta_verde_saluto_gemini.webp", IMG_T="../immagini/prof_t/prof_t_tuta_argentata_equilibrio.webp";precarica([IMG_R,IMG_L,IMG_T]);
 (function(){
- const M=75, PX=140, /* px per metro: Prof. T, alto 250 px, misura circa 1,8 m */ GY=452, CX=430, PH=250, PW=PH*290/640, PX0=-PH*126/640, /* 126 = centro dei piedi nelle immagini 290x640 */ BX=CX+80, /* bordo sinistro del fumetto, oltre la mano che saluta */ V0=3, /* m/s, velocità di stacco uguale ovunque: 46 cm sulla Terra, 2,8 m sulla Luna */ HDROP=700,
+ const M=75, PX=140, /* px per metro: Prof. T, alto 250 px, misura circa 1,8 m */ GY=452, CX=430, PH=250, PW=PH*290/640, PX0=-PH*126/640, /* 126 = centro dei piedi nelle immagini 290x640 */ BX=CX+80, /* bordo sinistro del fumetto, oltre la mano che saluta */ V0=2.8, /* m/s, velocità di stacco uguale ovunque: 40 cm sulla Terra, 2,45 m sulla Luna */ HDROP=700,
   TW=PH*392/640, TX0=-PH*196/640, /* tuta argentata, immagine 392x640 */ VG=150; /* velocità con cui si sprofonda nei corpi senza suolo, px al secondo */
  const fmt=(x,d=1)=>x.toLocaleString('it-IT',{maximumFractionDigits:d});
  const B=[
